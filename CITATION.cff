@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+title: "Unconditional Effective Deterministic, Las Vegas, and Quantum Integer Factorization, Class-Group Structure, and Prime-Root Number Systems (Papers #1–#6 & Lean 4 Formalizations)"
+message: "If you use any of the manuscripts, Lean 4 formalizations, or computational verification suites in this archive, please cite this work as below."
+type: software
+authors:
+  - family-names: Scheit
+    given-names: Samuel
+    website: "https://samuelscheit.com"
+  - name: "Gemini 4 Neon"
+repository-code: "https://github.com/samuelscheit/deterministic-l12-factoring"
+url: "https://samuelscheit.com/blog/2026/deterministic-l12-factoring"
+license: MIT
+version: "2.0.0"
+date-released: "2026-12-20"
+abstract: >-
+  Six self-contained, independently audited research manuscripts (eight compiled
+  AMS LaTeX PDFs, 264 pages total) and five zero-sorry Lean 4.37.1 + Mathlib 4
+  libraries (40 files, 19,760 lines, 470 proved theorems/lemmas, 215/215
+  #print axioms audited strictly on standard Lean foundations) covering:
+  (1) unconditional effective almost-all deterministic L_N[1/2, 6+o(1)] integer
+  factorization with super-polylogarithmic exceptional set; (2) unconditional
+  almost-all deterministic L_D[1/2] class-group {2,3,5}-Sylow structure and
+  sharp F_q-rank obstructions; (3) unconditional effective L_N[1/3, 2.3747]
+  worst-case ALL-N Las Vegas factorization (2.3929 with zero FMM), fixed-N
+  1.9482 smooth-modulus Bombieri-Vinogradov, ERH 1.9142 < GNFS, and almost-all
+  deterministic L_N[1/3] factorization; (4) unconditional effective deterministic
+  L_p[1/2, 1/sqrt(2)] quadratic nonresidues, polynomial factoring over F_p, and
+  worst-case exp((181.6+o(1)) (ln N)^{2/3} ln ln N) factoring; (5) prime-root
+  number systems, the 26-element pure-radical theorem, Open-Viro monoid rigidity,
+  and spectral dynamics of the +1-shift; and (6) elementary zero-L-function
+  unconditional Regev quantum factoring and discrete logarithms in
+  O(n^{3/2} log^{5/2} n) gates and O(n log n) qubits.
+keywords:
+  - integer factorization
+  - computational number theory
+  - analytic number theory
+  - deterministic algorithms
+  - general number field sieve
+  - quadratic nonresidues
+  - class group
+  - quantum factoring
+  - Regev algorithm
+  - prime-root number systems
+  - Lean 4
+  - formal verification

@@ -1,111 +1,112 @@
-# Unconditional, Effective, Almost-All Deterministic $L_N[1/2]$ Integer Factorization
+# Unconditional Effective Integer Factorization, Class-Group Structure, Quantum Factoring, and Prime-Root Number Systems
 
 **Authors:** Gemini 4 Neon (Google Antigravity) & Samuel Scheit
 
-- **Paper (PDF):** [`paper/almost_all_deterministic_l12_factoring.pdf`](paper/almost_all_deterministic_l12_factoring.pdf) ([LaTeX source](paper/almost_all_deterministic_l12_factoring.tex))
-- **Blog Post (Accessible Overview):** [samuelscheit.com/blog/2026/deterministic-l12-factoring](https://samuelscheit.com/blog/2026/deterministic-l12-factoring)
-- **Lean 4 Formalization:** [`lean/`](lean/)
+- **Accessible Overview (Blog Post):** [samuelscheit.com/blog/2026/deterministic-l12-factoring](https://samuelscheit.com/blog/2026/deterministic-l12-factoring)
+- **Manuscripts (`paper/`):** **6 research papers** (**8 compiled AMS LaTeX PDFs**, 264 pages total — all post-audit locked, `0` LaTeX errors/warnings/overfull `\hbox`es)
+- **Machine-Checked Core (`lean/`):** **5 zero-`sorry` Lean `v4.37.1` + Mathlib 4 libraries** (`40` files, `19,760` lines, `470` proved theorems/lemmas, `215/215` `#print axioms` strictly on `[propext, Classical.choice, Quot.sound]`)
+- **Research Chronology & Barrier Catalog:** [`RESEARCH_SUMMARY.md`](RESEARCH_SUMMARY.md)
+- **Citation Metadata:** [`CITATION.cff`](CITATION.cff)
 
 ---
 
-## Overview
+## Papers Overview
 
-Multiplying two large prime numbers $p \times q = N$ takes a fraction of a millisecond, while reversing the process (**integer factorization**) is one of the oldest hard problems in mathematics and computer science (and the foundation of RSA cryptography).
+This repository originated with our unconditional, effective, almost-all deterministic $L_N[1/2]$ integer factorization proof (**Paper #1**) and expanded into a six-paper research program spanning deterministic & Las Vegas subexponential factoring, class-group structure, deterministic quadratic nonresidues, elementary unconditional Regev quantum factoring, and pure-mathematics rigidity of prime-root number systems.
 
-For decades, factoring algorithms fell into two very different worlds:
-
-- **Fast, but randomized (or unproven):** Algorithms like the Quadratic Sieve and Lenstra–Pomerance run in _subexponential_ time $L_N[1/2, c] = \exp(c\sqrt{\ln N \ln\ln N})$, dramatically faster than exponential time. However, every rigorous proof of this speed relied either on **randomness** (flipping coins to pick relations) or on unproven conjectures like the Generalized Riemann Hypothesis (GRH).
-- **Deterministic, but much slower:** Purely deterministic algorithms (zero randomness, zero unproven assumptions, guaranteed worst-case runtime) were stuck for decades at exponential time $O(N^{1/4})$ and later $O(N^{1/5})$ (Harvey–Hittmeir), with a recent Lean-checked preprint by Rudich and Rousseau reaching $N^{o(1)} = 2^{o(n)}$ without a quantitative rate (conjecturing $2^{O(n/\sqrt{\log n})}$, still strictly slower than $L_N[1/2]$).
-
-### What this project proves
-
-We give an explicit, **deterministic** algorithm that runs in true subexponential time $L_N[1/2, C]$ (with an effectively computable constant $C > 0$) and factors **almost all** balanced semiprimes $N = pq \in [X, 2X]$, succeeding on all except at most a vanishing $O_A((\ln X)^{-A})$ fraction, for every $A \ge 1$.
-
-- **Zero randomness** (deterministic Turing machine).
-- **Unconditional** (no GRH, no heuristic smoothness or linear-algebra assumptions).
-- **Effective** (every constant is explicitly computable, not an uneffective Siegel-zero bound).
-- **Machine-checked core** in **Lean 4** (`lean/`), with live computational audits in Python (`scratch/`).
+| # | Paper & Manuscript Links | Pages | Headline Unconditional / Audited Results | Machine-Checked Lean 4 Library |
+| :-: | :--- | :-: | :--- | :--- |
+| **1** | **Almost-All Deterministic $L_N[1/2, 6 + o(1)]$ Factoring**<br>[PDF (v2)](paper/almost_all_deterministic_l12_factoring_v2.pdf) · [TeX (v2)](paper/almost_all_deterministic_l12_factoring_v2.tex) · [Archived v1 PDF](paper/almost_all_deterministic_l12_factoring.pdf) | 46<br>*(v1: 45)* | Explicit deterministic Turing machine running in $L_N[1/2, 6 + o(1)]$ factoring all balanced semiprimes $N = pq \in [X, 2X]$ outside a super-polylogarithmic exceptional set $\ll |\mathcal{S}_2(X)|\exp(-c(\ln X)^{1/6}/(\ln\ln X)^{1/3})$. Overcomes the harvester variance floor (2-fold $\delta$-biased sumset + Three-Zone Circle Method), the $\mathbb{F}_2$ parity wall (odd-part ideal powering in $\mathrm{Cl}(-kN)$), and CRT rank collapse (CRT involution + monotone row-peeling). | [`AlmostAllL12`](lean/AlmostAllL12/)<br>15 files · 5,396 lines · 88 thms · **64** `#print axioms` |
+| **2** | **Almost-All Deterministic $L_D[1/2]$ Class-Group $\{2,3,5\}$-Sylow Structure**<br>[PDF](paper/almost_all_deterministic_class_group_structure.pdf) · [TeX](paper/almost_all_deterministic_class_group_structure.tex) | 32 | Unconditional effective deterministic $L_D[1/2]$ computation of the exact $\{2,3,5\}$-Sylow isomorphism of $\operatorname{Cl}(-D)$ (both odd and even fundamental discriminants), deterministic $\mathbb{F}_p^*$ DLP transfer, and sharp $\mathbb{F}_q$-rank obstructions for $q \ge 7$. | — |
+| **3 (v2)** | **Breaking $L_N[1/3, 2.40]$ Unconditionally for ALL $N$, Fixed-$N$ $1.9482$, & ERH $< 1.9230$**<br>[PDF (v2)](paper/unconditional_effective_l13_factoring_v2.pdf) · [TeX (v2)](paper/unconditional_effective_l13_factoring_v2.tex) | 35 | **Theorem 1.1:** 100% unconditional effective ALL-$N$ Las Vegas factoring in **$L_N[1/3, 2.39292224 + o(1)]$ (ZERO FMM)** and **$L_N[1/3, 2.37468505 + o(1)]$ (Rect FMM $k = 5$)** ($44\times$ below prior $105$). **Theorem 1.2:** Patched $2k$-point $B_0$-smooth BV cracking Obstruction II at fixed-$N$ **$1.94823960$** with exact Kummer coverage $\mathrm{Fail}_{\mathrm{exact}}(t, k)$ and Heath–Brown power-saving / super-polynomial exception densities. **Theorem 1.3:** ERH ALL-$N$ Shifted Thin-Cell Patch beating classical GNFS ($1.9230$) at **$1.91756782$ (ZERO FMM)** / **$1.91424933$ (Rect FMM)**. Complete standalone *Annals*/*JACM* proofs. | [`WorstCaseL13`](lean/WorstCaseL13/)<br>7 files · 3,341 lines · 94 thms · **44** `#print axioms` |
+| **3 (v1)** | **Worst-Case ALL-$N$ $L_N[1/3, 3.8854]$ & Almost-All Deterministic $L_N[1/3]$ Factoring**<br>[PDF (v1)](paper/unconditional_effective_l13_factoring.pdf) · [TeX (v1)](paper/unconditional_effective_l13_factoring.tex) | 32 | Unconditional effective worst-case ALL-$N$ Las Vegas $L_N[1/3, 3.88535369 + o(1)]$ **and** uniform effective almost-all deterministic $L_N[1/3 + o(1)]$ / $L_N[1/3, 46{,}158 + o(1)]$ factoring, plus the Genus–Discriminant–Norm Conservation Dichotomy and Ray Class Group bypass. | [`WorstCaseL13`](lean/WorstCaseL13/)<br>(direct companion to v1) |
+| **4** | **Deterministic $L_p[1/2, 1/\sqrt{2}]$ QNR & $\exp((181.6 + o(1)) L^{2/3} L_2)$ Worst-Case Factoring**<br>[PDF](paper/unconditional_deterministic_l23_factoring_and_l12_qnr.pdf) · [TeX](paper/unconditional_deterministic_l23_factoring_and_l12_qnr.tex) | 27 | Unconditional effective deterministic **$L_p[1/2, \frac{1}{\sqrt{2}} + o(1)]$** (`0.7071`, pure Minkowski) and **$L_p[1/2, \sqrt{1887/3778} + o(1)]$** (`0.7067`, BHM) QNR & order splitting (plus Cor. 1.2 deterministic $\mathbb{F}_p[x]$ factoring via IKRS 2012), universal $\alpha = 1/2$ conservation / Stirling floor $\frac{\sqrt{e}}{2} p^{1/4}\ln p$, and $c_{\mathrm{LP}}$-free worst-case deterministic **$\exp((181.6 + o(1))(\ln N)^{2/3}\ln\ln N)$** factoring. | [`Paper4Det`](lean/Paper4Det/)<br>7 files · 2,558 lines · 114 thms · **46** `#print axioms` |
+| **5** | **Prime-Root Number Systems, the 26-Radical Theorem, Open-Viro Rigidity & $+1$-Shift Dynamics**<br>[PDF](paper/primeroot_number_systems_and_26_radicals.pdf) · [TeX](paper/primeroot_number_systems_and_26_radicals.tex) | 30 | Two independent unconditional proofs of the exact **26-element complex pure-radical $+1$-classification**, characteristic trichotomy & zero-UFD Open-Viro $+1$-closure uniqueness of $\mathbb{N}_{>0}$, exact 4-vs-3 prime-omission classification, 2-adic free-monoid impossibility, spectral dynamics of $T_{+1}$ (Markov Ramanujan spectrum, $\sigma = 1$ zeta-pole transition, $(-1)$-resolvent zeta-zero orthogonality, Balmer–Rydberg discrete spectrum $\lambda_k^{(\infty)}(\sigma) - 2 \sim \sigma^2/(4k^2)$), and Stewart–Yu vs. LTE curvature chasm. | [`PrimeRoot`](lean/PrimeRoot/)<br>6 files · 6,639 lines · 126 thms · **25** `#print axioms` |
+| **6** | **Elementary Unconditional Regev Quantum Factoring & DLP with Zero $L$-Functions**<br>[PDF](paper/unconditional_elementary_regev_quantum_factoring.pdf) · [TeX](paper/unconditional_elementary_regev_quantum_factoring.tex) | 17 | Zero-$L$-function (5-line $2k$-th moment) unconditional proof of Regev quantum factoring & DLP via Rebalanced Blocked-RV achieving **$O(n^{3/2}\log^{5/2} n)$ gates/call, $O(n\log n)$ qubits, and $O(\sqrt{n/\log n})$ calls** (simultaneously improving Pilatte 2026 in gates, qubits, and calls), $O(n)$-qubit Regime B1, $L^1$ Positive Discrete Gaussian $2\times$ exponent slash ($e^{2.720 d}$ / $e^{2.692 L_{\mathrm{scale}}}$ explicit), and the 3-way Dickman–Minkowski–Moment conservation barrier. | [`RegevQuantum`](lean/RegevQuantum/)<br>5 files · 1,826 lines · 48 thms · **36** `#print axioms` |
 
 ---
 
-## Details
+## Lean 4.37.1 Formalizations ([`lean/`](lean/))
 
-Let $\mathcal{S}_2(X) = \{ N = pq \in [X, 2X] : p, q \text{ odd primes},\ \tfrac{1}{2}X^{1/2} < p < q < 2X^{1/2} \}$ and $L_X[\alpha, c] := \exp(c (\ln X)^\alpha (\ln\ln X)^{1-\alpha})$.
+All five companion libraries build together under a single workspace toolchain (`leanprover/lean4:v4.37.1` + Mathlib `v4.37.1`) with **`0` errors, `0` `sorry`, `0` `admit`, `0` `native_decide`, and `0` custom `axiom` declarations**:
 
-> **Theorem 1.1 (Main Theorem).** There exists an explicit, deterministic algorithm $\mathcal{A}$ and an effectively computable constant $C > 0$ such that:
->
-> 1. **Soundness:** Whenever $\mathcal{A}(N)$ outputs $d$, $1 < d < N$ and $d \mid N$.
-> 2. **Runtime:** On every odd integer input $N \ge 3$, $\mathcal{A}(N)$ halts within $L_N[1/2, C]$ bit operations.
-> 3. **Almost-all completeness:** For every fixed $A \ge 1$ and all $X \ge X_0(A)$, the number of $N \in \mathcal{S}_2(X)$ on which $\mathcal{A}(N)$ fails to output a nontrivial divisor is $O_A(|\mathcal{S}_2(X)| (\ln X)^{-A})$.
+| Library | Root Module | Files | Lines | Proved Theorems / Lemmas | Audited `#print axioms` | Core Verified Content |
+| :--- | :--- | :-: | :-: | :-: | :-: | :--- |
+| **`AlmostAllL12`** | [`AlmostAllL12.lean`](lean/AlmostAllL12.lean) | 15 | 5,396 | 88 | **64 / 64** | Paper #1 `TM2ComputableInTime` statement, published-input interface, MGG/Rozenman–Vadhan derandomized squaring, dyadic Fejér/Weyl minor arcs, CRT involution (incl. $p=2$), Parseval/Three-Zone assembly, PSD Loewner dominance, monotone peeling, odd-part class-group powering |
+| **`WorstCaseL13`** | [`WorstCaseL13.lean`](lean/WorstCaseL13.lean) | 7 | 3,341 | 94 | **44 / 44** | Paper #3 non-monic projective cancellation, two-field ray-class congruence, Möbius odd-part splitting, Toeplitz decoupling, Gauss's Lemma kernel-sublattice duality, Chebyshev interlacing, Weil/Legendre splitting |
+| **`Paper4Det`** | [`Paper4Det.lean`](lean/Paper4Det.lean) | 7 | 2,558 | 114 | **46 / 46** | Paper #4 Walsh–Hadamard Bochner PSD, Zero-Biquadratic Norm-2 Collapse, telescoping weight-$\le 2$ basis propagation, elementary prime-shell smoothness, exact rational LP dual $(2/3, 1/3, 1/3, 2/3)$ & $\exp(O(L^{2/3} L_2))$ certificates |
+| **`RegevQuantum`** | [`RegevQuantum.lean`](lean/RegevQuantum.lean) | 5 | 1,826 | 48 | **36 / 36** | Paper #6 zero-$L$-function $2k$-th moment prime-tuple collision bound, $L^1$ Positive Discrete Gaussian & Banaszczyk lattice bounds, Rebalanced Blocked-RV gate/qubit/call tradeoffs, explicit arithmetic witnesses |
+| **`PrimeRoot`** | [`PrimeRoot.lean`](lean/PrimeRoot.lean) | 6 | 6,639 | 126 | **25 / 25** | Paper #5 prime-lattice orthogonality & $d_{\mathrm{rad}}$ metric, characteristic trichotomy, Open-Viro $+1$-closure uniqueness of $\mathbb{N}_{>0}$, 4-vs-3 prime omission, 2-adic impossibility, exact 26-element complex radical classification, $+1$-shift unitary equivalence, Størmer nilpotency/spectral radius, Cauchy entanglement, LTE curvature, Jacobi tent variational positivity |
+| **Total** | **`lakefile.toml`** | **40** | **19,760** | **470** | **215 / 215** | **100% strictly on `[propext, Classical.choice, Quot.sound]`** |
 
-### Three Classical Barriers Overcome
+_Scope note:_ Each Lean library formally verifies the self-contained algebraic, combinatorial, lattice, CRT, spectral, and linear-algebraic core (and theorem interfaces) of its companion paper; standard published analytic number theory inputs (zero-free regions, character-sum estimates, smooth-number asymptotics) and bit-level Turing-machine/quantum-circuit compilation remain at the stated interface boundaries documented inside each manuscript.
 
-1. **Harvester Variance & Three-Zone Circle Method (Sections 4–5):**
-   Consecutive quadratic sieve intervals suffer from an irreducible $\Theta(\frac{\ln\ln X}{\ln X})$ quadratic-residue variance floor and uncontrolled shifted-smooth correlations. We replace them with a $2$-fold sumset $\mathcal{X} = \mathcal{V}_1 + \mathcal{V}_2 \subset [0, 2L_0) \subset \mathbb{Z}$ lifted from a $\delta$-biased multiset $\mathcal{V} \subset \{0, \dots, L_0 - 1\}$ on $\mathbb{Z}/L_0\mathbb{Z}$ constructed via Margulis–Gabber–Galil expanders, Rozenman–Vadhan derandomized squaring (Lemma 2.6), and expander walks (Proposition 4.1), analyzed via a Three-Zone Circle Method combining Drappeau's major-arc decomposition and Harper's effective exceptional-character, major-arc, and $L^3$ restriction estimates for smooth numbers with Hölder exponents $(3/2, 3)$, and an elementary dyadic Fejér positive-definite bilinear Weyl bound (Lemma 4.3, Theorem 4.4).
+### Building & Auditing All 5 Lean Libraries
 
-2. **Bypassing the $\mathbb{F}_2$ Parity Wall (Sections 3 & 6):**
-   Working in the imaginary quadratic class group $\mathrm{Cl}(-kN)$ with an explicit multiplier $k \le (\ln X)^2$ of Rédei $4$-rank zero (Proposition 2.7), we solve the integer linear system $R_{\mathrm{distinct}}^{\top} w = D e_{\ell_0}$ over $\mathbb{Z}$ for a splitting seed $\ell_0 \le \exp((\ln X)^{1/3})$ and compute the odd-part ideal power $[\mathfrak{p}_{\ell_0}]^{D_{\mathrm{odd}}}$ (Theorem 6.3). Because $D_{\mathrm{odd}}$ strips all powers of $2$, this deterministically recovers a splitting ambiguous form, and hence $p$ and $q$, even on an adversarial parity-killed sublattice $2^s \Lambda_{\mathrm{rel}}$ where $100\%$ of $\mathbb{F}_2$ kernel vectors fail.
-
-3. **CRT Involution & Monotone Row-Peeling (Sections 5–6):**
-   The exact Chinese Remainder Theorem involution $x \mapsto -1 - x$ on $y_x = x^2 + x + \frac{1+kN}{4}$ (including $p = 2$, Lemma 5.2) annihilates every major arc of the signed off-diagonal Gram matrix $H_{\mathrm{off}}$ and of every deleted-row Gram matrix $P^{(q)}_{\mathrm{off}}$. Centered co-occurrence variance collapse reduces $M^2$ factor-base pairs to $u^2 = O(\ln X / \ln\ln X)$, after which monotone iterative row-peeling and exact PSD Loewner dominance $0 \preceq P(S) \preceq \sum_{q \in S} P^{(q)}$ (Lemma 6.1) certify $H^{\mathrm{pruned}}_{G_{\mathrm{final}}, G_{\mathrm{final}}} \succeq \frac{1}{12} I \succ 0$ and $e_{\ell_0} \in \mathrm{rowspan}_{\mathbb{Q}}(R_{\mathrm{distinct}})$ (Theorem 6.2).
-
----
-
-## Lean 4 Formalization ([`lean/`](lean/))
-
-The proof factors cleanly into **(i)** external published analytic number theory inputs (Section 2) and **(ii)** a self-contained algebraic, CRT, spectral, circle-method assembly, and linear-algebraic core. The [`lean/`](lean/) directory (`AlmostAllL12`, **Lean 4.37.1 + Mathlib 4**) formalizes the exact statement of Theorem 1.1 and machine-checks layer **(ii)**:
-
-- **5,396 lines** across **15 files** (**13 imported library modules**, 5,311 lines, plus `AxiomsCheck.lean` and root `AlmostAllL12.lean`): **0 errors**, **0 code/linter warnings**, **0 `sorry`s**, **0 custom `axiom` declarations**.
-- **88 proved `theorem`/`lemma` declarations**, with all **64 headline theorems** audited in [`lean/AlmostAllL12/AxiomsCheck.lean`](lean/AlmostAllL12/AxiomsCheck.lean) to depend strictly on Lean's standard foundations `[propext, Classical.choice, Quot.sound]`.
-
-| Module                                                                          | What it formalizes                                                                                                                                                                                                    |
-| :------------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Basic.lean`](lean/AlmostAllL12/Basic.lean)                                    | $L_X[\alpha, c]$, $\mathcal{S}_2(X)$, `Nat.smoothNumbers`, additive character $e(x) = e^{2\pi i x}$, $y_x = x^2 + x + \frac{1+kN}{4}$                                                                                 |
-| [`TM2Complexity.lean`](lean/AlmostAllL12/TM2Complexity.lean)                    | Deterministic factoring Turing machine via Mathlib's `Turing.TM2ComputableInTime` and $L_N[1/2, C]$ step bound                                                                                                        |
-| [`PublishedInputs.lean`](lean/AlmostAllL12/PublishedInputs.lean)                | Explicit 8-regular MGG operator `mggAdj` on $(\mathbb{Z}/m\mathbb{Z})^2$ and typed Section 2 literature theorems (Hildebrand–Tenenbaum / de la Bretèche–Tenenbaum, Drappeau–Harper major-arc decomposition & exceptional-character bound, Harper/Drappeau Major Arc Estimates 1 & 2, Harper $L^3$ on $y \le x^{1/(\ln\ln x)^2}$, MGG, Gauss–Rédei) |
-| [`ClassGroupBridge.lean`](lean/AlmostAllL12/ClassGroupBridge.lean)              | Bridges Mathlib's `ClassGroup (NumberField.RingOfIntegers K)` to reduced primitive forms `PosDefBQF (-kN)` and proves divisor extraction (`ambiguousFactorPair_spec`, `ambiguous_form_non_trivial_factor_splits`)      |
-| [`MainTheorem.lean`](lean/AlmostAllL12/MainTheorem.lean)                        | Verbatim `MainTheoremStatement` & `MainTheoremFromPublishedInputs` (Theorem 1.1), odd-part ideal powering in `ClassGroup (𝓞 K)` (Theorem 6.3), and $2^s$-scaling immunity                                             |
-| [`SeedSelection.lean`](lean/AlmostAllL12/SeedSelection.lean)                    | Rédei $4$-rank $= 0$ determinant coverage (Proposition 2.7) and Section 3 character-sum reductions                                                                                                                    |
-| [`Harvester.lean`](lean/AlmostAllL12/Harvester.lean)                            | Rozenman–Vadhan derandomized squaring over $\mathbb{C}$ + both $5/4$ and Stage-1 $9/8$ gap amplification (Lemma 2.6), expander-walk contraction (Proposition 4.1), Fejér Fourier bounds                               |
-| [`WeylMinorArcs.lean`](lean/AlmostAllL12/WeylMinorArcs.lean)                    | Exact DFT inversion & Lemma 4.2 Fourier replacement (`fourier_replacement_bound`), integer-guarded dyadic Fejér Fourier expansion & majorant (Lemma 4.3), and bilinear Weyl Cauchy–Schwarz + Fejér step (Theorem 4.4) |
-| [`CRTAndGauss.lean`](lean/AlmostAllL12/CRTAndGauss.lean)                        | Exact CRT complete-sum annihilation over $\mathbb{C}$ including $p = 2$ (Lemma 5.2), exact $\tau_2(x) = (-1)^x$ periodicity, and Zone-2 linear-term vanishing (Lemma 5.3)                                             |
-| [`ThreeZoneCircle.lean`](lean/AlmostAllL12/ThreeZoneCircle.lean)                | Markov / $\mathcal{S}_2(X)$ density transfer, variance collapse, and exact Zone-2 Hölder $(3/2, 3)$ cancellation                                                                                                      |
-| [`CircleMethodAssembly.lean`](lean/AlmostAllL12/CircleMethodAssembly.lean)      | Trigonometric-polynomial Parseval, three-zone integral split, Zone-2 Hölder ratio bounds (`MemLp`) directly from `PublishedInputs.harperL3`, Zone-3 minor-arc Parseval reduction (`AEStronglyMeasurable`), Events $\mathcal{E}_1$–$\mathcal{E}_5$ union bound, and explicit `SplitsViaOddPartPowering` witness assembly |
-| [`PeelingLoewner.lean`](lean/AlmostAllL12/PeelingLoewner.lean)                  | Exact PSD Loewner dominance (Lemma 6.1), Event $\mathcal{E}_5$ Frobenius-norm peeling contraction (`peel_step_contraction_from_E5`), monotone row-peeling termination, SPD certification, and rational membership (Theorem 6.2) |
-| [`EndToEndSplitting.lean`](lean/AlmostAllL12/EndToEndSplitting.lean)            | End-to-end composition from Event $\mathcal{E}_5$ off-diagonal row-peeling (`T.erase p`) + Loewner + class-group powering to a nontrivial divisor $1 < d < pq,\ d \mid pq$                                            |
-| [`AxiomsCheck.lean`](lean/AlmostAllL12/AxiomsCheck.lean)                        | `#print axioms` audit for all 64 headline theorems                                                                                                                                                                    |
-
-_Scope note:_ The Lean formalization provides a mechanically verified backbone for the theorem statement, published-input interface, circle-method assembly (Parseval, Zone 2 from `PublishedInputs.harperL3`, Zone 3, and Events $\mathcal{E}_1$–$\mathcal{E}_5$ union bound), and the full algebraic/CRT/spectral/linear-algebraic chain. The remaining unformalized analytic bridges are the Zone-1 major-arc integration from `HarperMajorArcInput` plus tent-integral decay to Events $\mathcal{E}_1$–$\mathcal{E}_5$, together with explicit `FinTM2` bit-level compilation of Algorithm 1.
-
-### Building & Verifying the Lean Proofs
-
-Requires [elan](https://github.com/leanprover/elan) (automatically installs Lean `v4.37.1` from `lean/lean-toolchain`):
+Requires [elan](https://github.com/leanprover/elan) (automatically installs `leanprover/lean4:v4.37.1` from [`lean/lean-toolchain`](lean/lean-toolchain)):
 
 ```bash
 cd lean
-lake exe cache get                        # download prebuilt Mathlib .olean cache
-lake build                                # build all 13 library modules (0 errors, 0 sorrys)
-lake env lean AlmostAllL12/AxiomsCheck.lean  # audit all 64 headline theorems
+lake exe cache get   # download prebuilt Mathlib v4.37.1 .olean cache
+lake build           # builds all 5 defaultTargets (8,413 jobs, 0 errors, 0 sorry)
+
+# Verify all 215 headline theorems depend strictly on [propext, Classical.choice, Quot.sound]:
+lake env lean AlmostAllL12/AxiomsCheck.lean
+lake env lean WorstCaseL13/WitnessAndAxioms.lean
+lake env lean Paper4Det/Paper4WitnessAndAxioms.lean
+lake env lean RegevQuantum/WitnessAndAxioms.lean
+lake env lean PrimeRoot/Main.lean
 ```
 
 ---
 
-## Reproducing the Paper & Computational Audits
+## Reproducing the Manuscripts & Computational Verification Suites
 
-### Compile the LaTeX Manuscript
+### Compile Any LaTeX Manuscript
+
+Every `.tex` file in [`paper/`](paper/) uses only standard TeX Live / Overleaf AMS packages with embedded bibliographies:
 
 ```bash
 cd paper
-tectonic almost_all_deterministic_l12_factoring.tex
-# or: latexmk -pdf almost_all_deterministic_l12_factoring.tex
+tectonic unconditional_effective_l13_factoring_v2.tex
+# or compile all 8 manuscripts:
+for f in *.tex; do tectonic "$f"; done
 ```
 
-### Run Companion Verification Scripts
+### Run Companion Verification & Audit Scripts (Python 3)
+
+Every paper's numerical tables, exact integer / algebraic identities, and live end-to-end demonstrations are backed by standalone scripts in [`scratch/`](scratch/) (all verified exit `0`):
 
 ```bash
-python3 scratch/almost-all-l12-parity.py   # Parseval, MGG/expander walks, F_2 parity wall, 200 live semiprime splits
-python3 scratch/almost-all-l12-hdiag.py    # Route-1 row-peeling, Loewner dominance, Route-2/4 obstruction tables
-python3 scratch/referee-audit-l12.py       # independent adversarial audit script
+# Paper #1 (v1 & v2) — Almost-All Deterministic L_N[1/2] Factoring
+python3 scratch/almost-all-l12-parity.py
+python3 scratch/almost-all-l12-hdiag.py
+python3 scratch/referee-audit-l12.py
+python3 scratch/paper1-strengthen.py
+python3 scratch/referee-audit-paper1-v2.py
+
+# Paper #2 — Almost-All Deterministic L_D[1/2] Class-Group {2,3,5}-Sylow Structure
+python3 scratch/paper2-cl-dlp.py
+python3 scratch/paper2-fq-rank.py
+python3 scratch/referee-audit-paper2.py
+
+# Paper #3 (v1 & v2) — Unconditional Effective L_N[1/3] Factoring (ALL-N 2.3929/2.3747, 1.9482, ERH 1.9142)
+python3 scratch/w1b-constant-crusher.py
+python3 scratch/door3-obstruction1-reciprocity-and-regulator-push.py
+python3 scratch/push4-smooth-mod-obstruction2-gnfs.py
+python3 scratch/referee-audit-paper3-v2.py
+
+# Paper #4 — Deterministic L_p[1/2, 1/sqrt(2)] QNR & exp(181.6 L^{2/3} L_2) Factoring
+python3 scratch/push3-det-qnr-and-l23-crusher.py
+
+# Paper #5 — Prime-Root Number Systems, 26 Radicals, Open-Viro Rigidity & +1-Shift Spectrum
+python3 scratch/door5-primeroot-deep-structure.py
+python3 scratch/primeroot-dir1-plus1-flow.py
+python3 scratch/primeroot-dir2-rigidity-hyperfields.py
+python3 scratch/primeroot-dir3-extensions-adeles.py
+
+# Paper #6 — Elementary Zero-L-Function Unconditional Regev Quantum Factoring
+python3 scratch/door2-unconditional-regev-quantum-factoring.py
 ```
 
 ---
@@ -114,16 +115,33 @@ python3 scratch/referee-audit-l12.py       # independent adversarial audit scrip
 
 ```text
 .
-├── paper/
-│   ├── almost_all_deterministic_l12_factoring.tex  # AMS LaTeX manuscript
-│   ├── almost_all_deterministic_l12_factoring.pdf  # compiled 45-page PDF
+├── paper/                                # 6 papers (8 compiled AMS LaTeX .tex/.pdf preprints, 264 pp.)
+│   ├── almost_all_deterministic_l12_factoring_v2.{tex,pdf}        # Paper #1 v2 (46 pp.)
+│   ├── almost_all_deterministic_l12_factoring.{tex,pdf}           # Paper #1 v1 archive (45 pp.)
+│   ├── almost_all_deterministic_class_group_structure.{tex,pdf}   # Paper #2 (32 pp.)
+│   ├── unconditional_effective_l13_factoring_v2.{tex,pdf}         # Paper #3 v2 (35 pp.)
+│   ├── unconditional_effective_l13_factoring.{tex,pdf}            # Paper #3 v1 (32 pp.)
+│   ├── unconditional_deterministic_l23_factoring_and_l12_qnr.{tex,pdf} # Paper #4 (27 pp.)
+│   ├── primeroot_number_systems_and_26_radicals.{tex,pdf}         # Paper #5 (30 pp.)
+│   ├── unconditional_elementary_regev_quantum_factoring.{tex,pdf} # Paper #6 (17 pp.)
 │   └── README.md
-├── lean/
-│   ├── AlmostAllL12.lean                           # root Lean 4 library
-│   ├── AlmostAllL12/                               # 13 Mathlib 4 proof modules + AxiomsCheck.lean
+├── lean/                                 # 5 zero-sorry Lean 4.37.1 + Mathlib 4 libraries (19,760 lines)
+│   ├── AlmostAllL12.lean  & AlmostAllL12/
+│   ├── WorstCaseL13.lean  & WorstCaseL13/
+│   ├── Paper4Det.lean     & Paper4Det/
+│   ├── RegevQuantum.lean  & RegevQuantum/
+│   ├── PrimeRoot.lean     & PrimeRoot/
 │   ├── lakefile.toml
 │   └── lean-toolchain
-├── scratch/                                        # verification scripts & exploratory experiments
-├── LICENSE                                         # MIT License
+├── scratch/                              # Companion verification scripts, audits & barrier probes
+├── RESEARCH_SUMMARY.md                   # Chronological lab log & negative-result / barrier catalog
+├── CITATION.cff                          # GitHub / Zenodo citation metadata
+├── LICENSE                               # MIT License
 └── readme.md
 ```
+
+---
+
+## Citation & Archiving
+
+Use GitHub's **"Cite this repository"** button (powered by [`CITATION.cff`](CITATION.cff)) or cite the repository / Zenodo release archive directly. Released under the [MIT License](LICENSE).
