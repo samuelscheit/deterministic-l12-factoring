@@ -1,6 +1,6 @@
 name = "AlmostAllL12"
 version = "0.1.0"
-defaultTargets = ["AlmostAllL12", "WorstCaseL13"]
+defaultTargets = ["AlmostAllL12", "WorstCaseL13", "Paper4Det"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "AlmostAllL12"
 
 [[lean_lib]]
 name = "WorstCaseL13"
+
+[[lean_lib]]
+name = "Paper4Det"
