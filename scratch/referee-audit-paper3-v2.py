@@ -525,7 +525,7 @@ def audit_3_erh_thincell_geometry():
     print(f"  [BUG CONFIRMED] Original [U0,U0+H]^2 at (a,b)=({a_bad},{b_bad}) with A/M0={A/M0}:")
     print(f"     nominal |b-a|U0 = {q_nom_orig:.3e}, actual range [{q_min_orig:.3e}, {q_max_orig:.3e}], rel err = {rel_blowup:.1f}x >> 1/M0={1/M0}!")
     assert rel_blowup > 5.0
-    if "[U_0, U_0 + H]^2" in TEX_PATH.read_text() or "u, v \\in [U_0, U_0 + H]" in TEX_PATH.read_text():
+    if "u, v \\in [U_0, U_0 + H]" in TEX_PATH.read_text() or "u \\in [2 U_0, 2 U_0 + H]" not in TEX_PATH.read_text():
         issues.append(f"MAJOR: Thm 5.1 [U0,U0+H]^2 has O(A/M0)->infty blowup at a=b-1; proof half-box a in [-b,-1] breaks Chebyshev d^-5!")
 
     # Test Chebyshev log-Gram eigenvalue on [-1, 1] vs [-1, 0] to prove half-box destroys poly(1/d) floor!

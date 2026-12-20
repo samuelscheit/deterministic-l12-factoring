@@ -367,7 +367,74 @@ Let $A = B \exp(\ln B/\sqrt{\ln\ln\ln N})$ ($\beta^* = 1$) and suppose $\bar{R} 
 \end{theorem}
 
 \begin{proof}
-Parts~(i)--(iii) follow by iterating the $2$-point Toeplitz, Banaszczyk~\cite{Banaszczyk1993} and Micciancio--Regev~\cite{MicciancioRegev2007}, and Harper~\cite{Harper2012}, Khale~\cite{Khale2024}, Soundararajan~\cite{Soundararajan2008}, and Thorner--Zaman~\cite{ThornerZaman2024} framework of~\cite[Section~4]{NeonScheit2026Paper3v1} to $s = 2k$ points, substituting deterministic Farey separation $\delta_{\min} \ge (4 A^2)^{-1}$ and $X_p^2 = \sum_{e \ge 1}(2e - 1)\ind_{p^e \mid F}$ for prime powers. For~(iv), in $\operatorname{Tr}(\widetilde{\Delta}_{\mathrm{exact}}^{2k})$, every partition of $2k$ cycle steps into $m$ singletons and $q$ non-singletons satisfies $m + 2q \le 2k$ and connects at most $k + 1$ distinct prime ideals in any non-crossing tree; each singleton edge contributes the $P_1$-rough local correlation factor $\le 4 d^2 u_{\mathrm{alg}}(1-\alpha)^2(\ln P_1) P_1^{-\alpha}$, while each non-singleton block contributes $M/\bar{R}$, giving $(\operatorname{Tr})^{1/(2k)} \ll (2k)\bigl((M^{1+1/k}/\bar{R})^{1/2} + (P_1^{-\alpha})^{1/2}\bigr) \ll \frac{1}{16}$. In~\eqref{eq:4term-peel}, expanding the right-hand side recovers the left-hand side identically; the empirical-mean terms $\bar{a}\bar{b}^{\top} - (\bar{a}-\mu)(\bar{b}-\nu)^{\top}$ cause pointwise relative diagonal loss $\le 2 W(S_0) \ll \frac{1}{8}$ on every $p \notin S_0$, while $\operatorname{Tr}((\widetilde{\Delta P}^{\top}\widetilde{\Delta P})^k)$ alternates $q_1 - p_1 - q_2 - \dots - q_1$ with zero diagonal, yielding the identical $m + 2q \le 2k$ bound and peeling margin $5.74 \times 10^{-48} \ll \frac{1}{128}$ at $\log_2 N = 10^{72}$.
+We establish~(i)--(iv) completely from first principles with explicit constants.
+
+\textbf{Part~(i): $(2k+1)$-tap Toeplitz embedding and $s$-point GPV TV bound.}
+Given $s = 2k$ pairwise non-collinear coprime pairs $(a_1, b_1), \dots, (a_s, b_s) \in \cB$, set $v_i := (b_i^d, a_i b_i^{d-1}, \dots, a_i^d)^{\top} \in \Z^{d+1}$ so that $F_c(a_i, b_i) = c^{\top} v_i$, and let $W_s := \operatorname{span}_{\R}(v_1, \dots, v_s)$. Write $P_s(X) := \prod_{i=1}^s (b_i X - a_i) \in \Z[X]$, and let $A_{1\dots s} \in \Z^{(d+1)\times(d-s+1)}$ be the $(2k+1)$-tap Toeplitz matrix of polynomial multiplication $h \mapsto P_s \cdot h$ on degree-$\le (d - s)$ polynomials. Because each factor $b_i X - a_i$ is primitive ($\gcd(a_i, b_i) = 1$), Gauss's Lemma inductively makes $P_s(X)$ primitive in $\Z[X]$, so $\Z^{d+1} \cap W_s^\perp = A_{1\dots s}(\Z^{d-s+1})$. Whenever $\gcd\bigl(\prod_{i=1}^s (b_i m - a_i),\, N\bigr) = 1$ (holding outside failure probability $\le s\sqrt{\ln N}/P_{\mathrm{LPP}}^{\mathrm{fix}} \ll \exp(-\frac{1}{2}\sqrt{\ln N})$ after Lemma~\ref{lem:lpp-assembly}), intersecting with $\cL_d(m, N)$ yields the exact kernel-sublattice identity
+\[
+\Lambda_{\mathrm{ker}}^{(s)} \;:=\; M_{\mathrm{fix}}\cL_d(m, N) \cap W_s^\perp \;=\; M_{\mathrm{fix}}\, A_{1\dots s}\bigl(\cL_{d-s}(m, N)\bigr).
+\]
+For each single-factor $2$-tap convolution $(b_i X - a_i) u$, the triangle inequality gives $\|(b_i X - a_i) u\|_2 \le (|b_i| + |a_i|)\|u\|_2 \le 2 b_i \|u\|_2 \le 4 A \|u\|_2$ (covering both $|a_i| \le b_i \le A$ and the $(1+1/d)A$ margin); iterating $s$ times gives $\|A_{1\dots s} h\|_2 \le (4 A)^s \|h\|_2$. Let $\{b_0, \dots, b_{d-s}\}$ be the LLL-reduced basis of $\cL_{d-s}(m, N)$ (so $\|b_j\|_2 \le \frac{\sqrt{d+2}}{2}\|\widetilde{B}_{d-s,\mathrm{LLL}}\|_{\max}$). Then $\{c_j := M_{\mathrm{fix}} A_{1\dots s} b_j\}_{j=0}^{d-s}$ is a $\Z$-basis of $\Lambda_{\mathrm{ker}}^{(s)}$. For any dual vector $y \in (M_{\mathrm{fix}}\cL_d(m, N))^* \setminus W_s$, its orthogonal projection $u := \pi_{W_s^\perp}(y) \in (\Lambda_{\mathrm{ker}}^{(s)})^* \setminus \{0\}$ must satisfy $|c_j^{\top} u| = |c_j^{\top} y| \ge 1$ for some $j$, whence Cauchy--Schwarz yields
+\[
+\operatorname{dist}(y, W_s) \;=\; \|u\|_2 \;\ge\; \frac{1}{M_{\mathrm{fix}}\|A_{1\dots s} b_j\|_2} \;\ge\; \frac{1}{d\, M_{\mathrm{fix}}\,(4 A)^s\,\|\widetilde{B}_{d-s,\mathrm{LLL}}\|_{\max}} \;=:\; \delta_*^{(s)}.
+\]
+Thus $\lambda_1((\Lambda_{\mathrm{ker}}^{(s)})^*) \ge \delta_*^{(s)}$ unconditionally. Every congruence-conditioned fiber over the evaluation lattice $\Lambda'_{1\dots s}$ modulo any clean modulus $m_1 \le B^{2k}$ is a coset of the identical $(d - s + 1)$-dimensional lattice $\Lambda_{\mathrm{ker}}^{(s)}$. Choosing
+\[
+\sigma \;:=\; 32\, d\, B^{2k}\, M_{\mathrm{fix}}\,(4 A)^s\,\|\widetilde{B}_{d-s,\mathrm{LLL}}\|_{\max}\,\sqrt{d\ln N}
+\]
+gives $c := \sigma\delta_*^{(s)}/\sqrt{d - s + 1} \ge 32 B^{2k}\sqrt{\ln N} \ge 32\sqrt{\ln N}$, while the $2k$-point logarithmic overhead $2k\ln(4 A B) + \ln M_{\mathrm{fix}} = O(k L_N[1/3]) = o(\ln Y)$ keeps $\sigma = L_N[2/3]$ unchanged to leading order. Applying Poisson summation on $\Lambda_{\mathrm{ker}}^{(s)}$ and Banaszczyk's Gaussian tail bound~\cite[Lemma~1.5]{Banaszczyk1993} (cf.\ Micciancio--Regev~\cite{MicciancioRegev2007}) bounds the relative dual tail---and hence the $s$-point discrete-to-continuous total variation distance uniformly over all $s$-tuples and all clean moduli $m_1 \le B^{2k}$---by $(c\sqrt{2\pi e}\, e^{-\pi c^2})^{d - s + 1} \le \exp(-3 d\ln N)$.
+
+\textbf{Part~(ii): Deterministic Farey separation, Lagrange-basis $\lambda_{\min}(V_s V_s^{\top})$, and $s$-D $W$-conditioning.}
+Write $t_i := a_i / b_i \in [-1, 1]$. For any $1 \le i < j \le s$, non-collinearity forces $|a_i b_j - a_j b_i| \ge 1$, giving the \emph{deterministic} Farey separation
+\[
+|t_i - t_j| \;=\; \frac{|a_i b_j - a_j b_i|}{b_i b_j} \;\ge\; \frac{1}{A^2} \;>\; \frac{1}{4 A^2} \;=:\; \delta_{\min}
+\]
+with \emph{zero} pairs excised. Let $V_s \in \R^{s \times (d+1)}$ have $(i, r)$-entry $t_i^r$ ($0 \le r \le d$). For each $j \in \{1, \dots, s\}$, define the degree-$(s - 1)$ Lagrange basis polynomial $L_j(X) := \prod_{i \neq j} \frac{X - t_i}{t_j - t_i} = \sum_{r=0}^{s-1} \ell_{j, r} X^r$ (padded with zeros to $\ell_j \in \R^{d+1}$), so $V_s \ell_j = e_j \in \R^s$. Because $|t_i| \le 1$, each linear factor $X - t_i$ has $\ell^1$-coefficient norm $1 + |t_i| \le 2$; by submultiplicativity of the polynomial $\ell^1$-norm,
+\[
+\|\ell_j\|_2 \;\le\; \|\ell_j\|_1 \;\le\; \prod_{i \neq j} \frac{1 + |t_i|}{|t_j - t_i|} \;\le\; \left(\frac{2}{\delta_{\min}}\right)^{\!s-1} \;=\; (8 A^2)^{s-1}.
+\]
+For any unit vector $v \in \R^s$, pick $j^*$ with $|v_{j^*}| \ge s^{-1/2}$; then $v_{j^*} = v^{\top} e_{j^*} = (v^{\top} V_s)\ell_{j^*}$, so Cauchy--Schwarz gives $\|v^{\top} V_s\|_2 \ge |v_{j^*}|/\|\ell_{j^*}\|_2 \ge s^{-1/2}(8 A^2)^{-(s-1)}$, proving
+\[
+\lambda_{\min}(V_s V_s^{\top}) \;\ge\; \frac{1}{s}\left(\frac{\delta_{\min}}{2}\right)^{\!2(s-1)} \;=\; \frac{1}{s}\,(8 A^2)^{-2(s-1)}.
+\]
+The continuous Gaussian vector $(F_c(a_i, b_i)/b_i^d)_{i=1}^s$ therefore has covariance $C_s = \sigma^2 V_s V_s^{\top} \succeq 2\lambda_0 I_s$, where $\lambda_0 := \frac{1}{2}\sigma^2 \lambda_{\min}(V_s V_s^{\top}) > 0$. Setting $C_W := C_s - \lambda_0 I_s \succ 0$ decomposes the $s$-variate normal vector identically as $Y = \mu + W + Z$ with independent $W \sim \mathcal{N}(0, C_W)$ and $Z \sim \mathcal{N}(0, \lambda_0 I_s)$, expressing the joint density as the exact mixture of independent $1$-D Gaussians
+\[
+G_{C_s, \mu}(y_1, \dots, y_s) \;=\; \int_{\R^s} \phi_{C_W}(w) \prod_{i=1}^s G_{s_i, m_i(w)}(y_i)\, dw,
+\qquad s_i := b_i^d\sqrt{\lambda_0}.
+\]
+Truncating to $\|W\|_2 \le 4\sqrt{\operatorname{Tr}(C_s)\ln N}$ (tail $\le N^{-4}$) keeps $m_i(w) = (1 + O(10^{-6}))\mu_i$, and shifting the $1$-D Mellin contour $u = v + i(s_i/m_i)t$ yields Gaussian decay $\exp(-\frac{1}{2}(s_i t / m_i)^2)$ past the cutoff $\ln T_G^{(s)} = (s - 1)(2\ln A + \ln 8) + \frac{1}{2}\ln s + 14\ln\ln N$.
+
+\textbf{Part~(iii): Exact $s$-point inhomogeneous coset cancellation and 3-range effective conductors.}
+For every prime $p \mid M_{\mathrm{fix}}$, because $d \ge s$ and the evaluation nodes are pairwise non-collinear modulo $\Delta_{ij}$, the Sylow $p$-subgroup $U_1 \subset (\Z/p^{e+1}\Z)^\times$ acts freely and transitively on the $M_{\mathrm{fix}}$-coset evaluation fiber modulo $p$ preserving all compatibility congruences $b_j^d y_i \equiv b_i^d y_j \pmod{\Delta_{ij}}$, yielding $f_{\mathrm{coset}}^{(s)}(p) = 1$ identically across all collision patterns and restricting nonzero multiplicative Fourier modes $(\chi_1, \dots, \chi_s)$ to $\prod_{i=1}^s \chi_i = \psi \bmod M_{\mathrm{fix}}$. For primes $r > P_{\mathrm{fix}}$, any $t$-way ultrametric collision ($t \ge 3$ coordinates congruent mod $r$) imposes $t - 1$ independent divisibility constraints and contributes local excess $O(r^{-t\alpha})$ (summable over all $r > P_{\mathrm{fix}}$). Non-principal character tuples of conductor $r \in (1, R_{\max}]$ ($R_{\max} := M_{\mathrm{fix}}(4A^2)^{s-1}$) are controlled in three explicit effective ranges:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Small non-Siegel conductors ($1 < r \le Q_0 = \exp((\ln B)^{2/3})$):} Khale~\cite[Theorem~1.1]{Khale2024} ($|t| \ge 10$) and McCurley~\cite{McCurley1984} + Page~\cite{Page1935} ($|t| \le 10$, product-character bound on $Q_0^2$) give uniform zero-free width $\eps_{\mathrm{VK}} = (\max(10.5\ln Q_0 + 61.5(\ln H_{\mathrm{VK}})^{2/3}(\ln\ln H_{\mathrm{VK}})^{1/3},\, 9.646\ln(10 Q_0^2)))^{-1}$ ($H_{\mathrm{VK}} := \max(2 T_G^{(s)}, Q_0)$), which satisfies Harper~\cite[Proposition~1 Condition~2]{Harper2012} ($\eps_{\mathrm{VK}} \ge 40\frac{\ln\ln(r B H_{\mathrm{VK}})}{\ln B}$) for $\log_2 N \ge 10^{72}$ and yields contour decay $\exp(-0.3\eps_{\mathrm{VK}}\ln Y) \to 0$.
+\item \emph{Unique real Landau--Page character $\chi_{\mathrm{bad}} \bmod r_{\mathrm{bad}}$ ($r_{\mathrm{bad}} \le Q_0$):} Split the Mellin integral at $T_{\mathrm{mid}} := B^{2\eps_{\mathrm{VK}}}$. On $|t| \le T_{\mathrm{mid}}$ and the horizontal segments $t = \pm T_{\mathrm{mid}}$, Soundararajan~\cite[Lemma~5.2]{Soundararajan2008} gives decay $\exp(-c_{\mathrm{snd}} u_{\mathrm{alg}}/\ln^2 u_{\mathrm{alg}})$ (dominating $\ln T_{\mathrm{mid}} \asymp (\ln N)^{1/9}$); on $T_{\mathrm{mid}} < |t| \le T_G^{(s)}$, any hypothetical real zero $\beta_1 \in (1 - \eps_{\mathrm{VK}}, 1)$ contributes $O(B^{1-\alpha+0.8\eps_{\mathrm{VK}}}/T_{\mathrm{mid}}) = O(B^{1-\alpha-1.2\eps_{\mathrm{VK}}}) \to 0$ to Harper's Lemma~2 representation of $\ln|L(\sigma+it,\chi_{\mathrm{bad}};B)|$, preserving $\exp(-0.3\eps_{\mathrm{VK}}\ln Y)$.
+\item \emph{Medium and large conductors ($Q_0 < r \le R_{\max}$):} On dyadic blocks $r \sim R$, Thorner--Zaman~\cite[Theorem~1.2]{ThornerZaman2024} ($N(\sigma, Q) \le 10^{88}(10^{421} Q^{99})^{1-\sigma}$ for $\sigma \ge \frac{39}{40}$, $C_{\mathrm{TZ}} = 99$) with $\delta_{\mathrm{bad}} = \frac{1}{20 k}$ and adaptive width $\eps_2(R) := \min(\frac{0.9\delta_{\mathrm{bad}}}{100 C_{\mathrm{TZ}}},\, \frac{0.9\delta_{\mathrm{bad}}\ln R}{C_{\mathrm{TZ}}\max(\ln R, \ln(2 T_G^{(s)}))},\, \sqrt{\frac{0.9\delta_{\mathrm{bad}}\ln R}{1.1 C_{\mathrm{TZ}}\ln B}})$ keeps good characters below $\exp(-0.3\eps_2(R)\ln Y)$ via Harper's Proposition~1, while bad $s$-tuples (multiplicity $\le R^{s\delta_{\mathrm{bad}}} = R^{0.1}$, $M_{\mathrm{fix}} \le Q_0^{0.05/k}$) decay as $(u_{\mathrm{alg}}\ln u_{\mathrm{alg}})^{O(s)} Q_0^{s\delta_{\mathrm{bad}} + s\alpha_M - 1/2} = Q_0^{-0.30 + o(1)} \to 0$.
+\end{itemize}
+
+\textbf{Part~(iv): Exact $v_b$-cancellation Schatten-$2k$ trace bound and $4$-term asymmetric peeling.}
+Write $(\widetilde{\Delta}_{\mathrm{exact}})_{\fp,\mathfrak{q}} = \frac{1}{\bar{R}}\sum_{i=1}^R Z_{i,\fp} Z_{i,\mathfrak{q}} \ind_{\fp \neq \mathfrak{q}}$, where $Z_{i,\fp} := (X_{i,\fp} - \mu_{\fp})\mu_{\fp}^{-1/2}$ is centered at the exact $\psi$-weighted lattice density $\rho^{\mathrm{arch}}_{pq}$. Expanding
+\[
+\E\!\left[\|\widetilde{\Delta}_{\mathrm{exact}}\|_{\op}^{2k}\right]
+\;\le\; \E\!\left[\operatorname{Tr}(\widetilde{\Delta}_{\mathrm{exact}}^{2k})\right]
+\;=\; \bar{R}^{-2k} \sum_{\fp_1 \neq \fp_2 \neq \dots \neq \fp_{2k} \neq \fp_1} \sum_{i_1,\dots,i_{2k}=1}^R \E\!\left[\prod_{r=1}^{2k} Z_{i_r, \fp_r} Z_{i_r, \fp_{r+1}}\right]
+\]
+and grouping $(i_1, \dots, i_{2k})$ by its set partition $\pi \in \Pi(2k)$ ($|\Pi(2k)| = B_{2k} \le (2k)^{2k}$) into $m$ singleton blocks (size $1$) and $q$ non-singleton blocks of sizes $t_1, \dots, t_q \ge 2$ gives $m + \sum_{b=1}^q t_b = 2k$ (hence $m + 2q \le 2k$).
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item On each singleton step $r$, centering cancels the main term and the global Euler factor $g(\Delta)$ identically, leaving only the $P_1$-rough local correlation excess $\eta_{\mathrm{loc}} \le 4 d^2 u_{\mathrm{alg}}(1-\alpha)^2(\ln P_1) P_1^{-\alpha}$ from Part~(iii).
+\item On each non-singleton block $b$ of size $t_b \ge 2$ (sharing a single row $i$), any vertex of degree $1$ inside block $b$ cancels to $\eta_{\mathrm{loc}}$ by centering. In the dominant shot-noise regime where every vertex $j \in \{1, \dots, v_b\}$ visited by block $b$ has degree $d_j \ge 2$ ($\sum_{j=1}^{v_b} d_j = 2 t_b$), row $i$ contributes $\E[\prod_{j=1}^{v_b} |Z_{i,\fp_j}|^{d_j}] \ll \prod_{j=1}^{v_b} \mu_{\fp_j}^{1 - d_j/2} \le \mu_{\min}^{v_b - t_b} \ll (M\ln M)^{t_b - v_b}$ (since $\mu_{\min} \gg (M\ln M)^{-1}$). Because the $q$ blocks form a closed walk visiting at most $v_{\mathrm{tot}} \le 1 + \sum_{b=1}^q (v_b - 1)$ distinct prime ideals, summing over all prime-ideal assignments and distinct rows multiplies the $M^{v_{\mathrm{tot}}}$ vertex count by $\prod_{b=1}^q \bar{R}^{1 - t_b} (M\ln M)^{t_b - v_b}$, in which $v_b$ \emph{cancels identically}:
+\begin{align*}
+M^{v_{\mathrm{tot}}}\prod_{b=1}^q \bar{R}^{1 - t_b}(M\ln M)^{t_b - v_b}
+&\;\le\; M \prod_{b=1}^q M^{(v_b - 1) + (t_b - v_b)} \bar{R}^{1 - t_b}(\ln M)^{t_b} \\
+&\;=\; M \prod_{b=1}^q \left(\frac{M}{\bar{R}}\right)^{\!t_b - 1}\!(\ln M)^{t_b}.
+\end{align*}
+Since $t_b \ge 2 \implies t_b - 1 \ge t_b/2$, we have $\sum_{b=1}^q (t_b - 1) \ge (2k - m)/2 = k - m/2$, and combining with the $m$ singleton factors $\eta_{\mathrm{loc}}^{m/2}$ and taking $(2k)$-th roots yields
+\[
+\bigl(\E[\operatorname{Tr}(\widetilde{\Delta}_{\mathrm{exact}}^{2k})]\bigr)^{\!1/(2k)}
+\;\ll\; (2k)(\ln M)\left[\left(\frac{M^{1 + 1/k}}{\bar{R}}\right)^{\!1/2} + \eta_{\mathrm{loc}}^{1/2}\right] \;\ll\; \frac{1}{16}.
+\]
+\end{itemize}
+Finally, for asymmetric row peeling, expanding the right-hand side of~\eqref{eq:4term-peel} cancels $\bar{a}\nu^{\top}$, $\mu\bar{b}^{\top}$, and $\mu\nu^{\top}$ identically. For any bad column set $S_0$ of total weight $W(S_0) = \sum_{q \in S_0} \nu_q \ll d/(P_1^\alpha\ln P_1)$, the empirical-mean remainder $\frac{R}{\bar{R}}(\bar{a}_p\nu_q + \mu_p\bar{b}_q - \mu_p\nu_q)$ sums over $q \in S_0$ to relative diagonal loss $\le 2 W(S_0) \ll \frac{1}{8}$ on every $p \notin S_0$. For the asymmetric centered matrix $\widetilde{\Delta P}_{\textup{4-term}}$, its bipartite Schatten-$2k$ trace $\E[\operatorname{Tr}((\widetilde{\Delta P}_{\textup{4-term}}^{\top}\widetilde{\Delta P}_{\textup{4-term}})^k)]$ sums over alternating closed walks $q_1 - p_1 - q_2 - \dots - p_k - q_1$ ($p_r \neq q_r, q_{r+1}$) obeying the exact same $v_b$-cancellation bound; using $X_{i,p}^2 = \sum_{e \ge 1}(2e - 1)\ind_{p^e \mid F}$, clean prime powers $p^e \le B$ ($p > P_1 = (\ln N)^3$) obey $\E[X_{i,p}^{4k}] = \mu_p(1 + \sum_{e \ge 2}(e^{4k} - (e-1)^{4k}) p^{-(e-1)\alpha}) \le \mu_p(1 + 2^{4k} P_1^{-\alpha}) \le 2\mu_p$ (as $2^{4k} P_1^{-\alpha} \ll e^{-4}$), yielding peeling margin $5.74 \times 10^{-48} \ll \frac{1}{128}$ at $\log_2 N = 10^{72}$ and certifying full characteristic-$0$ rank at $\bar{R} \gg M^{1+1/k}$.
 \end{proof}
 
 \subsection{Pure-integer fixed-point \texorpdfstring{$O(\nnz)$}{O(nnz)} \texorpdfstring{$V$}{V}-projective Schur Chebyshev IR and Half-GCD (\texorpdfstring{$\gamma_{\mathrm{LA}} = 2.0$}{gamma\_LA = 2.0})}\label{sec:cheb-ir}
@@ -583,26 +650,65 @@ where $L_{\max} := (4 A^2)^{s-1}$, $\ln T_G := (s - 1)(2\ln A + \ln 8) + \frac{1
 \end{theorem}
 
 \begin{proof}
-For an $s$-tuple $(a_1, b_1), \dots, (a_s, b_s)$ with $B_0$-smooth linear values $q_j = |b_j u - a_j v|$ and determinants $\Delta_{ij} = a_i b_j - a_j b_i$ (note $\Delta_{23} q_1 - \Delta_{13} q_2 + \Delta_{12} q_3 = 0$), the $s$-point GPV lattice decouples modulo $\prod_{j=1}^s q_j L_j$ where $L_j := \prod_{i \neq j}|\Delta_{ji}| \le L_{\max} = (4 A^2)^{s-1}$ (via deterministic Farey separation $\delta_{\min} \ge \frac{1}{4 A^2}$, \emph{Part~5}). Factoring out the shared prime factors $d = \gcd(q_j, \prod_{i \neq j} q_i L_i)$ splits the sum into $d \le D_{\mathrm{cut}} = Y_1^{1/12}$ (with reduced modulus $Y_{1,\min} := Y_1 / (D_{\mathrm{cut}} B_1^2)$) and $d > D_{\mathrm{cut}}$:
+We establish the fixed-$N$ coprime multiplicity law, the coupled $s$-point affine lattice, and Parts~1--5 explicitly.
 
-\textbf{Part~1 (Swapped Cauchy--Schwarz + pure Large Sieve on Part~B, $d > D_{\mathrm{cut}}$):} Rather than dropping $\varphi(r)$ (which would blow up as $+ \frac{7}{24}\ln Y_1$), apply Cauchy--Schwarz directly to the swapped character sum over $d > D_{\mathrm{cut}}$ with the multiplicative Large Sieve; even under the full unconditioned $\cB^s$ union bound $2 s\ln A$, the completely pessimistic $-\ln\rho_1$ shift (covering $\rho_1(Y_1/d) > \rho_1(Y_1)$), and the full trivial divisor bound $\tau(q) \le 2^{\omega(q)}$ (logarithm $\ln(2)\,\omega(q)$), the tail decays as
+\textbf{Step~0 (Fixed-$N$ coprime $(u, v)$-multiplicity, including $\gcd(a, q) > 1$).}
+Fix any coprime $(a, b) \in \cB$ and integer $q \in \Z_{>0}$ realized by $b u - a v = q$ inside $[U_0, 2 U_0]^2$. The integer solutions form a $1$-dimensional arithmetic progression $(u_0 + a t,\, v_0 + b t)$ of length $L(q) \asymp U_0 / A$. By M\"obius inversion, $\ind_{\gcd(u, v) = 1} = \sum_{g \mid \gcd(u, v)} \mu(g)$. Clearly $g \mid u$ and $g \mid v$ implies $g \mid (bu - av) = q$. Conversely, fix any divisor $g \mid q$ and factor $g = g_1 g_2$ with $g_1 := \gcd(g, a)$ and $\gcd(g_2, a) = 1$. Since $\gcd(a, b) = 1$, we have $\gcd(g_1, b) = 1$, so $g_1 \mid a$ and $g_1 \mid q$ automatically force $g_1 \mid b u \implies g_1 \mid u$ for \emph{every} solution, leaving only the single congruence $v_0 + b t \equiv 0 \pmod{g_1}$ (density $1/g_1$ in $t$). Meanwhile, since $\gcd(g_2, a) = 1$, the single congruence $u_0 + a t \equiv 0 \pmod{g_2}$ (density $1/g_2$ in $t$) automatically forces $g_2 \mid a v = b u - q \implies g_2 \mid v$. By CRT, every divisor $g \mid q$ selects exact density $1/g$ along the progression up to $O(1)$ boundary error. Truncating at $g \le \sqrt{L(q)}$ (bounding $g > \sqrt{L(q)}$ by $L(q)/g + 1 \le 2\sqrt{L(q)}$) yields
+\begin{align*}
+\#\bigl\{(u, v) \in [U_0, 2 U_0]^2 : \gcd(u, v) = 1,\; b u - a v = q\bigr\}
+&\;=\; L(q)\sum_{g \mid q} \frac{\mu(g)}{g} + O\bigl(\tau(q)\sqrt{L(q)}\bigr) \\
+&\;=\; L(q)\frac{\varphi(q)}{q}(1 + o(1))
+\end{align*}
+uniformly over all $q \le 3 A U_0$, even when $\gcd(a, q) > 1$.
+
+\textbf{Step~1 (Coupled $s$-point affine lattice, Part~5 Farey separation, and $D_{\mathrm{cut}}$ split).}
+Fix any $s$-tuple of pairwise non-collinear coprime pairs $(a_1, b_1), \dots, (a_s, b_s) \in \cB$ with $B_0$-smooth linear values $q_j = |b_j u - a_j v|$ and determinants $\Delta_{ij} = a_i b_j - a_j b_i$ (obeying the exact syzygy $\Delta_{23} q_1 - \Delta_{13} q_2 + \Delta_{12} q_3 = 0$). Writing $f_1(X) = f_{\mathrm{base}}(X) + (v X - u) g(X)$, the evaluation vector $(F_1(a_j, b_j))_{j=1}^s$ lies on the coupled affine lattice $v^d F_1(a_j, b_j) \equiv b_j^d k_0 N \pmod{q_j}$ and $b_j^d F_1(a_i, b_i) \equiv b_i^d F_1(a_j, b_j) \pmod{\Delta_{ij}}$, decoupling via Theorem~\ref{thm:schatten-2k}(i)--(ii) modulo $\prod_{j=1}^s q_j L_j$ where $L_j := \prod_{i \neq j}|\Delta_{ji}| \le L_{\max} = (4 A^2)^{s-1}$ (\emph{Part~5}: deterministic Farey separation $\delta_{\min} \ge (4 A^2)^{-1}$). For each coordinate $j$, factor $q_j = d_j q_j'$ with $d_j := \gcd(q_j, \prod_{i \neq j} q_i L_i)$ and split into $d_j \le D_{\mathrm{cut}} = Y_1^{1/12}$ (reduced scale $Y_{1,\min} := Y_1 / (D_{\mathrm{cut}} B_1^2)$) and $d_j > D_{\mathrm{cut}}$. By Markov's inequality and Step~0, averaging over $(u, v) \in [U_0, 2 U_0]^2$ and applying a union bound over all $|\cB|^s \le A^{2s}$ $s$-tuples (exponent $2 s\ln A = s\ln R_0 - s\ln\rho_0$) and all $B_1^2$ prime-ideal pairs requires the mean-square relative character error across $q \in \cS(B_0)$ to beat $(A^{2s} B_1^2)^{-1}$.
+
+\textbf{Part~1 (Swapped Cauchy--Schwarz + pure Large Sieve on Part~B, $d > D_{\mathrm{cut}}$).}
+In the shared-factor tail $d > D_{\mathrm{cut}}$, a naive bound dropping $\varphi(r)^{-1}$ would incur $+ \frac{7}{24}\ln Y_1$ blowup; instead, keep the exact factor $\varphi(r)^{-1}$ inside Cauchy--Schwarz after swapping the summation order over $d > D_{\mathrm{cut}}$ and primitive conductors $r \mid d q_j' L_j$. Applying the multiplicative Large Sieve over primitive characters $\chi \bmod r$ on $n \le Y_1 / d$ (and using the pessimistic $-\ln\rho_1$ shift to cover $\rho_1(Y_1/d) > \rho_1(Y_1)$ plus the trivial divisor bound $\tau(q) \le 2^{\omega(q)}$, logarithm $(\ln 2)\,\omega(q)$ with $\omega(q) \le \frac{\ln q}{\ln\ln q}$) yields a $d^{-1/8}$ power saving from the swapped $L^2$-norm, bounding the full union-weighted tail by
 \[
-\exp\!\left(2 s\ln A + 2\ln B_1 + 4\ln L_{\max} - \ln\rho_1 - \tfrac{1}{8}\ln D_{\mathrm{cut}} + (\ln 2)\omega(q)\right) \;=\; Y_1^{-1/96 + o(1)} \;\to\; 0.
+\exp\!\left(2 s\ln A + 2\ln B_1 + 4\ln L_{\max} - \ln\rho_1 - \tfrac{1}{8}\ln D_{\mathrm{cut}} + (\ln 2)\,\omega(q)\right) \;=\; Y_1^{-1/96 + o(1)} \;\to\; 0.
 \]
 
-\textbf{Parts~2 \&~3 (Range~3: $Q_0^* < r \le q$ via Hybrid Multiplicative Large Sieve and unique transition-prime factorization):} Decompose every $B_1$-smooth integer $n \le Y_{1,\min}$ uniquely at its transition prime $p^*$ (the first prime factor pushing the running product above $Y_{1,\min}^{1/2}$), separating $n = n_1 n_2$ with $n_1 \in (Y_{1,\min}^{1/2} B_1^{-1}, Y_{1,\min}^{1/2}]$ and $n_2 \le Y_{1,\min}^{1/2} B_1$. Applying the multiplicative Large Sieve over primitive characters of conductor $r \sim R \in [Q_0^*, q]$ and $|t| \le T_G$ gives exact $T_G^1$ scaling and $B_1^{5/2}$ ($4.5 \ln B_1$ with the $B_1^2$ ideal-pair union), yielding decay
+\textbf{Parts~2 \&~3 (Range~3: $Q_0^* < r \le q$ via transition-prime factorization and hybrid Large Sieve).}
+For every $B_1$-smooth integer $n \in (Y_{1,\min}^{1/2}, Y_{1,\min}]$, factor $n = p_1 p_2 \cdots p_\ell$ with $p_1 \le p_2 \le \dots \le p_\ell \le B_1$ and let $j^*$ be the unique index with $\prod_{i < j^*} p_i \le Y_{1,\min}^{1/2} < \prod_{i \le j^*} p_i$. Setting $p^* := p_{j^*} \le B_1$, $n_1 := \prod_{i < j^*} p_i \in (Y_{1,\min}^{1/2} B_1^{-1}, Y_{1,\min}^{1/2}]$, and $n_2 := \prod_{i \ge j^*} p_i \le Y_{1,\min}^{1/2} B_1$ produces a \emph{bijective} bilinear factorization $n = n_1 n_2$ conditioned on $P^+(n_1) \le p^* \le P^-(n_2)$. Writing the smoothed character sum as a Mellin integral over $|t| \le T_G$ and summing over the $\le \pi(B_1) \le B_1$ choices of transition prime $p^*$ gives
 \[
-\exp\!\left(2 s\ln A + 4.5\ln B_1 + 4\ln L_{\max} - \ln\rho_1 + \ln q + \ln T_G - \tfrac{1}{2}\ln Y_{1,\min}\right) \;\to\; 0
+\sum_{\substack{r \sim R \\ r \mid q L_j}} \frac{1}{\varphi(r)}\sum_{\chi \bmod r}^* \int_{-T_G}^{T_G} \bigl|A_{p^*}(\alpha_1 + it, \chi)\bigr|\,\bigl|B_{p^*}(\alpha_1 + it, \chi)\bigr|\, dt,
 \]
-since $\ln q \approx 0.314\ln Y_1 < \frac{1}{2}\ln Y_{1,\min} \approx 0.458\ln Y_1$, while~\eqref{eq:Q0-star} forces the lower endpoint $R = Q_0^*$ to eliminate \emph{every} Range-3 outlier simultaneously across all $s$-tuples in $\cB^s$!
-
-\textbf{Part~4 (Range~1 Khale VK, effective raised Siegel split $T_{\mathrm{sgl}} = \exp((\ln N)^{1/6})$, and Range~2 Thorner--Zaman + Max-Conductor Pigeonhole):}
-\begin{itemize}[leftmargin=1.5em]
-\item \emph{Range~1 ($1 < r \le Q_{\mathrm{VK}}$):} Khale's explicit Dirichlet VK zero-free width~\cite{Khale2024} satisfies Harper's Condition~2 ($\mathrm{kh}_{\mathrm{C2}} > 1$ for $\log_2 N \ge 10^{72}$) and bounds all non-Siegel conductors even under the full unconditioned $A^{2s}$ union bound ($-1.4 \times 10^{28}$ at $10^{72}$).
-\item \emph{Effective $2$-case Siegel bypass:} For the unique real primitive Landau--Page character $\chi_{\mathrm{bad}} \bmod r_{\mathrm{bad}}$ ($r_{\mathrm{bad}} \le Q_0^*$), if $r_{\mathrm{bad}} > T_{\mathrm{sgl}} = \exp((\ln N)^{1/6})$ (Case~1), pigeonholing $r_{\mathrm{bad}} \mid q_j \prod_{i \neq j} \Delta_{ji}$ across the $s$ coordinates and applying the explicit Nicolas--Robin divisor bound $\ln\tau(r) \le 1.066\frac{\ln 2}{\ln\ln r}\ln r$~\cite{NicolasRobin1983} excludes $r_{\mathrm{bad}}$ with probability $\ll \exp(-\frac{\alpha_0}{s}\ln T_{\mathrm{sgl}} + 1.066\frac{\ln 2}{\ln\ln T_{\mathrm{sgl}}}\ln T_{\mathrm{sgl}}) \to 0$; if $r_{\mathrm{bad}} \le T_{\mathrm{sgl}}$ (Case~2), Soundararajan~\cite[Lemma~5.2]{Soundararajan2008} gives decay $\exp(-c_{\mathrm{snd}} u_1 / \ln^2 u_1 + s\ln T_{\mathrm{sgl}}) \to 0$ since $\ln T_{\mathrm{sgl}} = (\ln N)^{1/6} \ll u_1/\ln^2 u_1 \asymp (\ln N)^{1/3}(\ln\ln N)^{-7/3}$.
-\item \emph{Range~2 ($Q_{\mathrm{VK}} < r \le Q_0^*$):} With $\delta_{\mathrm{bad}} := \frac{1}{8 k^2}$ and Thorner--Zaman~\cite[Theorem~1.2]{ThornerZaman2024} ($C_{\mathrm{TZ}} = 99$), good characters pass both Harper Condition~2 ($\mathrm{tz}_{\mathrm{C2}} = 7.1 \times 10^7 > 1$ at $10^{72}$) and full contour decay ($\mathrm{TZ}_{\mathrm{good}} = -2.2 \times 10^{34}$). For bad characters, applying the \emph{Max-Conductor Pigeonhole Trick} to the largest bad conductor $r_{j_{\max}} \ge Q_{\mathrm{VK}}$ together with Nicolas--Robin's $\tau(r)$ bound gives $(s\delta_{\mathrm{bad}} - \frac{\alpha_0}{s})\ln Q_{\mathrm{VK}} + \ln\tau(Q_{\mathrm{VK}}) = -\frac{\alpha_0 - 1/2}{2k}\ln Q_{\mathrm{VK}} \to -\infty$ ($\mathrm{TZ}_{\mathrm{pig}} = -2.5 \times 10^{15}$ at $10^{72}$).
+where $A_{p^*}$ and $B_{p^*}$ are Dirichlet polynomials supported on $n_1 \le N_1 := Y_{1,\min}^{1/2}$ and $n_2 \le N_2 := Y_{1,\min}^{1/2} B_1$. Applying Cauchy--Schwarz and Montgomery--Vaughan's hybrid multiplicative Large Sieve ($\sum_{r \sim R}\frac{r}{\varphi(r)}\sum_{\chi}^* \int_{-T_G}^{T_G} |\sum_{n \le N_i} c_n \chi(n) n^{-it}|^2 dt \ll (R^2 T_G + N_i)\sum_{n \le N_i}|c_n|^2$) yields exact factor $(R^2 T_G + N_1)^{1/2}(R^2 T_G + N_2)^{1/2} \ll R^2 T_G + R T_G^{1/2} Y_{1,\min}^{1/4} B_1^{1/4} + Y_{1,\min}^{1/2} B_1^{1/2}$ (exact $T_G^1$ scaling and $B_1^{1/2}$ from $(N_1 N_2)^{1/2}$, times $B_1$ from $p^*$ and $B_1$ from Cauchy--Schwarz $= B_1^{5/2}$, plus $B_1^2$ ideal-pair union $= 4.5\ln B_1$, and $L_{\max}^4$ from $r \mid q L_j$). Dividing by the $B_0$-smooth modulus density $R^{\alpha_0}$ and $Y_{1,\min} \rho_1$ gives two endpoint conditions across dyadic $R \in [Q_0^*, q]$:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Upper endpoint ($R = q$, $R^2 T_G$-dominated):}
+\[
+\exp\!\left(2 s\ln A + 4.5\ln B_1 + 4\ln L_{\max} - \ln\rho_1 + \ln q + \ln T_G - \tfrac{1}{2}\ln Y_{1,\min}\right) \;\to\; 0,
+\]
+since $\ln q \approx 0.314\ln Y_1 < \frac{1}{2}\ln Y_{1,\min} \approx 0.458\ln Y_1$ while all remaining positive terms are $O(k L_N[1/3]) = o(\ln Y_1)$.
+\item \emph{Lower endpoint ($R = Q_0^*$, $Y_{1,\min}^{1/2}$-dominated):} By~\eqref{eq:Q0-star},
+\[
+2 s\ln A + 5\ln B_1 + 4\ln L_{\max} - \ln\rho_1 - \alpha_0\ln Q_0^* \;=\; -\ln B_1 \;<\; -\tfrac{1}{2}\ln B_1,
+\]
+simultaneously eliminating \emph{every} Range-3 outlier across all $s$-tuples in $\cB^s$!
 \end{itemize}
-All $10$ explicit inequalities pass simultaneously for $\log_2 N \ge 10^{72}$ (Table~\ref{tab:seam1-10}), as claimed.
+
+\textbf{Part~4 (Range~1 Khale VK, Effective $2$-Case Siegel Bypass, and Range~2 Thorner--Zaman + Max-Conductor Pigeonhole).}
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Range~1 ($1 < r \le Q_{\mathrm{VK}} = \exp((\ln B_1)^{2/3})$):} Set $\ln H := \max(\ln T_G + \ln 2,\, \ln Q_{\mathrm{VK}})$ and Khale's explicit width~\cite[Theorem~1.1]{Khale2024}
+\[
+\eta_{\mathrm{VK}} \;:=\; \bigl(\max\bigl(10.5\ln Q_{\mathrm{VK}} + 61.5(\ln H)^{2/3}(\ln\ln H)^{1/3},\; 9.646\ln Q_{\mathrm{VK}}\bigr)\bigr)^{-1}.
+\]
+For $\log_2 N \ge 10^{72}$, Harper's Condition~2 ratio $\mathrm{kh}_{\mathrm{C2}} := \eta_{\mathrm{VK}} \cdot \ln B_1 / (40\ln(\ln Q_{\mathrm{VK}} + \ln L_{\max} + \ln B_1 + \ln H))$ exceeds $61 > 1$, so Harper~\cite[Proposition~1]{Harper2012} bounds all non-Siegel Range-1 characters by $\exp(2 s\ln A + 2\ln B_1 - \ln\rho_1 + 2\ln Q_{\mathrm{VK}} + 4\ln L_{\max} + \ln T_G - 0.3\eta_{\mathrm{VK}}\ln Y_{1,\min}) \le \exp(-1.4 \times 10^{28})$.
+\item \emph{Effective $2$-case Siegel bypass at $T_{\mathrm{sgl}} := \exp((\ln N)^{1/6})$:} Let $\chi_{\mathrm{bad}} \bmod r_{\mathrm{bad}}$ ($r_{\mathrm{bad}} \le Q_0^*$) be the unique possible real primitive Landau--Page character.
+  \begin{itemize}[leftmargin=1.2em]
+  \item \emph{Case~1 ($r_{\mathrm{bad}} > T_{\mathrm{sgl}}$):} Any bad $s$-tuple requires $r_{\mathrm{bad}} \mid \prod_{j=1}^s q_j L_j$; by the pigeonhole principle, some factor $d \mid r_{\mathrm{bad}}$ of size $d \ge r_{\mathrm{bad}}^{1/s} > T_{\mathrm{sgl}}^{1/s}$ divides one modulus $q_j$ (or determinant $\Delta_{ij}$). Summing over the $\tau(r_{\mathrm{bad}})$ divisors of $r_{\mathrm{bad}}$ using Nicolas--Robin's explicit bound $\ln\tau(r) \le 1.066\frac{\ln 2}{\ln\ln r}\ln r$~\cite{NicolasRobin1983} excludes $r_{\mathrm{bad}}$ with probability $\ll \exp(2k\ln(2\ln Y_1) + 1.066\frac{\ln 2}{\ln\ln T_{\mathrm{sgl}}}\ln T_{\mathrm{sgl}} - \frac{\alpha_0}{s}\ln T_{\mathrm{sgl}}) \le \exp(-6.9 \times 10^{10})$.
+  \item \emph{Case~2 ($r_{\mathrm{bad}} \le T_{\mathrm{sgl}}$):} Soundararajan~\cite[Lemma~5.2]{Soundararajan2008} bounds $\chi_{\mathrm{bad}}$ directly by $\exp(2k\ln(2\ln Y_1) + s\ln T_{\mathrm{sgl}} - c_{\mathrm{snd}} u_1/\ln^2 u_1) \le \exp(-6.9 \times 10^{17})$, since $\ln T_{\mathrm{sgl}} = (\ln N)^{1/6}$ lies strictly below $u_1/\ln^2 u_1 \asymp (\ln N)^{1/3}(\ln\ln N)^{-7/3}$.
+  \end{itemize}
+\item \emph{Range~2 ($Q_{\mathrm{VK}} < r \le Q_0^*$):} Set $\delta_{\mathrm{bad}} := \frac{1}{8 k^2}$, $R_{2,\max} := Q_0^* L_{\max}$, and Thorner--Zaman~\cite[Theorem~1.2]{ThornerZaman2024} ($C_{\mathrm{TZ}} = 99$) width $\eta_{2,\min} := \min(\frac{\delta_{\mathrm{bad}}}{100 C_{\mathrm{TZ}}},\, \frac{\delta_{\mathrm{bad}}\ln Q_{\mathrm{VK}}}{C_{\mathrm{TZ}}(2\ln Q_{\mathrm{VK}} + \ln T_G + \ln 2)},\, \sqrt{\frac{\delta_{\mathrm{bad}}\ln Q_{\mathrm{VK}}}{1.1 C_{\mathrm{TZ}}\ln B_1}})$. On good characters, Harper's Condition~2 ratio is $\mathrm{tz}_{\mathrm{C2}} = 7.1 \times 10^7 > 1$ at $10^{72}$ and contour decay gives $\mathrm{TZ}_{\mathrm{good}} = -2.2 \times 10^{34}$. On bad characters, applying the \emph{Max-Conductor Pigeonhole Trick} to the largest bad conductor $r_{j_{\max}} \ge Q_{\mathrm{VK}}$ (which divides $\prod_j q_j L_j$, so some divisor $\ge r_{j_{\max}}^{1/s}$ divides one factor, while the bad-character count is $\le r_{j_{\max}}^{s\delta_{\mathrm{bad}}}$) together with Nicolas--Robin's $\tau(r)$ bound gives
+\begin{align*}
+\left(s\delta_{\mathrm{bad}} - \frac{\alpha_0}{s}\right)\ln Q_{\mathrm{VK}} &+ \ln\tau(Q_{\mathrm{VK}}) + s\ln\ln q + 2k\ln(2\ln Y_1) \\
+&\;=\; -\frac{\alpha_0 - 1/2}{2k}\ln Q_{\mathrm{VK}} + o(\ln Q_{\mathrm{VK}}) \;\to\; -\infty
+\end{align*}
+($\mathrm{TZ}_{\mathrm{pig}} = -2.5 \times 10^{15}$ at $10^{72}$, as $\alpha_0 = 1 - o(1) > \frac{1}{2}$).
+\end{itemize}
+All $10$ explicit inequalities pass simultaneously for $\log_2 N \ge 10^{72}$ and across all $k = \lfloor \ln\ln\ln N \rfloor \ge 5$ (Table~\ref{tab:seam1-10}), completing the proof.
 \end{proof}
 
 \begin{table}[htbp]
@@ -700,11 +806,33 @@ We now assume the Extended Riemann Hypothesis (ERH) for Dirichlet $L$-functions-
 
 \subsection{ERH smooth-modulus contour shift and Bach's witness closure}\label{sec:erh-contour}
 
-Under ERH, two obstacles vanish simultaneously for $100\%$ of composite $N$:
-\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.2em]
-\item \emph{Individual-$q$ smooth-modulus contour shift:} For every non-principal character $\chi \bmod q$ with $q = |bu - av| \le Y_1^{\theta_q + o(1)}$ (where $\theta_q = \frac{1}{2 + r_{B_1}/r_{B_0}} \in [\frac{1}{3}, 0.3405] < \frac{5}{12}$ across all four regimes of Theorem~\ref{thm:erh-1914}: $\theta_q = \frac{1}{3}$ at $1\mathrm{L}+K\mathrm{A}$, $0.3373$ at $\mu = 2$, $0.3389$ at $\mu_1$, and $0.3397$ at $\mu_5$) and $s = \sigma + it$ on the midpoint line $\sigma_0 = \frac{7}{12}$ ($\eps_{\mathrm{ERH}} = \frac{1}{12}$) up to full Perron/Mellin height $|t| \le T = Y_1$, write $\zeta(s, B_1; \chi) = L(s, \chi) \prod_{p > B_1}(1 - \chi(p) p^{-s})$. By Littlewood's conditional bound on the analytic conductor $q(|t| + 2) \le q(T + 2)$, $\ln|L(\frac{7}{12} + it, \chi)| \ll \frac{(\ln(q T))^{5/6}}{\ln\ln(q T)}$, while the truncated Euler product tail obeys $|\sum_{p > B_1} \chi(p) p^{-7/12 - it}| \ll B_1^{-1/12} (\ln B_1)^2 \ln(q(Y_1 + B_1)) \to 0$ (via a width-$1$ $C^2$ smooth cutoff). Thus shifting to $\sigma_0 = \frac{7}{12}$ crushes every non-principal character for every \emph{individual} $q$ by $q\, Y_1^{\sigma_0 - 1} \rho_1^{-1} = Y_1^{\theta_q - 5/12 + o(1)} \le Y_1^{-0.076 + o(1)} = \exp(-\Omega(\ln Y_1)) = L_N[2/3, -\Omega(1)]$ with zero $q$-averaging!
-\item \emph{Bach's witness bound~\cite{Bach1990} and $\delta_\omega \equiv 0$:} For any odd non-prime-power composite $N$, pick $p, q \mid N$ attaining $v_2(p - 1) \ge v_2(q - 1)$; under ERH, Bach~\cite{Bach1990} guarantees a prime $\ell \le 2(\ln N)^2 \ll B_0$ with $\leg{\ell}{p} = -1$ (if $v_2(p-1) > v_2(q-1)$) or $\leg{\ell}{pq} = -1$ (if $v_2(p-1) = v_2(q-1)$), forcing $v_2(\ord_{p^e}(\ell)) \neq v_2(\ord_{q^f}(\ell))$ for $100\%$ of composite $N$. Furthermore, base-$(u, v)$ expansion $F_j(u, v) = \pm N$ fixes coefficient height $O(N^{1/(d+1)})$ directly without LLL on $\cL_{d-2k}(m, N)$, so $\delta_\omega \equiv 0$ automatically!
+Under ERH, both Obstruction~I and Obstruction~II collapse simultaneously for $100\%$ of composite integers $N \ge 4$:
+
+\begin{proposition}[ERH Individual-$q$ Smooth-Modulus Contour Shift and Bach Witness Closure]\label{prop:erh-contour}
+Assume ERH. Across all four regimes of Theorem~\ref{thm:erh-1914}, every linear modulus obeys $q = |bu - av| \le Y_1^{\theta_q + o(1)}$ with $\theta_q = \frac{1}{2 + r_{B_1}/r_{B_0}} \in [\frac{1}{3}, 0.3405] < \frac{5}{12}$ ($\theta_q = \frac{1}{3}$ at $1\mathrm{L}+K\mathrm{A}$, $0.3373$ at $\mu = 2$, $0.3389$ at $\mu_1$, and $0.3397$ at $\mu_5$). Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Individual-$q$ smooth-modulus equidistribution:} For every non-principal character $\chi \bmod q$ and every coprime residue $a \bmod q$, shifting the Perron/Mellin contour of $\zeta(s, B_1; \chi) := \prod_{p \le B_1}(1 - \chi(p) p^{-s})^{-1}$ to $\sigma_0 = \frac{7}{12}$ gives relative error
+\begin{align*}
+\frac{\bigl|\Psi(Y_1, B_1; a \bmod q) - \frac{1}{\varphi(q)}\Psi(Y_1, B_1; \chi_0)\bigr|}{\frac{1}{\varphi(q)}\Psi(Y_1, B_1; \chi_0)}
+&\;\ll\; q\, Y_1^{\sigma_0 - 1}\rho_1^{-1}\exp\!\left(O\!\left(\frac{(\ln(q Y_1))^{5/6}}{\ln\ln(q Y_1)}\right)\right) \\
+&\;\le\; Y_1^{-0.076 + o(1)} \;=\; L_N\!\left[\tfrac{2}{3},\, -\Omega(1)\right]
+\end{align*}
+for every \emph{individual} $q$ with zero $q$-averaging.
+\item \emph{Bach's witness bound~\cite{Bach1990} and $\delta_\omega \equiv 0$:} For any odd non-prime-power composite $N$, pick $p, q \mid N$ attaining $v_2(p - 1) \ge v_2(q - 1)$; under ERH, Bach~\cite{Bach1990} guarantees a prime $\ell \le 2(\ln N)^2 \ll B_0$ with $\leg{\ell}{p} = -1$ (if $v_2(p-1) > v_2(q-1)$) or $\leg{\ell}{pq} = -1$ (if $v_2(p-1) = v_2(q-1)$), forcing $v_2(\ord_{p^e}(\ell)) \neq v_2(\ord_{q^f}(\ell))$ for $100\%$ of composite $N$. Furthermore, base-$(u, v)$ expansion $F_j(u, v) = \pm N$ fixes coefficient height $O(N^{1/(d+1)})$ directly without LLL on $\cL_{d-2k}(m, N)$, so $\delta_\omega \equiv 0$ automatically.
 \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(2) is immediate from~\cite{Bach1990} and Proposition~\ref{prop:multi-b1}(b). For~(1), fix any $s_0 = \frac{7}{12} + it$ with $|t| \le T := Y_1$, and write $\ln\zeta(s_0, B_1; \chi) = \ln L(s_0, \chi) - \sum_{p > B_1}\chi(p) p^{-s_0} + O(B_1^{-1/6})$. To bound the sharp prime tail uniformly in $t$, fix a smooth cutoff $\phi \in C^2([0, B_1 + 1])$ with $\phi \equiv 1$ on $[0, B_1]$, $\phi \equiv 0$ on $[B_1 + 1, \infty)$, and $\|\phi'\|_\infty, \|\phi''\|_\infty = O(1)$. Its Mellin transform $\widehat{\phi}(z) := \int_0^{B_1+1}\phi(u) u^{z-1}\, du$ integrates by parts to
+\[
+\widehat{\phi}(z) \;=\; -\frac{1}{z}\int_{B_1}^{B_1+1}\phi'(u) u^z\, du \;=\; \frac{1}{z(z + 1)}\int_{B_1}^{B_1+1}\phi''(u) u^{z+1}\, du,
+\]
+showing a simple pole at $z = 0$ with residue $\phi(0) = 1$, and on the vertical line $\operatorname{Re}(z) = -\frac{1}{12} + \eta$ ($\eta := (\ln B_1)^{-1}$) obeying $|\widehat{\phi}(z)| \ll (1 + |\tau|)^{-1} B_1^{-1/12}$ for $|\tau| \le B_1$ and $|\widehat{\phi}(z)| \ll \tau^{-2} B_1^{11/12}$ for $|\tau| > B_1$ (where $\tau := \operatorname{Im}(z)$). Applying Mellin inversion to $\sum_{n \ge 2}\Lambda(n)\chi(n) n^{-s_0}\phi(n) = \frac{1}{2\pi i}\int_{(2)} (-\frac{L'}{L}(s_0 + z, \chi))\widehat{\phi}(z)\, dz$ and shifting the contour left to $\operatorname{Re}(z) = -\frac{1}{12} + \eta$ crosses only the pole $z = 0$ (residue $-\frac{L'}{L}(s_0, \chi)$) because ERH places no zeros of $L(s_0 + z, \chi)$ in $\operatorname{Re}(s_0 + z) \ge \frac{1}{2} + \eta > \frac{1}{2}$. By the Hadamard product under ERH, $|\frac{L'}{L}(\frac{1}{2} + \eta + i(t + \tau), \chi)| \ll \eta^{-1}\ln(q(|t| + |\tau| + 2)) = (\ln B_1)\ln(q(|t| + |\tau| + 2))$. Integrating over $\tau \in \R$ (splitting at $|\tau| = B_1$) and removing the width-$1$ ramp error $O(B_1^{-7/12}\ln B_1)$ and prime powers $p^k$ ($k \ge 2$) yields
+\[
+\left|\sum_{p > B_1} \chi(p)\, p^{-7/12 - it}\right| \;\ll\; B_1^{-1/12} (\ln B_1)^2 \ln\bigl(q(Y_1 + B_1)\bigr) \;\to\; 0.
+\]
+Combining this with Littlewood's ERH bound $\ln|L(\frac{7}{12} + it, \chi)| \ll \frac{(\ln(q(|t|+2)))^{5/6}}{\ln\ln(q(|t|+2))}$ gives $|\zeta(\frac{7}{12} + it, B_1; \chi)| \ll \exp(O((\ln(q Y_1))^{5/6}/\ln\ln(q Y_1)))$ uniformly for $|t| \le Y_1$. Applying smoothed Perron inversion to $\Psi(Y_1, B_1; a\bmod q) = \frac{1}{\varphi(q)}\sum_{\chi \bmod q}\bar{\chi}(a)\Psi(Y_1, B_1; \chi)$, shifting every non-principal $\chi$ to $\sigma_0 = \frac{7}{12}$, and dividing by the main term $\frac{1}{\varphi(q)} Y_1 \rho_1$ multiplies by $\varphi(q) \le q$, producing relative error $q\, Y_1^{-5/12} \rho_1^{-1} Y_1^{o(1)} = Y_1^{\theta_q - 5/12 + o(1)} \le Y_1^{-0.076 + o(1)} = L_N[2/3, -\Omega(1)]$.
+\end{proof}
 
 \subsection{The Thin-Cell Patch and \texorpdfstring{$R_0 \ge M_0^{3/2}(\ln N)^3$}{R0 >= M0\^{}\{3/2\} (ln N)\^{}3} closure}\label{sec:thin-cell}
 
@@ -729,7 +857,55 @@ giving Term-3 cross-error $\sqrt{M_0 / R_0}\,(B_0 / A)\,(\ln N)^{O(1)} \ll M_0^{
 \end{theorem}
 
 \begin{proof}
-Because $H = U_0 / M_0$, the cell $\mathcal{C}_{\mathrm{thin}}$ contains $\bigl(\frac{6}{\pi^2} + o(1)\bigr) H^2 = L_N[2/3, 2/c_d]$ coprime pairs. Writing $u_t = U_0(2 + \delta_1)$, $v_t = U_0(1 + \delta_2)$ with $0 \le \delta_1, \delta_2 \le M_0^{-1}$ gives $b u_t - a v_t = U_0((2b - a) + b\delta_1 - a\delta_2)$. Across the entire symmetric box $|a| \le b \in [A/2, A]$, we have $2b - a \ge b \ge A/2$ and $|b\delta_1 - a\delta_2| \le (b + |a|) M_0^{-1} \le 2b M_0^{-1} \le 2(2b - a) M_0^{-1}$ uniformly (zero singularity at $a = b$ and full $[-1, 1]$ support for Chebyshev interlacing!), proving~(i). For~(ii), the linear map $(u, v) \mapsto (b_1 u - a_1 v, b_2 u - a_2 v)$ has determinant $\Delta_{12} \in [1, 2 A^2]$ and maps $[2 U_0, 2 U_0 + H] \times [U_0, U_0 + H]$ onto a parallelogram whose inner inscribed axis-aligned square has side $\ge |\Delta_{12}| H / (2A) \ge H / (2A)$; tiling by axis-aligned strips of width $W = H/(M_0^2 A)$ (boundary fraction $O(M_0^{-2})$) and applying ERH smooth-number counts in short intervals decouples the $2$-point sum up to $O(X^{7/12} A^4 / (W \rho_0))$. For~(iii), summing the squared deviation of $\psi_0$-weighted projective counts over $r \in \PP^1(\F_q)$ via Proposition~\ref{prop:beta1-additive}(ii) multiplies the unweighted lattice variance $O(q \ln q / A^2)$ by at most $(2 A^2)^{2(1 - \alpha_0)} \ln B_0$ (verified directly across all primes $q \in [2, 2A]$ in Section~\ref{sec:lean-live}). Combining~(i)--(iii) gives the exact pointwise heavy-tail bound $D_t(q)\ind_{D_t(q) > 4\bar{R}_0\mu_q} \le \frac{4}{9\bar{R}_0\mu_q}(D_t(q) - \bar{R}_0\mu_q)^2$, keeping expected heavy-row loss $o(1)$ per block at $R_0 \ge M_0^{3/2}(\ln N)^3$; applying Tropp's Matrix Chernoff with $L_{\max} \le 4\log_2 q$ over $K = (\ln N)^{10/3}$ blocks yields~(iv).
+We establish~(i)--(iv) in full detail.
+
+\textbf{Part~(i): Simultaneous radial and angular pinning across all of $\cB$.}
+Because $H = \lfloor U_0 / M_0 \rfloor$, standard M\"obius sieving on $[2 U_0, 2 U_0 + H] \times [U_0, U_0 + H]$ yields $|\mathcal{C}_{\mathrm{thin}}| = \bigl(\frac{6}{\pi^2} + O(H^{-1}\ln H)\bigr) H^2 = L_N[2/3, 2/c_d]$. Write any $(u_t, v_t) \in \mathcal{C}_{\mathrm{thin}}$ as $u_t = U_0(2 + \delta_1)$, $v_t = U_0(1 + \delta_2)$ with $0 \le \delta_1, \delta_2 \le M_0^{-1}$. For \emph{every} $(a, b) \in \cB = \{|a| \le b \in [A/2, A]\}$, we have $2b - a \ge 2b - |a| \ge b \ge A/2 > 0$, and
+\[
+b u_t - a v_t \;=\; (2b - a) U_0 \left(1 + \frac{b\delta_1 - a\delta_2}{2b - a}\right),
+\qquad
+\left|\frac{b\delta_1 - a\delta_2}{2b - a}\right| \;\le\; \frac{(b + |a|) M_0^{-1}}{b} \;\le\; \frac{2}{M_0}.
+\]
+(By contrast, an unshifted cell $[U_0, U_0 + H]^2$ incurs relative blowup $|b\delta_1 - a\delta_2|/|b - a| \asymp A/M_0 \to \infty$ at $a = b - 1$, while restricting to the half-box $a \in [-b, -1]$ leaves $\lceil d/2 \rceil$ Chebyshev roots outside $t \in [-1, 0]$, collapsing $\lambda_{\min}(G_{\log})$ exponentially by $4.2 \times 10^{10}\times$ already at $d = 10$.) By Hildebrand--Tenenbaum's local smoothness estimate~\cite[Theorem~3]{HildebrandTenenbaum1986}, shifting a point $x = (2b - a) U_0$ by factor $1 + \delta$ ($|\delta| \le 2/M_0$) alters the $B_0$-smooth density by $(1 + \delta)^{-(1 - \alpha_0)}(1 + O(1/\ln B_0)) = 1 + O((1 - \alpha_0)/M_0)$, yielding $\sigma_{\mathrm{cell}} = O((1 - \alpha_0)/M_0)$ and $\sigma_{\mathrm{cell}} M_0 / \sqrt{R_0} = O((1 - \alpha_0)/\sqrt{R_0}) \to 0$.
+
+\textbf{Part~(ii): Explicit parallelogram geometry, M\"obius truncation, and $2$-point ERH decoupling.}
+Fix any two non-collinear coprime pairs $(a_1, b_1), (a_2, b_2) \in \cB$ with $\Delta_{12} := a_1 b_2 - a_2 b_1 \in [-2 A^2, 2 A^2] \setminus \{0\}$, and consider the linear map $T_{12}(u, v) := (q_1, q_2) = (b_1 u - a_1 v,\, b_2 u - a_2 v)$ on the shifted square $Q_{\mathrm{thin}} := [2 U_0, 2 U_0 + H] \times [U_0, U_0 + H]$, setting $\Pi := T_{12}(Q_{\mathrm{thin}})$ of area $|\Delta_{12}| H^2$. Writing $(u, v) = (2 U_0 + s,\, U_0 + t)$ with $(s, t) \in [0, H]^2$, the inverse map is
+\[
+s \;=\; \frac{-a_2 (q_1 - q_1^0) + a_1 (q_2 - q_2^0)}{\Delta_{12}},
+\qquad
+t \;=\; \frac{-b_2 (q_1 - q_1^0) + b_1 (q_2 - q_2^0)}{\Delta_{12}}.
+\]
+For an axis-aligned square of side $w$ centered at the midpoint $(q_1^{\mathrm{mid}}, q_2^{\mathrm{mid}}) = T_{12}(2 U_0 + H/2, U_0 + H/2)$, the variations of $s$ and $t$ are at most $\frac{(|a_1| + |a_2|) w}{2|\Delta_{12}|} \le \frac{A w}{|\Delta_{12}|}$ and $\frac{(|b_1| + |b_2|) w}{2|\Delta_{12}|} \le \frac{A w}{|\Delta_{12}|}$, which both stay $\le H/2$ whenever $w \le |\Delta_{12}| H / (2 A)$. Thus $\Pi$ contains an axis-aligned square of side $\ge H / (2 A)$, and tiling $\Pi$ by axis-aligned boxes $I_1 \times I_2$ of side $W := H / (M_0^2 A)$ covers $\Pi$ up to a boundary area fraction $O(W / (H/A)) = O(M_0^{-2})$. Next, enforce $\gcd(u, v) = 1$ via M\"obius inversion $\sum_{g \ge 1} \mu(g)\ind_{g \mid u,\, g \mid v}$, truncating at $g \le M_0^2$: the tail $g > M_0^2$ contributes at most $\sum_{g > M_0^2} (H/g + 1)^2 \ll H^2 / M_0^2$ pairs (relative error $O(M_0^{-2})$). For each $g \le M_0^2$ and interior box $I_1 \times I_2 \subset \Pi$, the image points $(q_1, q_2) = (g q_1', g q_2')$ range independently over $q_i' \in I_i/g$ (length $W/g \ge H / (M_0^4 A)$) restricted to a single congruence class modulo $|\Delta_{12}| \le 2 A^2$. Applying Proposition~\ref{prop:erh-contour}(1)'s ERH contour shift on $\sigma_0 = \frac{7}{12}$ to short-interval smooth counts in arithmetic progressions mod $|\Delta_{12}|$ yields relative $2$-point decoupling error $\ll X^{7/12} |\Delta_{12}|^2 / (W \rho_0) + O(M_0^{-2}) \ll X^{7/12} A^4 / (W \rho_0) \ll \exp(-10^{47})$ at $\log_2 N = 10^{72}$.
+
+\textbf{Part~(iii): Full $B_0$-smooth $2$-point Rankin lattice variance and $3$-term budget.}
+Conditioned on a fixed $(u_t, v_t) \in \mathcal{C}_{\mathrm{thin}}$, a prime $q \le B_0$ divides $b u_t - a v_t$ iff $a \equiv r_q b \pmod q$ where $r_q \equiv u_t v_t^{-1} \in \PP^1(\F_q)$ is uniform across $\PP^1(\F_q)$ as $(u_t, v_t)$ varies over $\mathcal{C}_{\mathrm{thin}}$ (since $H \gg B_0^{100}$). Weighting $(a, b) \in \cB$ by the local smooth-density profile $\psi_0(a, b) \propto ((2b - a)/A)^{-(1 - \alpha_0)}$ (which satisfies $\psi_0(a, b) \asymp 1$ uniformly on $|a| \le b \in [A/2, A]$!) and applying Rankin's trick at $\beta = 2(1 - \alpha_0)$ together with Proposition~\ref{prop:beta1-additive}(ii) ($\sum_{r \in \PP^1(\F_q)} \lambda_1(\Lambda_{q, r})^{-2} \le (\frac{3}{\pi} + o(1))\ln q$) multiplies the unweighted projective lattice variance $O(q \ln q / A^2)$ by at most $(2 A^2)^{2(1 - \alpha_0)}\ln B_0$, giving
+\[
+\sigma_{\mathrm{sm\text{-}lat}}^2(q) \;\ll\; \frac{q (\ln A)^2}{A^2}\,(2 A^2)^{2(1 - \alpha_0)}\ln B_0.
+\]
+Combining Parts~(i)--(iii) yields the exact $3$-term normalized degree variance for every prime $q \le B_0$:
+\[
+\frac{\Var(D_t(q))}{(\bar{R}_0 \mu_q)^2} \;\le\; \frac{1}{\bar{R}_0 \mu_q} \;+\; O\!\left(\frac{(1 - \alpha_0)^2}{M_0^2}\right) \;+\; \sigma_{\mathrm{sm\text{-}lat}}^2(q).
+\]
+
+\textbf{Part~(iv): Exact pointwise $4/9$ heavy-tail bound and deterministic raw-cleaning Tropp Matrix Chernoff.}
+For any real $x > 4\mu > 0$, we have $x - \mu > \frac{3}{4} x$, hence $(x - \mu)^2 > \frac{9}{16} x^2 > \frac{9}{4}\mu x$, establishing the exact pointwise inequality
+\[
+D_t(q)\,\ind_{D_t(q) > 4\bar{R}_0\mu_q} \;\le\; \frac{4}{9\bar{R}_0\mu_q}\,\bigl(D_t(q) - \bar{R}_0\mu_q\bigr)^2.
+\]
+Taking expectations and dividing by $\bar{R}_0\mu_q$ bounds the expected relative heavy-row loss on column $q$ by $\frac{4}{9}\Var(D_t(q))/(\bar{R}_0\mu_q)^2$; summing the cross-error across all $q \le B_0$ yields total relative operator perturbation
+\[
+\frac{M_0}{\sqrt{R_0}}\,\sigma_{\mathrm{cell}} \;+\; \sqrt{\frac{M_0}{R_0}}\,\frac{B_0}{A}\,(\ln N)^{O(1)} \;+\; \frac{M_0}{R_0}
+\;\ll\; M_0^{-1/4}\,(\ln N)^{O(1)} \;\to\; 0
+\]
+since $R_0 \ge M_0^{3/2}(\ln N)^3$ and $B_0 \le A$. Thus each block's raw-cleaned normalized Gram matrix satisfies $\E[X_{\mathrm{clean}, t}] \succeq (1 - o(1)) I_{M_0}$. Because every surviving row of block $t$ has at most $\log_2 q$ distinct prime factors and every surviving column satisfies $D_t(q) \le 4\bar{R}_0\mu_q$ deterministically, Gershgorin's circle theorem gives the \emph{un-truncated} deterministic spectral cap
+\[
+\|X_{\mathrm{clean}, t}\|_{\op} \;\le\; 4\log_2 q \;=:\; L_{\max} \;=\; O\!\bigl((\ln N)^{2/3}(\ln\ln N)^{1/3}\bigr).
+\]
+Averaging $X_{\mathrm{clean},\mathrm{avg}} := \frac{1}{K}\sum_{t=1}^K X_{\mathrm{clean}, t}$ over $K = \lfloor (\ln N)^{10/3} \rfloor$ independent Shifted Thin-Cell blocks satisfies $K / (L_{\max}\ln M_0) \asymp (\ln N)^{7/3}(\ln\ln N)^{-4/3} \to \infty$, so Tropp's Matrix Chernoff bound~\cite[Theorem~1.1]{Tropp2012} yields
+\[
+\Prob\!\left[\lambda_{\min}(X_{\mathrm{clean},\mathrm{avg}}) \le \tfrac{1}{2}\right] \;\le\; M_0 \exp\!\left(-\frac{K}{16 L_{\max}}\right) \;\to\; 0,
+\]
+certifying $X_{\mathrm{clean},\mathrm{avg}} \succeq \frac{1}{2} I_{M_0}$ with probability $1 - o(1)$.
 \end{proof}
 
 \subsection{Exact optimization of \texorpdfstring{$1\mathrm{L}+K\mathrm{A}$}{1L+KA} and \texorpdfstring{$1\mathrm{L}+V\mathrm{A}$}{1L+VA} (Proof of Theorem~\ref{thm:erh-1914})}\label{sec:erh-opt}
