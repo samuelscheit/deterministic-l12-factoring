@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Prime Vectors — Integers as Multiplicative Vector Space</title>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<div class="app-shell">
+			<!-- Top Navigation & Controls -->
+			<header class="topbar">
+				<div class="brand">
+					<div class="brand-mark" aria-hidden="true">
+						<svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+							<circle cx="3.5" cy="12.5" r="2" stroke="#f8fafc" stroke-width="1.4" />
+							<path d="M5 11.2L10.5 5.8" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" />
+							<path d="M5.2 12.2L12.5 11" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" />
+							<path d="M3.8 10.6L5.8 3.2" stroke="#fb7185" stroke-width="1.6" stroke-linecap="round" />
+							<circle cx="11.5" cy="4.8" r="1.6" fill="#38bdf8" />
+						</svg>
+					</div>
+					<span class="brand-title">Prime Vectors</span>
+					<span class="brand-math">ℤ⁺ ≅ ⊕ ℕ₀ · eₚ</span>
+				</div>
+
+				<div class="segmented" role="tablist" aria-label="Visualization mode">
+					<button class="active" data-mode="lattice" role="tab">Vector Lattice</button>
+					<button data-mode="matrix" role="tab">Vector Matrix</button>
+					<button data-mode="ruler" role="tab">Ruler Waves</button>
+					<button data-mode="closure" role="tab">Closure Step</button>
+					<button data-mode="grid" role="tab">Number Grid</button>
+				</div>
+
+				<div class="topbar-controls">
+					<div class="control-group">
+						<label class="control-label" for="limit-slider">N</label>
+						<input id="limit-slider" type="range" min="12" max="200" step="1" value="60" />
+						<span id="limit-value" class="control-value">60</span>
+					</div>
+
+					<select id="basis-select" class="compact-select" aria-label="Basis projection">
+						<option value="fan">Logarithmic Fan</option>
+						<option value="unit">Unit Lattice</option>
+						<option value="radial">Golden Radial</option>
+					</select>
+
+					<button id="reset-view-btn" class="icon-btn" title="Fit view (R)">Reset</button>
+				</div>
+			</header>
+
+			<!-- Workspace -->
+			<main class="workspace">
+				<!-- Visual Stage -->
+				<section class="stage">
+					<canvas id="lattice-canvas"></canvas>
+
+					<div class="stage-overlay-top">
+						<div id="hint-pill" class="hint-pill"></div>
+					</div>
+
+					<div id="closure-bar" class="closure-bar">
+						<button id="closure-prev" class="icon-btn">Prev</button>
+						<button id="closure-play" class="icon-btn primary">Play</button>
+						<button id="closure-next" class="icon-btn">Next</button>
+						<div class="closure-status">
+							<span id="closure-title" class="closure-title"></span>
+							<span id="closure-sub" class="closure-sub"></span>
+						</div>
+					</div>
+
+					<div id="basis-dock" class="basis-dock"></div>
+
+					<!-- Vector Matrix View -->
+					<div id="matrix-stage" class="matrix-stage">
+						<div class="grid-toolbar">
+							<div class="filter-pills">
+								<button class="filter-pill active" data-matrix-filter="all">All</button>
+								<button class="filter-pill" data-matrix-filter="primes">Primes</button>
+								<button class="filter-pill" data-matrix-filter="composites">Composites</button>
+								<button class="filter-pill" data-matrix-filter="divisors">Divisors of n</button>
+							</div>
+							<div class="matrix-toggles">
+								<label class="toggle-chip">
+									<input id="matrix-commas-toggle" type="checkbox" checked />
+									<span>Commas</span>
+								</label>
+								<label class="toggle-chip">
+									<input id="matrix-dim-toggle" type="checkbox" checked />
+									<span>Dim 0s</span>
+								</label>
+								<span id="matrix-count" class="control-label"></span>
+							</div>
+						</div>
+						<div id="matrix-table-wrap" class="matrix-table-wrap"></div>
+					</div>
+
+					<!-- Ruler Waves View -->
+					<div id="ruler-stage" class="ruler-stage">
+						<div class="grid-toolbar">
+							<div class="filter-pills">
+								<select id="ruler-fg-select" class="compact-select" aria-label="Formal group height profile">
+									<option value="gm">Ĝₘ (h = 1)</option>
+									<option value="lt2">Lubin–Tate (h = 2)</option>
+									<option value="ec">E: y² = x³ + x (h = 1/2)</option>
+									<option value="ga">Ĝₐ (h = ∞)</option>
+								</select>
+								<button class="filter-pill active" data-ruler-tracks="6">6 Primes</button>
+								<button class="filter-pill" data-ruler-tracks="10">10 Primes</button>
+								<button class="filter-pill" data-ruler-tracks="999">All</button>
+							</div>
+							<div class="matrix-toggles">
+								<label class="toggle-chip">
+									<input id="ruler-basep-toggle" type="checkbox" checked />
+									<span>Base-p 0s</span>
+								</label>
+								<label class="toggle-chip">
+									<input id="ruler-vals-toggle" type="checkbox" checked />
+									<span>Values</span>
+								</label>
+								<span id="ruler-count" class="control-label"></span>
+							</div>
+						</div>
+						<div id="ruler-scroll-wrap" class="ruler-scroll-wrap"></div>
+						<div id="ruler-sub-dock" class="sub-dock"></div>
+					</div>
+
+					<!-- Number Grid View -->
+					<div id="grid-stage" class="grid-stage">
+						<div class="grid-toolbar">
+							<div class="filter-pills">
+								<button class="filter-pill active" data-filter="all">All</button>
+								<button class="filter-pill" data-filter="primes">Primes</button>
+								<button class="filter-pill" data-filter="composites">Composites</button>
+								<button class="filter-pill" data-filter="hc">Highly Composite</button>
+								<button class="filter-pill" data-filter="smooth5">5-Smooth (2,3,5)</button>
+							</div>
+							<span id="grid-count" class="control-label"></span>
+						</div>
+						<div class="grid-scroll">
+							<div id="number-grid" class="number-grid"></div>
+						</div>
+					</div>
+				</section>
+
+				<!-- Right Inspector -->
+				<aside id="inspector" class="inspector">
+					<!-- Hero Summary -->
+					<div class="inspector-section">
+						<div class="hero-number-row">
+							<div id="hero-number" class="hero-number">30</div>
+							<span id="hero-badge" class="hero-badge composite">Composite</span>
+						</div>
+						<div id="hero-factorization" class="hero-factorization">2 · 3 · 5</div>
+						<div id="hero-tuple" class="hero-tuple">v(30) = (1, 1, 1, 0, 0, 0, …)</div>
+
+						<div class="hero-metrics">
+							<div class="metric-cell">
+								<div class="metric-label">divisors</div>
+								<div id="metric-divisors" class="metric-val">8</div>
+							</div>
+							<div class="metric-cell">
+								<div class="metric-label">Ω(n) steps</div>
+								<div id="metric-omega-big" class="metric-val">3</div>
+							</div>
+							<div class="metric-cell">
+								<div class="metric-label">ω(n) dims</div>
+								<div id="metric-omega-small" class="metric-val">3</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Tip-to-Tail Vector Breakdown -->
+					<div class="inspector-section">
+						<div class="section-label">
+							<span>Tip-to-Tail Composition</span>
+							<span class="section-math">1 → n</span>
+						</div>
+						<div id="vector-preview-box" class="vector-preview-box"></div>
+					</div>
+
+					<!-- Interactive Prime Vector Composer -->
+					<div class="inspector-section">
+						<div class="section-label">
+							<span>Compose by Prime Exponents</span>
+							<span class="section-math">∏ pᵉ</span>
+						</div>
+						<div id="composer-list" class="composer-list"></div>
+					</div>
+
+					<!-- Vector Algebra (a x b, gcd, lcm) -->
+					<div class="inspector-section">
+						<div class="section-label">
+							<span>Vector Algebra</span>
+							<span class="section-math">v(a) + v(b)</span>
+						</div>
+						<div class="algebra-picker">
+							<span class="control-label">Multiply with b =</span>
+							<input id="compare-input" class="algebra-input" type="number" min="1" max="200" placeholder="—" />
+							<button id="compare-clear" class="icon-btn" title="Clear comparison">Clear</button>
+						</div>
+						<div id="algebra-rows" class="algebra-rows"></div>
+					</div>
+
+					<!-- Divisor Sub-Lattice -->
+					<div class="inspector-section">
+						<div class="section-label">
+							<span>Divisor Sub-Lattice</span>
+							<span class="section-math">v(d) ≤ v(n)</span>
+						</div>
+						<div id="divisor-list" class="divisor-list"></div>
+					</div>
+				</aside>
+			</main>
+		</div>
+
+		<script defer src="src/math.js"></script>
+		<script defer src="src/canvas.js"></script>
+		<script defer src="src/grid.js"></script>
+		<script defer src="src/matrix.js"></script>
+		<script defer src="src/ruler.js"></script>
+		<script defer src="src/app.js"></script>
+	</body>
+</html>
