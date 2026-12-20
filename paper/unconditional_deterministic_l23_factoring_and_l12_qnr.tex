@@ -181,6 +181,10 @@ C^*_{\mathrm{BHM}} \;:=\; \sqrt{\frac{1887}{3778}} \;=\; 0.70673235\ldots \;<\; 
 \end{enumerate}
 \end{theorem}
 
+\begin{corollary}[Unconditional Deterministic Polynomial Factoring over $\F_p$ via $r = 2$ Nonresidues]\label{cor:ikrs-polyfact}
+Pairing Theorem~\ref{thm:qnr-split}'s deterministic quadratic nonresidue algorithm ($C^*_{\mathrm{elem}} = \frac{1}{\sqrt{2}} = 0.70710678\ldots$ pure-Minkowski; $C^*_{\mathrm{BHM}} = \sqrt{1887/3778} = 0.70673235\ldots$ with level-aspect subconvexity) with the GRH-free algebraic reduction of Ivanyos, Karpinski, R\'onyai, and Saxena~\cite[Application~4]{IvanyosKarpinskiRonyaiSaxena2012} unconditionally and deterministically factors in bit complexity $L_p[1/2, C^* + o(1)] \cdot (d\log p)^{O(1)}$: \textup{(i)}~every degree-$d$ polynomial over $\F_p$ with $2$-group solvable splitting structure for all odd primes $p$, and \textup{(ii)}~every degree-$d$ polynomial over $\F_p$ for all odd primes $p$ whose odd prime divisors of $p - 1$ are Fermat primes (in particular, all primes with $S(p - 1) \le 5$). Moreover, the $r_{\mathrm{ord}} = 2$ uniqueness obstruction of Remark~\ref{rem:ramified-and-odd-char}\textup{(2)} explains why odd-prime $r \ge 3$ Bi-Kummer generalizations fail non-$Y$-smooth Walsh--Hadamard positivity.
+\end{corollary}
+
 \begin{remark}[Refutation of Vinogradov's $\sqrt{e}$-Trick on Biquadratic Rings $\cO_E$]\label{rem:vinogradov-refutation}
 A tempting shortcut to shrink the biquadratic norm search bound $M_E \asymp |\Delta_E|^{1/2}$ down to $|\Delta_E|^{1/(2\sqrt{e})}$ is to apply Vinogradov's $\sqrt{e}$-trick~\cite{Vinogradov1927} to $\sum_{N(\fa) \le Z} \lambda_E(\fa)$ in a biquadratic ring of integers $\cO_E$. We prove in Section~\ref{sec:vinogradov-refute} that this fails fundamentally for two independent reasons:
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em,topsep=2pt,itemsep=1pt]
@@ -198,7 +202,7 @@ Let $p$ be a large odd prime with $L = \ln p$ and $L_2 = \ln\ln p$.
 \min_{Y > 1} \max\!\left(\ln Y,\; \frac{\frac{1}{2}\beta_{\mathrm{char}} c_X L^{\beta_{\mathrm{char}}} L_2}{\ln Y}\right) \;=\; \sqrt{\tfrac{1}{2}\beta_{\mathrm{char}} c_X\, L^{\beta_{\mathrm{char}}} L_2},
 \end{equation}
 locking $\alpha_{\mathrm{QNR}} = \beta_{\mathrm{char}}/2$. In particular, even Vinogradov's Conjecture ($X = p^\eps$ for every fixed $\eps > 0$, $\beta_{\mathrm{char}} = 1$) remains at $L_p[1/2, o(1)]$; reaching $L_p[1/3]$ strictly requires a super-Burgess oracle at $X = L_p[2/3]$.
-\item \emph{Exact $2r$-th moment Diagonal--Weil floor (all $r \ge 1$, including $r(p) \to \infty$):} In the $2r$-th moment $W_{2r}(B) = \sum_{z \in \F_p} \bigl|\sum_{b \in B} \chi(z+b)\bigr|^{2r}$, balancing the diagonal contribution $(2r-1)!!\,|B|^r p$ against Weil's off-diagonal bound $(2r-1)|B|^{2r} p^{1/2}$ yields non-trivial H\"older cancellation only when
+\item \emph{Exact $2r$-th moment Diagonal--Weil floor (all $r \ge 1$, including $r(p) \to \infty$):} In the $2r$-th moment $W_{2r}(B) = \sum_{z \in \F_p} \bigl|\sum_{b \in B} \chi(z+b)\bigr|^{2r}$, balancing the standard diagonal upper bound $(2r-1)!!\,|B|^r p$ (asymptotic for $r = o(\sqrt{|B|})$) against Weil's off-diagonal bound $(2r-1)|B|^{2r} p^{1/2}$ yields non-trivial H\"older cancellation only when
 \begin{equation}\label{eq:2r-floor}
 X \;>\; \bigl((2r-1)!!\bigr)^{\frac{1}{2r}} (2r-1)^{\frac{1}{2} - \frac{1}{2r}}\, p^{\frac{1}{4} + \frac{1}{4r}}.
 \end{equation}
@@ -207,7 +211,7 @@ Minimizing~\eqref{eq:2r-floor} over all $r \ge 1$ via Stirling's formula $((2r-1
 X \;>\; \left(\frac{\sqrt{e}}{2} + o(1)\right) p^{1/4}\ln p \qquad \Bigl(\frac{\sqrt{e}}{2} = 0.82436063\ldots,\ \text{attained at } r^* \sim \tfrac{1}{4}\ln p\Bigr),
 \end{equation}
 and even if Weil's $(2r-1)$ factor were removed, strictly above $(1 + o(1)) p^{1/4}\sqrt{\ln p}$ (attained at $r^* \sim \frac{1}{2}\ln p$).
-\item \emph{Five escape-route obstructions:} Higher-degree NFS base-$m$ fields ($|\Delta_K| \ge p^{2-2/d}$ for all $d \ge 2$), Stepanov--Peralta shift polynomials ($k < \frac{1}{2}\log_2 p - \log_2\log_2 p$), Korobov--BGK / Karatsuba bilinear sums ($\max(|A|, |B|) > p^{1/2}$), Weil--Deligne / Katz weight-$0$ trace functions ($O(C(\cF)p^{1/2})$), and exceptional-shift amplification ($|E_{\mathrm{bad}}| \ge \Omega(p^{1/2})$) each preserve the $p^{1/4}$ character-sum floor and hence $\alpha_{\mathrm{QNR}} = 1/2$.
+\item \emph{Five escape-route obstructions:} Higher-degree NFS base-$m$ fields (generically $|\Delta_K| \asymp p^{2-2/d} \ge p$ for all $d \ge 2$), Stepanov--Peralta shift polynomials ($k < \frac{1}{2}\log_2 p - \log_2\log_2 p$), Korobov--BGK / Karatsuba bilinear sums ($\max(|A|, |B|) > p^{1/2}$), Weil--Deligne / Katz weight-$0$ trace functions ($O(C(\cF)p^{1/2})$), and exceptional-shift amplification ($|E_{\mathrm{bad}}| \ge \Omega(p^{1/2})$) each preserve the $p^{1/4}$ character-sum floor and hence $\alpha_{\mathrm{QNR}} = 1/2$.
 \end{enumerate}
 \end{theorem}
 
@@ -355,7 +359,7 @@ By Minkowski's bound, $\Cl(E)$ is generated by prime ideals $\fQ$ of norm $N(\fQ
 
 \subsection{Weight-\texorpdfstring{$\le 2$}{<= 2} hyperplane basis and telescoping basis propagation}\label{sec:telescoping}
 
-For a prime $r \le Y$ (with $\chi(r) = +1$ after Step~0 checks) and the hyperplane $V_{g_r} := \{x \in \F_2^K : g_r \cdot x = 0\}$ of fields in which $r$ splits (unramified), let $f_r(x) \in \Z/2\Z$ encode the sign $\chi_x^*(\fp_{x,r}) = (-1)^{f_r(x)}$ for $x \in V_{g_r} \cap W_{2w}$, with $f_r(0) := 0$. Checking $r \le Y$ directly on every heavy field $x \in W_{2w}$ would cost $|W_{2w}| \cdot Y$, which is far too large. We eliminate this bottleneck completely via a sparse telescoping triple graph.
+All primes $r \le q_K \ll Z_{\mathrm{cert}}$ (including every ramified prime $r \mid D_\ell$) are checked directly on all of $W_{2w}$ in Step~3, so Theorem~\ref{thm:telescoping-propagation} is invoked strictly for unramified primes $r > Z_{\mathrm{cert}} > q_K$. For any such unramified prime $r \le Y$ (with $\chi(r) = +1$ after Step~0 checks) and the hyperplane $V_{g_r} := \{x \in \F_2^K : g_r \cdot x = 0\}$ of fields in which $r$ splits, let $f_r(x) \in \Z/2\Z$ encode the sign $\chi_x^*(\fp_{x,r}) = (-1)^{f_r(x)}$ for $x \in V_{g_r} \cap W_{2w}$, with $f_r(0) := 0$. Checking $r \le Y$ directly on every heavy field $x \in W_{2w}$ would cost $|W_{2w}| \cdot Y$, which is far too large. We eliminate this bottleneck completely via a sparse telescoping triple graph.
 
 \begin{proposition}[Explicit Weight-$\le 2$ Spanning Basis of Every Hyperplane]\label{prop:hyperplane-w2}
 Let $g \in \F_2^K$ and $V_g = \{x \in \F_2^K : g \cdot x = 0\}$. If $g = 0$, $V_g = \F_2^K$ is spanned by $\{e_i\}_{i=1}^K$. If $g \neq 0$, pick any anchor $i_0$ with $g_{i_0} = 1$; then every $x \in V_g$ admits the exact representation
@@ -405,39 +409,40 @@ We now combine the algebraic framework of Section~\ref{sec:qnr-algebra} with thr
 \subsection{Uniform \texorpdfstring{$2k$}{2k}-th moment quadratic-field Burgess bound and Nicolas--Robin guard}\label{sec:burgess-2k}
 
 \begin{proposition}[Uniform $2k$-th Moment Quadratic-Field Burgess Bound]\label{prop:burgess-2k}
-Let $q$ be an odd prime or an odd squarefree semiprime $q = p_1 p_2$ ($p_1 < p_2$), let $\chi \bmod q$ be a primitive quadratic character, and let $F = \Q(\sqrt{D})$ be a quadratic field with fundamental discriminant $|D| \le q^\eta$. For any integer $k \ge 4$, set $\eps_k := 1/k$, $\eta := 1/(100 k^2)$, and consider any window length $W \in [q^{\frac{1}{4} + \frac{1}{2k}},\, q^{\frac{1}{4} + \frac{1}{k}}]$ (covering both $X = q^{\frac{1}{4} + \frac{1}{k}}$ and $X/p_1$ for semiprime coprimality excision). Setting shift parameters $B := \lfloor q^{1/(4k)} \rfloor$ and $A := \lfloor W^{1/2} B^{-1} q^{-2\eta} \rfloor$, we have $W A^2 \le q^{\frac{1}{2} + \frac{1}{2k}} \ll q$ (so interval wrap-around collisions vanish) and
+Let $q$ be an odd prime or an odd squarefree semiprime $q = p_1 p_2$ ($p_1 < p_2$), let $\chi \bmod q$ be a primitive quadratic character, and let $F = \Q(\sqrt{D})$ be a quadratic field with fundamental discriminant $|D| \le q^\eta$. Set $\tau_{\max}(q^2) := \max_{1 \le m \le q^2} \tau(m)$. For any integer $k \ge 4$, set $\eps_k := 1/k$, $\eta := 1/(100 k^2)$, and consider any window length $W \in [q^{\frac{1}{4} + \frac{1}{2k}},\, q^{\frac{1}{4} + \frac{1}{k}}]$ (covering both $X = q^{\frac{1}{4} + \frac{1}{k}}$ and $X/p_1$ for semiprime coprimality excision). Setting shift parameters $B := \lfloor q^{1/(4k)} \rfloor$ and $A := \lfloor W^{1/2} B^{-1} q^{-2\eta} \rfloor$, we have $W A^2 \le q^{\frac{1}{2} + \frac{3}{2k}} \ll q$ (at most $q^{7/8}$ for all $k \ge 4$, so interval wrap-around collisions vanish) and
 \begin{equation}\label{eq:burgess-2k}
-\Biggl|\sum_{N(\fa) \le W} \chi(N(\fa))\,\chi_F^*(\fa)\Biggr| \;\ll\; k^{O(1)}\, W \cdot \tau(q^2)^{\frac{1}{k}}\, q^{-\frac{1}{4k^2} + \frac{3.5\eta}{k}},
+\Biggl|\sum_{N(\fa) \le W} \chi(N(\fa))\,\chi_F^*(\fa)\Biggr| \;\ll\; k^{O(1)}\, W \cdot \tau_{\max}(q^2)^{\frac{1}{k}}\, q^{-\frac{1}{4k^2} + \frac{3.5\eta}{k}},
 \end{equation}
 where for semiprime $q = p_1 p_2$ the Type-III partial-gcd diagonal contributes at most $p_1^{-(k-1/2)} \le 1$. Moreover, choosing the explicit moment schedule
 \begin{equation}\label{eq:k-schedule}
 k(L) \;:=\; \max\!\bigl(4,\, \lfloor L_2 / 25 \rfloor\bigr)
 \end{equation}
-($L = \ln q$, $L_2 = \ln\ln q$) absorbs Nicolas--Robin's explicit divisor bound~\cite[Theorem~1]{NicolasRobin1983} on $\tau(q^2)^{1/k}$ with strict exponential saving $q^{-\frac{1}{8 k(L)^2}}$ for all effectively large $q$ (while sending $\eps_{k(L)} = 1/k(L) = O(L_2^{-1}) \to 0$).
+($L = \ln q$, $L_2 = \ln\ln q$) absorbs Nicolas--Robin's explicit divisor bound~\cite[Theorem~1]{NicolasRobin1983} on $\tau_{\max}(q^2)^{1/k}$ with strict exponential saving $q^{-\frac{1}{8 k(L)^2}}$ for all effectively large $q$ (while sending $\eps_{k(L)} = 1/k(L) = O(L_2^{-1}) \to 0$).
 \end{proposition}
 
 \begin{proof}
-Splitting the character sum over ideal norms $N(\fa) \le W$ into quadratic residue classes and applying Burgess's amplification shift $n \mapsto n + a b$ ($a \in [1, A]$, $b \in [1, B]$, $q$-coprime) followed by H\"older's inequality with exponent $2k$ (as in~\cite{Burgess1962,Burgess1963} and~\cite[Section~2]{Cogentic2026DetL34}, generalized from $k = 2$ to arbitrary $k \ge 4$) yields the upper bound
+Splitting the character sum over ideal norms $N(\fa) \le W$ into ideal classes and rewriting on each lattice via $\chi(N(\alpha))\chi_F^*(\alpha\cO_F) = \chi(\phi(\bar{\alpha}))$ reduces the sum to a $2$-dimensional $\cO_F$-lattice character sum modulo the ideal $\bar{\mathfrak{q}} = (q, \sqrt{D} + s_D)$ of norm $q$. Applying $2$-dimensional $\cO_F$-lattice amplification with $A_{\mathrm{id}} \asymp A^2 = W / B^2$ lattice multipliers $\gamma$ and $M \asymp B^2 = q^{\frac{1}{2k}}$ distinct shifts $\beta \bmod \bar{\mathfrak{q}}$ followed by H\"older's inequality with exponent $2k$ (as in~\cite{Burgess1962,Burgess1963} and~\cite[Section~2]{Cogentic2026DetL34}, generalized from $k = 2$ to arbitrary $k \ge 4$) balances the $2k$-th moment diagonal $M^k q$ against Weil's off-diagonal bound $M^{2k} q^{1/2}$ at $M = B^2 = q^{\frac{1}{2k}}$ ($B = q^{\frac{1}{4k}}$), yielding
 \[
-\ll\; k^{O(1)}\, W^{1 - \frac{1}{k}}\, B^{-\frac{1}{2k}}\, q^{\frac{1}{4k} + \frac{1}{4k^2} + \frac{3.5\eta}{k}}\, \tau(q^2)^{\frac{1}{k}},
+\ll\; k^{O(1)}\, W^{1 - \frac{1}{k}}\, M^{-\frac{1}{2} + \frac{1}{2k}}\, q^{\frac{1}{2k} + \frac{3.5\eta}{k}}\, \tau_{\max}(q^2)^{\frac{1}{k}}
+\;=\; k^{O(1)}\, W^{1 - \frac{1}{k}}\, q^{\frac{1}{4k} + \frac{1}{4k^2} + \frac{3.5\eta}{k}}\, \tau_{\max}(q^2)^{\frac{1}{k}},
 \]
-where the factor $\tau(q^2)^{1/k}$ arises from the divisor-function bound on the number of solutions to $a_1 b_2 \equiv a_2 b_1 \pmod q$ in the $2k$-th moment off-diagonal (with $W A^2 \le q^{\frac{1}{2} + \frac{1}{2k}} \ll q$ guaranteeing no modular wrap-around, and for $q = p_1 p_2$ the partial-gcd terms $\gcd(b_1 - b_2, q) = p_1$ contributing $O(p_1^{-(k - 1/2)}) \le O(1)$). Substituting $W \ge q^{\frac{1}{4} + \frac{1}{2k}}$ and $B = q^{\frac{1}{4k}}$ gives the net exponent
+where $\tau_{\max}(q^2)^{1/k}$ bounds the divisor multiplicity of congruence solutions $\gamma_1 \beta_2 \equiv \gamma_2 \beta_1 \pmod{\bar{\mathfrak{q}}}$ (with $W A^2 \le q^{\frac{1}{2} + \frac{3}{2k}} \ll q$ guaranteeing no modular wrap-around, and for $q = p_1 p_2$ the partial-gcd terms $\gcd(\beta_1 - \beta_2, q) = p_1$ contributing $O(p_1^{-(k - 1/2)}) \le O(1)$). Substituting $W \ge q^{\frac{1}{4} + \frac{1}{2k}}$ gives the net exponent
 \[
 -\frac{\frac{1}{4} + \frac{1}{2k}}{k} + \frac{1}{4k} + \frac{1}{4k^2} + \frac{3.5\eta}{k} \;=\; -\frac{1}{4k^2} + \frac{3.5\eta}{k} \;=\; -\frac{1}{4k^2}\left(1 - \frac{14}{100 k}\right),
 \]
 proving~\eqref{eq:burgess-2k}.
 
-We now verify the critical divisor guard. By Nicolas--Robin~\cite[Theorem~1]{NicolasRobin1983}, every integer $M \ge 3$ obeys the universal bound $\ln\tau(M) \le 1.5379\,\frac{\ln M}{\ln\ln M}$ (and the sharp asymptotic bound $\ln\tau(M) \le (\ln 2)(1 + \frac{1.9349}{\ln\ln M})\frac{\ln M}{\ln\ln M}$ for $M \ge 10^3$). For $M = q^2$ ($\ln M = 2L$), the divisor penalty in~\eqref{eq:burgess-2k} is at most
+We now verify the critical divisor guard. By Nicolas--Robin~\cite[Theorem~1]{NicolasRobin1983}, every integer $M \ge 3$ obeys the universal bound $\ln\tau(M) \le 1.5379\,(\ln 2)\frac{\ln M}{\ln\ln M} = 1.0659\ldots\frac{\ln M}{\ln\ln M}$ (and the sharp asymptotic bound $\ln\tau(M) \le (\ln 2)(1 + \frac{1.9349}{\ln\ln M})\frac{\ln M}{\ln\ln M}$ for $M \ge 10^3$). Even conservatively dropping the factor $\ln 2$ gives $\ln\tau_{\max}(q^2) \le 1.5379\,\frac{2L}{\ln(2L)} = \frac{3.0758\,L}{\ln(2L)}$, so the divisor penalty in~\eqref{eq:burgess-2k} is at most
 \[
-\frac{1}{k}\ln\tau(q^2) \;\le\; \frac{3.0758\, L}{k \ln(2L)}
+\frac{1}{k}\ln\tau_{\max}(q^2) \;\le\; \frac{2.1319\ldots L}{k \ln(2L)} \;<\; \frac{3.0758\, L}{k \ln(2L)}
 \qquad
 \Bigl(\text{sharp: } \frac{2\ln 2 \cdot (1 + 1.9349/\ln(2L))\, L}{k \ln(2L)}\Bigr).
 \]
-Notice that a naive schedule $k = \lceil L_2 \rceil$ \emph{fails} completely: the divisor penalty exceeds the Burgess saving $\frac{L}{4k^2}$ by a factor of $4 \cdot 1.38629\ldots \approx 5.55\times$ asymptotically ($12.3\times$ against the universal bound!). By contrast, under~\eqref{eq:k-schedule} ($k = \lfloor L_2/25 \rfloor$ for $L_2 \ge 100$), the ratio of the universal Nicolas--Robin penalty to the Burgess saving is at most
+Notice that a naive schedule $k = \lceil L_2 \rceil$ \emph{fails} completely: the divisor penalty exceeds the Burgess saving $\frac{L}{4k^2}$ by a factor of $4 \cdot 1.38629\ldots \approx 5.55\times$ asymptotically ($8.53\times$ against the exact universal bound, $12.3\times$ conservatively). By contrast, under~\eqref{eq:k-schedule} ($k = \lfloor L_2/25 \rfloor$ for $L_2 \ge 100$), even the conservative ratio to the Burgess saving is at most
 \[
 \frac{3.0758 / (k \ln(2L))}{1 / (4 k^2)} \;=\; \frac{12.3032\, k}{\ln(2L)} \;\le\; \frac{12.3032}{25} \;=\; 0.492128 \;<\; \frac{1}{2}
 \]
-(and at most $0.222$ against the sharp bound), leaving a net exponential saving exceeding $\frac{1}{8 k(L)^2} L \gg \sqrt{L L_2} + \ln D_{\max}$ for all sufficiently large $L$.
+(and with the exact $\ln 2$ factor is at most $0.3411\ldots < 0.346$ universally and $0.2218\ldots < 0.222$ sharply), leaving a net exponential saving exceeding $\frac{1}{8 k(L)^2} L \gg \sqrt{L L_2} + \ln D_{\max}$ for all sufficiently large $L$.
 \end{proof}
 
 \subsection{Six-line elementary prime-shell smooth lower bound}\label{sec:prime-shells}
@@ -452,10 +457,11 @@ Let $X = q^{\theta}$, $u = (\ln X)/(\ln Y) \in \Z_{\ge 20}$ with $u = \Theta(\sq
 \end{proposition}
 
 \begin{proof}
-Set $r := \lceil u / (4\ln u) \rceil$, $k := u + r$, $R := \lceil r \ln Y + k \rceil$, and $T := \lfloor \frac{1}{2}\ln Y \rfloor$. Note that $R - T \ge k$ for all large $q$. Partition the primes $\le Y$ coprime to $q$ into $e$-adic shells $I_t := \{p \text{ prime} : p \nmid q,\ Y e^{-t-1} < p \le Y e^{-t}\}$ for $0 \le t \le T$. By explicit Chebyshev/prime-number bounds, for every $0 \le t \le T$ (so $Y e^{-t} \ge Y^{1/2}$), each shell satisfies $|I_t| \ge \frac{Y e^{-t}}{12 \ln Y}$ (excluding the at most $2$ prime factors of $q$). Consider all weak $k$-compositions $(t_1, \dots, t_k) \in \Z_{\ge 0}^k$ with $\sum_{i=1}^k t_i = R - k$ (equivalently, positive compositions summing to $R$ after shifting by $+1$). By exact stars-and-bars (Lean~4: \texttt{card\_\allowbreak weakCompositions}), there are precisely $\binom{R-1}{k-1}$ such tuples. By the union bound and exact descending-factorial ratio (Lean~4: \texttt{bonferroni\_\allowbreak shell\_\allowbreak tail\_\allowbreak le\_\allowbreak exp}), the fraction of tuples having $\max_i t_i > T$ is at most
+Set $r := \lceil u / (4\ln u) \rceil$, $k := u + r$, $R := \lceil r \ln Y + k \rceil$, and $T := \lfloor \frac{1}{2}\ln Y \rfloor$. Note that $R - T \ge k$ for all large $q$. Partition the primes $\le Y$ coprime to $q$ into $e$-adic shells $I_t := \{p \text{ prime} : p \nmid q,\ Y e^{-t-1} < p \le Y e^{-t}\}$ for $0 \le t \le T$. By explicit Chebyshev/prime-number bounds, for every $0 \le t \le T$ (so $Y e^{-t} \ge Y^{1/2}$), each shell satisfies $|I_t| \ge \frac{Y e^{-t}}{12 \ln Y}$ (excluding the at most $2$ prime factors of $q$). Consider all weak $k$-compositions $(t_1, \dots, t_k) \in \Z_{\ge 0}^k$ with $\sum_{i=1}^k t_i = R - k$ (equivalently, positive compositions summing to $R$ after shifting by $+1$). By exact stars-and-bars (Lean~4: \texttt{card\_\allowbreak weakCompositions}), there are precisely $\binom{R-1}{k-1}$ such tuples. By the union bound and exact descending-factorial ratio (Lean~4: \texttt{bonferroni\_\allowbreak shell\_\allowbreak tail\_\allowbreak le\_\allowbreak exp}), since $R = \lceil r\ln Y + k \rceil = (1 + o(1)) r\ln Y \le \frac{4}{3} r\ln Y$ for all large $q$, the fraction of tuples having $\max_i t_i > T$ is at most
 \[
-k\,\frac{\binom{R - T - 1}{k - 1}}{\binom{R - 1}{k - 1}} \;\le\; k\,\exp\!\left(-\frac{(k-1)T}{R}\right) \;\le\; k\,\exp\!\left(-\frac{u \cdot \frac{1}{2}\ln Y}{2 r \ln Y}\right) \;\le\; k\, u^{-1} \cdot e^{-\frac{1}{4}\ln u} \;<\; \frac{1}{2}.
+k\,\frac{\binom{R - T - 1}{k - 1}}{\binom{R - 1}{k - 1}} \;\le\; k\,\exp\!\left(-\frac{(k-1)T}{R}\right) \;\le\; k\,\exp\!\left(-\frac{u \cdot \frac{1}{2}\ln Y}{\frac{4}{3} r \ln Y}\right) \;\le\; k\, e^{-\frac{5}{4}\ln u} \;<\; \frac{1}{2},
 \]
+because $\frac{3u}{8r} \sim \frac{3}{2}\ln u \ge \frac{5}{4}\ln u$ and $k = (1 + o(1)) u$.
 For every surviving tuple $(t_1, \dots, t_k)$ with $t_i \le T$ and any choice of $p_i \in I_{t_i}$, the product $n = p_1 \cdots p_k$ is $Y$-smooth, coprime to $q$, and satisfies
 \[
 n \;\le\; \prod_{i=1}^k Y e^{-t_i} \;=\; Y^k e^{-(R - k)} \;=\; X \cdot Y^r e^{-R + k} \;\le\; X.
@@ -474,7 +480,7 @@ since $(R - k)/(k \ln Y) \sim r/u \sim (4\ln u)^{-1}$ and $k! = \exp(u\ln u + O(
 Given a fundamental discriminant $D$ (either $D > 0$ or $D < 0$), a modulus $N$ coprime to $2D$, a modular square root $s_D^2 \equiv D \pmod N$, and a precomputed table of quadratic nonresidues modulo all odd primes $r \le \sqrt{|D|}$, one can deterministically compute in $\tilde{O}(|D|^{1/2} \ln N)$ bit operations:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
 \item the complete set of reduced binary quadratic forms $\cR_D$ (principal cycle and all non-principal cycles for $D > 0$, or all Gauss-reduced primitive forms for $D < 0$~\cite{BuchmannVollmer2007});
-\item a $t$-generator ($t \le \log_2 h_F$) presentation of $\Cl(F)$ together with all defining relation residues $\alpha_j \bmod N$, the fundamental unit residue $\phi(\varepsilon_D) \bmod N$ (for $D > 0$), and the unit root residue $\phi(i) = s \bmod N$ (when $D = -4$, i.e., $d = -1$, handling $\mu_4 = \langle i \rangle$);
+\item a $t$-generator ($t \le \log_2 h_F$) presentation of $\Cl(F)$ together with all defining relation residues $\alpha_j \bmod N$, the fundamental unit residue $\phi(\varepsilon_D) \bmod N$ (for $D > 0$), and the unit root residue $\phi(i) = s \bmod N$ (when $D = -4$, i.e., $d = -1$, handling $\mu_4 = \langle i \rangle$; note that at $D = -3$ the unit group $\mu_6 = \langle \zeta_6 \rangle$ needs no extra test because $\zeta_6^3 = -1$ and $\chi(-1) = +1$ force $\chi(\phi(\zeta_6)) = \chi(\phi(\zeta_6))^3 = +1$);
 \item an $O(1)$-lookup normalization table mapping every reduced form $(a, b) \in \cR_D$ to its class index and normalizing scalar $\gamma_{a,b} \bmod N$, allowing reduction of any prime ideal $\fp_r$ (split or ramified, including $r = 2$) to a verified residue $\gamma_{\fp_r} \bmod N$ in $\tilde{O}(\ln|D| \ln N)$ bit operations.
 \end{enumerate}
 \end{proposition}
@@ -514,20 +520,30 @@ Suppose for contradiction that Algorithm~\ref{alg:zero-biquad-qnr} terminates wi
 Moreover, Step~3 verifies $\chi_\ell^*(\fp_{\ell, r}) = +1$ for all $r \mid D_\ell$ (every ramified prime on every $\ell \in W_{2w}$, satisfying Remark~\ref{rem:ramified-and-odd-char}(1)), for all split primes $r \le Z_{\mathrm{cert}}$ on every $\ell \in W_{2w}$, and for all split primes $r \le Y$ on the basis fields $\ell \in W_2$. Consider any biquadratic triple $(\ell_1, \ell_2, \ell_3) \in \mathcal{T}(K, 2w)$ and its biquadratic field $E = \Q(\sqrt{d_{\ell_1}}, \sqrt{d_{\ell_2}})$. Every split prime $p \le Z_{\mathrm{cert}}$ and every ramified prime $p \mid \Delta_E$ has $\chi_{\ell_i}^*(\fp_{\ell_i, p}) = +1$ for $i = 1, 2, 3$ and $\chi(p) = +1$ (since $Z_{\mathrm{cert}} \ll Y$); hence $\lambda_E(\fQ) = +1$ for all prime ideals $\fQ$ of norm $\le Z_{\mathrm{cert}}$.
 \begin{itemize}[leftmargin=1.6em]
 \item In \emph{Tier~4A-I} ($Z_{\mathrm{cert}} = M_E$), Corollary~\ref{cor:zero-biquad-cert} forces $\bar{\lambda}_E = 1$ on $\Cl(E)$ directly by Minkowski's bound.
-\item In \emph{Tier~4A-II} ($Z_{\mathrm{cert}} = Z_{\mathrm{BHM}}$), if $\bar{\lambda}_E \neq 1$ on $\Cl(E)$, then the unramified quadratic Hecke $L$-function $L_E(s, \bar{\lambda}_E)$ factors as $L(s, \rho_E)^2$, where $\rho_E$ is a dihedral $\mathrm{GL}_2$ automorphic representation of conductor $Q(\rho_E) \asymp |\Delta_E|^{1/2}$. By effective level-aspect subconvexity of Blomer--Harcos--Michel~\cite[Theorem~1]{BlomerHarcosMichel2007ENS}, $|L(\tfrac{1}{2} + it, \rho_E)| \ll_\eps (1 + |t|)^A Q(\rho_E)^{\eta_{\mathrm{BHM}} + \eps}$ with $\eta_{\mathrm{BHM}} = \frac{1}{4} - \frac{1}{1889} = \frac{1885}{7556}$, whence $|L_E(\frac{1}{2}+it, \bar{\lambda}_E)| \ll_\eps (1+|t|)^{2A} |\Delta_E|^{\eta_{\mathrm{BHM}} + \eps}$. Meanwhile, $\zeta_E(s) = \zeta(s) L(s, \chi_{D_1}) L(s, \chi_{D_2}) L(s, \chi_{D_3})$ satisfies Petrow--Young's Weyl bound~\cite{PetrowYoung2020,PetrowYoung2023}, and its residue at $s = 1$ is bounded below effectively by Landau--Page excision~\cite{Page1935} of at most one exceptional quadratic discriminant (excising one exceptional index from $W_w$ costs at most a factor $2$ in $|W_w|$ and uses zero Siegel's theorem!). Smooth Perron inversion at height $Z_{\mathrm{BHM}} = |\Delta_E|^{2\eta_{\mathrm{BHM}} + o(1)}$ then yields $\sum_{N(\fa) \le Z_{\mathrm{BHM}}} \lambda_E(\fa) w(N(\fa)/Z_{\mathrm{BHM}}) = o\bigl(\sum_{N(\fa) \le Z_{\mathrm{BHM}}} w(N(\fa)/Z_{\mathrm{BHM}})\bigr)$, contradicting $\lambda_E(\fa) = +1$ for all $N(\fa) \le Z_{\mathrm{BHM}}$. Hence $\bar{\lambda}_E = 1$ on $\Cl(E)$.
+\item In \emph{Tier~4A-II} ($Z_{\mathrm{cert}} = Z_{\mathrm{BHM}}$), suppose $\bar{\lambda}_E \neq 1$ on $\Cl(E)$, cutting out an unramified quadratic extension $M/E$. By Theorem~\ref{thm:norm2-collapse}(iii), $\bar{\lambda}_E$ is $V_4$-invariant, so $M/\Q$ is Galois of degree~$8$ with $H := \Gal(M/\Q) \in \{C_2^3, C_4 \times C_2, D_4, Q_8\}$:
+  \begin{itemize}[leftmargin=1.4em,topsep=1pt,itemsep=1pt]
+  \item \emph{Abelian branch ($H \in \{C_2^3, C_4 \times C_2\}$, genus characters):} $\operatorname{Ind}_E^{\Q}(\bar{\lambda}_E)$ splits into four non-principal $\mathrm{GL}_1$ Dirichlet characters $\chi_1, \dots, \chi_4$ with $\prod_{j=1}^4 f(\chi_j) = |\Delta_E|$. By Petrow--Young~\cite{PetrowYoung2020,PetrowYoung2023}, $|L_E(\frac{1}{2}+it, \bar{\lambda}_E)| = \prod_{j=1}^4 |L(\frac{1}{2}+it, \chi_j)| \ll_\eps (1+|t|)^{2/3+\eps} |\Delta_E|^{1/6+\eps} \ll_\eps (1+|t|)^{2/3+\eps} |\Delta_E|^{\eta_{\mathrm{BHM}}+\eps}$.
+  \item \emph{Non-abelian branch ($H \in \{D_4, Q_8\}$):} $L_E(s, \bar{\lambda}_E) = L(s, \rho_E)^2$, where $\rho_E$ is a primitive dihedral $\mathrm{GL}_2$ cusp form (even Maass form with eigenvalue $\lambda = 1/4$ for totally real $E$, or odd holomorphic weight-$1$ form for CM $E$) of conductor $Q(\rho_E) = |\Delta_E|^{1/2}$. By effective level-aspect subconvexity of Blomer--Harcos--Michel~\cite[Theorem~1]{BlomerHarcosMichel2007ENS}, $|L(\tfrac{1}{2} + it, \rho_E)| \ll_\eps (1 + |t|)^A Q(\rho_E)^{\eta_{\mathrm{BHM}} + \eps}$ with $\eta_{\mathrm{BHM}} = \frac{1}{4} - \frac{1}{1889} = \frac{1885}{7556}$, whence $|L_E(\frac{1}{2}+it, \bar{\lambda}_E)| \ll_\eps (1+|t|)^{2A} |\Delta_E|^{\eta_{\mathrm{BHM}} + \eps}$.
+  \end{itemize}
+  Meanwhile, $\zeta_E(s) = \zeta(s) L(s, \chi_{D_1}) L(s, \chi_{D_2}) L(s, \chi_{D_3})$ satisfies Petrow--Young's Weyl bound~\cite{PetrowYoung2020,PetrowYoung2023}, and by Page's theorem~\cite{Page1935} at most one fundamental discriminant $D^*$ with $|D^*| \le D_{\max}$ can be exceptional. If $D^*$ appears at some vector $\ell^* \in W_{2w} \setminus \{0\}$, pick any coordinate $i_0 \in \supp(\ell^*)$ and restrict the contradiction argument below to the codimension-$1$ hyperplane $H_{i_0} := \{x \in \F_2^K : x_{i_0} = 0\} \cong \F_2^{K-1}$; this removes $D^*$ from all of $W_{2w} \cap H_{i_0}$ while keeping $|W_w \cap H_{i_0}| \ge (1 - w/K)|W_w| = (1 - o(1))|W_w|$ (preserving Step~1's factor-$2$ margin with zero Siegel's theorem). Smooth Perron inversion at height $Z_{\mathrm{BHM}} = |\Delta_E|^{2\eta_{\mathrm{BHM}} + o(1)}$ then yields $\sum_{N(\fa) \le Z_{\mathrm{BHM}}} \lambda_E(\fa) w(N(\fa)/Z_{\mathrm{BHM}}) = o\bigl(\sum_{N(\fa) \le Z_{\mathrm{BHM}}} w(N(\fa)/Z_{\mathrm{BHM}})\bigr)$, contradicting $\lambda_E(\fa) = +1$ for all $N(\fa) \le Z_{\mathrm{BHM}}$. Hence $\bar{\lambda}_E = 1$ on $\Cl(E)$.
 \end{itemize}
-Therefore, in both tiers, $\chi_{\ell_1}^*(\fp_{\ell_1, r}) \chi_{\ell_2}^*(\fp_{\ell_2, r}) \chi_{\ell_3}^*(\fp_{\ell_3, r}) = \chi(r) = +1$ for \emph{every} prime $r \le Y$ splitting completely in $E$, i.e., $f_r(\ell_3) = f_r(\ell_1) + f_r(\ell_2)$ in $\Z/2\Z$ on every triple in $\mathcal{T}(K, 2w) \cap V_{g_r}^3$. Since $f_r|_{V_{g_r} \cap W_2} = 0$ by Step~3, Theorem~\ref{thm:telescoping-propagation}(ii) forces $f_r(x) = 0$ (i.e., $\chi_x^*(\fp_{x, r}) = +1$) for \emph{every} $x \in V_{g_r} \cap W_{2w}$ and \emph{every} prime $r \le Y$!
+Therefore, in both tiers, all primes $r \le q_K \ll Z_{\mathrm{cert}}$ are already verified directly on all of $W_{2w}$ in Step~3, while for every unramified prime $r > Z_{\mathrm{cert}} > q_K$ splitting completely in $E$ we have $\chi_{\ell_1}^*(\fp_{\ell_1, r}) \chi_{\ell_2}^*(\fp_{\ell_2, r}) \chi_{\ell_3}^*(\fp_{\ell_3, r}) = \chi(r)$, i.e., $f_r(\ell_3) = f_r(\ell_1) + f_r(\ell_2)$ in $\Z/2\Z$ on every triple in $\mathcal{T}(K, 2w) \cap V_{g_r}^3$ whenever $\chi(r) = +1$. For $r \in (Z_{\mathrm{cert}}, Y]$, since $f_r|_{V_{g_r} \cap W_2} = 0$ by Step~3, Theorem~\ref{thm:telescoping-propagation}(ii) forces $f_r(x) = 0$ (i.e., $\chi_x^*(\fp_{x, r}) = +1$) for \emph{every} $x \in V_{g_r} \cap W_{2w}$!
 
-Now consider the full quadratic-field character sum over all $m \le X$ coprime to $q$:
+Now consider the full quadratic-field character sum over all $m \le X$ coprime to $q$ (with $W_w' := W_w$ in Tier~4A-I and $W_w' := W_w \cap H_{i_0}$ in Tier~4A-II if an exceptional $D^*$ occurs):
 \[
-\mathcal{S} \;:=\; \sum_{\ell_1, \ell_2 \in W_w} \sum_{\substack{m \le X \\ \gcd(m, q) = 1}} \chi(m)\, a_{\ell_1 + \ell_2}(m)
-\;=\; \sum_{\substack{m \le X \\ \gcd(m, q) = 1}} \mathbf{1}^{\top} M_{W_w}^{(m)} \mathbf{1},
+\mathcal{S} \;:=\; \sum_{\ell_1, \ell_2 \in W_w'} \sum_{\substack{m \le X \\ \gcd(m, q) = 1}} \chi(m)\, a_{\ell_1 + \ell_2}(m)
+\;=\; \sum_{\substack{m \le X \\ \gcd(m, q) = 1}} \mathbf{1}^{\top} M_{W_w'}^{(m)} \mathbf{1},
 \]
-where $a_\ell(m) := \sum_{N(\fa) = m} \chi_\ell^*(\fa)$ is multiplicative and $M_{W_w}^{(m)} = \bigodot_{r^e \parallel m} M_{W_w}^{(r^e)}$. For \emph{every} rational prime $r \nmid q$ (including $r > Y$!), $\bar{\lambda}_E = 1$ on every telescoping triple in $\mathcal{T}(K, 2w)$ implies that $f_r(x) \in \Z/2\Z$ (defined by $\chi_x^*(\fp_{x,r}) = (-1)^{f_r(x)}$) obeys Type~1--3 additivity on $V_{g_r} \cap W_{2w}$. By Theorem~\ref{thm:telescoping-propagation}(i) (Zero-Cocycle Linear Extension), there exists a global linear functional $h_r \in \F_2^K$ such that $\chi_{\ell_1 + \ell_2}^*(\fp_{\ell_1 + \ell_2, r}) = (-1)^{h_r \cdot (\ell_1 + \ell_2)} = \chi_{h_r}(\ell_1)\chi_{h_r}(\ell_2)$ on $V_{g_r} \cap W_{2w}$ (and every ramified prime $r \mid D_\ell$ has $\chi_\ell^*(\fp_{\ell,r}) = +1$ by Step~3). Conjugating the local PSD matrix of Theorem~\ref{thm:wh-odd-two} by the diagonal sign matrix $\operatorname{diag}(\chi_{h_r}(\ell))_{\ell \in W_w}$ preserves positive semidefiniteness for \emph{every} prime power $r^e$, so by the Schur product theorem $M_{W_w}^{(m)} \succeq 0$ and $\mathbf{1}^{\top} M_{W_w}^{(m)} \mathbf{1} \ge 0$ for \emph{every} integer $m \le X$ coprime to $q$. Moreover, whenever $m$ is $Y$-smooth, every prime factor $r \mid m$ satisfies $h_r = 0$ by Step~3 and Theorem~\ref{thm:telescoping-propagation}(ii), so Theorem~\ref{thm:wh-odd-two} yields $\mathbf{1}^{\top} M_{W_w}^{(m)} \mathbf{1} \ge |W_w|^2$. Retaining only the $Y$-smooth terms for the lower bound and splitting $\mathcal{S}$ into diagonals $\ell_1 = \ell_2$ (bounded by $|W_w|\, X(\ln X + 1)$ via $a_0(m) \le \tau(m)$) and off-diagonals $\ell_1 \neq \ell_2$ (each bounded by Proposition~\ref{prop:burgess-2k} with saving $\exp(-L/(8 k(L)^2)) \ll \Psi_q(X, Y)/X$) yields
+where for $\ell \neq 0$ we set $a_\ell(m) := \sum_{N(\fa) = m} \chi_\ell^*(\fa)$ and for $\ell = 0$ we explicitly define $a_0(m) := (1 * \chi)(m) = \sum_{d \mid m} \chi(d)$ (so $\chi(m) a_0(m) = (1 * \chi)(m) \in [-\tau(m), \tau(m)]$, preserving the exact diagonal upper bound $|W_w'|\, X(\ln X + 1)$). Both $a_\ell$ and $M_{W_w'}^{(m)} = \bigodot_{r^e \parallel m} M_{W_w'}^{(r^e)}$ are multiplicative. For every prime $r \le Y$ (which includes all ramified primes $r \le q_K$), Step~3 and Theorem~\ref{thm:telescoping-propagation}(ii) give $\chi(r) = +1$ and $\chi_\ell^*(\fp_{\ell,r}) = +1$ on $W_{2w}$, so Theorem~\ref{thm:wh-odd-two} yields $M_{W_w'}^{(r^e)} \succeq 0$ and $\mathbf{1}^{\top} M_{W_w'}^{(r^e)} \mathbf{1} \ge |W_w'|^2$. For every prime $r > Y$ (automatically unramified since $r > Y > q_K$), we split by $\chi(r) \in \{+1, -1\}$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,topsep=2pt,itemsep=1pt]
+\item \emph{Case $\chi(r) = +1$:} Theorem~\ref{thm:telescoping-propagation}(i) yields a global linear functional $h_r \in \F_2^K$ such that $\chi_x^*(\fp_{x,r}) = \chi_{h_r}(x)$ on $V_{g_r} \cap W_{2w}$. For even $e$, $(\chi_{h_r}(x))^e = +1$ on $V_{g_r}$ and inert entries remain $+1$, so $M_{W_w'}^{(r^e)}$ is the unconjugated PSD matrix $M_{W_w'}(b_{\mathrm{odd}}(e; 0, g_r)) \succeq 0$ of Theorem~\ref{thm:wh-odd-two}; for odd $e$, inert entries are $0$, so $M_{W_w'}^{(r^e)} = \operatorname{diag}(\chi_{h_r})\, M_{W_w'}(b_{\mathrm{odd}}(e; 0, g_r))\, \operatorname{diag}(\chi_{h_r}) \succeq 0$.
+\item \emph{Case $\chi(r) = -1$:} On every split field ($g_r \cdot \ell = 0$, $\ell \neq 0$), $\chi_\ell^*(\fp_{\ell,r})\chi_\ell^*(\bar{\fp}_{\ell,r}) = \chi(r) = -1$ gives $a_\ell(r^e) = \sum_{j=0}^e (-1)^j$, which is $0$ for odd $e$ and $+1$ for even $e = 2k$; identically $a_0(r^e) = (1 * \chi)(r^e)$ is $0$ for odd $e$ and $+1$ for even $e$. On every inert field ($g_r \cdot \ell = 1$), $r\cO_{F_\ell}$ is principal of norm $r^2$, so $a_\ell(r^e)$ is $0$ for odd $e$ and $\chi_\ell^*(r\cO_{F_\ell})^k = \chi(r)^k = (-1)^k$ for $e = 2k$. Multiplying by $\chi(r^e) = (-1)^e$: for odd $e$, $\chi(r^e) a_\ell(r^e) = 0$ identically for all $\ell$ (including $\ell = 0$), so $M_{W_w'}^{(r^e)} = 0 \succeq 0$; for even $e = 2k$, $\chi(r^{2k}) a_\ell(r^{2k})$ equals $+1$ for even $k$ (giving rank-$1$ PSD matrix $\mathbf{1}\mathbf{1}^{\top} \succeq 0$) and $\chi_{g_r}(\ell) = \chi_{g_r}(\ell_1)\chi_{g_r}(\ell_2)$ for odd $k$ (giving rank-$1$ PSD matrix $v v^{\top} \succeq 0$ with $v_\ell := \chi_{g_r}(\ell)$).
+\end{enumerate}
+Hence by the Schur product theorem, $M_{W_w'}^{(m)} \succeq 0$ and $\mathbf{1}^{\top} M_{W_w'}^{(m)} \mathbf{1} \ge 0$ for \emph{every} integer $m \le X$ coprime to $q$, while $\mathbf{1}^{\top} M_{W_w'}^{(m)} \mathbf{1} \ge |W_w'|^2$ for every $Y$-smooth $m \le X$ coprime to $q$. Retaining only the $Y$-smooth terms for the lower bound and splitting $\mathcal{S}$ into diagonals $\ell_1 = \ell_2$ (bounded by $|W_w'|\, X(\ln X + 1)$) and off-diagonals $\ell_1 \neq \ell_2$ (each bounded by Proposition~\ref{prop:burgess-2k} with saving $\exp(-L/(8 k(L)^2)) \ll \Psi_q(X, Y)/X$) yields
 \[
-|W_w|^2 \Psi_q(X, Y) \;\le\; \mathcal{S} \;\le\; |W_w|\, X(\ln X + 1) + o\!\left(|W_w|^2 \Psi_q(X, Y)\right).
+|W_w'|^2 \Psi_q(X, Y) \;\le\; \mathcal{S} \;\le\; |W_w'|\, X(\ln X + 1) + o\!\left(|W_w'|^2 \Psi_q(X, Y)\right).
 \]
-Since $|W_w| \ge 2(\ln X + 1) X / \Psi_q(X, Y)$, this yields $|W_w|^2 \Psi_q(X, Y) \le \bigl(\frac{1}{2} + o(1)\bigr)|W_w|^2 \Psi_q(X, Y)$, a contradiction!
+Since $|W_w'| = (1 - o(1))|W_w| \ge (2 - o(1))(\ln X + 1) X / \Psi_q(X, Y)$, this yields $|W_w'|^2 \Psi_q(X, Y) \le \bigl(\frac{1}{2} + o(1)\bigr)|W_w'|^2 \Psi_q(X, Y)$, a contradiction!
 
 \textbf{Complexity and Saddle-Point Optimization.}
 Write $u = c_u \sqrt{L / L_2}$ and $\theta = \frac{1}{4} + O(L_2^{-1})$. By Proposition~\ref{prop:prime-shells},
@@ -594,7 +610,7 @@ $E_5 = \Q(\sqrt{-163}, \sqrt{-19})$ & $3097$ & $131$ & $1220$  & $559$ & $45.82\
 \end{table}
 
 %% ============================================================================
-\section{Universal \texorpdfstring{$\alpha = 1/2$}{alpha = 1/2} Conservation Law for Deterministic QNR (Proof of Theorem~\texorpdfstring{\ref{thm:alpha12-barrier}}{1.3})}\label{sec:alpha12}
+\section{Universal \texorpdfstring{$\alpha = 1/2$}{alpha = 1/2} Conservation Law for Deterministic QNR (Proof of Theorem~\texorpdfstring{\ref{thm:alpha12-barrier}}{1.4})}\label{sec:alpha12}
 %% ============================================================================
 
 Why does Theorem~\ref{thm:qnr-split} land at $L_p[1/2, C]$ rather than $L_p[1/3]$? We prove Theorem~\ref{thm:alpha12-barrier}, showing that $\alpha = 1/2$ is conserved across every multiplicative-moment and character-sum architecture until one breaks Burgess's $p^{1/4}$ barrier all the way down to $L_p[2/3]$.
@@ -612,7 +628,7 @@ In Burgess's $2r$-th moment method ($r \in \Z_{\ge 1}$ arbitrary, including $r =
 \[
 \Biggl|\sum_{n \le X} \chi(n)\Biggr| \;\ll\; \frac{1}{AB}\,(X A)^{1 - \frac{1}{2r}}\, W_{2r}(B)^{\frac{1}{2r}} \;=\; X^{1 - \frac{1}{r}} B^{-1 + \frac{1}{2r}}\, W_{2r}(B)^{\frac{1}{2r}},
 \]
-where $W_{2r}(B) := \sum_{z \in \F_p} \bigl|\sum_{b \in B} \chi(z + b)\bigr|^{2r}$. Expanding the $2r$-th power, the diagonal $2r$-tuples (pairing the $2r$ shifts into $r$ equal pairs) contribute at least $(2r-1)!!\,|B|^r p$, while Weil's bound~\cite{Weil1948} bounds each non-square polynomial $\prod_{j=1}^{2r} (z + b_j)$ by $(2r-1) p^{1/2}$, giving total off-diagonal bound $(2r-1)|B|^{2r} p^{1/2}$. Thus
+where $W_{2r}(B) := \sum_{z \in \F_p} \bigl|\sum_{b \in B} \chi(z + b)\bigr|^{2r}$. Expanding the $2r$-th power, the diagonal $2r$-tuples (pairing the $2r$ shifts into $r$ equal pairs) obey the standard upper bound $(2r-1)!!\,|B|^r p$ (asymptotic for $r = o(\sqrt{|B|})$), while Weil's bound~\cite{Weil1948} bounds each non-square polynomial $\prod_{j=1}^{2r} (z + b_j)$ by $(2r-1) p^{1/2}$, giving total off-diagonal bound $(2r-1)|B|^{2r} p^{1/2}$. Thus
 \[
 W_{2r}(B) \;\lesssim\; (2r-1)!!\,|B|^r p + (2r-1)|B|^{2r} p^{1/2}.
 \]
@@ -629,7 +645,7 @@ Numerically at $\log_2 p = 10^6$, exact integer minimization over $r \ge 1$ give
 
 \textbf{(iii) Quantitative audit of five candidate escape routes.}
 \begin{enumerate}[label=(\arabic*),leftmargin=1.8em,itemsep=1pt]
-\item \emph{Higher-degree NFS norm fields:} A base-$m$ polynomial $f(m) \equiv 0 \pmod p$ of degree $d \ge 2$ with coefficients $O(p^{1/d})$ has discriminant $|\Delta_K| \asymp p^{2 - 2/d} \ge p$, exponentially large for all $d \ge 2$; conversely, choosing a small-discriminant polynomial requires deterministically finding a root modulo $p$, which already reduces to QNR/Tonelli--Shanks.
+\item \emph{Higher-degree NFS norm fields:} A base-$m$ polynomial $f(m) \equiv 0 \pmod p$ of degree $d \ge 2$ with coefficients $O(p^{1/d})$ generically has discriminant $|\Delta_K| \asymp p^{2 - 2/d} \ge p$, exponentially large for all $d \ge 2$; conversely, choosing a small-discriminant polynomial requires deterministically finding a root modulo $p$, which already reduces to QNR/Tonelli--Shanks.
 \item \emph{Stepanov--Peralta shift polynomials~\cite{Stepanov1969,Peralta1992}:} The number of $x \in \F_p$ with $\leg{x+j}{p} = +1$ for all $0 \le j < k$ equals $p/2^k + O(k\sqrt{p}) > 0$ whenever $k < \frac{1}{2}\log_2 p - \log_2\log_2 p$ (verified live at $p = 2003, k = 4$: $126$ all-QR shifts vs.\ $p/16 = 125.1875$), blocking shift witnesses below $2^k \asymp p^{1/2}$.
 \item \emph{Korobov--BGK sum-product~\cite{BourgainGlibichukKonyagin2006} and Karatsuba bilinear sums~\cite{Karatsuba1970}:} Additive sum-product cancellation stops at $p^\eps$ (still $\beta_{\mathrm{char}} = 1$) while additive shifts destroy multiplicativity; Karatsuba's bilinear bound $\bigl|\sum_{a \in A, b \in B} \chi(a+b)\bigr| \ll |A|^{1 - \frac{1}{2k}}\bigl(|B|^{1/2} p^{\frac{1}{2k}} + |B| p^{\frac{1}{4k}}\bigr)$ beats $|A||B|$ only when $|A|^{-\frac{1}{2k}} p^{\frac{1}{4k}} < 1$, i.e., $\max(|A|, |B|) > p^{1/2}$ for every $k \ge 1$.
 \item \emph{Weil--Deligne / Katz trace functions~\cite{Deligne1980,Katz1988}:} Weight-$0$ purity of $\ell$-adic trace sheaves $\cF$ over $\F_p$ locks off-diagonal moments at $O(C(\cF) p^{1/2})$, enforcing the identical $p^{1/4}$ floor.
@@ -657,7 +673,7 @@ GRH / Ankeny ($X = 2(\ln p)^2$)~\cite{Ankeny1952,Bach1990} & $0.0000$ & $0.0000$
 \end{table}
 
 %% ============================================================================
-\section{Worst-Case Deterministic Factoring in \texorpdfstring{$\exp((181.6 + o(1)) L^{2/3} L_2)$}{exp((181.6 + o(1)) L\string^(2/3) L2)} and Exact \texorpdfstring{$L_2^1$}{L2\string^1} Sharpness Dual (Proof of Theorem~\texorpdfstring{\ref{thm:det-l23}}{1.4})}\label{sec:det-l23}
+\section{Worst-Case Deterministic Factoring in \texorpdfstring{$\exp((181.6 + o(1)) L^{2/3} L_2)$}{exp((181.6 + o(1)) L\string^(2/3) L2)} and Exact \texorpdfstring{$L_2^1$}{L2\string^1} Sharpness Dual (Proof of Theorem~\texorpdfstring{\ref{thm:det-l23}}{1.5})}\label{sec:det-l23}
 %% ============================================================================
 
 We now turn to worst-case unconditional deterministic integer factorization. Cogentic~\cite{Cogentic2026DetL34} combines its deterministic order-splitting oracle $\Asplit$ (now running in $L_N[1/2, 1/\sqrt{2}]$ by Theorem~\ref{thm:qnr-split}) with a deterministic smooth-exponent finder $\Aexp$ based on polynomial interpolation of degree $d$ and Mellin--Rankin--Parseval smooth-number detection over a prime modulus $q$ and smoothness bound $B$, achieving $L_N[3/4, o(1)]$. Optimizing the $L_N[2/3]$ scale of $\Aexp$ brings the main exponent down to $L^{2/3}$, leaving the precise power $L_2^{r_{\mathrm{run}}}$ of $\ln\ln N$ as the battleground.
@@ -679,7 +695,7 @@ d &\;=\; \bigl\lfloor c_d\, L^{1/3} L_2^{r_d} \bigr\rfloor,
 \end{align*}
 where $r_{\mathrm{run}} := \max(r_X, 1 - r_\beta)$ balances the $X$-length polynomial/CRT search ($L^{2/3} L_2^{r_X}$) against the index-calculus step $K_{\mathrm{idx}}$ ($C_{16}^*$: $r_{\mathrm{run}} \ge 1 - r_\beta$), with $u = (\ln X)/(\ln B) \asymp L^{1/3} L_2^{r_X - r_\beta}$, modulus $\ln q \asymp L/d \asymp c_d^{-1} L^{2/3} L_2^{-r_d}$, and Rankin--Parseval exponent $GR \asymp \frac{\ln q}{\ln B} \ln u_Y \asymp L^{1/3} L_2^{1 - r_\beta - r_d}$ (on the saddle-point line $\sigma = \alpha_Y$).
 
-In Cogentic's $\sigma = \alpha_Y$ framework~\cite{Cogentic2026DetL34}, the exponents satisfy the following exact rational linear constraints:
+In Cogentic's $\sigma = \alpha_Y$ framework~\cite{Cogentic2026DetL34}, the exponents satisfy the following exact rational linear constraints (Cogentic's remaining $C_7, C_{12}$ are non-binding at scale $L^{1/3}$):
 \begin{align*}
 (C_1)\;& r_X - r_d - r_\alpha \ge 0 \quad (\ln X \ge d\ln A), &
 (C_2)\;& r_\alpha - r_X + r_\beta \ge 1 \quad (\ln A \ge 2 u \ln u), \\
@@ -726,10 +742,10 @@ Tier~6 (GRH contour $\sigma = 1/2 \Rightarrow C_4$ off) & $(-1/3,\ 2/3,\ 2/3,\ 1
 In Tier~4 ($r_X = 2$), the single constraint preventing $(0, 1, 1, 1, 0)$ is Cogentic's verbatim Proposition~9.3(2) bound ($C_{14}^*$: $r_X \ge 2 r_\beta$), which arises from bounding a bilinear character sum over squarefree $J_L$-smooth products ($J_L := J' \cap [1, B^*]$) trivially by $|J'|^2 \le B^2$. The following balanced binary-tree Parseval decomposition eliminates $C_{14}^*$ completely.
 
 \begin{proposition}[Binary-Tree Tail Parseval Closure on $B^*_{h,r}(\chi)$ and Case~1a+1b]\label{prop:bintree-parseval}
-Let $q$ be a prime modulus, $B \ge 2$, $J_L$ a finite set of primes $\le B^* \le B$ coprime to $q$, and $\alpha_q < \alpha_Y < 1$ with $\lambda_Y := (1 - \alpha_Y)\ln B$ and $\lambda_q := (1 - \alpha_q)\ln B$. Partition the squarefree $J_L$-smooth integers $n_L$ into:
+Let $q$ be a prime modulus, $B \ge 2$, $J_L$ a finite set of primes $\le B^* \le B$ coprime to $q$, and $\alpha_q < \alpha_Y < 1$ with $\lambda_Y := (1 - \alpha_Y)\ln B$ and $\lambda_q := (1 - \alpha_q)\ln B$. For each squarefree $J_L$-smooth integer $n_L > q$, let $m_1 > q$ denote its smallest prefix product exceeding $q$ (so $m_1 / P^+(m_1) \le q$, $m_1 \in (q, q B]$) and $m_2^* := n_L / m_1$ its cofactor. Partition all squarefree $J_L$-smooth integers $n_L$ into three disjoint classes:
 \begin{itemize}[leftmargin=1.6em,itemsep=1pt]
-\item \emph{Case~1a+1b ($n_L \le q^2 B^2$):} Direct Dirichlet-series summation obeys $\sum_{n_L \le q^2 B^2} n_L^{-2\alpha_Y} \le \sum_{n_L \le q^2 B^2} n_L^{-\alpha_Y} \le \zeta_{J_L}^{\mathrm{sf}}(\alpha_Y) := \prod_{p \in J_L}(1 + p^{-\alpha_Y})$.
-\item \emph{Tail ($n_L > q^2 B^2$):} Organize $J_L$ (sorted increasingly) into a balanced binary tree of depth $D_{\mathrm{tree}} = \lceil \log_2 |J_L| \rceil$, whose level-$h$ internal nodes partition disjoint intervals into left/right halves $(L_{h,r}, R_{h,r})$. Every $n_L > q^2 B^2$ factors uniquely as $n_L = m_1 m_2^*$ at the unique node $(h, r)$ separating the smallest prefix product $m_1 > q$ ($m_1 / P^+(m_1) \le q$, $P^+(m_1) \in L_{h,r}$) from its cofactor $m_2^* > q B$ ($P^-(m_2^*) \in R_{h,r}$).
+\item \emph{Case~1a ($n_L \le q$) and Case~1b ($n_L > q$ with $m_2^* \le q B$, which implies $n_L = m_1 m_2^* \le q^2 B^2$):} Direct Dirichlet-series summation obeys $\sum_{n_L \in \mathrm{1a}\cup\mathrm{1b}} n_L^{-2\alpha_Y} \le \sum_{n_L \le q^2 B^2} n_L^{-\alpha_Y} \le \zeta_{J_L}^{\mathrm{sf}}(\alpha_Y) := \prod_{p \in J_L}(1 + p^{-\alpha_Y})$, while leaving cofactor $n_H = n / n_L \gg Y / (q^2 B^2) > q$ for the $J_H$ prime range via $C_{15}^*$.
+\item \emph{Tail ($n_L > q$ with $m_2^* > q B$):} Organize $J_L$ (sorted increasingly) into a balanced binary tree of depth $D_{\mathrm{tree}} = \lceil \log_2 |J_L| \rceil$, whose level-$h$ internal nodes partition disjoint intervals into left/right halves $(L_{h,r}, R_{h,r})$. Every tail integer $n_L$ factors uniquely as $n_L = m_1 m_2^*$ at the unique node $(h, r)$ separating $P^+(m_1) \in L_{h,r}$ from $P^-(m_2^*) \in R_{h,r}$.
 \end{itemize}
 For every $t \in \R$ and every tree level $h$, setting
 \[
@@ -747,7 +763,7 @@ Consequently, the tail Rankin--Parseval growth factor across all $O(\ln B)$ tree
 \end{proposition}
 
 \begin{proof}
-At any fixed level $h$, the intervals $L_{h,r}$ are pairwise disjoint, so every $m_1$ belongs to at most one $\mathcal{M}_1(L_{h,r})$; similarly the intervals $R_{h,r}$ are pairwise disjoint, so every $m_2^*$ belongs to at most one $\mathcal{M}_2^*(R_{h,r})$. Expanding $\sum_{\chi \bmod q} |A_{h,r}(\chi)|^2$ by orthogonality selects pairs $m_1 \equiv m_1' \pmod q$. Writing $m_1 = m_1' + k q$ ($k \ge 0$), the number of $m_1 \in (q, q B]$ in a residue class mod $q$ is bounded by $O(B)$, and weighting by $m_1^{-\alpha_Y} (m_1')^{-\alpha_Y} \le q^{-\alpha_Y} (m_1')^{\alpha_q - \alpha_Y} q^{\alpha_q - \alpha_Y}$ with integral comparison $\sum_{k \le B} (q + kq)^{-\alpha_Y} \le q^{-\alpha_Y} B^{1-\alpha_Y}/(1 - \alpha_Y)$ yields~\eqref{eq:bt-A2}.
+At any fixed level $h$, the intervals $L_{h,r}$ are pairwise disjoint, so every $m_1$ belongs to at most one $\mathcal{M}_1(L_{h,r})$; similarly the intervals $R_{h,r}$ are pairwise disjoint, so every $m_2^*$ belongs to at most one $\mathcal{M}_2^*(R_{h,r})$. Expanding $\sum_{\chi \bmod q} |A_{h,r}(\chi)|^2$ by orthogonality selects pairs $m_1 \equiv m_1' \pmod q$ in $(q, q B]$. For each fixed $m_1' > q$, since $\alpha_q < \alpha_Y$ we have $(m_1')^{-\alpha_Y} \le q^{\alpha_q - \alpha_Y} (m_1')^{-\alpha_q}$, while writing $m_1 = m_1' + k q$ (or symmetrically $m_1' = m_1 + k q$) with $0 \le k < B$ and bounding $\sum_{k=1}^B (k q)^{-\alpha_Y} \le q^{-\alpha_Y} B^{1-\alpha_Y}/(1 - \alpha_Y)$ (absorbing the $k = 0$ diagonal $m_1^{-\alpha_Y} \le q^{-\alpha_Y}$) yields~\eqref{eq:bt-A2}.
 
 For $B^*_{h,r}(\chi)$, every $m_2^* > q B$ has every prime factor in $R_{h,r} \subseteq [1, B]$, so stripping prime factors greedily yields a unique decomposition $m_2^* = s \cdot \tilde{m}$ with $s \in (q, q B]$ and $\tilde{m} \ge 1$ still $J_L$-smooth. Grouping congruence pairs $m_2^* \equiv (m_2^*)' \pmod q$ by their prefix $s$ and cofactor $\tilde{m}$ contributes at most $\varphi(q)\, q^{-\alpha_Y} \frac{B^{1-\alpha_Y}}{1-\alpha_Y} \bigl(\zeta_{J_L}^{\mathrm{sf}}(\alpha_Y)\bigr)^2$, proving~\eqref{eq:bt-B2}. Applying Cauchy--Schwarz to~\eqref{eq:bt-A2} and~\eqref{eq:bt-B2} gives~\eqref{eq:bt-CS}. At the Tier~5 vertex $(0, 1, 1, 1, 0)$, $\ln q = \frac{1}{c_d} L^{2/3}$, $\ln B = c_B L^{1/3} L_2$, $\lambda_Y = (\frac{1}{3} + o(1)) L_2$, and $\lambda_q = (\frac{1}{3} + o(1)) L_2$ (with $3\lambda_Y - \lambda_q \sim \frac{2}{3} L_2$), yielding exact exponent $\frac{\ln q}{2\ln B}(3\lambda_Y - \lambda_q) = \frac{L^{1/3}}{3 c_B c_d}(1 + o(1))$.
 \end{proof}
@@ -761,18 +777,18 @@ Retaining verbatim Landau--Page constraints $C_{10}$ and $C_{13}^*$ in Tier~5A a
 \begin{proposition}[Trivial-Triangle $E_{\mathrm{med}}$ Closure and Khale--McCurley Handoff]\label{prop:triv-tri-khale}
 In Cogentic's smooth-number detector~\cite[Section~8--9]{Cogentic2026DetL34} parameterized at the Tier~5B vertex $(r_d, r_\beta, r_\alpha, r_X, r_K) = (0, 1, 1, 1, 0)$:
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
-\item \emph{Pointwise nonnegativity of the Gevrey cutoff $\widetilde{W}_{Y,S} \ge 0$:} Cogentic's Gevrey-$2$ mollifier $g_0(v) := \exp\bigl(-((0.1)^2 - v^2)^{-2}\bigr)\mathbf{1}_{|v| < 0.1}$ is strictly positive on $(-0.1, 0.1)$ ($\max \ln g_0 = -10^4$), so its normalized indicator convolution $\chi_1(v) := \int_{-0.30}^{0.30} 100\, g(100(v - y))\, dy \in [0, 1]$ and the weight $\widetilde{W}_{Y,S}(n) := S^{-1} e^{-\pi((n-Y)/S)^2} \chi_1(\ln(n/Y)) \ge 0$ pointwise for every $n \ge 1$. Consequently, for \emph{every} non-principal character $\chi \bmod q$, the trivial triangle inequality gives
+\item \emph{Pointwise nonnegativity of the Gevrey cutoff $\widetilde{W}_{Y,S} \ge 0$:} Cogentic's Gevrey-$2$ mollifier $g_0(v) := \exp\bigl(-((0.1)^2 - v^2)^{-2}\bigr)\mathbf{1}_{|v| < 0.1}$ is strictly positive on $(-0.1, 0.1)$ ($\max \ln g_0 = -10^4$), so with normalized kernel $g(v) := g_0(v) / \int_{-0.1}^{0.1} g_0(u)\,du$, its indicator convolution $\chi_1(v) := \int_{-0.30}^{0.30} 100\, g(100(v - y))\, dy \in [0, 1]$ and the weight $\widetilde{W}_{Y,S}(n) := S^{-1} e^{-\pi((n-Y)/S)^2} \chi_1(\ln(n/Y)) \ge 0$ pointwise for every $n \ge 1$. Consequently, for \emph{every} non-principal character $\chi \bmod q$, the trivial triangle inequality gives
 \begin{equation}\label{eq:triv-tri}
 \bigl|\Sigma_\chi(Y, S)\bigr| \;=\; \Biggl|\sum_{\substack{n \in \mathcal{S}_{\mathrm{sf}}(B) \\ \gcd(n, q) = 1}} \chi(n)\,\widetilde{W}_{Y,S}(n)\Biggr| \;\le\; \sum_{\substack{n \in \mathcal{S}_{\mathrm{sf}}(B) \\ \gcd(n, q) = 1}} \widetilde{W}_{Y,S}(n) \;=\; I_{\mathrm{main}}(Y, S).
 \end{equation}
-Since the medium-exceptional set $E_{\mathrm{med}}$ of characters with a zero in the intermediate strip has cardinality $|E_{\mathrm{med}}| \le 5$ (by zero-density / Deuring--Heilbronn exclusion), summing~\eqref{eq:triv-tri} over $E_{\mathrm{med}}$ adds at most $5 I_{\mathrm{main}}(Y, S)$, completely eliminating the $e^{8\,GR}$ blowup and constraint $C_{10}$ (zero $c_{\mathrm{LP}}$).
-\item \emph{Khale~(2024) + McCurley--Page zero-free handoff:} On the Mellin contour height $|t| \le T_{\max}$ with $\ln T_{\max} = 3.5 c_K L^{1/3}$ and $\ln q \le L^{1/4}$ (for the prime-divisor zero-free check at modulus $q_{\mathrm{zf}} \le \exp(L^{1/4})$):
+Every character $\chi \in E_{\mathrm{med}}$ has primitive conductor $r > q_{\mathrm{zf}} = \exp(L^{1/4})$ and enters Cogentic's Perron sum with weight $r^{-0.165}\exp\bigl(5 \cdot 13{,}120 L_2 + 72\sqrt{c_B}\, L^{1/6} L_2^{1/2}\bigr) = o(1)$ (by~(iii)); since $|E_{\mathrm{med}}| \le 5$ (by zero-density / Deuring--Heilbronn exclusion), summing~\eqref{eq:triv-tri} over $E_{\mathrm{med}}$ converts Cogentic's $e^{8\,GR} I_{\mathrm{main}}$ term into $5 I_{\mathrm{main}}(Y, S) \cdot o(1)$, completely eliminating the $e^{8\,GR}$ blowup and constraint $C_{10}$ (zero $c_{\mathrm{LP}}$).
+\item \emph{Khale~(2024) + McCurley--Page zero-free handoff:} On the Mellin contour height $|t| \le T_{\max}$ with $\ln T_{\max} = 3.5 c_K L^{1/3}$, $\ln H := 10 L_2$, and $\ln q_{\mathrm{zf}} = L^{1/4}$ (for the prime-divisor zero-free check at modulus $q_{\mathrm{zf}} = \exp(L^{1/4})$):
   \begin{itemize}[leftmargin=1.4em,topsep=1pt,itemsep=1pt]
-  \item For $|t| \ge 2H + 10$, Khale's explicit Vinogradov--Korobov zero-free region~\cite[Theorem~1.1]{Khale2024} rules out zeros with real part $> 1 - \bigl(10.5\ln q_{\mathrm{zf}} + 61.5(\ln|t|)^{2/3}(\ln\ln|t|)^{1/3}\bigr)^{-1}$;
+  \item For $|t| \ge 2H + 10$ (indeed directly for $|t| \ge 10$), Khale's explicit Vinogradov--Korobov zero-free region~\cite[Theorem~1.1]{Khale2024} rules out zeros with real part $> 1 - \bigl(10.5\ln q_{\mathrm{zf}} + 61.5(\ln|t|)^{2/3}(\ln\ln|t|)^{1/3}\bigr)^{-1}$;
   \item For $|t| < 2H + 10$, McCurley~\cite{McCurley1984} and Page~\cite{Page1935} rule out non-exceptional zeros with real part $> 1 - \bigl(9.6459(\ln q_{\mathrm{zf}} + 10 L_2 + 5)\bigr)^{-1}$ (with at most one exceptional quadratic character excised by Page's theorem).
   \end{itemize}
   Both denominators are $O(L^{1/4} + L^{2/9} L_2^{1/3}) = o(\nu_1^{-1})$ where $\nu_1^{-1} = \frac{c_B}{50} L^{1/3}$, eliminating constraint $C_{13}^*$ completely without Siegel's theorem.
-\item \emph{Exact Cogentic auxiliary checks:} Incorporating Cogentic's exact $1.70\, c_K$ term in $K_3$, the exact small-$|t|$ Mellin-split factor $9.0$ (from $u_Y \ge u/2$, yielding error exponent $51 L_2 - 9.0(c_X/c_B) L^{1/3}/L_2^2 \to -\infty$), and the exact divisor sum $72\sqrt{c_B}\, L^{1/6} L_2^{1/2}$ against $0.165\, L^{1/4}$, every analytic inequality holds strictly for all $L \ge 10^{50}$.
+\item \emph{Exact Cogentic auxiliary checks:} Incorporating Cogentic's exact $1.70\, c_K$ term in $K_3$, the exact small-$|t|$ Mellin-split factor $9.0$ (from $u_Y \ge u/2$ with $c_{\mathrm{eul}} \ge 2.0$, yielding error exponent $51 L_2 - 9.0(c_X/c_B) L^{1/3}/L_2^2 \to -\infty$; any fixed $c_{\mathrm{eul}} > 0$ likewise drives the exponent to $-\infty$ asymptotically), and the exact divisor sum $72\sqrt{c_B}\, L^{1/6} L_2^{1/2}$ against $0.165\, L^{1/4}$, every analytic inequality holds strictly for all $L \ge 10^{50}$.
 \end{enumerate}
 \end{proposition}
 
@@ -780,7 +796,7 @@ Since the medium-exceptional set $E_{\mathrm{med}}$ of characters with a zero in
 Part~(i) follows directly from $g_0 > 0$ on $(-0.1, 0.1)$ and $|\chi(n)| \le 1$; live FFT verification at $q = 1009$, $Y = 200{,}000$, $S = 40{,}000$, $B = 67$ gives $\max_{\chi \neq \chi_0} |\Sigma_\chi|/I_{\mathrm{main}} = 0.1837 \le 1$, with the $5$ largest characters summing to $0.7924\, I_{\mathrm{main}} \le 5 I_{\mathrm{main}}$. For~(ii), at $\ln q_{\mathrm{zf}} = L^{1/4}$ and $\ln T_{\max} = 3.5 c_K L^{1/3}$, Khale's denominator is $10.5 L^{1/4} + 61.5(3.5 c_K)^{2/3} L^{2/9}(\frac{1}{3}L_2 + O(1))^{1/3} = o(L^{1/3})$, and McCurley--Page's denominator is $9.6459(L^{1/4} + 10 L_2 + 5) = o(L^{1/3})$, both strictly below $\frac{c_B}{50} L^{1/3}$ for all large $L$. For~(iii), $72\sqrt{c_B}\, L^{1/6} L_2^{1/2} + 5 \cdot 13{,}120 L_2 = O(L^{1/6} L_2^{1/2}) = o(0.165 L^{1/4})$: numerically, Conservative $c_B = 4.85$ is borderline at $L = 10^{48}$ ($0.165 L^{1/4} < 72\sqrt{4.85} L^{1/6} L_2^{1/2}$) and clears cleanly for all $L \ge 10^{50}$, while Sharp-$K_5$ $c_B = 3.90$ already clears at $L = 10^{48}$.
 \end{proof}
 
-\subsection{Explicit parameter certificates and proof of Theorem~\texorpdfstring{\ref{thm:det-l23}}{1.4}}\label{sec:l23-proof}
+\subsection{Explicit parameter certificates and proof of Theorem~\texorpdfstring{\ref{thm:det-l23}}{1.5}}\label{sec:l23-proof}
 
 At the Tier~5B vertex $(0, 1, 1, 1, 0)$, the explicit positive constants $(c_d, c_B, c_A, c_X, c_K)$ must satisfy the five exact rational inequalities (with Cogentic's exact $1.70\, c_K$ and Binary-Tree $GR_{\mathrm{eff}} = \frac{1}{3 c_B c_d} L^{1/3}$):
 \begin{align}
@@ -790,11 +806,11 @@ At the Tier~5B vertex $(0, 1, 1, 1, 0)$, the explicit positive constants $(c_d, 
 (K_3)\quad & 0.04\,(c_X / c_B) > 1.70\, c_K + \frac{1}{3 c_B c_d}, \label{eq:K3} \\
 (K_5)\quad & c_K > \frac{k_{5,\mathrm{thr}}}{3 c_B c_d}, \label{eq:K5}
 \end{align}
-where $k_{5,\mathrm{thr}} = 16$ conservatively and $k_{5,\mathrm{thr}} = 8$ using Cogentic Lemma~9.5(1)'s sharp $e^{4\,GR}$ bound; the overall deterministic factoring bit complexity is $\exp\bigl((4 c_X + o(1)) L^{2/3} L_2\bigr)$ (with $4 c_X$ covering the deterministic $X^4$-overhead or $4$-fold product window in $\Aexp$'s polynomial CRT reconstruction). Table~\ref{tab:tier5-params} lists the three exact rational parameter tuples, all machine-checked over $\Q$ in \texttt{DetL23DualCertificates.lean}.
+where $k_{5,\mathrm{thr}} = 16$ conservatively and $k_{5,\mathrm{thr}} = 8$ using Cogentic Lemma~9.5(1)'s sharp $e^{4\,GR_{\mathrm{Cog}}}$ bound (since Cogentic's $GR_{\mathrm{Cog}} = 2\, GR_{\mathrm{eff}}$, giving $4\,GR_{\mathrm{Cog}} = 8\,GR_{\mathrm{eff}}$); the overall deterministic factoring bit complexity is $\exp\bigl((4 c_X + o(1)) L^{2/3} L_2\bigr)$ (with $4 c_X$ covering the deterministic $X^4$-overhead or $4$-fold product window in $\Aexp$'s polynomial CRT reconstruction). Table~\ref{tab:tier5-params} lists the three exact rational parameter tuples, all machine-checked over $\Q$ in \texttt{DetL23DualCertificates.lean}.
 
 \begin{table}[htbp]
 \centering
-\caption{Exact rational parameter certificates for Tier~5A (verbatim Landau--Page, $c_{\mathrm{LP}} = 0.01$), Tier~5B Conservative ($C_5 = 280$), and Tier~5B Sharp-$K_5$ ($C_5 = 181.6$), verified against exact $1.70\,c_K$ in $(K_3)$ and formally proved over $\Q$ in \texttt{DetL23DualCertificates.lean}.}\label{tab:tier5-params}
+\caption{Exact rational parameter certificates for Tier~5A (verbatim Landau--Page, $c_{\mathrm{LP}} = 0.01$), Tier~5B Conservative ($C_5 = 280$), and Tier~5B Sharp-$K_5$ ($C_5 = 181.6$), verified against exact $1.70\,c_K$ in $(K_3)$ (note: Tier~5A's $K_3$ RHS uses $2/(3 c_B c_d)$ matching \texttt{tier5A\_\allowbreak verbatim\_\allowbreak LP\_\allowbreak feasible}, while Tier~5B uses $1/(3 c_B c_d)$) and formally proved over $\Q$ in \texttt{DetL23DualCertificates.lean}.}\label{tab:tier5-params}
 \scriptsize
 \setlength{\tabcolsep}{3.8pt}
 \renewcommand{\arraystretch}{1.15}
@@ -821,7 +837,7 @@ For any rational $4$-tuple $(r_d, r_\beta, r_\alpha, r_X) \in \Q^4$, expanding t
 \end{align*}
 Since all four dual multipliers $(w_1, w_2, w_3, w_4) = (\tfrac{2}{3}, \tfrac{1}{3}, \tfrac{1}{3}, \tfrac{2}{3})$ are strictly positive, any point obeying $(C_1, C_2, C_3, C_4)$ satisfies $r_X \ge 1$ (Lean~4: \texttt{tier5\_\allowbreak dual\_\allowbreak optimality}), decomposing the barrier cleanly as $\frac{1}{3} \cdot 1$ from Dickman's $\ln u$ ($C_2$) plus $\frac{2}{3} \cdot 1$ from the $\sigma = \alpha_Y$ saddle-point factor $(1 - \alpha_Y)\ln m$ ($C_4$). Moreover, even rescaling the Rankin--Parseval threshold by any factor $c \in [1, u_Y / u_q]$, the exponent $c\, u_q (2\lambda_Y - \lambda_q - \ln c) \ge u_q \ln u_Y = \frac{1}{3} u_q L_2$ is uniquely minimized at $c = 1$ (verified across $\ln N \in [10^6, 10^{18}]$), so $C_4$'s $L_2$ factor cannot be broken on the $\sigma = \alpha_Y$ line.
 
-Finally, to make the scope of sharpness $100\%$ explicit: under GRH, shifting the Mellin contour from $\sigma = \alpha_Y$ to $\sigma = 1/2$ removes the $(1 - \alpha_Y)$ saddle-point loss in $C_4$, relaxing $r_X + r_d \ge 1$ to $r_X + r_d \ge 0$. Direct rational substitution (Lean~4: \texttt{tier6\_\allowbreak grh\_\allowbreak contour\_\allowbreak shift\_\allowbreak feasible}) verifies that the Tier~6 vertex $(-1/3, 2/3, 2/3, 1/3, -1/3)$ satisfies $(C_1, C_2, C_3, C_5, C_{11}, C_{15}^*, C_{16}^*)$ with runtime exponent $\max(1/3, 1 - 2/3) = 1/3$, recovering genuine $L_N[2/3, O(1)]$.
+Finally, to make the scope of sharpness $100\%$ explicit: under GRH, shifting the Mellin contour from $\sigma = \alpha_Y$ to $\sigma = 1/2$ removes the $(1 - \alpha_Y)$ saddle-point loss in $C_4$ (relaxing $r_X + r_d \ge 1$ to $r_X + r_d \ge 0$, and likewise relaxing $C_6$ and $C_9$ from $\ge 1$ to $\ge 0$). Direct rational substitution (Lean~4: \texttt{tier6\_\allowbreak grh\_\allowbreak contour\_\allowbreak shift\_\allowbreak feasible}) verifies that the Tier~6 vertex $(-1/3, 2/3, 2/3, 1/3, -1/3)$ satisfies $(C_1, C_2, C_3, C_5, C_{11}, C_{15}^*, C_{16}^*)$ with runtime exponent $\max(1/3, 1 - 2/3) = 1/3$, recovering genuine $L_N[2/3, O(1)]$.
 \end{proof}
 
 %% ============================================================================
@@ -830,7 +846,7 @@ Finally, to make the scope of sharpness $100\%$ explicit: under GRH, shifting th
 
 We conclude by documenting the machine-checked Lean~4.37.1 formalization \texttt{Paper4Det} and the live computational audits verifying every analytic margin and concrete algorithm instance.
 
-\subsection{The \texorpdfstring{\texttt{Paper4Det}}{Paper4Det} Lean~4.37.1 library (Proof of Theorem~\texorpdfstring{\ref{thm:lean}}{1.5})}\label{sec:lean-library}
+\subsection{The \texorpdfstring{\texttt{Paper4Det}}{Paper4Det} Lean~4.37.1 library (Proof of Theorem~\texorpdfstring{\ref{thm:lean}}{1.6})}\label{sec:lean-library}
 
 The Lean~4.37.1 formalization lives in \texttt{lean/\allowbreak Paper4Det.lean} ($8$ lines) and six modular pillar files under \texttt{lean/\allowbreak Paper4Det/*.lean}, totaling $2{,}558$ lines and $138$ proved theorems and lemmas ($114$ main/helper theorems plus $24$ \texttt{@[simp]} projection lemmas on the polymorphic biquadratic ring \texttt{Biquad23 R}). Every file compiles with $0$ errors, $0$ linter warnings, $0$ \texttt{sorry}, $0$ custom axioms, and $0$ \texttt{native\_decide}. In \texttt{Paper4\allowbreak Witness\allowbreak And\allowbreak Axioms.lean}, all $46$ headline theorems across all six pillars are individually checked via \texttt{\#print axioms}, and $46/46$ depend exclusively on Lean's standard kernel foundations \texttt{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:lean-map} gives the complete verbatim mapping from our paper theorems to Lean~4.
 
@@ -945,7 +961,7 @@ Beyond asymptotic audits, every algorithmic component of Algorithm~\ref{alg:zero
 \begin{itemize}[leftmargin=1.6em]
 \item \emph{Deterministic $\tilde{O}(|D|^{1/2})$ sieve cross-check:} Exact set equality against brute-force reduced-form enumeration across $22$ real discriminants ($d \in [2, 401]$, including $h > 1$ and non-cyclic class groups) and $14$ imaginary discriminants ($d \in [-163, -1]$, including non-principal ramified $\fp_2 = (2, 2)$ in $\Q(\sqrt{-5})$).
 \item \emph{Live $V_4$ Norm-$2$ collapse:} Verified $1{,}198/1{,}198$ coprime random elements across four CM and totally real biquadratic fields ($\Q(\sqrt{-5},\sqrt{-6})$, $\Q(\sqrt{-23},\sqrt{-31})$, $\Q(\sqrt{2},\sqrt{10})$, $\Q(\sqrt{3},\sqrt{15})$), including $275$ negative-norm elements and $630$ elements with $\chi(\phi_E(\beta)) = -1$, all yielding $\lambda_E(\beta\cO_E) = +1$.
-\item \emph{Exhaustive $\F_2$-rank telescoping verification:} Across all $128/128$ hyperplanes $V_g \subset \F_2^7$ ($w = 3$, $|W_6| = 126$, $|W_2| = 28$) and all $256/256$ hyperplanes $V_g \subset \F_2^8$ ($w = 3$), the telescoping triple system achieves exact nullity $\dim(V_g)$ (zero cocycles) and nullity $0$ after setting $f|_{V_g \cap W_2} = 0$ ($100\%$ basis propagation).
+\item \emph{Exhaustive $\F_2$-rank telescoping verification:} Across all $128/128$ hyperplanes $V_g \subset \F_2^7$ ($w = 3$, $|W_6 \setminus \{0\}| = 126$, $|W_2 \setminus \{0\}| = 28$) and all $256/256$ hyperplanes $V_g \subset \F_2^8$ ($w = 3$), the telescoping triple system achieves exact nullity $\dim(V_g)$ (zero cocycles) and nullity $0$ after setting $f|_{V_g \cap W_2} = 0$ ($100\%$ basis propagation).
 \end{itemize}
 
 \begin{table}[htbp]
@@ -972,7 +988,7 @@ Adversarial Semiprime Case & $N = p_1 p_2$ & Certified Split & Zero-Biquadratic 
 \midrule
 QR-adversary $71 \cdot 239$ & $16{,}969$ & $239 \times 71$ & $\Q(\sqrt{2})$ fundamental unit $\varepsilon_2$ \\
 Mixed mod-$4$ ($1 \bmod 16,\, 3 \bmod 4$) & $2{,}021{,}027$ & $2003 \times 1009$ & Lemma~3.1(3) base generator \\
-Safe-$24$ (all $\le 13$ QR mod $p_1, p_2$) & $5{,}015{,}869{,}249{,}601$ & $1{,}323{,}529 \times 3{,}789{,}769$ & $\Q(\sqrt{-1})$ split $\fp_{13}$ reduction \\
+Safe-$24$ (all $\le 13$ QR mod $p_1, p_2$) & $5{,}015{,}869{,}174{,}801$ & $1{,}323{,}529 \times 3{,}789{,}769$ & $\Q(\sqrt{-1})$ split $\fp_{13}$ reduction \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1062,6 +1078,11 @@ M.~Hittmeir,
 \emph{A time-space tradeoff for Lehman's deterministic integer factorization method},
 Math.\ Comp.\ \textbf{90} (2021), no.~330, 1999--2010.
 
+\bibitem{IvanyosKarpinskiRonyaiSaxena2012}
+G.~Ivanyos, M.~Karpinski, L.~R\'onyai, and N.~Saxena,
+\emph{Trading GRH for algebra: Algorithms for factoring polynomials and related structures},
+Math.\ Comp.\ \textbf{81} (2012), no.~277, 493--531.
+
 \bibitem{Karatsuba1970}
 A.~A.~Karatsuba,
 \emph{Estimates of character sums},
@@ -1095,7 +1116,7 @@ J.\ Number Theory \textbf{19} (1984), no.~1, 7--32.
 
 \bibitem{NeonScheit2026Paper1}
 Gemini~4~Neon and S.~Scheit,
-\emph{Unconditional, effective, almost-all deterministic $L_N[1/2, 6 + o(1)]$ integer factorization},
+\emph{Unconditional, effective, almost-all deterministic $L_N[1/2, 6 + o(1)]$ integer factorization with super-polylogarithmic exceptional set},
 Preprint and Lean~4 formalization, December 2026.
 
 \bibitem{NeonScheit2026Paper2}
@@ -1155,7 +1176,7 @@ Mathematical Centre Tracts, vol.~155, Mathematisch Centrum, Amsterdam, 1982, pp.
 \bibitem{Stepanov1969}
 S.~A.~Stepanov,
 \emph{On the number of points of a hyperelliptic curve over a finite prime field},
-Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{33} (1969), no.~5, 1103--1114;
+Izv.\ Akad.\ Nauk SSSR Ser.\ Mat.\ \textbf{33} (1969), no.~5, 1171--1181;
 English transl.\ in Math.\ USSR-Izv.\ \textbf{3} (1969), no.~5, 1103--1114.
 
 \bibitem{Strassen1977}
@@ -1166,7 +1187,8 @@ Jahresber.\ Deutsch.\ Math.-Verein.\ \textbf{78} (1977), no.~1, 1--8.
 \bibitem{Vinogradov1927}
 I.~M.~Vinogradov,
 \emph{On a general theorem concerning the distribution of the residues and non-residues of powers},
-Trans.\ Amer.\ Math.\ Soc.\ \textbf{29} (1927), no.~2, 209--217.
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{29} (1927), no.~1, 209--217
+(companion $\sqrt{e}$-trick paper immediately following on pp.~218--226).
 
 \bibitem{Weil1948}
 A.~Weil,
