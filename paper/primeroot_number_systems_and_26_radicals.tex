@@ -103,12 +103,12 @@ Prime-Root Number Systems: The 26-Element Pure-Radical Theorem, Open-Viro Monoid
 \pagestyle{plain}
 
 \begin{abstract}
-Viewing the Fundamental Theorem of Arithmetic as the coordinate isomorphism $\N_{>0} \xrightarrow{\sim} \cP := \bigoplus_{p \in \PP} \Z_{\ge 0}\, e_p$ linearizes multiplication into vector addition and concentrates additive arithmetic into the $+1$-shift $n \mapsto n + 1$ across the tower $\cP \hookrightarrow \Q_{>0}^\times \hookrightarrow \Q^\times \hookrightarrow \cR_{>0} \hookrightarrow \cR_{\C} \hookrightarrow \A_{\Q}^\times$. We establish four unconditional structural theorems:
+Viewing the Fundamental Theorem of Arithmetic as the coordinate isomorphism $\N_{>0} \xrightarrow{\sim} \cP := \bigoplus_{p \in \PP} \Z_{\ge 0}\, e_p$ linearizes multiplication into vector addition and concentrates additive arithmetic into the $+1$-shift $n \mapsto n + 1$ across the canonical fork $\cP \hookrightarrow \Q_{>0}^\times \hookrightarrow \Q^\times$, branching into the pure-radical hull $\cR_{>0} \hookrightarrow \cR_{\C} \subset \overline{\Q}^\times$ and diagonally into the rational ideles $\A_{\Q}^\times$ (both inside $\A_{\overline{\Q}}^\times$). We establish four unconditional structural theorems:
 \begin{enumerate}[label=(\roman*),leftmargin=2.0em,itemsep=1pt,topsep=2pt]
 \item \emph{Exact $26$-Element Pure-Radical $+1$-Theorem (Theorem~\ref{thm:26-radicals}):} For $\cR_{\C} := \{z \in \C^\times : \exists m \in \Z_{>0},\, z^m \in \Q^\times\}$, the locus $\{z \in \cR_{\C} \setminus \Q^\times : z + 1 \in \cR_{\C}\}$ has exact cardinality $26$: $0$ real, $0$ of degree $d \ge 3$, $0$ in $\Q(\sqrt{-D})$ for $D \notin \{1, 3\}$, $6$ in $\Q(i)$ (norm support $\subseteq \{2\}$), and $20$ in $\Q(\sqrt{-3})$ (support $\subseteq \{2, 3\}$), split into $6$ units, $8$ non-unit algebraic integers, and $12$ fractional elements. We give two independent gap-free proofs: Galois circle intersection ($|C_1 \cap C_2| \le 2$) and Capelli--Niven--Mann angle partitions matching the four $S_3 \times C_2$ orbits $2 + 6 + 6 + 12 = 26$.
-\item \emph{Characteristic Trichotomy and Open-Viro Rigidity (Theorem~\ref{thm:rigidity-viro}):} Distributive semirings on strict free monoids ($M^\times = \{1\}$) split unconditionally into idempotent ($\ell$-groups), characteristic $0$, or characteristic $2$ ($\F_2[T]$). Without assuming unique factorization, a discrete $+1$-closed submonoid $\cN \subset \R_{\ge 1}$ is open-Viro $\bpluslt$-associative iff $\cN = \N_{>0}$. We establish the closed-vs-open Viro dichotomy, the exact $4$-vs-$3$ classification of finite prime-omission monoids $\langle \PP \setminus S \rangle$, Hilbert and rank-$1$ classifications, an $8$-line $2$-adic free-monoid impossibility proof, and a Poincar\'e--Meissner reduction of the open pure-$+1$ free-monoid problem to $x_0 \in (1, \phi]$.
-\item \emph{Spectral Dynamics of $\Tshift$, Resolvent Duality, and Coulomb--Rydberg Spectrum (Theorem~\ref{thm:spectral-shift}):} On $\cH_\sigma := \ell^2(\N_{>0}, n^{-\sigma}) \cong \widehat{\bigotimes}_p \ell^2(\Z_{\ge 0}, p^{-\sigma e})$, $\Tshift \cong S^* + K_\sigma$ has Hilbert--Schmidt defect ($\|K_2\|_{\HS}^2 = \pi^2/6$), a zeta-pole point-spectrum jump at $\sigma = 1$, exact $(-1)$-resolvent zeta-zero orthogonality $\langle \delta_1, (I + \Tshift)^{-1}\psi_s \rangle_\sigma = \eta(s) = (1 - 2^{1-s})\zeta(s)$, infinite Cauchy bipartition entanglement, and finite-rank $B$-smooth compressions $\Tshift^{(B)}$ of nilpotency index $p_{r+1} - 1$, St\o{}rmer radius $2\cos(\pi/p_{r+1})$, and a $B = 5$ level crossing ($\lambda_2(H_5^{(0)}) = \sqrt{2}$). For $\sigma > 0$, $H_\infty^{(\sigma)} = \Tshift + \Tshift^*$ has infinitely many bound states obeying the Balmer--Rydberg law $\lambda_k^{(\infty)}(\sigma) - 2 \sim \sigma^2/(4k^2)$, with $\lambda_1^{(\infty)}(2) = 2.718270658\ldots \neq e$.
-\item \emph{$abc$ Curvature, Jordan $+1$-Law on $\Q^\times$, Adelic LLL, and Guinand--Weil Duality (Theorem~\ref{thm:abc-adeles}):} We contrast Stewart--Yu's unconditional ceiling $\kappa_+(a, b) \ll R^{1/3}(\ln R)^2$ with an unconditional LTE lower bound $\kappa_+(2^{3^{m-1}}) > 1$, prove the Jordan $+1$-law on $\Q^\times$, verify $80$-digit LLL compression $\eta_k \to 1 - 1/k$ vs.\ Matveev, verify $100$-zero Guinand--Weil duality to $1.568 \times 10^{-12}$, and specify a five-module \texttt{PrimeRoot.*} Lean~4 blueprint.
+\item \emph{Characteristic Trichotomy and Open-Viro Rigidity (Theorem~\ref{thm:rigidity-viro}):} Distributive semirings on strict free monoids ($M^\times = \{1\}$) split unconditionally into idempotent ($\ell$-groups), characteristic $0$, or characteristic $2$ (e.g., $\F_2[T]$). Without assuming unique factorization, a closed and discrete (locally finite) $+1$-closed submonoid $\cN \subset \R_{\ge 1}$ is open-Viro $\bpluslt$-associative iff $\cN = \N_{>0}$. We establish the closed-vs-open Viro dichotomy, the exact $4$-vs-$3$ classification of finite prime-omission monoids $\langle \PP \setminus S \rangle$, Hilbert and rank-$1$ classifications, an $8$-line $2$-adic free-monoid impossibility proof, and a Poincar\'e--Meissner reduction of the open pure-$+1$ free-monoid problem to $x_0 \in (1, \phi]$.
+\item \emph{Spectral Dynamics of $\Tshift$, Resolvent Duality, and Coulomb--Rydberg Spectrum (Theorem~\ref{thm:spectral-shift}):} On $\cH_\sigma := \ell^2(\N_{>0}, n^{-\sigma}) \cong \widehat{\bigotimes}_p \ell^2(\Z_{\ge 0}, p^{-\sigma e})$, $\Tshift \cong S^* + K_\sigma$ has Hilbert--Schmidt defect ($\|K_2\|_{\HS}^2 = \pi^2/6$), a zeta-pole point-spectrum jump at $\sigma = 1$, exact $(-1)$-resolvent zeta-zero orthogonality $\langle \delta_1, (I + \Tshift)^{-1}\psi_s \rangle_1 = \eta(s) = (1 - 2^{1-s})\zeta(s)$ on $\cH_1$ (and as a radial norm limit on $\cH_\sigma$), infinite Cauchy bipartition entanglement, and finite-rank $B$-smooth compressions $\Tshift^{(B)}$ of nilpotency index $p_{r+1} - 1$, St\o{}rmer radius $2\cos(\pi/p_{r+1})$, and a $B = 5$ level crossing ($\lambda_2(H_5^{(0)}) = \sqrt{2}$). For $\sigma > 0$, $H_\infty^{(\sigma)} = \Tshift + \Tshift^*$ has infinitely many bound states obeying the rigorously proved Balmer--Rydberg law $\lambda_k^{(\infty)}(\sigma) - 2 \sim \sigma^2/(4k^2)$, with $\lambda_1^{(\infty)}(2) = 2.718270658\ldots \neq e$.
+\item \emph{$abc$ Curvature, Jordan $+1$-Law on $\Q^\times$, Adelic LLL, and Guinand--Weil Duality (Theorem~\ref{thm:abc-adeles}):} We contrast Stewart--Yu's unconditional ceiling $\kappa_+(a, b) \ll R^{1/3}(\ln R)^2$ with an unconditional LTE lower bound $\kappa_+(2^{3^{m-1}}) > 1$, prove the Jordan $+1$-law on $\Q^\times$, verify $80$-digit LLL compression tracking $\eta_k \to 1 - 1/k$ vs.\ Matveev, verify $100$-zero Guinand--Weil duality to $1.568 \times 10^{-12}$, and specify a five-module \texttt{PrimeRoot.*} Lean~4 blueprint.
 \end{enumerate}
 \end{abstract}
 
@@ -131,21 +131,28 @@ In these \emph{prime-root coordinates}, multiplication is simply vector addition
 
 \subsection{The canonical tower of prime-root coordinate spaces}
 
-Embedding the free commutative monoid $\cP$ into its Grothendieck group, adjoining signs, passing to rational exponents (pure radicals) and roots of unity, and finally assembling all completions yields a canonical tower of multiplicative groups:
+Embedding the free commutative monoid $\cP$ into its Grothendieck group $\Q_{>0}^\times$ and adjoining signs yields $\Q^\times$, from which two canonical multiplicative branches emerge: the algebraic pure-radical divisible hull inside $\overline{\Q}^\times$ and the diagonal embedding into the rational ideles $\A_{\Q}^\times$ (both sitting inside the universal adelic idele group $\A_{\overline{\Q}}^\times := \varinjlim_{K/\Q} \A_K^\times$):
 \begin{equation}\label{eq:tower}
 \begin{aligned}
 \cP
 &\;\hookrightarrow\;
 \Q_{>0}^\times \cong \bigoplus_{p \in \PP} \Z\, e_p
 \;\hookrightarrow\;
-\Q^\times \cong \bigl(\tfrac{1}{2}\Z/\Z\bigr) e_\infty \oplus \bigoplus_{p \in \PP} \Z\, e_p \\
+\Q^\times \cong \bigl(\tfrac{1}{2}\Z/\Z\bigr) e_\infty \oplus \bigoplus_{p \in \PP} \Z\, e_p, \\
+\Q_{>0}^\times
 &\;\hookrightarrow\;
-\cR_{\C} \cong (\Q/\Z)\, e_\infty \oplus \bigoplus_{p \in \PP} \Q\, e_p
+\cR_{>0} \cong \bigoplus_{p \in \PP} \Q\, e_p
 \;\hookrightarrow\;
-\A_{\Q}^\times,
+\cR_{\C} \cong (\Q/\Z)\, e_\infty \oplus \bigoplus_{p \in \PP} \Q\, e_p \subset \overline{\Q}^\times
+\;\hookrightarrow\; \A_{\overline{\Q}}^\times, \\
+\Q^\times
+&\;\hookrightarrow\;
+\cR_{\C} \subset \overline{\Q}^\times,
+\qquad\text{and}\qquad
+\Q^\times \;\hookrightarrow\; \A_{\Q}^\times \;\hookrightarrow\; \A_{\overline{\Q}}^\times,
 \end{aligned}
 \end{equation}
-where $\cR_{>0} := \{r \in \R_{>0} : \exists m \in \Z_{>0},\, r^m \in \Q_{>0}\} \cong \bigoplus_{p \in \PP} \Q\, e_p$ is the divisible hull of $\Q_{>0}^\times$, $\cR_{\C} := \{z \in \C^\times : \exists m \in \Z_{>0},\, z^m \in \Q^\times\}$ is the group of \emph{complex pure radicals}, and $\A_{\Q}^\times = \R^\times \times \prod'_{p \in \PP} \Q_p^\times$ is the idele group of $\Q$.
+where $\cR_{>0} := \{r \in \R_{>0} : \exists m \in \Z_{>0},\, r^m \in \Q_{>0}\}$ is the divisible hull of $\Q_{>0}^\times$, $\cR_{\C} := \{z \in \C^\times : \exists m \in \Z_{>0},\, z^m \in \Q^\times\}$ is the group of \emph{complex pure radicals}, and $\A_{\Q}^\times = \R^\times \times \prod'_{p \in \PP} \Q_p^\times$ is the idele group of $\Q$. (Notice that $\cR_{\C}$ does not embed into $\A_{\Q}^\times$, since $\cR_{\C}$ is divisible whereas the maximal divisible subgroup of $\A_{\Q}^\times$ is $\R_{>0} \times \{1\}_{\mathrm{fin}}$.)
 
 Four foundational questions arise naturally along the tower~\eqref{eq:tower}:
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.8em]
@@ -204,7 +211,7 @@ with $0$ as neutral element ($a \boxplus 0 = 0 \boxplus a = \{a\}$), and the \em
 \item \emph{Characteristic $0$:} the canonical map $\chi : \Z_{\ge 0} \to S$ is injective;
 \item \emph{Characteristic $2$ uniquely:} $\chi(p) = 0$ forces $p = 2$, realized as a strict free monoid by $\F_2[T] \setminus \{0\}$ (with Witt necklace irreducible counts $I_2(d) = \frac{1}{d}\sum_{e \mid d}\mu(d/e) 2^e$).
 \end{enumerate}
-\item \emph{Open-Viro $+1$-closure uniqueness of $\N_{>0}$ (zero UFD assumption):} Let $\cN \subset \R_{\ge 1}$ be \emph{any} discrete multiplicative submonoid (not assumed free) closed under $x \mapsto x + 1$, and set $H := \cN \cup \{0\}$. Then $(H, \bpluslt)$ is strictly hyper-associative if and only if $\cN = \N_{>0}$.
+\item \emph{Open-Viro $+1$-closure uniqueness of $\N_{>0}$ (zero UFD assumption):} Let $\cN \subset \R_{\ge 1}$ be \emph{any} closed and discrete (i.e., locally finite: $\cN \cap [1, X]$ is finite for every $X > 1$) multiplicative submonoid (not assumed free) closed under $x \mapsto x + 1$, and set $H := \cN \cup \{0\}$. Then $(H, \bpluslt)$ is strictly hyper-associative if and only if $\cN = \N_{>0}$.
 \item \emph{Closed-versus-open Viro dichotomy and exact $4$-vs-$3$ prime-omission classification:} Every additive submonoid $H \subset \R_{\ge 0}$ is strictly $\bplusle$-associative (in particular $\Z_{\ge 0}[\alpha]$ passes $\bplusle$ yet fails $\bpluslt$ for every non-integer $\alpha > 1$). For any \emph{finite} set of omitted primes $S \subset \PP$, letting $H_S := \{0\} \cup \langle \PP \setminus S \rangle$:
 \[
 (H_S, \bpluslt) \text{ is strictly associative} \iff S \subseteq \{2, 3\} \text{ ($4$ monoids)},
@@ -212,8 +219,8 @@ with $0$ as neutral element ($a \boxplus 0 = 0 \boxplus a = \{a\}$), and the \em
 \[
 (H_S, \bplusle) \text{ is strictly associative} \iff S \in \{\emptyset, \{2\}, \{2, 3\}\} \text{ ($3$ monoids)}.
 \]
-Every Hilbert congruence monoid $H_m := \{0\} \cup (1 + m\Z_{\ge 0})$ ($m \ge 1$) passes both $\bplusle$ and $\bpluslt$, and is free iff $m \in \{1, 2\}$. For a rank-$1$ monoid $\{0\} \cup \{q^s : s \in \Lambda\}$ ($\Lambda \subseteq \Z_{\ge 0}$ a numerical monoid) or discrete cyclic group $\{0\} \cup q^{\Z}$ ($q > 1$), $\bplusle$ is strictly associative iff $q > 2$ and $\bpluslt$ iff $q \ge 2$ (collapsing to $\bplustrop$). For any nontrivial Beurling monoid $M \subset \R_{\ge 1}$, strict distributivity fails for $\bplusle$, $\bpluslt$, and $\bplustrop$ at $1 \in (d \boxplus d) \setminus d(1 \boxplus 1)$ ($d \in M \setminus \{1\}$), whereas strict distributivity holds identically on every multiplicative group $G \subset \R_{>0}$.
-\item \emph{$2$-adic free-monoid impossibility and Poincar\'e--Meissner reduction to $(1, \phi]$:} There exists no free commutative submonoid $\cN \subset \Z[1/2] \cap [1, \infty)$ strictly containing $\N_{>0}$ that is closed under $+1$. More generally, any discrete free commutative submonoid $\cN \subset \R_{\ge 1}$ strictly containing $\N_{>0}$ and closed under $+1$ must satisfy $x_0 := \min(\cN \setminus \{1\}) \in (1, \phi]$, where $\phi = \frac{1 + \sqrt{5}}{2}$.
+Every Hilbert congruence monoid $H_m := \{0\} \cup (1 + m\Z_{\ge 0})$ ($m \ge 1$) passes both $\bplusle$ and $\bpluslt$, and is free iff $m \in \{1, 2\}$. For a rank-$1$ monoid $\{0\} \cup \{q^s : s \in \Lambda\}$ ($\Lambda \subseteq \Z_{\ge 0}$ any numerical monoid, i.e., additive submonoid with finite complement in $\Z_{\ge 0}$) or discrete cyclic group $\{0\} \cup q^{\Z}$ ($q > 1$), $\bplusle$ is strictly associative iff $q > 2$ and $\bpluslt$ iff $q \ge 2$ (collapsing to $\bplustrop$). For any nontrivial Beurling monoid $M \subset \R_{\ge 1}$, strict distributivity fails for $\bplusle$, $\bpluslt$, and $\bplustrop$ at $1 \in (d \boxplus d) \setminus d(1 \boxplus 1)$ ($d \in M \setminus \{1\}$), whereas strict distributivity holds identically on every multiplicative group $G \subset \R_{>0}$.
+\item \emph{$2$-adic free-monoid impossibility and Poincar\'e--Meissner reduction to $(1, \phi]$:} There exists no free commutative submonoid $\cN \subset \Z[1/2] \cap [1, \infty)$ strictly containing $\N_{>0}$ that is closed under $+1$. More generally, any closed and discrete (locally finite) free commutative submonoid $\cN \subset \R_{\ge 1}$ strictly containing $\N_{>0}$ and closed under $+1$ must satisfy $x_0 := \min(\cN \setminus \{1\}) \in (1, \phi]$, where $\phi = \frac{1 + \sqrt{5}}{2}$.
 \end{enumerate}
 \end{theorem}
 
@@ -223,21 +230,21 @@ Our third main theorem analyzes the $+1$-shift as a Hilbert-space operator on th
 Let $(\Tshift f)(n) := f(n + 1)$ act on $\cH_\sigma \cong \widehat{\bigotimes}_{p \in \PP}^{(e_0)} \ell^2(\Z_{\ge 0}, p^{-\sigma e})$ ($\sigma \in \R$), and let $H_\infty^{(\sigma)} := \Tshift + \Tshift^*$ denote its symmetrized Hamiltonian.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
 \item \emph{Asymptotic prime-coordinate Markov spectrum:} On binary prime supports $\{0, 1\}^r$ ($P_r = \{p_1, \dots, p_r\}$), the asymptotic $+k$-shift Markov operator $T_r^{(k)} = \bigotimes_{i=1}^r T_{p_i}^{(k)}$ is reversible for $\pi_r = \bigotimes_i (1 - p_i^{-1}, p_i^{-1})$ with exact Ramanujan-sum spectrum $\{c_d(k)/\varphi(d) : d \mid \prod_{i=1}^r p_i\}$ and orthogonal eigenbasis $\psi_d(\omega) = \prod_{p \mid d}(1 - p\omega_p)$. On full $p$-adic valuations $\Z_{\ge 0}$, the asymptotic operator splits exactly as $K_p^{(k)} = I_{v_p(k)} \oplus K_p^{(1)}$, of rank $v_p(k) + 2$ with spectrum $\{1^{v_p(k)+1}, -(p-1)^{-1}, 0^\infty\}$.
-\item \emph{Unitary shift perturbation and zeta-pole phase transition:} Via the unitary map $(Uf)(n) = n^{-\sigma/2}f(n)$, $\widetilde{T}_\sigma := U \Tshift U^{-1} = S^* + K_\sigma$ on $\ell^2(\N_{>0})$, where $S^*$ is the unilateral backward shift and $K_\sigma$ is Hilbert--Schmidt for every $\sigma \in \R$ (exact value $\|K_2\|_{\HS}^2 = \pi^2/6$), with $\|\Tshift\|_{\cH_\sigma} = \max(1, 2^{\sigma/2})$, $\sigma(\Tshift) = \overline{\D}$, $\sigma_{\ess}(\Tshift) = \partial\D$, and point spectrum undergoing a sharp zeta-pole phase transition at $\sigma = 1$:
+\item \emph{Unitary shift perturbation and zeta-pole phase transition:} Via the unitary map $(Uf)(n) = n^{-\sigma/2}f(n)$, $\widetilde{T}_\sigma := U \Tshift U^{-1} = S^* + K_\sigma$ on $\ell^2(\N_{>0})$, where $S^*$ is the unilateral backward shift and $K_\sigma$ is Hilbert--Schmidt for every $\sigma \in \R$ (exact value $\|K_2\|_{\HS}^2 = \pi^2/6$), with $\|\Tshift\|_{\cH_\sigma} = \max(1, 2^{\sigma/2})$, $\sigma(\Tshift) = \overline{\D}$, Fredholm essential spectrum $\sigma_{\ess}(\Tshift) = \partial\D$ (as distinct from the Weyl essential spectrum $\overline{\D}$), and point spectrum undergoing a sharp zeta-pole phase transition at $\sigma = 1$:
 \[
 \sigma_p(\Tshift \big|_{\cH_\sigma}) \;=\; \begin{cases} \D & \text{if } \sigma \le 1, \\ \overline{\D} & \text{if } \sigma > 1. \end{cases}
 \]
-\item \emph{Exact $(-1)$-resolvent zeta-zero orthogonality, Mellin--Barnes duality, and infinite entanglement:} At $\sigma = 1$, $I + \Tshift$ is injective on $\cH_1$, and for every $s \in \C$ with $\operatorname{Re}(s) > 0$ the vector $\phi_s(n) := \sum_{k=0}^\infty (-1)^k (n + k)^{-s}$ belongs to $\cH_1$ and satisfies $(I + \Tshift)\phi_s = \psi_s$ (coinciding with the radial resolvent limit $\lim_{z \to 1^+}(z I + \Tshift)^{-1}\psi_s$ for all $\sigma \in \R$ with $\operatorname{Re}(s) > \frac{1-\sigma}{2}$). Its vacuum pairing is the Dirichlet eta function
+\item \emph{Exact $(-1)$-resolvent zeta-zero orthogonality, Mellin--Barnes duality, and infinite entanglement:} At $\sigma = 1$, $I + \Tshift$ is injective on $\cH_1$, and for every $s \in \C$ with $\operatorname{Re}(s) > 0$, both $\psi_s$ and $\phi_s(n) := \sum_{k=0}^\infty (-1)^k (n + k)^{-s}$ lie in $\cH_1$ and satisfy $\phi_s = (I + \Tshift)^{-1}\psi_s$, with vacuum pairing equal to the Dirichlet eta function:
 \begin{equation}\label{eq:resolvent-eta}
-\bigl\langle \delta_1,\, (I + \Tshift)^{-1}\psi_s \bigr\rangle_\sigma \;=\; \eta(s) \;=\; (1 - 2^{1 - s})\,\zeta(s).
+\bigl\langle \delta_1,\, (I + \Tshift)^{-1}\psi_s \bigr\rangle_1 \;=\; \eta(s) \;=\; (1 - 2^{1 - s})\,\zeta(s).
 \end{equation}
-In the critical strip $0 < \operatorname{Re}(s) < 1$, $\zeta(s) = 0 \iff \delta_1 \perp_{\cH_\sigma} (I + \Tshift)^{-1}\psi_s$. Moreover, for $\operatorname{Re}(v) > 0$, $0 < c < \operatorname{Re}(v)$, and $\operatorname{Re}(\sigma + u) + c > 1$,
+In the critical strip $0 < \operatorname{Re}(s) < 1$, $\zeta(s) = 0 \iff \delta_1 \perp_{\cH_1} (I + \Tshift)^{-1}\psi_s$. More generally, for every $\sigma \in \R$ and $\operatorname{Re}(s) > \max\bigl(0, \frac{1-\sigma}{2}\bigr)$, the radial resolvent limit $\phi_s = \lim_{z \to 1^+}(z I + \Tshift)^{-1}\psi_s$ converges in $\cH_\sigma$-norm and satisfies $\langle \delta_1, \phi_s \rangle_\sigma = \eta(s)$. Moreover, whenever $\operatorname{Re}(u), \operatorname{Re}(v) > \frac{1-\sigma}{2}$ (so $\psi_{\bar{u}}, \psi_v \in \cH_\sigma$), $\operatorname{Re}(v) > 0$, $0 < c < \operatorname{Re}(v)$, and $\operatorname{Re}(\sigma + u) + c > 1$,
 \begin{equation}\label{eq:mellin-barnes-shift}
 \langle \psi_{\bar{u}},\, \Tshift \psi_v \rangle_\sigma
-\;=\; \frac{1}{2\pi i} \int_{(c)} \frac{\Gamma(z)\,\Gamma(v - z)}{\Gamma(v)}\,\zeta(\sigma + u + z)\,dz,
+\;=\; \frac{1}{2\pi i} \int_{(c)} \frac{\Gamma(z)\,\Gamma(v - z)}{\Gamma(v)}\,\zeta(\sigma + u + z)\,dz
 \end{equation}
-and for every infinite prime bipartition $\PP = A \sqcup B$, applying $\Tshift$ once to the product state $\psi_1$ ($\sigma > 0$) produces infinite Schmidt rank via Cauchy's nonvanishing minors $\det\bigl((a_i b_j + 1)^{-1}\bigr) \neq 0$.
-\item \emph{$B$-smooth St\o{}rmer compression and Coulomb--Rydberg hydrogen spectrum:} For $B = p_r$ ($r \ge 2$), the compression $\Tshift^{(B)} := P_B \Tshift P_B$ is finite-rank nilpotent of exact index $p_{r+1} - 1$, with nonzero singular values $\{(1 + 1/n)^{\sigma/2} : n \in E_B\}$ supported on the finite St\o{}rmer edge set $E_B$. At $\sigma = 0$, $H_B^{(0)}$ has exact spectral radius $\rho(G_B) = 2\cos(\pi/p_{r+1})$ and exhibits a level crossing at $B = 5$ (and $B = 3$), where $\lambda_2(H_5^{(0)}) = \sqrt{2} > 2\cos(2\pi/7)$ arises from the secondary chain $\{8, 9, 10\}$. On the full space, $\sigma_{\ess}(H_\infty^{(\sigma)}) = [-2, 2]$; for $\sigma \le 0$, $H_\infty^{(\sigma)}$ has no eigenvalues outside $[-2, 2]$, whereas for every $\sigma > 0$, $H_\infty^{(\sigma)}$ has infinitely many discrete bound states in $(2, \infty)$ (and symmetrically in $(-\infty, -2)$) governed in the continuum limit by the $1$D radial hydrogen operator $-\frac{d^2}{dx^2} - \frac{\sigma}{x}$ on $L^2(\R_{>0})$, obeying the Balmer--Rydberg law $\lambda_k^{(\infty)}(\sigma) - 2 \sim \sigma^2/(4k^2)$ as $k \to \infty$, with ground state $\lambda_1^{(\infty)}(2) = 2.718270658\ldots \neq e$.
+(continuing analytically as the Dirichlet series $\sum_{n \ge 1} n^{-(\sigma+u)}(n+1)^{-v}$ throughout $\operatorname{Re}(v) > 0$, $0 < c < \operatorname{Re}(v)$, $\operatorname{Re}(\sigma + u) + c > 1$), and for every infinite prime bipartition $\PP = A \sqcup B$, applying $\Tshift$ once to the product state $\psi_1$ ($\sigma > 0$) produces infinite Schmidt rank via Cauchy's nonvanishing minors $\det\bigl((a_i b_j + 1)^{-1}\bigr) \neq 0$.
+\item \emph{$B$-smooth St\o{}rmer compression and Coulomb--Rydberg hydrogen spectrum:} For $B = p_r$ ($r \ge 2$), the compression $\Tshift^{(B)} := P_B \Tshift P_B$ is finite-rank nilpotent of exact index $p_{r+1} - 1$, with nonzero singular values $\{(1 + 1/n)^{\sigma/2} : n \in E_B\}$ supported on the finite St\o{}rmer edge set $E_B$. At $\sigma = 0$, $H_B^{(0)}$ has exact spectral radius $\rho(G_B) = 2\cos(\pi/p_{r+1})$ and exhibits a level crossing at $B = 5$ (and $B = 3$), where $\lambda_2(H_5^{(0)}) = \sqrt{2} > 2\cos(2\pi/7)$ arises from the secondary chain $\{8, 9, 10\}$. On the full space, $\sigma_{\ess}(H_\infty^{(\sigma)}) = [-2, 2]$; for $\sigma \le 0$, $H_\infty^{(\sigma)}$ has no eigenvalues outside $[-2, 2]$, whereas for every $\sigma > 0$, $H_\infty^{(\sigma)}$ has infinitely many discrete bound states in $(2, \infty)$ (and symmetrically in $(-\infty, -2)$) whose counting function obeys $N(E) := \#\{k \ge 1 : \lambda_k^{(\infty)}(\sigma) - 2 > E\} = (1 + o(1))\frac{\sigma}{2\sqrt{E}}$ as $E \to 0^+$ (proved unconditionally by variational comparison with the $1$D radial hydrogen operator $-\frac{d^2}{dx^2} - \frac{\sigma}{x}$ on $H^1_0(\R_{>0})$), yielding the exact Balmer--Rydberg law $\lambda_k^{(\infty)}(\sigma) - 2 \sim \sigma^2/(4k^2)$ as $k \to \infty$, with ground state $\lambda_1^{(\infty)}(2) = 2.718270658\ldots \neq e$.
 \end{enumerate}
 \end{theorem}
 
@@ -259,7 +266,7 @@ for every $m \ge 2$.
 \begin{equation}\label{eq:adelic-balance}
 \sum_{p \in \supp(\ve^+(x + 1))} v_p(x + 1)\ln p \;-\; \sum_{p \in \supp(\ve^+(x))} v_p(x)\ln p \;=\; \ln\bigl|1 + x^{-1}\bigr|_\infty.
 \end{equation}
-\item \emph{Sparse $k$-prime approximation and Guinand--Weil Fourier duality:} Approximating $\ln x$ ($x \in \R_{>0}$) by integer vectors $v \in \Z^k$ ($\|v\|_\infty \le H$) along the first $k$ primes achieves Dirichlet--Khintchine error $O(H^{-(k-1)})$ and bits-per-bit compression efficiency $\eta_k \to 1 - 1/k$ (verified in $80$-digit exact LLL+CVP for $x \in \{\pi, e, \phi, \sqrt{2}\}$, $k = 2, \dots, 6$, against Matveev's effective lower bound~\cite{Matveev2000}). On $\A_{\Q}^\times / \Q^\times$, the Gaussian Guinand--Weil explicit formula realizes exact prime-vs-zero Fourier duality, verified across the first $100$ nontrivial Riemann zeta zeros to residual $1.568 \times 10^{-12}$.
+\item \emph{Sparse $k$-prime approximation and Guinand--Weil Fourier duality:} Along the first $k$ primes $P_k = \{p_1, \dots, p_k\}$, Dirichlet's pigeonhole principle guarantees unconditional homogeneous lattice approximations $|\sum_{i=1}^k u_i \ln p_i| \ll_{P_k} H^{-(k-1)}$ ($0 \neq u \in \Z^k$, $\|u\|_\infty \le 2H$), and at $k = 2$ inhomogeneous approximation $O(H^{-1})$ to $\ln x$; empirically across $k = 2, \dots, 6$, $80$-digit exact LLL+CVP inhomogeneous approximations to $\ln x$ ($x \in \{\pi, e, \phi, \sqrt{2}\}$) track Dirichlet--Khintchine scaling $O(H^{-(k-1)})$ and bits-per-bit efficiency $\eta_k \to 1 - 1/k$, contrasted with Matveev's effective lower bound~\cite{Matveev2000}. On $\A_{\Q}^\times / \Q^\times$, the Gaussian Guinand--Weil explicit formula realizes exact prime-vs-zero Fourier duality, verified across the first $100$ nontrivial Riemann zeta zeros to residual $1.568 \times 10^{-12}$.
 \end{enumerate}
 \end{theorem}
 
@@ -414,7 +421,7 @@ We now classify all unordered triples $\alpha \le \beta \le \gamma$ from this $7
 \item If $45^\circ$ or $135^\circ$ occurs, then because $180^\circ \equiv 0 \pmod{30^\circ}$ and $45^\circ \equiv 135^\circ \equiv 15^\circ \pmod{30^\circ}$, an even number (hence two) of the angles must belong to $\{45^\circ, 135^\circ\}$. Since $45^\circ + 135^\circ = 180^\circ$ leaves no positive third angle, the unique solution is $(45^\circ, 45^\circ, 90^\circ)$.
 \item Otherwise $\alpha, \beta, \gamma$ are positive multiples of $30^\circ$, so $(\alpha, \beta, \gamma) = 30^\circ(a, b, c)$ with $1 \le a \le b \le c$ and $a + b + c = 6$. The partitions of $6$ into three positive integers are exclusively $(2, 2, 2)$, $(1, 2, 3)$, and $(1, 1, 4)$, yielding $(60^\circ, 60^\circ, 60^\circ)$, $(30^\circ, 60^\circ, 90^\circ)$, and $(30^\circ, 30^\circ, 120^\circ)$.
 \end{itemize}
-Conversely, for every angle $\theta \in \{30^\circ, 45^\circ, 60^\circ, 90^\circ, 120^\circ\}$, we have $\sin^2\theta \in \{\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{3}{4}, 1\} \subset \Q_{>0}$ (with prime support $\subseteq \{2\}$ for $45^\circ, 90^\circ$ and $\subseteq \{2, 3\}$ for $30^\circ, 60^\circ, 120^\circ$). Thus every ordered assignment $(\alpha, \beta, \gamma)$ from these four similarity classes to $(0, 1, w)$ in either the upper or lower half-plane produces $r^2 = \sin^2\alpha/\sin^2\gamma \in \Q_{>0}$, $s^2 = \sin^2\beta/\sin^2\gamma \in \Q_{>0}$, and $\arg(z), \arg(w) \in \pi\Q$, hence a genuine element $z \in \cS_{+1}$. Counting ordered permutations of each similarity class times the $2$ half-plane orientations ($C_2$ conjugation) yields
+Conversely, for every angle $\theta \in \{30^\circ, 45^\circ, 60^\circ, 90^\circ, 120^\circ\}$, we have $\sin^2\theta \in \{\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{3}{4}, 1\} \subset \Q_{>0}$ (with prime support $\subseteq \{2\}$ for $45^\circ, 90^\circ$ and $\subseteq \{2, 3\}$ for $30^\circ, 60^\circ, 120^\circ$). Moreover, for every triangle $\triangle(0, 1, w)$ in these four similarity classes, $\operatorname{Re}(w) = \frac{1 + s^2 - r^2}{2} \in \Q$ while $\operatorname{Im}(w)^2 = s^2 \sin^2\alpha = \frac{\sin^2\alpha \sin^2\beta}{\sin^2\gamma}$ lies in $(\Q^\times)^2$ for $(45^\circ, 45^\circ, 90^\circ)$ (since two factors are $\tfrac{1}{2}$ and one is $1$) and in $3(\Q^\times)^2$ for all three $30^\circ$-multiple classes (since $\sin^2 30^\circ = \tfrac{1}{4}$, $\sin^2 60^\circ = \sin^2 120^\circ = \tfrac{3}{4}$, and $\sin^2 90^\circ = 1$ always contribute an odd total exponent of~$3$). This directly proves $d = [\Q(z):\Q] = 2$, $K = \Q(z) \in \{\Q(i), \Q(\sqrt{-3})\}$, and the exact norm-support bounds $\subseteq \{2\}$ and $\subseteq \{2, 3\}$ without appealing to Proof~A. Conversely, every ordered assignment $(\alpha, \beta, \gamma)$ from these four similarity classes to $(0, 1, w)$ in either the upper or lower half-plane produces $r^2 = \sin^2\alpha/\sin^2\gamma \in \Q_{>0}$, $s^2 = \sin^2\beta/\sin^2\gamma \in \Q_{>0}$, and $\arg(z), \arg(w) \in \pi\Q$, hence a genuine element $z \in \cS_{+1}$. Counting ordered permutations of each similarity class times the $2$ half-plane orientations ($C_2$ conjugation) yields
 \[
 |\cS_{+1}| \;=\; 2 \cdot (1 + 3 + 3 + 6) \;=\; 2 + 6 + 6 + 12 \;=\; 26.
 \]
@@ -503,32 +510,36 @@ The left adjoint $\N[-]$ to the forgetful functor $\mathsf{CSemiring} \to \maths
 
 \subsection{Open-Viro \texorpdfstring{$+1$}{+1}-closure uniqueness of \texorpdfstring{$\N_{>0}$}{N\_>0} without unique factorization}\label{sec:open-viro-unique}
 
-Remarkably, replacing ordinary $+$-distributivity by Viro's \emph{open} triangle hyperaddition $\bpluslt$ (from~\eqref{eq:viro-open}) yields a complete, unconditional characterization of $\N_{>0}$ among \emph{all} discrete $+1$-closed submonoids of $\R_{\ge 1}$, with \emph{zero} assumption of unique factorization.
+Remarkably, replacing ordinary $+$-distributivity by Viro's \emph{open} triangle hyperaddition $\bpluslt$ (from~\eqref{eq:viro-open}) yields a complete, unconditional characterization of $\N_{>0}$ among \emph{all} closed and discrete (locally finite) $+1$-closed submonoids of $\R_{\ge 1}$, with \emph{zero} assumption of unique factorization.
 
 \begin{proof}[Proof of Theorem~\ref{thm:rigidity-viro}(ii)]
 \emph{Sufficiency ($\cN = \N_{>0}$):} Let $H = \Z_{\ge 0}$. The identity $0$ is neutral, so it suffices to check $x \in (a \bpluslt b) \bpluslt c \iff x \in a \bpluslt (b \bpluslt c)$ for $a, b, c \in \N_{>0}$ and $x \in \Z_{\ge 0}$.
 \begin{itemize}[leftmargin=1.8em]
 \item For $x = 0$: $0 \in (a \bpluslt b) \bpluslt c \iff c \in a \bpluslt b$. Checking both $a = b$ ($c < 2a$) and $a \neq b$ ($|a - b| < c < a + b$), this is equivalent to $2\max(a, b, c) < a + b + c$, which is symmetric in $(a, b, c)$.
-\item For $x \in \N_{>0}$: $x \in (a \bpluslt b) \bpluslt c$ holds iff either ($a = b$ and $c = x$, contributing $u = 0$), or there exists an integer $u \in \N_{>0}$ in the open interval $I_L^\circ := (\max(|a - b|, |c - x|),\, \min(a + b, c + x))$. Because the endpoints of $I_L^\circ$ are integers, $I_L^\circ \cap \N_{>0} \neq \emptyset$ iff
+\item For $x \in \N_{>0}$: $x \in (a \bpluslt b) \bpluslt c$ holds iff either ($a = b$ and $c = x$, contributing $u = 0$), or there exists an integer $u \in \N_{>0}$ in the open interval $I_L^\circ := (\max(|a - b|, |c - x|),\, \min(a + b, c + x))$. Because the endpoints of $I_L^\circ$ are integers, $I_L^\circ \cap \N_{>0} \neq \emptyset$ iff $W \ge 2$, where
 \[
-\min(a + b, c + x) - \max(|a - b|, |c - x|) \;\ge\; 2.
+W \;:=\; \min(a + b, c + x) - \max(|a - b|, |c - x|).
 \]
-Using the elementary identity $\min(a + b, c + x) - \max(|a - b|, |c - x|) = a + b + c + x - 2\max(a, b, c, x)$ (verified by checking whichever of $a, b, c, x$ attains the maximum), this becomes
+Expanding $\min - \max$ as the minimum of the four differences $(a+b)-|a-b| = 2\min(a, b)$, $(c+x)-|c-x| = 2\min(c, x)$, $(a+b)-|c-x|$, and $(c+x)-|a-b|$ yields the exact symmetric width identity (valid for all $a, b, c, x > 0$):
+\begin{equation}\label{eq:width-identity}
+W \;=\; \min\bigl(2\min(a, b, c, x),\, a + b + c + x - 2\max(a, b, c, x)\bigr).
+\end{equation}
+On $\N_{>0}$, we automatically have $2\min(a, b, c, x) \ge 2$, so $W \ge 2$ is equivalent to
 \begin{equation}\label{eq:open-viro-Z}
 2\max(a, b, c, x) \;\le\; a + b + c + x - 2.
 \end{equation}
 Notice that when $a = b \ge 1$ and $c = x \ge 1$,~\eqref{eq:open-viro-Z} reduces to $2\max(a, c) \le 2a + 2c - 2 \iff \min(a, c) \ge 1$, which holds automatically. Thus for all $a, b, c, x \in \N_{>0}$, $x \in (a \bpluslt b) \bpluslt c \iff$~\eqref{eq:open-viro-Z}, which is manifestly symmetric in $(a, b, c, x)$. Hence $(\Z_{\ge 0}, \bpluslt)$ is strictly hyper-associative.
 \end{itemize}
 
-\emph{Necessity:} Let $\cN \subset \R_{\ge 1}$ be a discrete multiplicative submonoid closed under $+1$, set $H := \cN \cup \{0\}$, and suppose $(H, \bpluslt)$ is strictly hyper-associative. Since $1 \in \cN$ and $\cN$ is closed under $+1$, we have $\N_{>0} \subseteq \cN$ and $\Z_{\ge 0} \subseteq H$. Assume for contradiction that $\cN \neq \N_{>0}$. Because $H$ is discrete and $H \cap (0, 1) = \emptyset$, there are two exhaustive cases.
+\emph{Necessity:} Let $\cN \subset \R_{\ge 1}$ be a closed and discrete (locally finite) multiplicative submonoid closed under $+1$, set $H := \cN \cup \{0\}$, and suppose $(H, \bpluslt)$ is strictly hyper-associative. Since $1 \in \cN$ and $\cN$ is closed under $+1$, we have $\N_{>0} \subseteq \cN$ and $\Z_{\ge 0} \subseteq H$. Assume for contradiction that $\cN \neq \N_{>0}$. Because $H$ is locally finite and $H \cap (0, 1) = \emptyset$, there are two exhaustive cases.
 
-\emph{Case~1: $H \cap (1, 2) = \emptyset$.} Let $\alpha := \min(H \setminus \Z_{\ge 0}) > 2$ and $m := \lfloor \alpha \rfloor \ge 2$, so $m < \alpha < m + 1$ with $m, m + 1 \in \N_{>0} \subset H$. Because $H \cap (0, 2) = \{1\}$, we have $1 \bpluslt 1 = \{0, 1\}$, and hence
+\emph{Case~1: $H \cap (1, 2) = \emptyset$.} By local finiteness of $H$, $\alpha := \min(H \setminus \Z_{\ge 0}) > 2$ exists; set $m := \lfloor \alpha \rfloor \ge 2$, so $m < \alpha < m + 1$ with $m, m + 1 \in \N_{>0} \subset H$. Because $H \cap (0, 2) = \{1\}$, we have $1 \bpluslt 1 = \{0, 1\}$, and hence
 \[
 (1 \bpluslt 1) \bpluslt m \;=\; \{m\} \cup \{c \in H : m - 1 < c < m + 1\} \;\not\ni\; m + 1.
 \]
 On the other hand, $m - 1 < m < \alpha < m + 1$ gives $\alpha \in 1 \bpluslt m$, and since $\alpha > 2 > 1$ with $\alpha - 1 < m < m + 1 < \alpha + 1$, we obtain $m + 1 \in 1 \bpluslt \alpha \subseteq 1 \bpluslt (1 \bpluslt m)$, contradicting hyper-associativity.
 
-\emph{Case~2: $H \cap (1, 2) \neq \emptyset$.} Since $H$ is discrete, $H \cap (1, 2)$ is finite and nonempty, so $M_1 := \max(H \cap (1, 2)) = 1 + \theta$ exists with $\theta \in (0, 1)$. We claim that
+\emph{Case~2: $H \cap (1, 2) \neq \emptyset$.} Since $H$ is locally finite, $H \cap (1, 2)$ is finite and nonempty, so $M_1 := \max(H \cap (1, 2)) = 1 + \theta$ exists with $\theta \in (0, 1)$. We claim that
 \begin{equation}\label{eq:frac-bound}
 \{x\} \;\le\; \theta \qquad \text{for every } x \in \cN.
 \end{equation}
@@ -566,14 +577,18 @@ which is symmetric in $(a, b, c, x)$. Thus every additive submonoid $(H, \bplusl
 \begin{itemize}[leftmargin=1.8em]
 \item $S = \emptyset$: $H_\emptyset = \Z_{\ge 0}$ passes both $\bplusle$ (additive submonoid) and $\bpluslt$ (part~(ii)).
 \item $S = \{2\}$: Every $a, b, c, x \in H_{\{2\}} \setminus \{0\}$ is odd, so all endpoints $|a - b|, a + b, |c - x|, c + x$ are even (not in $H_{\{2\}} \setminus \{0\}$). Hence $\bplusle$ and $\bpluslt$ coincide on $H_{\{2\}}$, and between two even integers $2L < 2U$ lies the odd integer $2L + 1$, giving $x \in (a \boxplus b) \boxplus c \iff 2\max(a, b, c, x) < a + b + c + x$ (symmetric; $x = 0$ gives $2\max(a,b,c) < a+b+c$).
-\item $S = \{3\}$ ($\bpluslt$ passes, $\bplusle$ fails): For $\bplusle$, $(1, 1, 2)$ breaks associativity at $x = 4$: $2 \in 1 \bplusle 1$ gives $4 \in 2 \bplusle 2 \subseteq (1 \bplusle 1) \bplusle 2$, while $1 \bplusle 2 = \{1, 2\}$ (since $3 \notin H_{\{3\}}$) gives $1 \bplusle (1 \bplusle 2) = \{0, 1, 2, 3\} \cap H_{\{3\}} = \{0, 1, 2\} \not\ni 4$. For $\bpluslt$ and $a, b, c, x \in H_{\{3\}} \setminus \{0\}$ (so $a, b, c, x \equiv \pm 1 \pmod 3$), set $W := \min(a + b, c + x) - \max(|a - b|, |c - x|) = a + b + c + x - 2M$, where $M := \max(a, b, c, x)$ and $\{r, s, t\}$ are the remaining three elements. Notice $W$ is symmetric in $(a, b, c, x)$:
+\item $S = \{3\}$ ($\bpluslt$ passes, $\bplusle$ fails): For $\bplusle$, $(1, 1, 2)$ breaks associativity at $x = 4$: $2 \in 1 \bplusle 1$ gives $4 \in 2 \bplusle 2 \subseteq (1 \bplusle 1) \bplusle 2$, while $1 \bplusle 2 = \{1, 2\}$ (since $3 \notin H_{\{3\}}$) gives $1 \bplusle (1 \bplusle 2) = \{0, 1, 2, 3\} \cap H_{\{3\}} = \{0, 1, 2\} \not\ni 4$. For $\bpluslt$ and $a, b, c, x \in H_{\{3\}} \setminus \{0\}$ (so $a, b, c, x \equiv \pm 1 \pmod 3$), set $m := \min(a, b, c, x)$, $M := \max(a, b, c, x)$, and let $W = \min(2m,\, a + b + c + x - 2M)$ be the symmetric width~\eqref{eq:width-identity} shared by $I_L^\circ$ and $I_R^\circ$:
   \begin{itemize}[leftmargin=1.5em]
   \item If $W \le 1$, neither $I_L^\circ$ nor $I_R^\circ$ contains any integer (and $a=b, c=x$ has $W = 2\min(a, c) \ge 2$).
   \item If $W \ge 3$, every open interval of width $\ge 3$ with integer endpoints contains two consecutive integers, at least one not divisible by~$3$, so both $I_L^\circ$ and $I_R^\circ$ meet $H_{\{3\}}$.
-  \item If $W = 2$, then $M = r + s + t - 2$. Checking all residue triples $(r, s, t) \in \{\pm 1\}^3 \pmod 3$ with $M \equiv r + s + t - 2 \not\equiv 0 \pmod 3$, either $(r, s, t) \equiv (-1, -1, -1) \pmod 3$—in which case the unique integer inside $I_L^\circ$ (and likewise $I_R^\circ$) has the form $u_1 + u_2 - 1 \equiv (-1) + (-1) - 1 \equiv 0 \pmod 3$, so \emph{both} miss $H_{\{3\}}$—or at least two of $\{r, s, t\}$ are $\equiv 1 \pmod 3$, in which case every pair sum $u_1 + u_2 - 1 \not\equiv 0 \pmod 3$, so \emph{both} hit $H_{\{3\}}$ (and when $a = b, c = x$, $\min(a, c) = 1$ puts two $+1$'s in $\{r, s, t\}$).
+  \item If $W = 2$, we split according to $m$:
+    \begin{enumerate}[label=(\alph*),leftmargin=1.8em]
+    \item \emph{$m = 1$:} Let $p_L \in \{a, b, c, x\}$ be the element paired with~$1$ in $(a, b) \mid (c, x)$ (e.g., if $b = 1$, then $p_L = a$). Since $p_L \ge 1$, we have $I_L^\circ \subseteq (p_L - 1, p_L + 1)$, which already has width~$2$; hence $I_L^\circ = (p_L - 1, p_L + 1)$, whose unique integer is $p_L \in H_{\{3\}}$. Symmetrically, the unique integer in $I_R^\circ$ is the partner $p_R$ of~$1$ in $(b, c) \mid (a, x)$, which also lies in $H_{\{3\}}$. Thus \emph{both} $I_L^\circ$ and $I_R^\circ$ hit $H_{\{3\}}$.
+    \item \emph{$m \ge 2$:} Then $2m \ge 4$, so $W = 2$ forces $a + b + c + x - 2M = 2$, i.e., $M = r + s + t - 2$ where $\{r, s, t\}$ are the remaining three elements (and $a = b, c = x$ cannot occur since $W = 2\min(a, c) \ge 4$). If $M$ is paired with $t$ in $(a, b) \mid (c, x)$, then $r + s = M + 2 - t \le M + t$ and $M - t = r + s - 2 > |r - s|$ (as $m \ge 2$), so $I_L^\circ = (r + s - 2, r + s)$ has unique integer $r + s - 1$; identically $I_R^\circ$ has unique integer $u_1 + u_2 - 1$ for another pair $\{u_1, u_2\} \subset \{r, s, t\}$. Checking all residue triples $(r, s, t) \in \{\pm 1\}^3 \pmod 3$ with $M \equiv r + s + t - 2 \not\equiv 0 \pmod 3$, either $(r, s, t) \equiv (-1, -1, -1) \pmod 3$—in which case every pair sum $u_1 + u_2 - 1 \equiv 0 \pmod 3$, so \emph{both} $I_L^\circ$ and $I_R^\circ$ miss $H_{\{3\}}$—or at least two of $\{r, s, t\}$ are $\equiv 1 \pmod 3$, in which case every pair sum $u_1 + u_2 - 1 \not\equiv 0 \pmod 3$, so \emph{both} hit $H_{\{3\}}$.
+    \end{enumerate}
   \end{itemize}
   Thus $(H_{\{3\}}, \bpluslt)$ is strictly associative.
-\item $S = \{2, 3\}$: All nonzero elements are odd, so $\bplusle$ and $\bpluslt$ coincide. Every even-endpoint open interval $(2L, 2U)$ of width $\ge 4$ contains two consecutive odd integers $2L + 1, 2L + 3$, at least one coprime to~$3$; width $W = 2$ reduces verbatim to the $\bmod\, 3$ symmetry proved above for $S = \{3\}$.
+\item $S = \{2, 3\}$: All nonzero elements are odd, so $\bplusle$ and $\bpluslt$ coincide. Every even-endpoint open interval $(2L, 2U)$ of width $\ge 4$ contains two consecutive odd integers $2L + 1, 2L + 3$, at least one coprime to~$3$; width $W = 2$ splits identically into subcases~(a) ($m = 1$, where $p_L, p_R \in H_{\{2,3\}}$) and~(b) ($m \ge 2$, where $u_1 + u_2 - 1$ is automatically odd and obeys the same $\bmod\, 3$ symmetry).
 \end{itemize}
 
 \emph{Necessity for finite $S \subset \PP$ containing a prime $p \ge 5$:} Let $Q' := \prod_{q \in S \setminus \{2, 3\}} q \ge 5$ (odd and coprime to~$6$). By the Chinese Remainder Theorem, select positive integers $(b, h, m)$ satisfying
@@ -596,7 +611,12 @@ For closed Viro $\bplusle$ with finite $S \ni p \ge 5$: if $2 \in S$, all nonzer
 
 \textbf{3. Hilbert congruence monoids $H_m = \{0\} \cup (1 + m\Z_{\ge 0})$.} For $m = 1$ this is $\Z_{\ge 0}$. For $m \ge 2$ and $a, b, c, x \in 1 + m\Z_{\ge 0}$, every difference $|a - b|, |c - x| \equiv 0 \pmod m$ and every sum $a + b, c + x \equiv 2 \pmod m$; neither is $\equiv 1 \pmod m$, so $\bplusle$ and $\bpluslt$ coincide on $H_m$. Writing $\max(|a - b|, |c - x|) = mL$ and $\min(a + b, c + x) = mU + 2$ ($L, U \in \Z_{\ge 0}$), the interval $(mL, mU + 2)$ meets $1 + m\Z_{\ge 0}$ iff $mL + 1 < mU + 2 \iff L \le U \iff 2\max(a, b, c, x) < a + b + c + x$, which is symmetric. For $m \in \{1, 2\}$, $1 + m\Z_{\ge 0}$ is $\N_{>0}$ or $\N_{\mathrm{odd}}$ (both free). For $m \ge 3$, Dirichlet's theorem supplies two distinct primes $p_1, p_2 \equiv -1 \pmod m$; then $p_1^2, p_2^2, p_1 p_2$ are all irreducible in $1 + m\Z_{\ge 0}$ yet $(p_1^2)(p_2^2) = (p_1 p_2)^2$, destroying unique factorization (minimal concrete witnesses: $4\cdot 25 = 10^2$ for $m=3$; $9\cdot 49 = 21^2$ for $m=4$; $6\cdot 91 = 21\cdot 26$ for $m=5$; $25\cdot 121 = 55^2$ for $m=6$).
 
-\textbf{4. Rank-$1$ $2$-lacunary monoids, cyclic groups, and dense boundary symmetry.} For $H = \{0\} \cup \{q^s : s \in \Lambda\}$ (or $G_q = \{0\} \cup q^\Z$ with $q > 1$), if $q > 2$ then for any $a < b$ in $H$, $b \ge q a > 2a \implies b - a > a$ and $b + a < q b$, so $[b - a, b + a] \cap H = \{b\}$ and $[0, 2a] \cap H = [0, a] \cap H$; hence both $\bplusle$ and $\bpluslt$ collapse identically to $\bplustrop$, which is always strictly hyper-associative (even for non-free numerical monoids such as $\Lambda = \langle 2, 3 \rangle$). At $q = 2$, $\bpluslt$ still collapses to $\bplustrop$ (since $2a$ is excluded from $(0, 2a)$), whereas $\bplusle$ fails at $(1, 1, 2) \mapsto 4$ on $2^{\Z}$ and $(4, 4, 8) \mapsto 16$ on $\{0\} \cup \{2^s : s \in \langle 2, 3 \rangle\}$. For $1 < q < 2$ on $G_q$, let $m := \lfloor \log_q 2 \rfloor \ge 1$ and pick $k \ge 0$ with $(q-1)^{-1} < q^k \le q^m/(q-1)$; then $1 + q^k < q^{k+1} \le q^m + q^k$, so $q^{k+1} \in (1 \bplusle 1) \bplusle q^k \setminus 1 \bplusle (1 \bplusle q^k)$ (and similarly for $\bpluslt$ since $q < 2$). On any \emph{dense} multiplicative subgroup $G \subset \R_{>0}$, $\bpluslt$ is unconditionally hyper-associative (as $I_L^\circ \neq \emptyset$ implies $I_L^\circ \cap G \neq \emptyset$), while $\bplusle$ is hyper-associative iff $G$ obeys the \emph{Boundary Symmetry Criterion}: whenever $a + b + c = x$ in $G$, $a + b \in G \iff b + c \in G$ (e.g., $\langle 2, 3 \rangle^{\pm}$ fails at $(1, 1, 4) \mapsto 6$; $\langle 2, 3.01, 5, \dots \rangle^{\pm}$ fails at $(1, 1, 2) \mapsto 4$; $\langle \phi, \pi \rangle^{\pm}$ fails at $(1, \phi, \phi^3) \mapsto \phi^4$; whereas odd $\langle 3, 5 \rangle^{\pm}$ and $\Q_{>0} \cdot \langle \pi \rangle$ pass).
+\textbf{4. Rank-$1$ $2$-lacunary monoids, cyclic groups, and dense boundary symmetry.} For $H = \{0\} \cup \{q^s : s \in \Lambda\}$ (where $\Lambda \subseteq \Z_{\ge 0}$ is a numerical monoid with Frobenius number $F(\Lambda)$) or $G_q = \{0\} \cup q^\Z$ with $q > 1$, if $q > 2$ then for any $a < b$ in $H$, $b \ge q a > 2a \implies b - a > a$ and $b + a < q b$, so $[b - a, b + a] \cap H = \{b\}$ and $[0, 2a] \cap H = [0, a] \cap H$; hence both $\bplusle$ and $\bpluslt$ collapse identically to $\bplustrop$, which is always strictly hyper-associative (even for non-free numerical monoids such as $\Lambda = \langle 2, 3 \rangle$). At $q = 2$, $\bpluslt$ still collapses to $\bplustrop$ (since $2a$ is excluded from $(0, 2a)$), whereas $\bplusle$ fails at $(1, 1, 2) \mapsto 4$ on $2^{\Z}$ and $(2^c, 2^c, 2^{c+1}) \mapsto 2^{c+2}$ on $\{0\} \cup \{2^s : s \in \Lambda\}$ for any integer $c > F(\Lambda)$ (e.g., $(4, 4, 8) \mapsto 16$ on $\Lambda = \langle 2, 3 \rangle$). For $1 < q < 2$ on $G_q$:
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Closed Viro $\bplusle$:} Let $m := \lfloor \log_q 2 \rfloor \ge 1$ (so $q^m \le 2$) and pick $k \ge 1$ with $(q - 1)^{-1} < q^k \le q^m/(q - 1)$ (possible since the interval endpoint ratio is $q^m \ge q$). Then $1 + q^k < q^{k+1} \le q^m + q^k$, so $q^m \in 1 \bplusle 1$ gives $q^{k+1} \in (1 \bplusle 1) \bplusle q^k$, while every $u \in 1 \bplusle q^k$ satisfies $u \le q^k$ (as $q^k + 1 < q^{k+1}$) and hence $1 + u \le 1 + q^k < q^{k+1}$, giving $q^{k+1} \notin 1 \bplusle (1 \bplusle q^k)$.
+\item \emph{Open Viro $\bpluslt$:} Let $m_{\mathrm{open}} := \lceil \log_q 2 \rceil - 1 \ge 1$ (so $q^{m_{\mathrm{open}}} < 2 \le q^{m_{\mathrm{open}}+1}$ and $q^{m_{\mathrm{open}}} \in 1 \bpluslt 1$). Since the endpoint ratio is $q^{m_{\mathrm{open}}} \ge q$, the half-open interval $\bigl[(q - 1)^{-1},\, q^{m_{\mathrm{open}}}/(q - 1)\bigr)$ contains a power $q^k$ ($k \ge 1$). Then $q^k + 1 \le q^{k+1} < q^{m_{\mathrm{open}}} + q^k$, so $q^{k+1} \in q^{m_{\mathrm{open}}} \bpluslt q^k \subseteq (1 \bpluslt 1) \bpluslt q^k$, whereas every $u \in 1 \bpluslt q^k$ satisfies $u < 1 + q^k \le q^{k+1}$, hence $u \le q^k$ and $1 + u \le 1 + q^k \le q^{k+1}$, giving $q^{k+1} \notin 1 \bpluslt (1 \bpluslt q^k)$ (e.g., $(1, 1, \phi) \mapsto \phi^2$ at $q = \phi$ and $(1, 1, 2\sqrt{2}) \mapsto 4$ at $q = \sqrt{2}$).
+\end{itemize}
+For any numerical monoid $\Lambda \subseteq \Z_{\ge 0}$, scaling the witness triple $(1, 1, q^k) \mapsto q^{k+1}$ by $q^c$ for any integer $c > F(\Lambda)$ places all participating powers $q^s$ ($s \ge c$) inside $q^\Lambda$ and preserves the failure of both $\bplusle$ and $\bpluslt$. On any \emph{dense} multiplicative subgroup $G \subset \R_{>0}$, $\bpluslt$ is unconditionally hyper-associative (as $I_L^\circ \neq \emptyset$ implies $I_L^\circ \cap G \neq \emptyset$), while $\bplusle$ is hyper-associative iff $G$ obeys the \emph{Boundary Symmetry Criterion}: whenever $a + b + c = x$ in $G$, $a + b \in G \iff b + c \in G$ (e.g., $\langle 2, 3 \rangle^{\pm}$ fails at $(1, 1, 4) \mapsto 6$; $\langle 2, 3.01, 5, \dots \rangle^{\pm}$ fails at $(1, 1, 2) \mapsto 4$; $\langle \phi, \pi \rangle^{\pm}$ fails at $(1, \phi, \phi^3) \mapsto \phi^4$; whereas odd $\langle 3, 5 \rangle^{\pm}$ and $\Q_{>0} \cdot \langle \pi \rangle$ pass).
 
 \textbf{5. Distributivity obstruction.} Weak distributivity $d(a \boxplus b) \subseteq (da) \boxplus (db)$ holds on every monoid $M \subset \R_{>0}$ by positive homogeneity of $|u - v|$, $u + v$, and $\max(u, v)$. If $M = G$ is a multiplicative group, then $x \in (da) \boxplus (db) \iff d^{-1}x \in a \boxplus b \iff x \in d(a \boxplus b)$, giving strict distributivity. Conversely, if $M \subset \R_{\ge 1}$ is any nontrivial Beurling monoid and $d \in M \setminus \{1\}$ (so $d > 1$ and $d^{-1} \notin M$), then $0 < 1 < d < 2d$ gives $1 \in d \boxplus d$ for all three hyperadditions $\bplusle, \bpluslt, \bplustrop$, yet $1 \notin d(1 \boxplus 1)$ since $d^{-1} \notin M$.
 \end{proof}
@@ -613,16 +633,16 @@ Table~\ref{tab:viro-classification} summarizes the resulting Viro hyperaddition 
 \toprule
 Structure $H = M \cup \{0\}$ & Free? & $\bplusle$ & $\bpluslt$ & Strict dist. & Exact witness / mechanism \\
 \midrule
-$\Z_{\ge 0} = \{0\} \cup \N_{>0}$ & Yes & \textbf{Pass} & \textbf{Pass} & Weak & Unique $+1$-closed discrete $\bpluslt$ monoid \\
+$\Z_{\ge 0} = \{0\} \cup \N_{>0}$ & Yes & \textbf{Pass} & \textbf{Pass} & Weak & Unique $+1$-closed locally finite $\bpluslt$ monoid \\
 $\Z_{\ge 0}[\alpha]$ ($\alpha > 1$, $\alpha \notin \Z$) & No & \textbf{Pass} & Fail & Weak & Additive submonoid; fails $\bpluslt$ (Thm.~\ref{thm:rigidity-viro}(ii)) \\
 $H_{\{2\}} = \{0\} \cup \N_{\mathrm{odd}}$ & Yes & \textbf{Pass} & \textbf{Pass} & Weak & All endpoints even; $\bplusle = \bpluslt$ \\
 $H_{\{3\}} = \{0\} \cup \langle \PP \setminus \{3\} \rangle$ & Yes & Fail & \textbf{Pass} & Weak & $\bplusle$ fails at $(1, 1, 2) \mapsto 4$; $\bpluslt$ mod-$3$ sym. \\
 $H_{\{2,3\}} = \{0\} \cup \langle \PP \setminus \{2, 3\} \rangle$ & Yes & \textbf{Pass} & \textbf{Pass} & Weak & $\bplusle = \bpluslt$; mod-$3$ width-$2$ symmetry \\
 $H_S$ (finite $S \ni p \ge 5$) & Yes & Fail & Fail & Weak & Universal odd CRT witness ($I_L^\circ = \{m\}$, $I_R^\circ = \{h\}$) \\
-$\langle \PP, \alpha \rangle$ ($\alpha > 2$, $\alpha \notin \Z$) & Yes & Fail & Fail & Weak & $\bplusle$ fails at $(1, \lfloor\alpha\rfloor - 1, \alpha^2) \mapsto (\lfloor\alpha\rfloor + 1)\alpha$ \\
+$\langle \PP, \pi \rangle$ (free $\langle \PP, \alpha \rangle$, $\alpha \in (2,\infty)\setminus\cR_{>0}$) & Yes & Fail & Fail & Weak & $\bpluslt$ fails $\forall \alpha > 2, \alpha \notin \Z$ (Case~1); $\langle \PP, \pi \rangle$ fails $\bplusle$ at $(1, 2, \pi^2) \mapsto 4\pi$ \\
 Hilbert $1 + m\Z_{\ge 0}$ ($m \ge 3$) & No & \textbf{Pass} & \textbf{Pass} & Weak & Endpoints $\equiv 0, 2 \pmod m$; $(p_1^2)(p_2^2)=(p_1 p_2)^2$ \\
 Rank-$1$ $\{q^s : s \in \langle 2, 3 \rangle\}$ ($q > 2$) & No & \textbf{Pass} & \textbf{Pass} & Weak & Collapses to $\bplustrop$ ($q = 2$: $\bpluslt$ passes, $\bplusle$ fails) \\
-Cyclic group $G_q = q^\Z$ ($q > 1$) & Group & $q > 2$ & $q \ge 2$ & \textbf{Yes} & $1 < q \le 2$ fails at $(1, 1, q^k) \mapsto q^{k+1}$ \\
+Cyclic group $G_q = q^\Z$ ($q > 1$) & Group & $q > 2$ & $q \ge 2$ & \textbf{Yes} & $1 < q < 2$ fails both at $(1, 1, q^k) \mapsto q^{k+1}$ \\
 Dense group $G \subset \R_{>0}$ & Group & Bdy.\ sym. & \textbf{Pass} & \textbf{Yes} & $\bplustrop, \bpluslt$ always pass; $\bplusle$ iff bdy.\ sym. \\
 \bottomrule
 \end{tabular}
@@ -630,7 +650,7 @@ Dense group $G \subset \R_{>0}$ & Group & Bdy.\ sym. & \textbf{Pass} & \textbf{Y
 
 \subsection{Horner's lemma, 8-line \texorpdfstring{$2$}{2}-adic impossibility, and Poincar\'e--Meissner reduction}\label{sec:poincare-meissner}
 
-What happens if we drop hyperfield associativity entirely and ask the \emph{purely multiplicative $+1$-rigidity question}: does there exist any discrete free commutative submonoid $\cN \subset \R_{\ge 1}$ strictly containing $\N_{>0}$ that is closed under $x \mapsto x + 1$? Theorem~\ref{thm:rigidity-viro}(iv) unconditionally resolves the entire $2$-adic case and eliminates the interval $x_0 \in (\phi, 2]$.
+What happens if we drop hyperfield associativity entirely and ask the \emph{purely multiplicative $+1$-rigidity question}: does there exist any closed and discrete (locally finite) free commutative submonoid $\cN \subset \R_{\ge 1}$ strictly containing $\N_{>0}$ that is closed under $x \mapsto x + 1$? Theorem~\ref{thm:rigidity-viro}(iv) unconditionally resolves the entire $2$-adic case and eliminates the interval $x_0 \in (\phi, 2]$.
 
 \begin{lemma}[Horner Semiring Lemma]\label{lem:horner}
 If $\cN \subset \R_{\ge 1}$ is any multiplicative submonoid closed under $x \mapsto x + 1$, then $\Z_{\ge 0}[\alpha] \setminus \{0\} \subseteq \cN$ for every $\alpha \in \cN$.
@@ -677,10 +697,10 @@ Because $\cN \supsetneq \N_{>0}$, there exists an odd prime $q$ with $f(q) \ge 1
 \end{enumerate}
 
 \textbf{Part~B: Poincar\'e--Meissner reduction to $x_0 \in (1, \phi]$.}
-Let $\cN \subset \R_{\ge 1}$ be any discrete free commutative multiplicative submonoid with $\N_{>0} \subsetneq \cN$, closed under $+1$, and set $x_0 := \min(\cN \setminus \{1\}) \in (1, 2]$ (as $2 = 1 + 1 \in \cN$). Suppose for contradiction that $x_0 > \phi = \frac{1 + \sqrt{5}}{2}$. Define the non-integer witness $\alpha \in \cN \setminus \N_{>0}$ by:
+Let $\cN \subset \R_{\ge 1}$ be any closed and discrete (locally finite) free commutative multiplicative submonoid with $\N_{>0} \subsetneq \cN$, closed under $+1$, and set $x_0 := \min(\cN \setminus \{1\}) \in (1, 2]$ (existing by local finiteness, since $2 = 1 + 1 \in \cN$). Suppose for contradiction that $x_0 > \phi = \frac{1 + \sqrt{5}}{2}$. Define the non-integer witness $\alpha \in \cN \setminus \N_{>0}$ by:
 \begin{itemize}[leftmargin=1.8em]
 \item $\alpha := x_0$ if $x_0 \in (\phi, 2)$;
-\item $\alpha := \min(\cN \setminus \N_{>0}) > 2$ if $x_0 = 2$ (which exists by discreteness since $\cN \supsetneq \N_{>0}$).
+\item $\alpha := \min(\cN \setminus \N_{>0}) > 2$ if $x_0 = 2$ (which exists by local finiteness since $\cN \supsetneq \N_{>0}$).
 \end{itemize}
 We verify two properties of $\pi := 1 + \alpha \in \cN$:
 \begin{enumerate}[label=(\alph*),leftmargin=2.2em]
@@ -742,25 +762,32 @@ Writing $\widetilde{T}_\sigma = S^* + K_\sigma$ with $(S^* g)(n) = g(n + 1)$, th
 \[
 \|K_\sigma\|_{\HS}^2 \;=\; \sum_{n=1}^\infty \left[\left(1 + \frac{1}{n}\right)^{\sigma/2} - 1\right]^2 \;<\; \infty
 \]
-for every $\sigma \in \R$ (with $\|K_2\|_{\HS}^2 = \sum_{n=1}^\infty n^{-2} = \pi^2/6$, and $K_\sigma$ never trace-class for $\sigma \neq 0$). Because $K_\sigma$ is compact, Weyl's theorem gives $\sigma_{\ess}(\Tshift) = \sigma_{\ess}(S^*) = \partial\D$. Since $\|\Tshift^k\|_{\cH_\sigma} = \sup_{n \ge 1}(1 + k/n)^{\sigma/2} = \max(1, (1 + k)^{\sigma/2})$, Gelfand's spectral radius formula gives $r(\Tshift) = \lim_{k \to \infty}\|\Tshift^k\|^{1/k} = 1$, so $\sigma(\Tshift) \subseteq \overline{\D}$. Solving $\Tshift f = \lambda f$ directly gives $f(n) = f(1)\lambda^{n-1}$, whose squared norm in $\cH_\sigma$ is $|f(1)|^2 \sum_{n=1}^\infty |\lambda|^{2(n-1)} n^{-\sigma}$. This series converges for all $|\lambda| < 1$ (for every $\sigma \in \R$), and on $|\lambda| = 1$ equals $\sum_{n=1}^\infty n^{-\sigma} = \zeta(\sigma)$, which converges iff $\sigma > 1$. Hence $\sigma(\Tshift) = \overline{\D}$, while $\sigma_p(\Tshift) = \D$ for $\sigma \le 1$ and $\sigma_p(\Tshift) = \overline{\D}$ for $\sigma > 1$.
+for every $\sigma \in \R$ (with $\|K_2\|_{\HS}^2 = \sum_{n=1}^\infty n^{-2} = \pi^2/6$, and $K_\sigma$ never trace-class for $\sigma \neq 0$). Because $K_\sigma$ is compact, Atkinson's theorem gives the Fredholm essential spectrum $\sigma_{\ess}(\Tshift) = \sigma_{\ess}(S^*) = \partial\D$ (whereas the Weyl essential spectrum is $\overline{\D}$ since $\operatorname{ind}(S^* - \lambda I) = +1$ for $|\lambda| < 1$). Since $\|\Tshift^k\|_{\cH_\sigma} = \sup_{n \ge 1}(1 + k/n)^{\sigma/2} = \max(1, (1 + k)^{\sigma/2})$, Gelfand's spectral radius formula gives $r(\Tshift) = \lim_{k \to \infty}\|\Tshift^k\|^{1/k} = 1$, so $\sigma(\Tshift) \subseteq \overline{\D}$. Solving $\Tshift f = \lambda f$ directly gives $f(n) = f(1)\lambda^{n-1}$, whose squared norm in $\cH_\sigma$ is $|f(1)|^2 \sum_{n=1}^\infty |\lambda|^{2(n-1)} n^{-\sigma}$. This series converges for all $|\lambda| < 1$ (for every $\sigma \in \R$), and on $|\lambda| = 1$ equals $\sum_{n=1}^\infty n^{-\sigma} = \zeta(\sigma)$, which converges iff $\sigma > 1$. Hence $\sigma(\Tshift) = \overline{\D}$, while $\sigma_p(\Tshift) = \D$ for $\sigma \le 1$ and $\sigma_p(\Tshift) = \overline{\D}$ for $\sigma > 1$.
 
-\textbf{Exact $(-1)$-resolvent zeta-zero orthogonality.} At $\sigma = 1$, $-1 \notin \sigma_p(\Tshift)$, so $I + \Tshift$ is injective on $\cH_1$. Fix any $s = \alpha + it \in \C$ with $\alpha = \operatorname{Re}(s) > 0$. Then $\psi_s(n) = n^{-s}$ belongs to $\cH_1$ (as $\sum n^{-2\alpha - 1} < \infty$). Define
+\textbf{Exact $(-1)$-resolvent zeta-zero orthogonality.} Fix $\sigma \in \R$ and any $s = \alpha + it \in \C$ with $\alpha = \operatorname{Re}(s) > \max\bigl(0, \frac{1 - \sigma}{2}\bigr)$ (so $\psi_s(n) = n^{-s}$ belongs to $\cH_\sigma$, since $\sum n^{-2\alpha-\sigma} < \infty$). Define
 \[
 \phi_s(n) \;:=\; \sum_{k=0}^\infty (-1)^k (n + k)^{-s} \;=\; \sum_{j=0}^\infty \bigl[(n + 2j)^{-s} - (n + 2j + 1)^{-s}\bigr] \;=\; s \sum_{j=0}^\infty \int_{n+2j}^{n+2j+1} u^{-s-1}\,du.
 \]
 Taking absolute values gives the uniform bound
 \[
-|\phi_s(n)| \;\le\; |s| \sum_{j=0}^\infty \int_{n+2j}^{n+2j+1} u^{-\alpha-1}\,du \;\le\; |s| \int_n^\infty u^{-\alpha-1}\,du \;=\; \frac{|s|}{\alpha}\, n^{-\alpha}.
+|\phi_s(n)| \;\le\; |s| \sum_{j=0}^\infty \int_{n+2j}^{n+2j+1} u^{-\alpha-1}\,du \;\le\; |s| \int_n^\infty u^{-\alpha-1}\,du \;=\; \frac{|s|}{\alpha}\, n^{-\alpha},
 \]
-Consequently $\|\phi_s\|_{\cH_\sigma}^2 = \sum_{n=1}^\infty |\phi_s(n)|^2 n^{-\sigma} \le \frac{|s|^2}{\alpha^2}\sum_{n=1}^\infty n^{-2\alpha - \sigma} < \infty$ whenever $\alpha > \frac{1 - \sigma}{2}$ (in particular for all $\alpha > 0$ at $\sigma \ge 1$). Telescoping gives $((I + \Tshift)\phi_s)(n) = \phi_s(n) + \phi_s(n + 1) = n^{-s} = \psi_s(n)$, so at $\sigma = 1$ we have literally $\phi_s = (I + \Tshift)^{-1}\psi_s \in \cH_1$. For any $z > 1$, the norm-convergent Neumann series $(z I + \Tshift)^{-1}\psi_s = \sum_{k=0}^\infty (-1)^k z^{-k-1}\Tshift^k\psi_s$ has $n$-th coordinate $\sum_{k=0}^\infty (-1)^k z^{-k-1}(n + k)^{-s}$, which converges radially to $\phi_s(n)$ as $z \to 1^+$ by Abel's theorem, with vacuum pairing
+so $\|\phi_s\|_{\cH_\sigma}^2 = \sum_{n=1}^\infty |\phi_s(n)|^2 n^{-\sigma} \le \frac{|s|^2}{\alpha^2}\zeta(2\alpha + \sigma) < \infty$ and $\phi_s \in \cH_\sigma$. Telescoping gives $((I + \Tshift)\phi_s)(n) = \phi_s(n) + \phi_s(n + 1) = n^{-s} = \psi_s(n)$. At $\sigma = 1$ (where $\max(0, \frac{1-\sigma}{2}) = 0$), we have $-1 \notin \sigma_p(\Tshift|_{\cH_1}) = \D$, so $I + \Tshift$ is injective on $\cH_1$ and $\phi_s = (I + \Tshift)^{-1}\psi_s \in \cH_1$ is the unique preimage for every $\operatorname{Re}(s) > 0$. (For $\sigma > 1$, by contrast, $-1 \in \sigma_p(\Tshift|_{\cH_\sigma})$ has kernel $\C\cdot((-1)^{n-1})_{n \ge 1}$.) For arbitrary $\sigma \in \R$ and any $z > 1 = r(\Tshift)$, the norm-convergent Neumann series $\phi_{s, z} := (z I + \Tshift)^{-1}\psi_s = \sum_{k=0}^\infty (-1)^k z^{-k-1}\Tshift^k\psi_s$ has $n$-th coordinate
+\begin{align*}
+\phi_{s, z}(n)
+&\;=\; z^{-1}(1 - z^{-1})\sum_{j=0}^\infty z^{-2j}(n + 2j)^{-s}
+       + z^{-2}\sum_{j=0}^\infty z^{-2j}\bigl[(n + 2j)^{-s} - (n + 2j + 1)^{-s}\bigr].
+\end{align*}
+Bounding the first sum by $z^{-1}(1 - z^{-1})(1 - z^{-2})^{-1} n^{-\alpha} = \frac{z^{-1}}{1 + z^{-1}} n^{-\alpha} < \frac{1}{2} n^{-\alpha}$ and the second by $\frac{|s|}{\alpha} n^{-\alpha}$ yields the $z$-uniform envelope $|\phi_{s, z}(n)| \le \bigl(\frac{1}{2} + \frac{|s|}{\alpha}\bigr) n^{-\alpha}$ for all $z > 1$ and $n \ge 1$. Since $\phi_{s, z}(n) \to \phi_s(n)$ pointwise as $z \to 1^+$ by Abel's theorem, the Dominated Convergence Theorem gives $\lim_{z \to 1^+}\|(z I + \Tshift)^{-1}\psi_s - \phi_s\|_{\cH_\sigma} = 0$, and hence
 \begin{align*}
 \langle \delta_1,\, (z I + \Tshift)^{-1}\psi_s \rangle_\sigma
 &\;=\; -\Li_s(-z^{-1}) \\
-&\;\xrightarrow{\;z \to 1^+\;}\; \phi_s(1) \;=\; \sum_{k=0}^\infty (-1)^k (k + 1)^{-s} \;=\; \eta(s) \;=\; (1 - 2^{1 - s})\,\zeta(s).
+&\;\xrightarrow{\;z \to 1^+\;}\; \langle \delta_1, \phi_s \rangle_\sigma \;=\; \phi_s(1) \\
+&\;=\; \sum_{k=0}^\infty (-1)^k (k + 1)^{-s} \;=\; \eta(s) \;=\; (1 - 2^{1 - s})\,\zeta(s).
 \end{align*}
-In the critical strip $0 < \operatorname{Re}(s) < 1$, we have $|2^{1 - s}| = 2^{1 - \operatorname{Re}(s)} > 1$, so $1 - 2^{1 - s} \neq 0$, establishing $\zeta(s) = 0 \iff \delta_1 \perp_{\cH_\sigma} (I + \Tshift)^{-1}\psi_s$. (Numerically, evaluating $\sum_{k=0}^\infty (-1)^k \langle \delta_1, \Tshift^k\psi_\rho \rangle$ directly via Borwein's Chebyshev-optimal alternating-series acceleration~\cite{Borwein1995} with $72$ terms across the first $10$ nontrivial Riemann zeta zeros $\rho_1, \dots, \rho_{10}$ gives a maximum residual of $5.02 \times 10^{-14}$, compared to $1.338$ at the off-zero point $s = \frac{1}{2} + 10i$.)
+At $\sigma = 1$, this gives~\eqref{eq:resolvent-eta} literally. In the critical strip $0 < \operatorname{Re}(s) < 1$, we have $|2^{1 - s}| = 2^{1 - \operatorname{Re}(s)} > 1$, so $1 - 2^{1 - s} \neq 0$, establishing $\zeta(s) = 0 \iff \delta_1 \perp_{\cH_1} (I + \Tshift)^{-1}\psi_s$ (and $\delta_1 \perp_{\cH_\sigma} \phi_s$ for all $\sigma$ with $\operatorname{Re}(s) > \frac{1-\sigma}{2}$). (Numerically, evaluating $\sum_{k=0}^\infty (-1)^k \langle \delta_1, \Tshift^k\psi_\rho \rangle$ directly via Borwein's Chebyshev-optimal alternating-series acceleration~\cite{Borwein2000} with $72$ terms across the first $10$ nontrivial Riemann zeta zeros $\rho_1, \dots, \rho_{10}$ gives a maximum residual of $5.02 \times 10^{-14}$, compared to $1.338$ at the off-zero point $s = \frac{1}{2} + 10i$.)
 
-\textbf{Mellin--Barnes shifted-product identity.} For $x > 0$, $\operatorname{Re}(v) > 0$, and $0 < c < \operatorname{Re}(v)$, the classical Mellin--Barnes integral $(1 + x)^{-v} = \frac{1}{2\pi i}\int_{(c)} \frac{\Gamma(z)\Gamma(v - z)}{\Gamma(v)} x^{-z}\,dz$ (verified by shifting the contour right for $x > 1$ across the poles $z = v + k$ of $\Gamma(v - z)$) evaluated at $x = n$, multiplied by $n^{-(\sigma + u)}$, and summed over $n \ge 1$ yields~\eqref{eq:mellin-barnes-shift}; Fubini's theorem is justified by Stirling's decay $|\Gamma(c + it)\Gamma(v - c - it)| \ll e^{-\pi|t|}$ and absolute convergence of $\zeta(\sigma + u + c + it)$ for $\operatorname{Re}(\sigma + u) + c > 1$. (Verified numerically at $(\sigma, u, v, c) = (1, 1.5, 2, 1)$ to error $3.61 \times 10^{-15}$.)
+\textbf{Mellin--Barnes shifted-product identity.} For $x > 0$, $\operatorname{Re}(v) > 0$, and $0 < c < \operatorname{Re}(v)$, the classical Mellin--Barnes integral $(1 + x)^{-v} = \frac{1}{2\pi i}\int_{(c)} \frac{\Gamma(z)\Gamma(v - z)}{\Gamma(v)} x^{-z}\,dz$ (verified by shifting the contour right for $x > 1$ across the poles $z = v + k$ of $\Gamma(v - z)$) evaluated at $x = n$, multiplied by $n^{-(\sigma + u)}$, and summed over $n \ge 1$ yields the Dirichlet series identity $\sum_{n=1}^\infty n^{-(\sigma + u)}(n + 1)^{-v} = \frac{1}{2\pi i}\int_{(c)} \frac{\Gamma(z)\Gamma(v - z)}{\Gamma(v)}\zeta(\sigma + u + z)\,dz$; Fubini's theorem is justified by Stirling's decay $|\Gamma(c + it)\Gamma(v - c - it)| \ll e^{-\pi|t|}$ and absolute convergence of $\zeta(\sigma + u + c + it)$ for $\operatorname{Re}(\sigma + u) + c > 1$. Whenever additionally $\operatorname{Re}(u), \operatorname{Re}(v) > \frac{1-\sigma}{2}$, both $\psi_{\bar{u}}$ and $\psi_v$ belong to $\cH_\sigma$, identifying the left-hand side literally as the $\cH_\sigma$ inner product $\langle \psi_{\bar{u}}, \Tshift\psi_v \rangle_\sigma$ in~\eqref{eq:mellin-barnes-shift}. (Verified numerically at $(\sigma, u, v, c) = (1, 1.5, 2, 1)$ to error $3.61 \times 10^{-15}$.)
 
 \textbf{Infinite Schmidt rank via Cauchy's determinant.} Let $\PP = A \sqcup B$ be any partition into two infinite disjoint prime sets, inducing the tensor bipartition $\cH_\sigma \cong \cH_{\sigma, A} \widehat{\otimes} \cH_{\sigma, B}$ spanned by the $A$-smooth monoid $\N_A$ and the $B$-smooth monoid $\N_B$. For $\sigma > 0$, $\psi_1(n) = n^{-1} \in \cH_\sigma$ is a pure product state $\psi_1 = \psi_{1, A} \otimes \psi_{1, B}$ of Schmidt rank~$1$. Applying $\Tshift$ once gives the matrix coefficient $(\Tshift\psi_1)(a b) = (a b + 1)^{-1}$ on $\N_A \times \N_B$. In the orthonormal basis $\{a^{\sigma/2}\delta_a \otimes b^{\sigma/2}\delta_b\}$, the Schmidt matrix has entries $M_{a,b} = a^{-\sigma/2} b^{-\sigma/2}(ab + 1)^{-1}$. For every $k \ge 1$, pick any $k$ distinct elements $a_1 < \dots < a_k$ in $\N_A$ and $b_1 < \dots < b_k$ in $\N_B$. Factoring $a_i^{-\sigma/2} b_j^{-\sigma/2}$ and $a_i^{-1}$ out of rows and columns and applying Cauchy's determinant identity to $(a_i^{-1} + b_j)^{-1}$ gives
 \[
@@ -828,19 +855,77 @@ For any even integer $M = 2L \ge 4$, define the triangle-tent test vector $\psi_
 \langle \psi_M,\, (J_\sigma - 2)\psi_M \rangle \;\ge\; 2\cdot\frac{\sigma}{6M}\cdot\frac{M^3 - 4M}{12} - M \;=\; \frac{\sigma}{36} M^2 - M - \frac{\sigma}{9} \;>\; 0
 \]
 for every even $M > 36/\sigma + 2$. Selecting an infinite sequence of disjoint intervals $[M_j, 2M_j]$ ($M_{j+1} > 2M_j + 2$) produces an infinite-dimensional orthogonal subspace on which $J_\sigma - 2$ is strictly positive. By the Courant--Fischer min-max theorem and $\sigma_{\ess}(J_\sigma) = [-2, 2]$, $J_\sigma$ possesses infinitely many discrete eigenvalues $\lambda_1^{(\infty)}(\sigma) > \lambda_2^{(\infty)}(\sigma) > \dots > 2$ accumulating at~$2^+$ (and symmetrically $-\lambda_k^{(\infty)}(\sigma)$ accumulating at~$-2^-$).
-\item \emph{Continuum hydrogen Schrödinger limit and Balmer--Rydberg law:} Rewriting $(J_\sigma - 2)\psi = E\psi$ ($E = \lambda - 2 > 0$, $\psi(0) = 0$) as
+\item \emph{Rigorous variational proof of the Balmer--Rydberg law $\lambda_k^{(\infty)}(\sigma) - 2 \sim \sigma^2/(4k^2)$:} Set $N(E) := \#\{k \ge 1 : \lambda_k^{(\infty)}(\sigma) - 2 > E\}$ for $E > 0$. Using $2\psi(n)\psi(n+1) = \psi(n)^2 + \psi(n+1)^2 - (\psi(n+1) - \psi(n))^2$ and reindexing with $a_0 := 0$ yields, for every real $\psi \in \ell^2(\N_{>0})$, the exact quadratic-form identity
 \[
-\bigl[\psi(n + 1) - 2\psi(n) + \psi(n - 1)\bigr] + (a_n - 1)\psi(n + 1) + (a_{n-1} - 1)\psi(n - 1) \;=\; E\,\psi(n)
+\langle \psi,\, (J_\sigma - 2)\psi \rangle \;=\; \sum_{n=1}^\infty (a_n + a_{n-1} - 2)\psi(n)^2 - \sum_{n=1}^\infty a_n \bigl(\psi(n + 1) - \psi(n)\bigr)^2.
 \]
-and noting $a_n - 1 = \frac{\sigma}{2n} + O_\sigma(n^{-2})$, slow-variation rescaling $x = n\sqrt{E}$ as $E \to 0^+$ converges to the $1$D radial $s$-wave hydrogen Schrödinger equation
+Here $a_n = (1 + 1/n)^{\sigma/2} = 1 + \frac{\sigma}{2n} + O_\sigma(n^{-2}) > 1$ and $a_n + a_{n-1} - 2 = \frac{\sigma}{n} + O_\sigma(n^{-2})$. Fix any $\eps \in \bigl(0, \min(\frac{1}{4}, \frac{\sigma}{2})\bigr)$ and choose an integer $N_0 = N_0(\sigma, \eps) \ge 2$ large enough that for all $n \ge N_0$,
 \[
--\varphi''(x) - \frac{\sigma}{x}\,\varphi(x) \;=\; -E\,\varphi(x),
+1 < a_n \le 1 + \eps,
 \qquad
-\varphi(0) = 0,
+\frac{\sigma - \eps}{n} \le a_n + a_{n-1} - 2 \le \frac{\sigma + \eps}{n},
 \qquad
-\varphi \in L^2(\R_{>0}),
+\frac{\sigma + \eps}{6 N_0} \le \eps,
+\qquad
+N_0 \ge \max\!\left(\frac{\sigma}{\eps^2},\, \frac{1}{\eps^2}\right).
 \]
-whose exact discrete eigenvalues are $E_k = \frac{\sigma^2}{4 k^2}$ ($k \in \N_{>0}$, Laguerre eigenfunctions $\varphi_k(x) = x e^{-\sigma x/(2k)} L_{k-1}^{(1)}(\sigma x/k)$). Consequently, $\lambda_k^{(\infty)}(\sigma) - 2 \sim \frac{\sigma^2}{4 k^2}$ as $k \to \infty$ (Table~\ref{tab:rydberg}). At $\sigma = 2$, tridiagonal diagonalization converged to $< 10^{-14}$ ($N = 1{,}500$ vs.\ $3{,}000$) yields $\lambda_1^{(\infty)}(2) = 2.718270658324\ldots$, a striking near-miss strictly below Euler's constant $e = 2.718281828459\ldots$ by $1.11701349\ldots \times 10^{-5}$.
+Restricting to the codimension-$N_0$ subspace $\mathcal{V}_{N_0} := \{\psi \in \ell^2(\N_{>0}, \R) : \psi(1) = \dots = \psi(N_0) = 0\}$ shifts the positive eigenvalue count by at most $N_0$: letting $N_{N_0}(E)$ be the maximal dimension of a subspace of $\mathcal{V}_{N_0}$ on which $J_\sigma - 2 - E > 0$, Courant--Fischer min-max gives $N_{N_0}(E) \le N(E) \le N_{N_0}(E) + N_0$.
+
+As our continuum benchmark, for any $c > 0$ let $H_{(0,\infty)}(c) := -\frac{d^2}{dx^2} - \frac{c}{x}$ denote the Friedrichs (Dirichlet) radial $s$-wave hydrogen operator on $L^2(\R_{>0})$ with form domain $H^1_0(\R_{>0})$ (well-defined since Hardy's inequality $\int_0^\infty |f|^2/x^2\,dx \le 4\|f'\|_{L^2}^2$ makes $-c/x$ infinitesimally form-bounded relative to $-\frac{d^2}{dx^2}$). Its exact discrete spectrum consists of the simple Laguerre eigenvalues $-\frac{c^2}{4k^2}$ ($k \in \N_{>0}$, eigenfunctions $\varphi_k(x) = x e^{-c x/(2k)} L_{k-1}^{(1)}(c x/k)$), so for every $\lambda > 0$,
+\[
+N_{\mathrm{cont}}(c, \lambda) \;:=\; \#\Bigl\{k \ge 1 : \frac{c^2}{4k^2} > \lambda\Bigr\} \;=\; \left\lceil \frac{c}{2\sqrt{\lambda}} \right\rceil - 1 \;\in\; \left[\frac{c}{2\sqrt{\lambda}} - 1,\, \frac{c}{2\sqrt{\lambda}}\right).
+\]
+
+\emph{Upper bound on $N(E)$:} Embed each $\psi \in \mathcal{V}_{N_0}$ linearly and injectively into $H^1_0((N_0, \infty))$ via piecewise-linear interpolation $\tilde{\psi}(n + t) := (1 - t)\psi(n) + t\psi(n + 1)$ ($n \ge N_0$, $t \in [0, 1]$). Exact integration on each unit interval $[n, n + 1]$ and $\psi(N_0) = 0$ give $\int_{N_0}^\infty |\tilde{\psi}'|^2\,dx = \sum_{n \ge N_0} (\psi(n+1) - \psi(n))^2$ and $\int_n^{n+1} |\tilde{\psi}|^2\,dx = \frac{1}{2}(\psi(n)^2 + \psi(n+1)^2) - \frac{1}{6}(\psi(n+1) - \psi(n))^2$, whence $\|\psi\|_2^2 = \int_{N_0}^\infty |\tilde{\psi}|^2\,dx + \frac{1}{6}\|\tilde{\psi}'\|_{L^2}^2$. Moreover, since $\psi(N_0) = 0$ and $\frac{1}{n-1} > \frac{1}{n}$ for $n > N_0$,
+\begin{align*}
+\sum_{n > N_0} \frac{\psi(n)^2}{n}
+&\;\le\; \sum_{n > N_0} \frac{1}{2}\!\left(\frac{1}{n} + \frac{1}{n - 1}\right)\psi(n)^2
+\;=\; \sum_{n = N_0}^\infty \frac{\psi(n)^2 + \psi(n + 1)^2}{2n} \\
+&\;=\; \sum_{n = N_0}^\infty \frac{1}{n}\!\left(\int_n^{n+1} |\tilde{\psi}(x)|^2\,dx + \frac{1}{6}\bigl(\psi(n + 1) - \psi(n)\bigr)^2\right) \\
+&\;\le\; \left(1 + \frac{1}{N_0}\right)\int_{N_0}^\infty \frac{|\tilde{\psi}(x)|^2}{x}\,dx + \frac{1}{6 N_0}\|\tilde{\psi}'\|_{L^2}^2,
+\end{align*}
+using $\frac{1}{n} \le (1 + \frac{1}{N_0})\frac{1}{x}$ on $[n, n + 1]$ and $\frac{1}{n} \le \frac{1}{N_0}$. Substituting these three relations into the quadratic form (and noting $-E\|\psi\|_2^2 = -E\|\tilde{\psi}\|_{L^2}^2 - \frac{E}{6}\|\tilde{\psi}'\|_{L^2}^2 \le -E\|\tilde{\psi}\|_{L^2}^2$) yields, with $c_+ := (\sigma + \eps)(1 + 1/N_0)/(1 - \eps)$ and $\frac{\sigma + \eps}{6 N_0} \le \eps$:
+\[
+\langle \psi,\, (J_\sigma - 2 - E)\psi \rangle \;\le\; (1 - \eps)\left[c_+\int_{N_0}^\infty \frac{|\tilde{\psi}(x)|^2}{x}\,dx - \|\tilde{\psi}'\|_{L^2}^2 - \frac{E}{1 - \eps}\|\tilde{\psi}\|_{L^2}^2\right].
+\]
+Extending $\tilde{\psi}$ by~$0$ on $(0, N_0]$ embeds $H^1_0((N_0, \infty)) \subset H^1_0(\R_{>0})$, so min-max gives
+\[
+N(E) \;\le\; N_0 + N_{N_0}(E) \;\le\; N_0 + N_{\mathrm{cont}}\!\left(c_+,\, \frac{E}{1 - \eps}\right) \;\le\; N_0 + \frac{(\sigma + \eps)(1 + 1/N_0)}{2\sqrt{(1 - \eps)\,E}},
+\]
+whence $\limsup_{E \to 0^+} \sqrt{E}\, N(E) \le \frac{(\sigma + \eps)(1 + \eps)}{2\sqrt{1 - \eps}}$.
+
+\emph{Lower bound on $N(E)$:} Set $A_\eps := 1 + \eps + (\sigma - \eps)\eps$, $c_- := (\sigma - \eps)(1 - \eps)/A_\eps \in (0, \sigma)$, and $\lambda_E := (1 + \eps)^2 E / A_\eps$. Let $H_{(0, N_0)}(c_-)$ and $H_{(N_0, \infty)}(c_-)$ be the Dirichlet realizations of $-\frac{d^2}{dx^2} - \frac{c_-}{x}$ on $H^1_0((0, N_0))$ and $H^1_0((N_0, \infty))$, and denote by $N_{(0, N_0)}(c_-, \lambda)$ and $N_{(N_0, \infty)}(c_-, \lambda)$ their eigenvalue counts strictly below $-\lambda$. Imposing $f(N_0) = 0$ cuts a codimension-$1$ subspace $H^1_0((0, N_0)) \oplus H^1_0((N_0, \infty)) \subset H^1_0(\R_{>0})$ on which the quadratic form of $H_{(0,\infty)}(c_-)$ splits orthogonally; projecting out the spectral subspace $\mathbf{1}_{(-\infty, -\lambda)}(H_{(0, N_0)}(c_-))$ therefore gives $N_{(N_0, \infty)}(c_-, \lambda) \ge N_{\mathrm{cont}}(c_-, \lambda) - 1 - N_{(0, N_0)}(c_-, 0)$. On $H^1_0((0, N_0))$, Cauchy--Schwarz and Hardy's inequality give $c_-\int_0^{N_0} \frac{|f|^2}{x}\,dx \le 2 c_- \|f'\|_{L^2}\|f\|_{L^2} \le \frac{1}{2}\|f'\|_{L^2}^2 + 2 c_-^2 \|f\|_{L^2}^2$, so $H_{(0, N_0)}(c_-) \ge \frac{1}{2}(-\frac{d^2}{dx^2}) - 2 c_-^2$. Since the Dirichlet Laplacian on $(0, N_0)$ has eigenvalues $\pi^2 j^2 / N_0^2$ ($j \ge 1$), we obtain the explicit $E$-independent bound $N_{(0, N_0)}(c_-, 0) \le \lfloor 2 c_- N_0 / \pi \rfloor$.
+
+Set $K := N_{(N_0, \infty)}(c_-, \lambda_E)$. By density of $C_c^\infty((N_0, \infty))$ in the form domain $H^1_0((N_0, \infty))$, there exists a $K$-dimensional real subspace $\mathcal{E} \subset C_c^\infty((N_0, \infty))$ such that every $f \in \mathcal{E} \setminus \{0\}$ obeys
+\begin{equation}\label{eq:cont-subspace}
+\|f'\|_{L^2}^2 - c_-\int_{N_0}^\infty \frac{|f(x)|^2}{x}\,dx \;<\; -\lambda_E \|f\|_{L^2}^2.
+\end{equation}
+In particular, $\|f'\|_{L^2}^2 < c_-\int_{N_0}^\infty \frac{|f|^2}{x}\,dx \le \frac{c_-}{N_0}\|f\|_{L^2}^2 < \eps^2 \|f\|_{L^2}^2$ (as $c_- < \sigma$ and $N_0 \ge \sigma/\eps^2$). Sample each $f \in \mathcal{E}$ to $f_{\mathrm{disc}} \in \mathcal{V}_{N_0}$ by $f_{\mathrm{disc}}(n) := f(n)$ for $n > N_0$ ($0$ for $n \le N_0$, noting $f(N_0) = 0$), and write $\bar{f}(x) := f(n)$ on $[n, n + 1)$ ($n \ge N_0$, so $\|\bar{f}\|_{L^2} = \|f_{\mathrm{disc}}\|_2$). On each unit interval $[n, n + 1]$ ($n \ge N_0$):
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em,itemsep=1pt]
+\item $(f(n + 1) - f(n))^2 = \bigl(\int_n^{n+1} f'(t)\,dt\bigr)^2 \le \int_n^{n+1} |f'(t)|^2\,dt$, so $\sum_{n \ge N_0} (f(n+1) - f(n))^2 \le \|f'\|_{L^2}^2$.
+\item $|f(n) - f(x)| \le \int_n^{n+1} |f'(t)|\,dt \le \bigl(\int_n^{n+1} |f'|^2\bigr)^{1/2}$ yields $\|\bar{f} - f\|_{L^2}^2 \le \|f'\|_{L^2}^2$. By the triangle inequality and $\|f'\|_{L^2} < \eps\|f\|_{L^2}$, we have $(1 - \eps)\|f\|_{L^2} < \|f_{\mathrm{disc}}\|_2 < (1 + \eps)\|f\|_{L^2}$; in particular $f \mapsto f_{\mathrm{disc}}$ is \emph{injective} on $\mathcal{E}$.
+\item Applying Young's inequality $v^2 = (u - (u - v))^2 \ge (1 - \eps)u^2 - \frac{1}{\eps}(u - v)^2$ with $u = f(x)$, $v = f(n)$, together with $\frac{1}{n} \ge \frac{1}{x}$ and $\frac{1}{x} \le \frac{1}{N_0}$ on $[n, n + 1]$, gives
+\begin{align*}
+\sum_{n = N_0}^\infty \frac{f(n)^2}{n}
+&\;\ge\; \int_{N_0}^\infty \frac{|\bar{f}(x)|^2}{x}\,dx
+ \;\ge\; (1 - \eps)\int_{N_0}^\infty \frac{|f(x)|^2}{x}\,dx - \frac{1}{\eps N_0}\|\bar{f} - f\|_{L^2}^2 \\
+&\;\ge\; (1 - \eps)\int_{N_0}^\infty \frac{|f(x)|^2}{x}\,dx - \eps\|f'\|_{L^2}^2
+\end{align*}
+since $N_0 \ge 1/\eps^2$.
+\end{enumerate}
+Inserting~(1)--(3) and~\eqref{eq:cont-subspace} into the quadratic form of $J_\sigma - 2 - E$ yields, for every $f \in \mathcal{E} \setminus \{0\}$,
+\begin{align*}
+\langle f_{\mathrm{disc}},\, (J_\sigma - 2 - E) f_{\mathrm{disc}} \rangle
+&\;\ge\; (\sigma - \eps)(1 - \eps)\int_{N_0}^\infty \frac{|f(x)|^2}{x}\,dx - A_\eps \|f'\|_{L^2}^2 - E(1 + \eps)^2 \|f\|_{L^2}^2 \\
+&\;=\; A_\eps\left[c_-\int_{N_0}^\infty \frac{|f(x)|^2}{x}\,dx - \|f'\|_{L^2}^2 - \lambda_E \|f\|_{L^2}^2\right] \;>\; 0.
+\end{align*}
+By injectivity of $f \mapsto f_{\mathrm{disc}}$ and min-max,
+\[
+N(E) \;\ge\; N_{N_0}(E) \;\ge\; K \;\ge\; \frac{c_-}{2\sqrt{\lambda_E}} - 2 - \frac{2 c_- N_0}{\pi},
+\]
+so $\liminf_{E \to 0^+} \sqrt{E}\, N(E) \ge \frac{c_-\sqrt{A_\eps}}{2(1 + \eps)} = \frac{(\sigma - \eps)(1 - \eps)}{2(1 + \eps)\sqrt{1 + \eps + (\sigma - \eps)\eps}}$.
+
+Letting $\eps \to 0^+$ in the upper and lower bounds establishes $N(E) = (1 + o(1))\frac{\sigma}{2\sqrt{E}}$ as $E \to 0^+$. Writing $E_k := \lambda_k^{(\infty)}(\sigma) - 2 \to 0^+$ (simple eigenvalues, since $J_\sigma$ is an irreducible tridiagonal Jacobi operator with $a_n > 0$), for any fixed $\eta \in (0, 1)$ we have $N((1 + \eta)E_k) < k \le N((1 - \eta)E_k)$; multiplying by $2\sqrt{E_k}/\sigma$, letting $k \to \infty$, and then $\eta \to 0^+$ proves $\lambda_k^{(\infty)}(\sigma) - 2 \sim \frac{\sigma^2}{4k^2}$ unconditionally (Table~\ref{tab:rydberg}). At $\sigma = 2$, tridiagonal diagonalization converged to $< 10^{-14}$ ($N = 1{,}500$ vs.\ $3{,}000$) yields $\lambda_1^{(\infty)}(2) = 2.718270658324\ldots$, a striking near-miss strictly below Euler's constant $e = 2.718281828459\ldots$ by $1.11701349\ldots \times 10^{-5}$.
 \end{itemize}
 \end{proof}
 
@@ -891,7 +976,7 @@ Dividing $\ln c_m$ by this bound gives~\eqref{eq:lte-lower}: $\kappa_+(n_m) \ge 
 \end{proof}
 
 \begin{remark}[Honest quantitative chasm versus the $abc$ conjecture]\label{rem:abc-gap}
-Over all $n \le 10^6$, $322{,}619$ jumps ($32.2619\%$) are flat ($\chi_+ = 1$), the mean curvature is $\E[\kappa_+(n)] = 0.534641$, only $135$ jumps exceed $\kappa_+ > 1$, and the record is Berkenbosch's $G_7$-St\o{}rmer jump $n = 4{,}374 = 2\cdot 3^7 \to 4{,}375 = 5^4\cdot 7$ ($\kappa_+ = 1.567887\ldots$; $7$ of the top $15$ spikes up to $10^6$ belong to $G_{19}$). Even on the maximal $G_{19}$-edge $n = 11{,}859{,}210 = 2\cdot 3^4\cdot 5\cdot 11^4 \to 11{,}859{,}211 = 7\cdot 13\cdot 19^4$ ($R = 570{,}570$, $\kappa_+ = 1.228922\ldots$) or Reyssat's $2$-term record $2 + 3^{10}\cdot 109 = 23^5$ ($R = 15{,}042$, $\kappa_+ = 1.629911\ldots$), the unconditional Stewart--Yu scale $R^{1/3}(\ln R)^2$ ($\approx 2.28 \times 10^3$ at Reyssat and $2.24 \times 10^5$ at $23\#$) and Matveev's $B$-smooth explicit bound ($1.10 \times 10^{14}$ at $B = 7$, $1.34 \times 10^{25}$ at $B = 23$) stand exponentially far above the conjectured Masser--Oesterl\'e $abc$ ceiling $\limsup \kappa_+(a, b) = 1$~\cite{Masser1985,Oesterle1988}. Our operator-theoretic framework clarifies the geometry of the $abc$ bound without bridging this exponential chasm.
+Over all $n \le 10^6$, $322{,}619$ jumps ($32.2619\%$) are flat ($\chi_+ = 1$), the mean curvature is $\E[\kappa_+(n)] = 0.534641$, only $135$ jumps exceed $\kappa_+ > 1$, and the record is de~Weger's~\cite{Weger1987} $abc$-triple $1 + 2\cdot 3^7 = 5^4\cdot 7$, i.e., $n = 4{,}374 \to 4{,}375$ (which also appears in Lehmer~\cite{Lehmer1964} as the largest $7$-smooth St\o{}rmer pair; $\kappa_+ = 1.567887\ldots$, and $7$ of the top $15$ spikes up to $10^6$ belong to $G_{19}$). Even on the maximal $G_{19}$-edge $n = 11{,}859{,}210 = 2\cdot 3^4\cdot 5\cdot 11^4 \to 11{,}859{,}211 = 7\cdot 13\cdot 19^4$ ($R = 570{,}570$, $\kappa_+ = 1.228922\ldots$) or Reyssat's $2$-term record $2 + 3^{10}\cdot 109 = 23^5$ ($R = 15{,}042$, $\kappa_+ = 1.629911\ldots$), the unconditional Stewart--Yu scale $R^{1/3}(\ln R)^2$ ($\approx 2.28 \times 10^3$ at Reyssat and $2.24 \times 10^5$ at $23\#$) and the Bugeaud--Mignotte--Siksek~\cite[Theorem~9.4]{BugeaudMignotteSiksek2006} form of Matveev's lower bound on linear forms in logarithms~\cite{Matveev2000}—which bounds $-\ln|\Lambda| \approx \ln c$ by $1.10 \times 10^{14}$ at $B = 7$ ($B_{\exp} = 7$) and $1.34 \times 10^{25}$ at $B = 23$ ($B_{\exp} = 4$)—stand exponentially far above the conjectured Masser--Oesterl\'e $abc$ ceiling $\limsup \kappa_+(a, b) = 1$~\cite{Masser1985,Oesterle1988}. Our operator-theoretic framework clarifies the geometry of the $abc$ bound without bridging this exponential chasm.
 \end{remark}
 
 \subsection{The Jordan \texorpdfstring{$+1$}{+1}-law on \texorpdfstring{$\Q^\times$}{Q\textasciicircum x} and adelic local-global mass balance}\label{sec:jordan-adeles}
@@ -913,15 +998,15 @@ which for $x > 0$ is the exact softplus jump $\ln(1 + e^{-\ell_\infty(x)})$. (Ad
 
 \subsection{Sparse \texorpdfstring{$k$}{k}-prime 80-digit LLL approximation and Guinand--Weil duality}\label{sec:lll-gw}
 
-For any target $x \in \R_{>0}$ and the first $k$ primes $P_k = \{p_1, \dots, p_k\}$, approximating $\ln x \approx \sum_{i=1}^k v_i \ln p_i$ with $v \in \Z^k$, $\|v\|_\infty \le H$ reduces via Minkowski's linear-forms theorem to a $(k + 1)$-dimensional lattice CVP problem. By Dirichlet's pigeonhole principle, among the $(2H + 1)^k$ lattice sums inside an interval of width $O_{P_k}(H)$, there exist vectors achieving error $|\ln x - \sum_{i=1}^k v_i \ln p_i| \ll_{P_k} H^{-(k-1)}$. Comparing achieved accuracy bits $-\log_2(\mathrm{err}) \approx (k - 1)\log_2 H$ against uniform signed-coordinate storage $k \log_2(2H + 1)$ yields the information-theoretic compression law
+For any target $x \in \R_{>0}$ and the first $k$ primes $P_k = \{p_1, \dots, p_k\}$, approximating $\ln x \approx \sum_{i=1}^k v_i \ln p_i$ with $v \in \Z^k$, $\|v\|_\infty \le H$ reduces to a $(k + 1)$-dimensional lattice CVP problem. By Dirichlet's pigeonhole principle applied to the $(2H + 1)^k$ lattice sums inside an interval of width $O_{P_k}(H)$, one obtains unconditionally a nonzero \emph{homogeneous} vector $u \in \Z^k$ ($\|u\|_\infty \le 2H$) with $|\sum_{i=1}^k u_i \ln p_i| \ll_{P_k} H^{-(k-1)}$ (and at $k = 2$, inhomogeneous error $O(H^{-1})$ follows unconditionally via Minkowski's theorem / continued fractions). For general $k \ge 3$, uniform inhomogeneous $O(H^{-(k-1)})$ transference requires near-optimal homogeneous lower bounds on linear forms in prime logarithms; empirically, however, generic targets track the Dirichlet--Khintchine scaling $|\ln x - \sum_{i=1}^k v_i \ln p_i| \approx H^{-(k-1)}$. Comparing achieved accuracy bits $-\log_2(\mathrm{err}) \approx (k - 1)\log_2 H$ against uniform signed-coordinate storage $k \log_2(2H + 1)$ gives the heuristic information-theoretic compression law
 \[
 \eta_k \;:=\; \frac{-\log_2 |\ln x - \sum_{i=1}^k v_i \ln p_i|}{k \log_2(2H + 1)} \;\longrightarrow\; 1 - \frac{1}{k},
 \]
-with the remaining $1/k$ fraction canonically paying for the $\log_2 H$ dynamic range. By contrast, for algebraic targets $x \in \{\sqrt{2}, \phi\}$, Matveev's theorem~\cite[Corollary~2.3]{Matveev2000} bounds $-\ln|\ln x - \sum_{i=1}^k v_i \ln p_i| \le M_{\mathrm{Mat}}(k, H) = O_k(1 + \ln H)$, proving that the exponent $\mu = -\ln(\mathrm{err})/\ln H$ cannot diverge. Table~\ref{tab:lll} reports exact $80$-digit Fraction LLL~\cite{LenstraLenstraLovasz1982} + Babai neighborhood CVP computations from \texttt{scratch/primeroot-dir3-extensions-adeles.py} across $k = 2, \dots, 6$.
+with the remaining $1/k$ fraction canonically paying for the $\log_2 H$ dynamic range. By contrast, for algebraic targets $x \in \{\sqrt{2}, \phi\}$, Matveev's theorem~\cite[Corollary~2.3]{Matveev2000} (in the explicit form of~\cite[Theorem~9.4]{BugeaudMignotteSiksek2006}) bounds $-\ln|\ln x - \sum_{i=1}^k v_i \ln p_i| \le M_{\mathrm{Mat}}(k, H) = O_k(1 + \ln H)$, proving that the exponent $\mu = -\ln(\mathrm{err})/\ln H$ cannot diverge. Table~\ref{tab:lll} reports exact $80$-digit Fraction LLL~\cite{LenstraLenstraLovasz1982} + Babai neighborhood CVP computations from \texttt{scratch/primeroot-dir3-extensions-adeles.py} across $k = 2, \dots, 6$, empirically matching both $\hat{\mu} \approx k - 1$ and $\eta_k \to 1 - 1/k$.
 
 \begin{table}[htbp]
 \centering
-\caption{Sparse $k$-prime $80$-digit exact LLL+CVP approximations of $\pi, e, \phi, \sqrt{2}$ ($H \le 5{,}000$), tracking Dirichlet scaling $\hat{\mu} = -\ln(\mathrm{err})/\ln H \approx k - 1$ and efficiency $\eta_k \to 1 - 1/k$, alongside Matveev's effective upper bound on $-\ln(\mathrm{err})$ at $H = 1{,}000$ for algebraic targets $\sqrt{2}$ and $\phi$.}\label{tab:lll}
+\caption{Sparse $k$-prime $80$-digit exact LLL+CVP approximations of $\pi, e, \phi, \sqrt{2}$ ($H \le 5{,}000$), empirically tracking the Dirichlet--Khintchine exponent $\hat{\mu} = -\ln(\mathrm{err})/\ln H \approx k - 1$ and efficiency $\eta_k \to 1 - 1/k$, alongside Matveev's effective upper bound on $-\ln(\mathrm{err})$ at $H = 1{,}000$ for algebraic targets $\sqrt{2}$ and $\phi$.}\label{tab:lll}
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
 \renewcommand{\arraystretch}{1.16}
@@ -944,11 +1029,11 @@ $6$ & $\phi$ & $[3490, 2865, 4224, -4595, 2925, -4069]$ & $4{,}595$ & $7.61 \tim
 \end{tabular}
 \end{table}
 
-Finally, Tate's adelic Poisson summation on $\A_{\Q}^\times / \Q^\times$~\cite{Tate1950} yields the Guinand--Weil explicit formula~\cite{Guinand1948,Weil1952}, which casts the prime-power axes $\Lambda(n) \delta_{\ln n}$ and the nontrivial Riemann zeta zeros $\rho = \frac{1}{2} + i\gamma$ as exact Fourier duals. Specializing to the even Gaussian test pair $g_{x,\sigma}(u) := \frac{1}{2}\bigl(\phi_\sigma(u - \ln x) + \phi_\sigma(u + \ln x)\bigr)$ (with $\phi_\sigma(u) = (2\pi\sigma^2)^{-1/2}e^{-u^2/(2\sigma^2)}$) and Fourier transform $h_{x,\sigma}(t) = \cos(t\ln x)e^{-\sigma^2 t^2/2}$ gives
+Finally, Tate's adelic Poisson summation on $\A_{\Q}^\times / \Q^\times$~\cite{Tate1950} yields the Guinand--Weil explicit formula~\cite{Guinand1948,Weil1952}, which casts the prime-power axes $\Lambda(n) \delta_{\ln n}$ and the nontrivial Riemann zeta zeros $\rho = \frac{1}{2} + i\gamma$ (with $\operatorname{Re}(\gamma) > 0$, counted with multiplicity; unconditionally $\gamma \in \R_{>0}$ for all zeros on the critical line, including the first $100$ zeros) as exact Fourier duals. Specializing to the even Gaussian test pair $g_{x,\sigma}(u) := \frac{1}{2}\bigl(\phi_\sigma(u - \ln x) + \phi_\sigma(u + \ln x)\bigr)$ (with $\phi_\sigma(u) = (2\pi\sigma^2)^{-1/2}e^{-u^2/(2\sigma^2)}$) and Fourier transform $h_{x,\sigma}(t) = \cos(t\ln x)e^{-\sigma^2 t^2/2}$ gives
 \begin{align}
 \sum_{n=2}^\infty \frac{\Lambda(n)}{\sqrt{n}}\bigl(\phi_\sigma(\ln n - \ln x) + \phi_\sigma(\ln n + \ln x)\bigr)
 &\;=\; 2\cosh\!\left(\tfrac{1}{2}\ln x\right)e^{\sigma^2/8}
-- 2\sum_{\gamma > 0}\cos(\gamma\ln x)\,e^{-\sigma^2\gamma^2/2} \nonumber\\
+- 2\sum_{\operatorname{Re}(\gamma) > 0}\cos(\gamma\ln x)\,e^{-\sigma^2\gamma^2/2} \nonumber\\
 &\quad\; + \frac{1}{2\pi}\int_{-\infty}^\infty \!\left(\operatorname{Re}\psi_\Gamma\!\left(\tfrac{1}{4} + \tfrac{it}{2}\right) - \ln\pi\right) \nonumber\\
 &\qquad\qquad\qquad \times \cos(t\ln x)\,e^{-\sigma^2 t^2/2}\,dt.
 \label{eq:guinand-weil}
@@ -989,7 +1074,7 @@ Every proof in Sections~\ref{sec:26-radicals}--\ref{sec:abc-adeles} decomposes i
 Our results sharply isolate three concrete open problems at the interface of prime-root arithmetic, hyperfields, and spectral theory:
 
 \begin{problem}[{Closing the $(1, \phi]$ window for pure-$+1$ free submonoids of $\R_{\ge 1}$}]\label{prob:phi-window}
-By Theorem~\ref{thm:rigidity-viro}(iv), any discrete free commutative submonoid $\cN \subset \R_{\ge 1}$ strictly containing $\N_{>0}$ and closed under $+1$ must satisfy $x_0 := \min(\cN \setminus \{1\}) \in (1, \phi]$ (and cannot lie in $\Z[1/2]$). Does any such free monoid exist with $x_0 \in (1, \phi]$, or is $\N_{>0}$ uniquely rigid under $+1$-closure and unique factorization alone?
+By Theorem~\ref{thm:rigidity-viro}(iv), any closed and discrete (locally finite) free commutative submonoid $\cN \subset \R_{\ge 1}$ strictly containing $\N_{>0}$ and closed under $+1$ must satisfy $x_0 := \min(\cN \setminus \{1\}) \in (1, \phi]$ (and cannot lie in $\Z[1/2]$). Does any such free monoid exist with $x_0 \in (1, \phi]$, or is $\N_{>0}$ uniquely rigid under $+1$-closure and unique factorization alone?
 \end{problem}
 
 \begin{problem}[Bridging the Stewart--Yu versus $abc$ curvature chasm]\label{prob:abc-gap}
@@ -1028,15 +1113,20 @@ J.~Borger,
 \emph{$\Lambda$-rings and the field with one element},
 preprint (2009), \texttt{arXiv:0906.3146}.
 
-\bibitem{Borwein1995}
+\bibitem{Borwein2000}
 P.~Borwein,
 \emph{An efficient algorithm for the Riemann zeta function},
 in \emph{Constructive, Experimental, and Nonlinear Analysis},
 CMS Conf.\ Proc., vol.~27, Amer.\ Math.\ Soc., Providence, RI, 2000, pp.~29--34.
 
+\bibitem{BugeaudMignotteSiksek2006}
+Y.~Bugeaud, M.~Mignotte, and S.~Siksek,
+\emph{Classical and modular approaches to exponential Diophantine equations~I.\ Fibonacci and Lucas perfect powers},
+Ann.\ of Math.\ (2) \textbf{163} (2006), no.~3, 969--1018.
+
 \bibitem{Capelli1898}
 A.~Capelli,
-\emph{Sulla riducibilit\`a delle equazioni algebriche},
+\emph{Sulla riduttibilit\`a delle equazioni algebriche~II},
 Rend.\ Accad.\ Sci.\ Fis.\ Mat.\ Napoli (3) \textbf{4} (1898), 84--90.
 
 \bibitem{Carmichael1913}
@@ -1070,6 +1160,11 @@ M.~Krasner,
 in \emph{Colloque d'Alg\`ebre Sup\'erieure (Bruxelles, 1956)},
 Gauthier-Villars, Paris, 1957, pp.~129--206.
 
+\bibitem{Lehmer1964}
+D.~H.~Lehmer,
+\emph{On a problem of St\o{}rmer},
+Illinois J.\ Math.\ \textbf{8} (1964), no.~1, 57--79.
+
 \bibitem{LenstraLenstraLovasz1982}
 A.~K.~Lenstra, H.~W.~Lenstra, Jr., and L.~Lov\'asz,
 \emph{Factoring polynomials with rational coefficients},
@@ -1083,7 +1178,7 @@ J.\ Math.\ Sci.\ \textbf{140} (2007), no.~3, 426--444.
 \bibitem{Lorscheid2012}
 O.~Lorscheid,
 \emph{The geometry of blueprints: Part~I: Algebraic background and scheme theory},
-Adv.\ Math.\ \textbf{229} (2012), no.~3, 1804--1846.
+Adv.\ Math.\ \textbf{229} (2012), no.~4, 1804--1846.
 
 \bibitem{Mann1965}
 H.~B.~Mann,
@@ -1098,12 +1193,12 @@ Imperial College, London, 1985.
 
 \bibitem{Matveev2000}
 E.~M.~Matveev,
-\emph{An explicit lower bound for a homogeneous rational linear form in logarithms of algebraic numbers.\ II},
+\emph{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers.\ II},
 Izv.\ Math.\ \textbf{64} (2000), no.~6, 1217--1269.
 
 \bibitem{Meissner1911}
 E.~Meissner,
-\emph{\"Uber positive Darstellung von Polynomen},
+\emph{\"Uber positive Darstellungen von Polynomen},
 Math.\ Ann.\ \textbf{70} (1911), 223--235.
 
 \bibitem{Mirsky1949}
@@ -1151,6 +1246,11 @@ Academic Press, London, 1967, pp.~305--347.
 O.~Viro,
 \emph{Hyperfields for tropical geometry~I.\ Hyperfields and dequantization},
 preprint (2010), \texttt{arXiv:1006.3034}.
+
+\bibitem{Weger1987}
+B.~M.~M.~de~Weger,
+\emph{Solving exponential Diophantine equations using lattice basis reduction algorithms},
+J.\ Number Theory \textbf{26} (1987), no.~3, 325--367.
 
 \bibitem{Weil1952}
 A.~Weil,
