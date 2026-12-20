@@ -10,7 +10,7 @@
          for `⟨2, 7⟩ ⊆ (ℤ/15ℤ)ˣ` and certified split `gcd(7² - 1, 15) = 3`.
        - `witness_lattice_21`: exact full-rank basis `[[6,0],[4,2]]` (`det = 12 = φ(21)`)
          for `⟨2, 5⟩ ⊆ (ℤ/21ℤ)ˣ` and certified split `gcd(2³ - 1, 21) = 7`.
-       - `witness_lattice_77`: exact full-rank short basis `[[2,3,1],[4,-1,1],[0,-2,4]]`
+       - `witness_lattice_77`: exact full-rank short basis `[[4,-1,1],[2,3,1],[0,-2,4]]`
          (`det = 60 = φ(77)`) for `⟨2, 3, 5⟩ ⊆ (ℤ/77ℤ)ˣ`.
     2. **QR-Adversary `N = 71 · 239 = 16,969` Lockout & Pilatte Adjoining-`x` Split:**
        - `witness_qr_adversary_16969_lockout`: proves `2, 3, 5` are ALL quadratic
