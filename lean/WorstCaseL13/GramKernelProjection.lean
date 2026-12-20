@@ -512,4 +512,83 @@ theorem hilbert_orth_duality {R k m s t : ℕ}
   · rw [hopt]
     exact csInf_le ⟨0, by rintro _ ⟨lam, rfl⟩; exact l2Norm_nonneg _⟩ ⟨lam_opt, rfl⟩
 
+/-! ### 4. 2-Line Centered Cauchy–Schwarz Loewner Dominance (Clean-Smooth Peeling Core) -/
+
+/-- **Rank-1 Centered Outer-Product Loewner Inequality:**
+    For all vectors `u, v, x : Fin m → ℝ`,
+      `((u - v) ⬝ᵥ x)² ≤ 2 (u ⬝ᵥ x)² + 2 (v ⬝ᵥ x)²`,
+    since the residual is identically `((u + v) ⬝ᵥ x)² ≥ 0`
+    (equivalently `(u - v)(u - v)ᵀ ⪯ 2 u uᵀ + 2 v vᵀ` in the Loewner order). -/
+theorem centered_outer_loewner_le {m : ℕ} (u v x : Fin m → ℝ) :
+    ((u - v) ⬝ᵥ x) ^ 2 ≤ 2 * (u ⬝ᵥ x) ^ 2 + 2 * (v ⬝ᵥ x) ^ 2 := by
+  have hsub : (u - v) ⬝ᵥ x = u ⬝ᵥ x - v ⬝ᵥ x := by
+    simp [dotProduct, sub_mul, Finset.sum_sub_distrib]
+  rw [hsub]
+  nlinarith [sq_nonneg (u ⬝ᵥ x + v ⬝ᵥ x)]
+
+/-- **2-Line Centered Cauchy–Schwarz Loewner Dominance (Clean-Smooth `Q_max = B²` Peeling):**
+    For any row matrix `R_mat : Matrix (Fin n) (Fin m) ℝ`, deleted-row subset `S_del : Finset (Fin n)`
+    whose rows each have at most `ω_max` nonzero entries, and any centering vector `μ : Fin m → ℝ`,
+    every `x : Fin m → ℝ` satisfies the exact Loewner quadratic-form bound:
+      `∑ i ∈ S_del, ((R_mat i - μ) ⬝ᵥ x)²
+        ≤ 2 ω_max ∑ j, (∑ i ∈ S_del, (R_mat i j)²) (x j)² + 2 |S_del| (μ ⬝ᵥ x)²`.
+    Thus `P_cent(S)_{G,G} ⪯ 2 ω_max diag(∑_{i ∈ S_del} u_{i,p}²) + 2 η_del ē_G ē_Gᵀ`,
+    eliminating all 3-ideal off-diagonal observables completely! -/
+theorem centered_cauchy_schwarz_loewner_le {n m : ℕ}
+    (R_mat : Matrix (Fin n) (Fin m) ℝ) (S_del : Finset (Fin n)) (ω_max : ℕ)
+    (hsupp : ∀ i ∈ S_del, (Finset.univ.filter (fun j : Fin m => R_mat i j ≠ 0)).card ≤ ω_max)
+    (μ x : Fin m → ℝ) :
+    ∑ i ∈ S_del, ((R_mat i - μ) ⬝ᵥ x) ^ 2 ≤
+      2 * (ω_max : ℝ) * (∑ j : Fin m, (∑ i ∈ S_del, (R_mat i j) ^ 2) * (x j) ^ 2) +
+      2 * (S_del.card : ℝ) * (μ ⬝ᵥ x) ^ 2 := by
+  -- Step 1 (Line 1): Apply `centered_outer_loewner_le` row by row
+  have hline1 : ∀ i ∈ S_del,
+      ((R_mat i - μ) ⬝ᵥ x) ^ 2 ≤
+        2 * (ω_max : ℝ) * (∑ j : Fin m, (R_mat i j) ^ 2 * (x j) ^ 2) +
+        2 * (μ ⬝ᵥ x) ^ 2 := by
+    intro i hi
+    have h1 := centered_outer_loewner_le (R_mat i) μ x
+    -- Step 2 (Line 2): Support-restricted Cauchy–Schwarz `(R_mat i ⬝ᵥ x)² ≤ ω_max ∑_j (R_mat i j)² (x j)²`
+    let supp_i : Finset (Fin m) := Finset.univ.filter (fun j : Fin m => R_mat i j ≠ 0)
+    have hdot_supp : R_mat i ⬝ᵥ x = ∑ j ∈ supp_i, R_mat i j * x j := by
+      unfold dotProduct
+      rw [Finset.sum_filter]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      by_cases h0 : R_mat i j = 0 <;> simp [h0]
+    have hcs_raw := Finset.sum_mul_sq_le_sq_mul_sq supp_i (fun _ => (1 : ℝ)) (fun j => R_mat i j * x j)
+    have hcs : (∑ j ∈ supp_i, R_mat i j * x j) ^ 2 ≤
+        (supp_i.card : ℝ) * ∑ j ∈ supp_i, (R_mat i j * x j) ^ 2 := by
+      simpa [Finset.sum_const, nsmul_eq_mul] using hcs_raw
+    have hsum_sub :
+        ∑ j ∈ supp_i, (R_mat i j * x j) ^ 2 ≤ ∑ j : Fin m, (R_mat i j) ^ 2 * (x j) ^ 2 := by
+      calc ∑ j ∈ supp_i, (R_mat i j * x j) ^ 2
+          = ∑ j ∈ supp_i, (R_mat i j) ^ 2 * (x j) ^ 2 :=
+            Finset.sum_congr rfl fun j _ => mul_pow _ _ 2
+        _ ≤ ∑ j : Fin m, (R_mat i j) ^ 2 * (x j) ^ 2 :=
+            Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun j _ _ =>
+              mul_nonneg (sq_nonneg _) (sq_nonneg _)
+    have hcard_le : (supp_i.card : ℝ) ≤ (ω_max : ℝ) := Nat.cast_le.mpr (hsupp i hi)
+    have h2 : (R_mat i ⬝ᵥ x) ^ 2 ≤ (ω_max : ℝ) * ∑ j : Fin m, (R_mat i j) ^ 2 * (x j) ^ 2 := by
+      rw [hdot_supp]
+      calc (∑ j ∈ supp_i, R_mat i j * x j) ^ 2
+          ≤ (supp_i.card : ℝ) * ∑ j ∈ supp_i, (R_mat i j * x j) ^ 2 := hcs
+        _ ≤ (ω_max : ℝ) * ∑ j ∈ supp_i, (R_mat i j * x j) ^ 2 :=
+            mul_le_mul_of_nonneg_right hcard_le (Finset.sum_nonneg fun j _ => sq_nonneg _)
+        _ ≤ (ω_max : ℝ) * ∑ j : Fin m, (R_mat i j) ^ 2 * (x j) ^ 2 :=
+            mul_le_mul_of_nonneg_left hsum_sub (Nat.cast_nonneg ω_max)
+    linarith
+  -- Sum over `i ∈ S_del` and exchange summation order
+  calc ∑ i ∈ S_del, ((R_mat i - μ) ⬝ᵥ x) ^ 2
+      ≤ ∑ i ∈ S_del, (2 * (ω_max : ℝ) * (∑ j : Fin m, (R_mat i j) ^ 2 * (x j) ^ 2) +
+          2 * (μ ⬝ᵥ x) ^ 2) := Finset.sum_le_sum hline1
+    _ = 2 * (ω_max : ℝ) * (∑ i ∈ S_del, ∑ j : Fin m, (R_mat i j) ^ 2 * (x j) ^ 2) +
+        2 * (S_del.card : ℝ) * (μ ⬝ᵥ x) ^ 2 := by
+          rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul]
+          ring
+    _ = 2 * (ω_max : ℝ) * (∑ j : Fin m, (∑ i ∈ S_del, (R_mat i j) ^ 2) * (x j) ^ 2) +
+        2 * (S_del.card : ℝ) * (μ ⬝ᵥ x) ^ 2 := by
+          congr 2
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun j _ => by rw [Finset.sum_mul]
+
 end WorstCaseL13

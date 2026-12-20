@@ -317,6 +317,7 @@ theorem witness_13583_nonsquarefree_split :
 #print axioms WorstCaseL13.universal_two_point_decoupling_mul
 #print axioms WorstCaseL13.universal_two_point_decoupling
 #print axioms WorstCaseL13.universal_two_point_decoupling_dual_lattice
+#print axioms WorstCaseL13.scaled_dual_decoupling
 #print axioms WorstCaseL13.toeplitz3_l2Norm_le_linf
 
 -- Pillar 3: Exact Integer Bin-Pair Kernel Projection & Hilbert Duality
@@ -326,6 +327,8 @@ theorem witness_13583_nonsquarefree_split :
 #print axioms WorstCaseL13.int_binpair_kernel_projection
 #print axioms WorstCaseL13.int_target_solve_via_gram
 #print axioms WorstCaseL13.hilbert_orth_duality
+#print axioms WorstCaseL13.centered_outer_loewner_le
+#print axioms WorstCaseL13.centered_cauchy_schwarz_loewner_le
 
 -- Pillar 4: Chebyshev + Perturbed Chebyshev Trigonometric Interlacing & Separation
 #print axioms WorstCaseL13.chebyshevQPoly_eval_cos

@@ -346,6 +346,57 @@ theorem universal_two_point_decoupling_dual_lattice {n N Q_int : ℕ}
     exact div_le_div_of_nonneg_right hdist_ge (mul_pos hQ_pos hc_pos).le
   exact le_trans hstep hdec
 
+/-- **Scaled Dual-Lattice Decoupling (`M_fix`-Coset Pinning Corollary):**
+    For the `M_fix`-pinned sublattice `M_fix · L_d(m, N)`, every dual vector
+    `y_scaled ∈ (M_fix · L_d(m, N))^* = M_fix⁻¹ · L_d(m, N)^*` has the form
+    `y_scaled k = M_fix⁻¹ * ((r / N) * m^k + u₀ k)`. Under the exact same
+    non-divisibility condition `N ∤ Q * r * (b₁ m - a₁) * (b₂ m - a₂) * h(m)`,
+    scaling the decoupling inequality by `M_fix⁻¹` yields:
+      `1 / (N * Q * M_fix * ‖A₁₂ h‖₂) ≤ ‖y_scaled - θ₁ v₁ - θ₂ v₂‖₂`. -/
+theorem scaled_dual_decoupling {n N Q_int M_fix : ℕ}
+    (hN : 0 < N) (hQ : 0 < Q_int) (hM : 0 < M_fix)
+    (a₁ b₁ a₂ b₂ r m : ℤ) (h : Fin (n + 1) → ℤ) (u₀ : Fin (n + 3) → ℤ)
+    (hndvd : ¬ (N : ℤ) ∣ (Q_int : ℤ) * r * (b₁ * m - a₁) * (b₂ * m - a₂) * evalPoly h m)
+    (θ₁ θ₂ : ℝ)
+    (hc_nz : l2Norm (fun k => ((toeplitz3Mat n a₁ b₁ a₂ b₂ *ᵥ h) k : ℝ)) ≠ 0) :
+    let cR : Fin (n + 3) → ℝ := fun k => ((toeplitz3Mat n a₁ b₁ a₂ b₂ *ᵥ h) k : ℝ)
+    let y_scaled : Fin (n + 3) → ℝ := fun k =>
+      ((M_fix : ℝ)⁻¹) * (((r : ℝ) / (N : ℝ)) * (m : ℝ) ^ (k : ℕ) + (u₀ k : ℝ))
+    let v₁ : Fin (n + 3) → ℝ := homogVec (a₁ : ℝ) (b₁ : ℝ)
+    let v₂ : Fin (n + 3) → ℝ := homogVec (a₂ : ℝ) (b₂ : ℝ)
+    (1 : ℝ) / ((N : ℝ) * (Q_int : ℝ) * (M_fix : ℝ) * l2Norm cR) ≤
+      l2Norm (fun k => y_scaled k - θ₁ * v₁ k - θ₂ * v₂ k) := by
+  intro cR y_scaled v₁ v₂
+  have hM_pos : (0 : ℝ) < (M_fix : ℝ) := Nat.cast_pos.mpr hM
+  have hM_ne : (M_fix : ℝ) ≠ 0 := hM_pos.ne'
+  set y : Fin (n + 3) → ℝ := fun k => ((r : ℝ) / (N : ℝ)) * (m : ℝ) ^ (k : ℕ) + (u₀ k : ℝ)
+  have hbase := universal_two_point_decoupling_dual_lattice hN hQ a₁ b₁ a₂ b₂ r m h u₀ hndvd
+    ((M_fix : ℝ) * θ₁) ((M_fix : ℝ) * θ₂) hc_nz
+  have hnorm_scale :
+      l2Norm (fun k => y_scaled k - θ₁ * v₁ k - θ₂ * v₂ k) =
+        ((M_fix : ℝ)⁻¹) * l2Norm (fun k => y k - ((M_fix : ℝ) * θ₁) * v₁ k - ((M_fix : ℝ) * θ₂) * v₂ k) := by
+    unfold l2Norm
+    have hsum :
+        ∑ k : Fin (n + 3), (y_scaled k - θ₁ * v₁ k - θ₂ * v₂ k) ^ 2 =
+          ((M_fix : ℝ)⁻¹) ^ 2 *
+            ∑ k : Fin (n + 3), (y k - ((M_fix : ℝ) * θ₁) * v₁ k - ((M_fix : ℝ) * θ₂) * v₂ k) ^ 2 := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      have hk : y_scaled k - θ₁ * v₁ k - θ₂ * v₂ k =
+          (M_fix : ℝ)⁻¹ * (y k - ((M_fix : ℝ) * θ₁) * v₁ k - ((M_fix : ℝ) * θ₂) * v₂ k) := by
+        simp only [y_scaled, y]
+        field_simp [hM_ne]
+      rw [hk, mul_pow]
+    rw [hsum, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (inv_nonneg.mpr hM_pos.le)]
+  rw [hnorm_scale]
+  have hmul := mul_le_mul_of_nonneg_left hbase (inv_nonneg.mpr hM_pos.le)
+  have hlhs : (1 : ℝ) / ((N : ℝ) * (Q_int : ℝ) * (M_fix : ℝ) * l2Norm cR) =
+      ((M_fix : ℝ)⁻¹) * ((1 : ℝ) / ((N : ℝ) * (Q_int : ℝ) * l2Norm cR)) := by
+    simp only [one_div, mul_inv]
+    ring
+  rw [hlhs]
+  exact hmul
+
 /-! ### 4. Exact Algebraic Norm Bounds for the 3-Tap Toeplitz Operator -/
 
 /-- Helper: a single shifted-tap sum over `Fin (n + 1)` has at most one nonzero term,
