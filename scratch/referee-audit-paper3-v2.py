@@ -22,7 +22,7 @@ from typing import Dict, List, Tuple
 
 getcontext().prec = 60
 
-ROOT = pathlib.Path("/Users/user/Documents/personal/gedanken/prime")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEX_PATH = ROOT / "paper/unconditional_effective_l13_factoring_v2.tex"
 LEAN_DIR = ROOT / "lean/WorstCaseL13"
 LEAN_ROOT = ROOT / "lean/WorstCaseL13.lean"

@@ -4,8 +4,8 @@ referee-reaudit-paper3.py
 ===============================================================================
 Independent, Annals-of-Mathematics-Level Round-2 Adversarial Referee Re-Audit
 for the patched 32-page Paper #3 manuscript:
-  /Users/user/Documents/personal/gedanken/prime/paper/unconditional_effective_l13_factoring.tex
-  /Users/user/Documents/personal/gedanken/prime/paper/unconditional_effective_l13_factoring.pdf
+  paper/unconditional_effective_l13_factoring.tex
+  paper/unconditional_effective_l13_factoring.pdf
 
 Read-only verification (DOES NOT modify any existing repository files).
 Verifies ALL 23 Round-1 fixes (F1, M1-M10, m1-m12) AND hunts for ANY remaining
@@ -42,7 +42,7 @@ from typing import Dict, List, Tuple
 import numpy as np
 
 
-ROOT = Path("/Users/user/Documents/personal/gedanken/prime")
+ROOT = Path(__file__).resolve().parent.parent
 TEX_PATH = ROOT / "paper" / "unconditional_effective_l13_factoring.tex"
 LEAN_ROOT = ROOT / "lean" / "WorstCaseL13.lean"
 LEAN_DIR = ROOT / "lean" / "WorstCaseL13"

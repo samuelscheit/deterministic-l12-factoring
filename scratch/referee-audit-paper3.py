@@ -4,8 +4,8 @@ referee-audit-paper3.py
 ===============================================================================
 Independent, Annals-of-Mathematics-Level Adversarial Referee Audit Script for
 Paper #3:
-  /Users/user/Documents/personal/gedanken/prime/paper/unconditional_effective_l13_factoring.tex
-  /Users/user/Documents/personal/gedanken/prime/paper/unconditional_effective_l13_factoring.pdf
+  paper/unconditional_effective_l13_factoring.tex
+  paper/unconditional_effective_l13_factoring.pdf
 
 Read-only audit (DOES NOT modify any existing repository files).
 Verifies EVERY mathematical claim, numerical table entry, closed form, analytic
@@ -50,7 +50,7 @@ from typing import Dict, List, Tuple
 import numpy as np
 
 
-ROOT = Path("/Users/user/Documents/personal/gedanken/prime")
+ROOT = Path(__file__).resolve().parent.parent
 TEX_PATH = ROOT / "paper" / "unconditional_effective_l13_factoring.tex"
 LEAN_ROOT = ROOT / "lean" / "WorstCaseL13.lean"
 LEAN_DIR = ROOT / "lean" / "WorstCaseL13"

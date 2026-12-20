@@ -42,7 +42,7 @@ from fractions import Fraction
 from itertools import product
 from typing import Dict, List, Tuple
 
-ROOT = pathlib.Path("/Users/user/Documents/personal/gedanken/prime")
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEX_PATH = ROOT / "paper" / "unconditional_elementary_regev_quantum_factoring.tex"
 LEAN_ROOT_FILE = ROOT / "lean" / "RegevQuantum.lean"
 LEAN_DIR = ROOT / "lean" / "RegevQuantum"

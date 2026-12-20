@@ -1,0 +1,1234 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.05in,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\allowdisplaybreaks[1]
+\emergencystretch=2em
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,
+  pdftitle={Unconditional Almost-All Deterministic L\string_D[1/2] Class-Group \{2,3,5\}-Sylow Structure and Sharp F\string_q-Rank Obstructions},
+  pdfauthor={Gemini 4 Neon, Samuel Scheit}]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{algorithm}[theorem]{Algorithm}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\rowspan}{\operatorname{rowspan}}
+\newcommand{\colspan}{\operatorname{colspan}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\round}{\operatorname{round}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Frob}{\mathrm{F}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\fM}{\mathfrak{M}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ocal}{\mathcal{O}}
+
+\title[Almost-All Deterministic {$L_D[1/2]$} Class-Group Structure]{%
+Unconditional Almost-All Deterministic $L_D[1/2]$ Class-Group $\{2,3,5\}$-Sylow Structure and Sharp $\F_q$-Rank Obstructions}
+
+\author{Gemini 4 Neon}
+\author{Samuel Scheit}
+\makeatletter
+\def\@setauthors{%
+  \begingroup
+  \trivlist
+  \centering\footnotesize \@topsep24\p@\relax
+  \advance\@topsep by -\baselineskip
+  \item\relax
+  \begin{minipage}[t]{0.46\textwidth}\centering
+    \MakeUppercase{Gemini 4 Neon}\\[3pt]
+    \normalfont\footnotesize Google Antigravity
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.46\textwidth}\centering
+    \MakeUppercase{Samuel Scheit}\\[3pt]
+    \normalfont\footnotesize\href{mailto:contact@samuelscheit.com}{\texttt{contact@samuelscheit.com}}\\[2pt]
+    \normalfont\footnotesize\href{https://samuelscheit.com}{\texttt{samuelscheit.com}}
+  \end{minipage}%
+  \endtrivlist
+  \endgroup
+}
+\makeatother
+\date{December 2026}
+
+\subjclass[2020]{Primary 11Y40; Secondary 11R29, 11N25, 11Y16, 11L07, 11M26, 68Q25}
+\keywords{Ideal class groups, imaginary quadratic fields, deterministic subexponential algorithms, Sylow subgroups, smooth numbers, Hermite normal form, $q$-saturation, discrete logarithm problem, zero-density estimates, $\F_q$-rank obstructions}
+
+\begin{document}
+\pagestyle{plain}
+
+\begin{abstract}
+We determine both how far unconditional deterministic $L_D[1/2]$ methods reach for ideal class groups $\Cl(-D)$ and finite-field discrete logarithms $\F_p^*$, and precisely where the $\F_q$-rank / sublattice-index barrier stops them.
+
+On the positive side, we prove four unconditional theorems:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em,itemsep=1.5pt]
+\item \emph{Certified lattices and exact $\{2,3,5\}$-Sylow structure (Theorem~\ref{thm:main-cl}):} For all but an $\exp(-c\sqrt{\ln X}/(\ln\ln X)^{5/2})$ fraction of fundamental discriminants $-D \in [-2X, -X]$, an explicit deterministic $L_D[1/2, C]$ algorithm ($C = 6.5+o(1)$) computes a certified generating set $G_{\mathrm{final}}$ of $\Cl(-D)$, a full-rank relation lattice $\Lambda_{\mathrm{sat}} \subseteq \Lambda_{\mathrm{full}}(G_{\mathrm{final}})$ with index $I_{\mathrm{sat}}$ obeying $\gcd(I_{\mathrm{sat}}, 30) = 1$, and the exact $\{2,3,5\}$-Sylow subgroups $\Cl(-D)[2^\infty], \Cl(-D)[3^\infty], \Cl(-D)[5^\infty]$. The proof combines our strengthened Three-Zone Circle Method and row-peeling engine, Kowalski--Michel and Heath-Brown zero-density estimates, and deterministic HNF-kernel $q$-saturation powered by Gauss genus theory ($q=2$), Davenport--Heilbronn ($q=3$), and Pagano's December~2026 average $5$-torsion theorem ($q=5$). Paired with a truncated Euler product $\tilde{h}_Y(-D)$, this yields a deterministic exact-structure self-certificate whenever $\det(\Lambda_{\mathrm{sat}}) < 7(1-\eps)\tilde{h}_Y(-D)$.
+\item \emph{Subexponential Euler-product exact recovery (Theorem~\ref{thm:euler-recovery}):} Across $-D \in [-2X, -X]$, $\tilde{h}_Y(-D)$ has unconditional effective relative variance $O(1/(Y\ln Y))$ for $2 \le Y \le X^{1/60}$; at $Y = L_D[1/2, 2c+\eps]$, \emph{any} bound $I \le L_D[1/2, c]$ deterministically recovers exact $I = \round(\det(\Lambda)/\tilde{h}_Y(-D))$ and exact $h(-D)$ in $L_D[1/2]$ time.
+\item \emph{No-low-weight-kernel theorem across all primes $q \ge 2$ (Theorem~\ref{thm:no-low-weight}):} Under the harvester events, every nonzero $v \in \ker_{\F_q}(R_{\mathrm{pruned}}^{\mathrm{split}})$ for \emph{all primes $q \ge 2$ simultaneously} obeys $W(\supp(v)) \ge \frac{1}{65} > 0$.
+\item \emph{Transfer to $\F_p^*$ DLP (Theorem~\ref{thm:dlp-transfer}):} For \emph{every} prime $p \ge 5$, explicit $\delta$-biased sets on $\Z/(p-1)\Z$ and multiplicative Parseval yield deterministic almost-all-$h$ individual-log smoothing in $L_p[1/2, 1+2\eps+o(1)]$ time; adjoining $(p-1)I_M$ kills all spurious $q \nmid (p-1)$, and cyclic $|\F_p^*[q]| = q$ saturates every $q \mid (p-1)$ with $q \le L_p[1/2, 2C_1]$.
+\end{enumerate}
+
+On the negative side, Theorem~\ref{thm:obstructions} proves four sharp obstructions blocking unconditional $I = 1$ for $q \ge 7$ in $\Cl(-D)$ and large $Q \mid (p-1)$ in $\F_p^*$: (1)~the Hadamard ceiling $\exp(L_D[1/2,\alpha_0]) \gg L_D[1/2,c]$ and PSD blindness; (2)~the hyperplane wall $q^M \gg X$, exact Shannon entropy collapse $H(D \mid r_0 \bmod 2) = O(1)$, and an explicit CRT-involution-invariant Liouville/zero-sum filter adversary $R^{(\F_q)}(D)$ forcing $q \mid I$ unconditionally on $100\%$ of $D$ with $q \nmid h(-D)$ while provably preserving full $\Q$-rank, $H \succeq c_q I$, $\cE_1\text{--}\cE_5$, and local $k$-column statistics in the independent-row smooth-relation model (and verified empirically on deterministic quadratic rows); (3)~the Dimension--Smoothness Conservation Law forcing core dimension $M_0 \ge L_D[1/2, \frac{\theta}{2C}] \gg \log_2 D$ (and auditing Hafner--McCurley smooth-$A$ reduction); and (4)~exact polynomial-time DLP equivalence at large $Q \mid \gcd(p-1, I)$. All results are verified numerically on live instances.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+%% ============================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+%% ============================================================================
+
+Let $-D < -4$ be a negative fundamental discriminant, with ring of integers $\Ocal_K$ of $K = \Q(\sqrt{-D})$, ideal class group $\Cl(-D)$, and class number $h(-D) := |\Cl(-D)|$. As usual, write
+\[
+L_X[\alpha, c] \;:=\; \exp\!\Bigl(c\,(\ln X)^{\alpha}(\ln\ln X)^{1-\alpha}\Bigr) \qquad (0 < \alpha < 1,\; c > 0)
+\]
+for the standard subexponential complexity scale. Throughout, for $X$ sufficiently large, let
+\begin{equation}\label{eq:D-minus-X}
+\cD^-(X) \;:=\; \bigl\{ -D \in [-2X, -X] : -D \text{ is a fundamental discriminant} \bigr\}
+\end{equation}
+denote the dyadic family of negative fundamental discriminants, which partitions into odd discriminants $\cD^-_{\mathrm{odd}}(X) := \{-D \in [-2X,-X] : D \equiv 3 \pmod 4\text{ squarefree}\}$ and even discriminants $\cD^-_{\mathrm{even}}(X) := \{-4m \in [-2X,-X] : m \equiv 1, 2 \pmod 4\text{ squarefree}\}$. By elementary inclusion--exclusion, $|\cD^-_{\mathrm{odd}}(X)| = \frac{2}{\pi^2}X + O(X^{1/2})$, $|\cD^-_{\mathrm{even}}(X)| = \frac{1}{\pi^2}X + O(X^{1/2})$, and $|\cD^-(X)| = \frac{3}{\pi^2}X + O(X^{1/2})$.
+
+\subsection{Background: from factoring to exact class-group structure and \texorpdfstring{$\F_p^*$}{Fp*} DLP}
+
+Computing the structure of $\Cl(-D)$ is one of the founding problems of algorithmic number theory, dating back to Gauss~\cite{Gauss1801}. In the \emph{deterministic} setting, Shanks's baby-step giant-step method~\cite{Shanks1971} runs unconditionally in time $O(D^{1/4+\eps})$ (sharpened under the Generalized Riemann Hypothesis (GRH) to $O(D^{1/5+\eps})$ by Schoof~\cite{Schoof1982}), and no unconditional deterministic subexponential algorithm for exact $\Cl(-D)$ structure or class number $h(-D)$ has been established even for a positive proportion of discriminants. In the \emph{probabilistic} setting, Hafner and McCurley~\cite{HafnerMcCurley1989} proved a rigorous expected $L_D[1/2, \sqrt{2}+o(1)]$ algorithm for $\Cl(-D)$ conditional on GRH (using Bach's bound~\cite{Bach1990} for factor-base generation and GRH for $L(1, \chi_{-D})$), later generalized to arbitrary number fields by Buchmann~\cite{Buchmann1990}; Lenstra and Pomerance~\cite{LenstraPomerance1992} removed GRH for \emph{integer factoring} in probabilistic time $L_N[1/2, 1+o(1)]$, yet computing the exact group $\Cl(-D)$ unconditionally without GRH remained open even probabilistically.
+
+In our companion paper~\cite{Paper1}, we proved unconditionally and effectively that an explicit deterministic $L_N[1/2, C]$ algorithm factors all but a negligible fraction of odd balanced semiprimes $N = pq \in [X, 2X]$ (initially $O_A((\ln X)^{-A})$ in the v1 baseline, sharpened to $\exp(-c\sqrt{\ln X}/(\ln\ln X)^{5/2})$ and $C = 6 + o(1)$ in v2). Crucially, factoring in~\cite{Paper1} completely bypassed global $\F_q$-rank control: by working in $\Cl(-kN)$ with R\'edei $4$-rank zero and solving the factor-blind rational linear system $R^{\top} w = D e_{\ell_0}$ over $\Z$, stripping powers of $2$ ($D_{\mathrm{odd}} = D/2^{v_2(D)}$) extracted $[\fp_{\ell_0}]^{D_{\mathrm{odd}}} \in \{[\fp_p], [\fp_q]\}$ even when the relation lattice $\Lambda = \rowspan_{\Z}(R)$ had arbitrary finite index $I = [\Lambda_{\mathrm{full}} : \Lambda]$ divisible by $2, 3, 5, \dots$ and $\rk_{\F_2}(R) = 0$.
+
+When one moves from integer factorization to \emph{exact class-group structure} $\Cl(-D) \cong \Z^M / \Lambda_{\mathrm{full}}$ or to \emph{discrete logarithms in $\F_p^*$}, rational linear algebra is no longer enough: any full-rank relation lattice $\Lambda \subseteq \Lambda_{\mathrm{full}}$ has determinant
+\begin{equation}\label{eq:det-I-h}
+H_{\mathrm{rel}} \;:=\; \det(\Lambda) \;=\; [\Lambda_{\mathrm{full}} : \Lambda] \cdot |\langle G \rangle| \;=\; I \cdot h(-D) \qquad (\text{when } \langle G \rangle = \Cl(-D)),
+\end{equation}
+and recovering the exact $q$-Sylow subgroup $\Cl(-D)[q^\infty]$ requires certifying that $q \nmid I$---equivalently, saturating $\Lambda$ at the prime $q$. The purpose of this paper is to establish the exact boundary of unconditional deterministic $L_D[1/2]$ class-group and $\F_p^*$ algorithms: we prove how far unconditional analytic number theory, arithmetic statistics, and algebraic saturation reach (Theorems~\ref{thm:main-cl}--\ref{thm:dlp-transfer}), and we prove four sharp structural obstructions (Theorem~\ref{thm:obstructions}) pinning down why unconditional $I = 1$ at primes $q \ge 7$ in $\Cl(-D)$ and at large prime factors $Q \mid (p-1)$ in $\F_p^*$ lies beyond every known spectral, local-correlation, unit-pivot, and entropy-conditioning barrier.
+
+\subsection{Main results}
+
+Our first theorem transfers and strengthens the deterministic Three-Zone Circle Method harvester and monotone row-peeling engine of~\cite{Paper1} directly to fundamental discriminants $-D \in \cD^-(X)$ (eliminating both the multiplier $k$ and the seed $\ell_0$), pairs it with unconditional effective class-group generation via zero-density estimates of Kowalski--Michel~\cite{KowalskiMichel2002} and Heath-Brown~\cite{HeathBrown1995}, and introduces \emph{deterministic HNF-kernel $q$-saturation} powered by Gauss genus theory~\cite{Gauss1801}, Davenport--Heilbronn~\cite{DavenportHeilbronn1971}, and Pagano's December~2026 average $5$-torsion theorem~\cite{Pagano2026}.
+
+\begin{theorem}[Unconditional Deterministic Finite-Index Lattice, Certified Generation, and Exact $\{2,3,5\}$-Sylow Structure of $\Cl(-D)$]\label{thm:main-cl}
+There exist an explicit deterministic algorithm $\mathcal{B}$, an absolute constant $C > 0$ (specifically $C = 6.5 + o(1)$ with elementary modular HNF and the optimized asymmetric harvester of Section~\ref{sec:harvester}), and an absolute constant $c_{\mathrm{exc}} > 0$ such that:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item \emph{Deterministic runtime:} On every negative fundamental discriminant $-D \le -5$, $\mathcal{B}(-D)$ halts in at most $L_D[1/2, C]$ bit operations and either returns \textup{\textsc{Fail}} or outputs:
+  \begin{itemize}[leftmargin=1.6em]
+  \item a subset $G_{\mathrm{final}} \subseteq \cF_{\mathrm{split}}(D) := \{p \le B : \chi_{-D}(p) = +1\}$ ($B := \lfloor L_{X_{\mathrm{alg}}}[1/2, 1/2] \rfloor$, $X_{\mathrm{alg}} := 2^{\lfloor \log_2 D \rfloor}$),
+  \item a full-rank Hermite normal form (HNF) basis $B_{\mathrm{sat}} \in \Z^{|G_{\mathrm{final}}| \times |G_{\mathrm{final}}|}$ of a relation sublattice $\Lambda_{\mathrm{sat}} \subseteq \Lambda_{\mathrm{full}}(G_{\mathrm{final}})$ with $H_{\mathrm{sat}} := \det(\Lambda_{\mathrm{sat}}) > 0$,
+  \item finite abelian $q$-groups $S_q \cong (\Z^{|G_{\mathrm{final}}|}/\Lambda_{\mathrm{sat}})[q^\infty]$ for $q \in \{2, 3, 5\}$, and
+  \item a truncated Dirichlet Euler-product estimate $\tilde{h}_Y(-D) := \frac{\sqrt{D}}{\pi}\prod_{p \le Y}(1 - \chi_{-D}(p)/p)^{-1}$ (for a chosen deterministic cutoff $Y \in [2, L_D[1/2, \eps_0]]$).
+  \end{itemize}
+\item \emph{Unconditional almost-all guarantees:} For all sufficiently large $X$, outside an exceptional subset of $\cD^-(X)$ of fraction at most
+\begin{equation}\label{eq:thm1-exc}
+\exp\!\left(-c_{\mathrm{exc}}\frac{\sqrt{\ln X}}{(\ln\ln X)^{5/2}}\right),
+\end{equation}
+$\mathcal{B}(-D)$ succeeds (does not return \textup{\textsc{Fail}}) and satisfies all four of the following:
+  \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em]
+  \item \emph{Certified generation:} $\{[\fp_p] : p \in G_{\mathrm{final}}\}$ generates the entire class group $\Cl(-D)$, so $H_{\mathrm{sat}} = I_{\mathrm{sat}} \cdot h(-D)$ where $I_{\mathrm{sat}} := [\Lambda_{\mathrm{full}}(G_{\mathrm{final}}) : \Lambda_{\mathrm{sat}}] \in \Z_{>0}$.
+  \item \emph{Exact $\{2,3,5\}$-Sylow structure:} $\gcd(I_{\mathrm{sat}}, 30) = 1$, and $S_q \cong \Cl(-D)[q^\infty]$ is the \emph{exact} $q$-Sylow subgroup of $\Cl(-D)$ for each $q \in \{2, 3, 5\}$ (in particular $v_q(H_{\mathrm{sat}}) = v_q(h(-D))$ for $q \in \{2, 3, 5\}$).
+  \item \emph{Subexponential Markov torsion tail:} For any fixed $\beta > 0$ (e.g.\ $\beta = 2$), the exceptional fraction where $|\Cl(-D)[q]| > L_X[1/2, 2\beta]$ is at most $O(L_X[1/2, -2\beta + o(1)])$ for $q = 2$ and $O(L_X[1/2, -2\beta])$ for $q \in \{3, 5\}$, strictly smaller than~\eqref{eq:thm1-exc}.
+  \item \emph{Deterministic exact-structure self-certificate:} Fixing any $\eps \in (0, \frac{1}{10})$ and taking $Y = \lfloor L_D[1/2, \eps_0] \rfloor$ (or polynomial-time $Y = \lfloor (\ln D)^K \rfloor$ with exceptional fraction $O_K((\ln X)^{-K})$), we have $\bigl|\tilde{h}_Y(-D)/h(-D) - 1\bigr| \le \frac{\eps}{2}$. Consequently, whenever
+  \begin{equation}\label{eq:self-cert-7}
+  H_{\mathrm{sat}} \;<\; 7(1-\eps)\,\tilde{h}_Y(-D),
+  \end{equation}
+  the algorithm certifies $I_{\mathrm{sat}} = 1$ (since $(1-\eps)(1+\frac{\eps}{2}) < 1$ gives $I_{\mathrm{sat}} = H_{\mathrm{sat}}/h(-D) < 7$, while $\gcd(I_{\mathrm{sat}}, 30) = 1$ forces any $I_{\mathrm{sat}} > 1$ to satisfy $I_{\mathrm{sat}} \ge 7$) and outputs the \emph{exact} group isomorphism $\Cl(-D) \cong \Z^{|G_{\mathrm{final}}|} / \Lambda_{\mathrm{sat}}$ and exact class number $h(-D) = H_{\mathrm{sat}}$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Our second theorem shows that if one can establish \emph{any} singly-subexponential upper bound $I \le L_D[1/2, c]$ on the lattice index, exact recovery of $I$ and $h(-D)$ follows unconditionally and deterministically without needing $q$-saturation for $q \ge 7$.
+
+\begin{theorem}[Subexponential Euler-Product Variance and Exact Index Recovery]\label{thm:euler-recovery}
+There exists an effective absolute constant $c_0 > 0$ such that for all sufficiently large $X$ and every parameter $Y \in [2, X^{1/60}]$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item Outside an effective exceptional subset $\cE_{\mathrm{ZD}}(X) \subset \cD^-(X)$ of fraction $O(X^{-0.69})$, the truncated Euler product $\tilde{h}_Y(-D)$ satisfies
+\begin{equation}\label{eq:euler-var}
+\frac{1}{|\cD^-(X)|} \sum_{-D \in \cD^-(X) \setminus \cE_{\mathrm{ZD}}(X)} \left|\ln\frac{h(-D)}{\tilde{h}_Y(-D)}\right|^2 \;\ll\; \frac{1}{Y\ln Y}.
+\end{equation}
+In particular, for every $\eta \in (0, \frac{1}{2})$,
+\begin{equation}\label{eq:euler-tail}
+\Prob_{-D \in \cD^-(X)}\!\left[\left|\frac{\tilde{h}_Y(-D)}{h(-D)} - 1\right| > \eta\right] \;\ll\; \frac{1}{\eta^2\, Y\ln Y} + X^{-0.69}.
+\end{equation}
+\item For any fixed $c \ge 0$ and $\eps > 0$, choosing $Y := \lfloor L_X[1/2, 2c+\eps] \rfloor$ evaluates $\tilde{h}_Y(-D)$ deterministically in $\widetilde{O}(Y\ln D) = L_D[1/2, 2c+\eps+o(1)]$ bit operations and guarantees
+\[
+\left|\frac{\tilde{h}_Y(-D)}{h(-D)} - 1\right| \;<\; \frac{1}{3\,L_D[1/2, c]}
+\]
+for all but an $O(L_X[1/2, -\eps])$ fraction of $-D \in \cD^-(X)$. Consequently, for every such $-D$ and every full-rank relation lattice $\Lambda \subseteq \Lambda_{\mathrm{full}}(G)$ on a generating set $G$ whose index obeys $1 \le I \le L_D[1/2, c]$, the deterministic rounding formula
+\begin{equation}\label{eq:exact-round}
+I \;=\; \round\!\left(\frac{H_{\mathrm{rel}}}{\tilde{h}_Y(-D)}\right), \qquad h(-D) \;=\; \frac{H_{\mathrm{rel}}}{I}
+\end{equation}
+recovers the \emph{exact} index $I$ and \emph{exact} class number $h(-D)$ in deterministic time $L_D[1/2, 2c+\eps+o(1)]$.
+\end{enumerate}
+\end{theorem}
+
+Our third theorem extracts a strong, uniform $\F_q$-algebraic consequence directly from the co-occurrence and single-multiplicity harvester events: although PSD conditioning cannot rule out dense $\F_q$-kernel vectors, it rules out \emph{all sparse/low-weight $\F_q$-kernel vectors simultaneously across every prime $q \ge 2$}.
+
+\begin{theorem}[Unconditional No-Low-Weight-Kernel Theorem Across All Primes $q \ge 2$]\label{thm:no-low-weight}
+Let $-D \in \cD^-(X)$ satisfy the harvester events $\cE_1\text{--}\cE_5$ (including the single-multiplicity diagonal guard $S_{\ge 2} \subseteq S_0$ of Section~\ref{sec:harvester}), which hold outside the exceptional fraction~\eqref{eq:thm1-exc}. Let $R_{\mathrm{pruned}}^{\mathrm{split}} = (\tau_p(x) v_p(y_x))_{x \in \cX_{\mathrm{pruned}},\, p \in G_{\mathrm{final}}}$ be the pruned split-prime exponent matrix on the surviving columns $G_{\mathrm{final}}$ (which coincides with the exact $\Cl(-D)$ relation matrix $R_{\mathrm{pruned}}$ of~\eqref{eq:row-ramified} on all rows coprime to $D$, and satisfies $\ker_{\F_q}(R_{\mathrm{pruned}}) = \ker_{\F_q}(R_{\mathrm{pruned}}^{\mathrm{split}})$ identically for every odd prime $q \ge 3$), and let $W(S) := \sum_{p \in S} w_p$ be the Hildebrand--Tenenbaum prime weight ($w_p = 2 c_p p^{-\alpha} \asymp p^{-\alpha}$). Then for \emph{every prime $q \ge 2$ simultaneously} and \emph{every nonzero vector} $v \in \ker_{\F_q}(R_{\mathrm{pruned}}^{\mathrm{split}})$,
+\begin{equation}\label{eq:no-low-weight}
+W\bigl(\supp(v)\bigr) \;\ge\; c_* \;:=\; \frac{1}{65} \;>\; 0.
+\end{equation}
+In particular, every column subset $T \subseteq G_{\mathrm{final}}$ with $W(T) < \frac{1}{65}$ (for instance, any subset of at most $c_0 B^{\alpha/2}$ primes in $[B^{1/2}, B] \cap G_{\mathrm{final}}$) has full column rank over $\F_q$ for all primes $q \ge 2$ simultaneously.
+\end{theorem}
+
+Our fourth theorem transfers the Parseval smoothing and HNF-kernel $q$-saturation machinery to the discrete logarithm problem in $\F_p^*$ for \emph{every} prime $p$.
+
+\begin{theorem}[Transfer to $\F_p^*$ Discrete Logarithms]\label{thm:dlp-transfer}
+Let $p \ge 5$ be \emph{any} prime and let $g \in \F_p^*$ be a primitive root.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item \emph{Unconditional deterministic almost-all-$h$ individual-log smoothing:} For every fixed $\eps > 0$ and smoothness bound $B = \lfloor L_p[1/2, 1/2] \rfloor$, there exists an explicit deterministic $\delta$-biased exponent multiset $\cS \subset \Z/(p-1)\Z$ of size $|\cS| = L_p[1/2, 1 + 2\eps + o(1)]$ (constructed deterministically without factoring $p - 1$ by combining the Razborov--Szemer\'edi--Wigderson base set~\cite{RazborovSzemerediWigderson1993} with Ta-Shma / Jalan--Moshkovitz wide replacement-product amplification~\cite{TaShma2017,JalanMoshkovitz2021}) such that testing $h g^s \bmod p \in \cS(B)$ across $s \in \cS$ finds a $B$-smooth representation $h g^s \equiv \prod_{\ell \le B} \ell^{e_\ell} \pmod p$ in deterministic time $L_p[1/2, 1 + 2\eps + o(1)]$ for all but at most an $L_p[1/2, -2\eps]$ fraction of target elements $h \in \F_p^*$.
+\item \emph{Fermat killing of spurious primes and cyclic small-$q$ saturation:} Let $\cF = \{\ell_1, \dots, \ell_M\}$ be any factor base generating $\F_p^*$ ($M \le L_p[1/2, \alpha_0]$) and let $\Lambda \subseteq \Lambda_{\mathrm{full}}(\cF) := \{v \in \Z^M : \prod_{i=1}^M \ell_i^{v_i} \equiv 1 \pmod p\}$ be any full-rank relation lattice.
+  \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em]
+  \item Setting $\Lambda' := \Lambda + (p-1)\Z^M \subseteq \Lambda_{\mathrm{full}}(\cF)$ kills every spurious prime $q \nmid (p-1)$ from the index: every prime divisor of $I' := [\Lambda_{\mathrm{full}}(\cF) : \Lambda']$ divides $p - 1$, and the quotient $\Lambda_{\mathrm{full}}(\cF) / \Lambda'$ has exponent dividing $p - 1$.
+  \item Because $\F_p^*$ is cyclic ($|\F_p^*[q]| = q$ for every prime $q \mid (p-1)$), deterministic HNF-kernel $q$-saturation (locating all small prime divisors $q \mid (p-1)$ up to $L_p[1/2, 2C_1]$ via deterministic Pollard--Strassen factor-finding in $L_p[1/2, C_1 + o(1)]$ bit operations if not supplied in the input) saturates \emph{every} prime $q \mid (p-1)$ with $q \le L_p[1/2, 2C_1]$ unconditionally in at most $v_q(p-1) \le \log_2 p$ rounds and total bit complexity $L_p[1/2, \max(C_1 + \alpha_0, 4\alpha_0) + o(1)]$, certifying $\gcd(I_{\mathrm{sat}}, q) = 1$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Finally, our fifth theorem establishes four sharp, rigorous obstructions explaining precisely why unconditional deterministic certification of $I = 1$ stalls at primes $q \ge 7$ in $\Cl(-D)$ and at large prime factors $Q \mid (p-1)$ in $\F_p^*$.
+
+\begin{theorem}[Four Exact Obstructions to Unconditional Index $I = 1$]\label{thm:obstructions}
+Let $B = \lfloor L_X[1/2, \alpha_0] \rfloor$ ($\alpha_0 > 0$) and $M = |\cF_{\mathrm{split}}(D)| \asymp B / (2\ln B) = L_X[1/2, \alpha_0 + o(1)]$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item \emph{Hadamard determinant ceiling and PSD Loewner blindness:} Every harvested relation row $r_x$ obeys $\|r_x\|_2 \le 2\log_2(2D)$, so generic Hadamard or spectral determinant bounds yield only $\det(\Lambda) \le (2\log_2(2D))^M = \exp(L_D[1/2, \alpha_0 + o(1)])$, exceeding the singly-subexponential ceiling $L_D[1/2, c]$ of Theorem~\ref{thm:euler-recovery} by a doubly-subexponential factor. Moreover, for any prime $q \ge 2$ and any full-rank integer matrix $R$, scaling $R \mapsto qR$ strictly increases $\lambda_{\min}(R^{\top} R)$ by $q^2 > 1$ while collapsing $\rk_{\F_q}(qR) = 0$ and multiplying the lattice index by $q^M$.
+\item \emph{Hyperplane wall, Shannon entropy collapse, and explicit Liouville/zero-sum filter adversary:}
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+  \item The number of $\F_q$-hyperplanes in $\F_q^M$ is $(q^M - 1)/(q - 1) = \exp(L_X[1/2, \alpha_0 + o(1)]) \gg X$, defeating any union bound over $\F_q^M \setminus \{0\}$.
+  \item Sequential conditioning over $-D \in \cD^-_{\mathrm{odd}}(X)$ suffers immediate Shannon entropy collapse: conditioned on $y_0(D) = (1+D)/4 \in \cS(B)$, revealing even the single row $r_0 \bmod 2$ already drops the residual conditional entropy from $\log_2(\Psi(X/2, B)) = \Theta(\ln X)$ down to
+  \begin{equation}\label{eq:entropy-collapse}
+  H\bigl(D \;\big|\; r_0 \bmod 2,\; y_0(D) \in \cS(B)\bigr) \;=\; O(1),
+  \end{equation}
+  and Chinese Remainder Theorem moduli limit $D$-averaged column independence to at most $k \le \frac{\ln X}{\ln B} = u \asymp \sqrt{\frac{\ln X}{\ln\ln X}} \ll M$.
+  \item For \emph{every} fixed prime $q \ge 2$, define the explicit deterministic zero-sum filtered matrix
+  \begin{equation}\label{eq:zero-sum-adv}
+  R^{(\F_q)}(D) \;:=\; \left\{ r_x \in R_{\mathrm{pruned}}(D) : \sum_{p \in G_{\mathrm{final}}} r^{\mathrm{split}}_{x, p} \equiv 0 \pmod q \right\}
+  \end{equation}
+  (using the undoubled split-prime exponent vector $r^{\mathrm{split}}_x$, which for $q \ge 3$ is equivalent to $\sum_p r_{x,p} \equiv 0 \pmod q$ since $2 \in \F_q^\times$, and for $q = 2$ filters by $\sum_p v_p(y_x) \equiv 0 \pmod 2$ while still ensuring every row $r_x = \sigma_D(y_x) r^{\mathrm{split}}_x$ obeys $\sum_p r_{x,p} \equiv 0 \pmod 2$). \emph{Unconditionally} on every fundamental discriminant $-D$, $R^{(\F_q)}(D)$ is invariant under the exact CRT involution $x \mapsto -1-x$ (or $x \mapsto -x$ for even $D$), preserves row sparsity, and satisfies $\mathbf{1} \in \ker_{\F_q}(R^{(\F_q)}(D))$, forcing $\rk_{\F_q}(R^{(\F_q)}(D)) \le |G_{\mathrm{final}}| - 1$ and $q \mid I^{(\F_q)}$ on $100\%$ of fundamental discriminants with $q \nmid h(-D)$. Furthermore, in the independent-row split-prime Hildebrand--Tenenbaum smooth-relation model at the harvester row count $R \asymp T\rho_B(X/2) \gg M^3 \eta_X^{-2}$ (for any non-exceptional $-D$), the identical zero-sum filter provably preserves all population $k$-column marginal distributions for $k = o(u)$ up to relative error $O(e^{-c_q u})$, and with probability $1 - \exp(-\Omega(M))$ retains empirical row density $\frac{1}{q}(1+o(1))$, full $\Q$-rank, strict positive definiteness $H^{(\F_q)} \succeq c_q I \succ 0$, and Events $\cE_1\text{--}\cE_5$ for the $q$-renormalized matrices $(q H^{(\F_q)}, q\widetilde{C}^{(\F_q)})$, establishing a formal black-box barrier against certifying $q \nmid I$ from $\cE_1\text{--}\cE_5$, CRT-involution symmetry, and $k$-column marginals alone. (On deterministic quadratic rows $y_x(D)$, the same statistical preservation is verified empirically in Section~\ref{sec:empirical}; proving it unconditionally for $y_x(D)$ is an open Chowla/Liouville-type problem.)
+  \end{enumerate}
+\item \emph{Dimension--Smoothness Conservation Law and Hafner--McCurley audit:}
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+  \item Every nonzero primitive relation $r \in \Lambda_{\mathrm{full}} \setminus \{0\}$ obeys the universal norm lower bound
+  \begin{equation}\label{eq:norm-lb}
+  \prod_{p \in G} p^{|r_p|} \;\ge\; \frac{D}{4} \quad\text{in }\Cl(-D), \qquad
+  \max\!\left(\prod_{r_i > 0} \ell_i^{r_i},\, \prod_{r_i < 0} \ell_i^{-r_i}\right) \;\ge\; p + 1 \quad\text{in }\F_p^*.
+  \end{equation}
+  \item Eliminating large primes $p \in (B_0, B]$ via unit-pivot relations ($|r^{(p)}_p| = 1$, $\supp(r^{(p)}) \subseteq [2, p]$) preserves the exact lattice index $I$ identically. However, for any generic-density smooth-norm harvester whose primitive relations are obtained by testing integers of size $\ge D^{\theta}$ for $B_0$-smoothness ($\theta = 1$ for $y_x$-norms, $\theta = \frac{1}{2}$ for reduced forms, the universal lower bound forced by~\eqref{eq:norm-lb}) within a time budget $T \le L_D[1/2, C]$, the irreducible core dimension $M_0 = |\cF_{\mathrm{split}}(D) \cap [2, B_0]|$ obeys the conservation law
+  \begin{equation}\label{eq:dim-smooth-law}
+  M_0 \;\ge\; L_D\!\left[\tfrac{1}{2},\, \frac{\theta}{2C} - o(1)\right] \;\gg\; \log_2 D,
+  \end{equation}
+  whereas forcing $M_0 = O(\log_2 D)$ blows up the smoothness cost $\rho_{B_0}(D^\theta)^{-1}$ to strictly exponential $D^{\Theta(\theta)}$.
+  \item In Hafner--McCurley smooth-$A$ ideal reduction, every smooth norm $A < \frac{1}{2}\sqrt{D}$ is already reduced and yields $100\%$ tautological relations ($r = 0$), while $A \asymp \sqrt{D}$ produces $\theta = \frac{1}{2}$ relations still governed by~\eqref{eq:dim-smooth-law} and obstructed by the identical zero-sum filter adversary~\eqref{eq:zero-sum-adv}.
+  \end{enumerate}
+\item \emph{Exact $\F_p^*$ DLP equivalence at large $Q \mid \gcd(p-1, I)$:} Let $\Lambda' = \Lambda + (p-1)\Z^M \subseteq \Lambda_{\mathrm{full}}(\cF)$ in $\F_p^*$ and let $Q$ be a prime with $Q \parallel (p-1)$ and $Q \parallel I'$. Then $A[Q] := (\Z^M/\Lambda')[Q]$ has $\dim_{\F_Q}(A[Q]) = 2$, its explicit left $\F_Q$-kernel lifts $v_1, v_2$ evaluate to elements $c_1, c_2 \in \F_p^*[Q] \setminus \{1\}$ (generically non-trivial), and computing the unique saturating vector in $\ker_{\F_Q}(\pi|_{A[Q]})$ is polynomial-time equivalent to computing $\log_{c_1}(c_2) \in \Z/Q\Z$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Effectiveness and transparency on $q = 5$]\label{rem:effectiveness}
+Every constant in relation harvesting, row peeling, certified generation (Kowalski--Michel~\cite{KowalskiMichel2002} + Heath-Brown~\cite{HeathBrown1995} + Landau), Euler-product estimation (Theorem~\ref{thm:euler-recovery}), and exact $\{2,3\}$-Sylow saturation (Gauss genus theory~\cite{Gauss1801} and Davenport--Heilbronn~\cite{DavenportHeilbronn1971} with effective power-saving remainder~\cite{BhargavaShankarTsimerman2013}) is completely effective, with no appeal to Siegel's theorem. For the $5$-Sylow part, Theorem~\ref{thm:main-cl} uses only Markov's inequality on Pagano's unconditional Lean-checked average $5$-torsion theorem $\lim_{Y \to \infty} |\mathcal{F}^-(Y)|^{-1} \sum_{-D \in \mathcal{F}^-(Y)} |\Cl(-D)[5]| = 2$~\cite{Pagano2026} (matching the Cohen--Lenstra heuristic~\cite{CohenLenstra1984} over all negative fundamental discriminants $\mathcal{F}^-(Y) := \{-D \in [-Y, 0)\text{ fundamental}\}$); because~\cite[Appendix~E]{Pagano2026} invokes homogeneous-dynamics measure rigidity, the $q=5$ step is completely unconditional but non-effective in its convergence threshold.
+\end{remark}
+
+\begin{remark}[Upgrading from the v1 baseline to super-polylog~\eqref{eq:thm1-exc} and $C = 6.5 + o(1)$]
+Using the v1 baseline harvester of~\cite{Paper1} directly yields an $O_A((\ln X)^{-A})$ exceptional set and a large effective constant $C \approx 7 \times 10^4$. Section~\ref{sec:harvester} incorporates the five analytic and combinatorial v2 upgrades of~\cite{Paper1} (verified in \texttt{scratch/\allowbreak paper1-strengthen.py}): the clean smooth set $\cS_{\mathrm{clean}}(B)$ deleting Event~$\cE_3$ via exact Cauchy--Schwarz Loewner dominance ($m_1 \le B^2$), an asymmetric $2$-fold $\delta$-biased sumset $\cV_1 + \cV_2$ via Ta-Shma / Jalan--Moshkovitz expanders~\cite{TaShma2017,JalanMoshkovitz2021}, a linear dyadic Fej\'er majorant with chirp Wiener norm, Mellin Dirichlet-series control of $\Delta_{\mathrm{loc}}(D)$ (removing the $(\ln Q_{\mathrm{sm}})^4$ blow-up), and a Harper $L^p$ Region~$\mathrm{I}'$ that bypasses Major Arc Estimate~2 (with an even sharper saving constant $c_{\mathrm{exc}}$ available via Drappeau~\cite[Proposition~2.3]{Drappeau2015CJM}). Together these cut harvesting complexity to $L_D[1/2, 6+o(1)]$, total complexity with elementary modular HNF to $L_D[1/2, 6.5+o(1)]$, and the exceptional fraction to~\eqref{eq:thm1-exc}.
+\end{remark}
+
+\subsection{Organization of the paper}
+
+Section~\ref{sec:harvester} records the smooth-number inputs and adapts our strengthened Three-Zone Circle Method harvester and monotone row-peeling engine directly to $\cD^-(X)$ (both odd and even fundamental discriminants), including the single-multiplicity guard $S_{\ge 2} \subseteq S_0$ and linear-time computation of $G_{\mathrm{final}}$. Section~\ref{sec:generation} proves unconditional effective generation of $\Cl(-D)$ by $G_{\mathrm{final}}$ via Kowalski--Michel and Heath-Brown zero-density estimates. Section~\ref{sec:saturation} develops deterministic HNF-kernel $q$-saturation, proves the Markov torsion tails for $q \in \{2, 3, 5\}$, presents Algorithm~1, and completes the proof of Theorem~\ref{thm:main-cl}. Section~\ref{sec:euler} proves Theorem~\ref{thm:euler-recovery}. Section~\ref{sec:lw-dlp} proves Theorems~\ref{thm:no-low-weight} and~\ref{thm:dlp-transfer}. Section~\ref{sec:obstructions} proves all four obstructions of Theorem~\ref{thm:obstructions}. Section~\ref{sec:empirical} reports complete computational audits from \texttt{scratch/paper2-cl-dlp.py} and \texttt{scratch/paper2-fq-rank.py}.
+
+%% ============================================================================
+\section{Upgraded Harvester Machinery and Row-Peeling on \texorpdfstring{$\cD^-(X)$}{D-(X)}}\label{sec:harvester}
+%% ============================================================================
+
+Throughout the paper, $e(t) := e^{2\pi i t}$, $\|t\| := \min_{n \in \Z} |t - n|$, $\varphi$ is Euler's totient, $\mu$ is the M\"obius function, $\omega(n)$ counts distinct prime factors, $\Omega(n)$ counts prime factors with multiplicity, and $\lambda(n) := (-1)^{\Omega(n)}$ is Liouville's function. For a negative fundamental discriminant $-D \in \cD^-(X)$, let $\chi_{-D}(n) := \leg{-D}{n}$ be the Kronecker symbol, let $\cF_{\mathrm{split}}(D) := \{p \le B \text{ prime} : \chi_{-D}(p) = +1\}$ be the split factor base ($M := |\cF_{\mathrm{split}}(D)|$), and for each $p \in \cF_{\mathrm{split}}(D)$ fix a canonical prime ideal $\fp_p \mid (p)$ of $\Ocal_K$ together with its reduced binary quadratic prime form $f_p$.
+
+\subsection{Norm polynomials and exact CRT involution on both parity families}\label{sec:norm-poly}
+
+Unlike factoring in~\cite{Paper1}, where an auxiliary multiplier $k \le (\ln X)^2$ was needed to enforce R\'edei $4$-rank zero in $\Cl(-kN)$, here $-D \in \cD^-(X)$ is already a fundamental discriminant and we work directly in $\Cl(-D)$:
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Odd case ($-D \in \cD^-_{\mathrm{odd}}(X)$, $D \equiv 3 \pmod 4$ squarefree):} $\Ocal_K = \Z[\frac{1+\sqrt{-D}}{2}]$. For $x \in \Z$, the primitive element $\alpha_x := x + \frac{1+\sqrt{-D}}{2}$ has norm
+\[
+y_x(D) \;:=\; N(\alpha_x) \;=\; x^2 + x + \frac{1+D}{4}.
+\]
+For every odd $p \in \cF_{\mathrm{split}}(D)$, let $b_p \in \{1, 3, \dots, p-2\}$ be the canonical odd root of $b_p^2 \equiv -D \pmod{4p}$, and set $\tau_p(x) := +1$ if $2x+1 \equiv b_p \pmod p$ and $-1$ if $2x+1 \equiv -b_p \pmod p$. For $p = 2$ (when $D \equiv 7 \pmod 8$), set $\tau_2(x) := (-1)^x$. Because $\alpha_x$ is primitive, no rational prime divides $\alpha_x$, and every ramified prime $r \mid D$ dividing $y_x(D)$ occurs with exact valuation $v_r(y_x(D)) = 1$ (since $r \parallel D$). The exact CRT involution $\iota(x) := -1 - x$ fixes $y_x(D)$ identically over $\Z$ while negating $\tau_p(\iota(x)) = -\tau_p(x)$ for \emph{every} $p \in \cF_{\mathrm{split}}(D)$, including $p = 2$.
+\item \emph{Even case ($-D = -4m \in \cD^-_{\mathrm{even}}(X)$, $m \equiv 1, 2 \pmod 4$ squarefree):} $\Ocal_K = \Z[\sqrt{-m}]$, and $p = 2$ is ramified (hence $2 \notin \cF_{\mathrm{split}}(D)$). For $x \in \Z$, the primitive element $\alpha_x := x + \sqrt{-m}$ has norm $y_x(D) := x^2 + m$, with $v_r(y_x(D)) \le 1$ for every ramified prime $r \mid D$ (including $r = 2$, since $x^2 + m \not\equiv 0 \pmod 4$ for $m \equiv 1, 2 \pmod 4$). For every $p \in \cF_{\mathrm{split}}(D)$ (automatically odd), fix $b_p \in \{1, \dots, (p-1)/2\}$ with $b_p^2 \equiv -m \pmod p$ and set $\tau_p(x) := +1$ if $x \equiv b_p \pmod p$ and $-1$ if $x \equiv -b_p \pmod p$. The exact CRT involution $\iota(x) := -x$ fixes $y_x(D)$ over $\Z$ while negating $\tau_p(\iota(x)) = -\tau_p(x)$ for every $p \in \cF_{\mathrm{split}}(D)$.
+\end{itemize}
+In both parity families, whenever $y_x(D) \in \cS(B)$, the ideal factorization
+\[
+(\alpha_x) \;=\; \prod_{p \in \cF_{\mathrm{split}}(D)} \fp_p^{\tau_p(x) v_p(y_x)} \cdot \prod_{r \mid (y_x, D)} \fp_r
+\]
+together with the principal-ideal identity $\fp_r^2 = (r)$ for every ramified prime $r \mid D$ yields an exact $\Cl(-D)$-relation supported purely on $\cF_{\mathrm{split}}(D)$:
+\begin{equation}\label{eq:row-ramified}
+\begin{aligned}
+r_x(D) &\;:=\; \bigl( \sigma_D(y_x)\,\tau_p(x)\,v_p(y_x(D)) \bigr)_{p \in \cF_{\mathrm{split}}(D)} \;\in\; \Lambda_{\mathrm{full}}\bigl(\cF_{\mathrm{split}}(D)\bigr), \\
+\sigma_D(y_x) &\;:=\; \begin{cases} 1 & \text{if } (y_x, D) = 1, \\ 2 & \text{if } (y_x, D) > 1. \end{cases}
+\end{aligned}
+\end{equation}
+Notice that $\sigma_D(y_x) \in \{1, 2\}$ depends only on $y_x(D)$, so $x \mapsto \iota(x)$ fixes $\sigma_D(y_x)$ and negates $r_x(D)$. Meanwhile, fixing a residue class $D = r_D + 8m_1 t$ (odd case) or $m = r_m + 4m_1 t$ (even case) shifts $y_x(D)/m_1$ linearly by $2t$ or $4t$, exactly matching~\cite[\S5]{Paper1} with $k = 1$, and $\cD^-_{\mathrm{odd}}(X)$ (resp.\ $\cD^-_{\mathrm{even}}(X)$) has positive density $\frac{8}{\pi^2}$ inside the corresponding full arithmetic progression, avoiding the $(\ln X)^{-2}$ semiprime density loss of~\cite{Paper1}.
+
+\subsection{Smooth-number weights and clean smooth set \texorpdfstring{$\cS_{\mathrm{clean}}(B)$}{S\_clean(B)}}
+
+Let $\cS(B) := \{n \in \Z_{>0} : P^+(n) \le B\}$, $\Psi(x, B) := \#(\cS(B) \cap [1, x])$, and $\rho_B(x) := \Psi(x, B)/x$. Set
+\begin{equation}\label{eq:B-u-alpha}
+B \;:=\; \bigl\lfloor L_X\!\left[\tfrac{1}{2}, \alpha_0\right] \bigr\rfloor \qquad (\text{default }\alpha_0 = \tfrac{1}{2}), \qquad
+u \;:=\; \frac{\ln X}{\ln B} \;\sim\; \frac{1}{\alpha_0}\sqrt{\frac{\ln X}{\ln\ln X}},
+\end{equation}
+and let $\alpha = \alpha(X/2, B) \in (0, 1)$ be the Hildebrand--Tenenbaum saddle point~\cite{HildebrandTenenbaum1986,HildebrandTenenbaum1993} solving $\sum_{p \le B} \frac{\ln p}{p^\alpha - 1} = \ln(X/2)$, so $1 - \alpha = \frac{\ln(u\ln(u+1)) + O(1)}{\ln B} \sim \frac{1}{2\alpha_0}\sqrt{\frac{\ln\ln X}{\ln X}}$ and
+\begin{equation}\label{eq:rho-scale-p2}
+\rho_B(X/2) \;=\; L_X\!\left[\tfrac{1}{2},\, -\frac{1}{2\alpha_0} + o(1)\right] \;=\; L_X\!\left[\tfrac{1}{2},\, -1 + o(1)\right] \quad (\text{at }\alpha_0 = \tfrac{1}{2}).
+\end{equation}
+Following~\cite{Paper1}, define the squared-valuation prime weights
+\begin{equation}\label{eq:wp-p2}
+c_p \;:=\; \frac{1 + p^{-\alpha}}{(1 - p^{-\alpha})^2}, \qquad w_p \;:=\; \frac{2 c_p}{p^\alpha}, \qquad D_p \;:=\; \rho_B(X/2)\, w_p, \qquad W(S) \;:=\; \sum_{p \in S} w_p.
+\end{equation}
+For $\alpha \ge \frac{2}{3}$, $2 p^{-\alpha} \le w_p \le 24 p^{-\alpha}$ for all $p \le B$, and $W_{\mathrm{tot}} := \sum_{p \le B} w_p \asymp u \asymp \sqrt{\ln X / \ln\ln X}$.
+
+To tighten both the runtime constant $C$ and the exceptional set while applying Harper's smooth-number theorems~\cite{Harper2012,Harper2016} verbatim on $\cS(B)$, we restrict harvesting to the \emph{clean smooth set} (excluding prime powers $p^e > B$):
+\begin{equation}\label{eq:S-clean}
+\cS_{\mathrm{clean}}(B) \;:=\; \bigl\{ n \in \cS(B) : p^e \mid n \implies p^e \le B \bigr\}.
+\end{equation}
+By de la Bret\`eche--Tenenbaum uniform divisibility shifting~\cite[Th\'eor\`eme~2.4]{delaBretecheTenenbaum2005}, the fraction of $\cS(B) \cap [1, X]$ excluded by $p^e > B$ is at most $\sum_{p \le B} \sum_{p^e > B} p^{-e\alpha} \ll B^{-\alpha/2}\ln B$, and for every individual prime $p \le B$ the missing diagonal mass $\sum_{p^e > B}(2e-1)p^{-e\alpha}$ is $O(B^{-\alpha/2})$ relative to $c_p p^{-\alpha}$ (verified numerically in \texttt{scratch/paper1-strengthen.py}). Crucially, every pairwise co-occurrence modulus $m_1 = p^{e_1} q^{e_2}$ arising from $\cS_{\mathrm{clean}}(B)$ automatically obeys $m_1 \le B^2$ (versus $m_1 \le B^{12}$ in~\cite{Paper1}).
+
+\subsection{Strengthened Three-Zone Circle Method, Mellin \texorpdfstring{$\Delta_{\mathrm{loc}}(D)$}{Delta\_loc(D)}, and Events \texorpdfstring{$\cE_1\text{--}\cE_5$}{E1--E5}}
+
+We summarize the upgraded harvester parameters and analytic bounds (verified in \texttt{scratch/\allowbreak paper1-strengthen.py}), giving full detail on the two steps that differ from~\cite{Paper1}: the exact Mellin verification of $\Delta_{\mathrm{loc}}(D)$ for general fundamental discriminants (which may have small prime factors $r \mid D$), and the single-multiplicity diagonal guard $S_{\ge 2} \subseteq S_0$ needed for Theorem~\ref{thm:no-low-weight}.
+
+\paragraph{\emph{Asymmetric $2$-fold $\delta$-biased harvester.}}
+Fix an explicit squarefree modulus $L_0 = M_1 q_0 \in [\frac{1}{4}\sqrt{X}, \frac{1}{2}\sqrt{X}]$ whose prime factors are all $\le 4(\ln X)^2$ as in~\cite[\S4]{Paper1}. Using the explicit near-optimal Cayley expanders for finite abelian groups of Ta-Shma~\cite{TaShma2017} and Jalan--Moshkovitz~\cite{JalanMoshkovitz2021}, construct two explicit deterministic multisets $\cV_1, \cV_2 \subset \{0, \dots, L_0 - 1\}$ with Fourier biases $\delta_1, \delta_2$ over $\Z/L_0\Z$ and sizes $|\cV_i| = O(\delta_i^{-2-o(1)}(\ln L_0)^{O(1)})$, where at $\alpha_0 = \frac{1}{2}$ (so $m_1 \le B^2 = L_X[1/2, 1]$ and $\rho_B(X/2)^{-1} = L_X[1/2, 1+o(1)]$) we set
+\[
+Q_2 := L_X\!\left[\tfrac{1}{2},\, 1 + \eps_1\right], \qquad
+\delta_1^{-1} := L_X\!\left[\tfrac{1}{2},\, 2 + \eps_1\right], \qquad
+\delta_2^{-1} := L_X\!\left[\tfrac{1}{2},\, 1 + \eps_1\right]
+\]
+for an arbitrarily small fixed slack $\eps_1 > 0$. Then $|\cV_1| = L_X[1/2, 4 + 2\eps_1 + o(1)]$, $|\cV_2| = L_X[1/2, 2 + 2\eps_1 + o(1)]$, and the total number of harvested candidate inputs in the asymmetric $2$-fold sumset $\cX := \cV_1 + \cV_2$ is
+\begin{equation}\label{eq:T-6}
+T \;:=\; |\cV_1|\cdot |\cV_2| \;=\; L_X\!\left[\tfrac{1}{2},\, 6 + 4\eps_1 + o(1)\right].
+\end{equation}
+Replacing the quadratic Fej\'er majorant of~\cite{Paper1} by the linear dyadic Fej\'er majorant $\widetilde{\Phi}_J(t) := \frac{4\pi^2}{J}\sum_{m=0}^{\lceil \log_2 J \rceil} F_{2^m}(t) \ge \min(1, 1/(J\|t\|))$ recovers the exact factor $1/m_1$ in the bilinear Weyl minor-arc bound (Zone~3), while pairing Parseval's major-arc $\ell^1$ Fourier bound $\sum_{h \bmod d m_1} |\widehat{f}(h)| \le 2^{\omega(m_1)/2}\sqrt{d}$ with the chirp Wiener norm $\|\widehat{\psi}\|_1 \ll \sqrt{1+W} + \ln L_0$ and Harper's $L^p$ restriction estimate~\cite[Theorem~2]{Harper2016} (for $p \in (2, 4)$) satisfies all six Zone-3 and major-arc analytic constraints with positive slack $\ge \eps_1$ (verified explicitly in \texttt{scratch/paper1-strengthen.py}, Part~2B). Using Bernstein's deterministic batch smoothness algorithm~\cite{Bernstein2004}, evaluating $y_x(D)$ and extracting all clean $B$-smooth factorizations across $x \in \supp(\cX)$ takes $T \cdot (\ln X)^{O(1)} = L_X[1/2, 6 + 4\eps_1 + o(1)]$ bit operations.
+
+\begin{lemma}[Event $\cE_1$: Deterministic Mellin Control of $\Delta_{\mathrm{loc}}(D)$ for All Fundamental Discriminants]\label{lem:E1-mellin}
+Let $E_H := c_2 u / \ln^2(u+1) \asymp \frac{4 c_2}{\alpha_0}\frac{\sqrt{\ln X}}{(\ln\ln X)^{5/2}}$ be the exponent in Harper's effective Major Arc Estimate~1~\cite{Harper2016}, and let $Q_{\mathrm{sm}} := \lfloor \exp(a E_H) \rfloor$ ($a \in (0, 1)$). For \emph{every} fundamental discriminant $-D \in \cD^-(X)$ (odd or even, with arbitrary small prime divisors $r \mid D$), every $m_1 \in \{1, p^{e_1}, p^{e_1} q^{e_2}\}$ with $p, q \in \cF_{\mathrm{split}}(D)$ and $m_1 \le B^2$, and all effectively large $X$,
+\begin{equation}\label{eq:Delta-loc-mellin}
+\begin{aligned}
+\Delta_{\mathrm{loc}}(D) &\;=\; 1 + O\!\left(\frac{1}{(\ln\ln X)^2}\right), \\
+\mathcal{M}_{m_1}(D) &\;=\; \frac{2^{\omega(m_1)}}{m_1^{\alpha}}\,\Delta_{\mathrm{loc}}(D)\,\rho_B\!\left(\frac{X}{2}\right)\!\left(1 + O\!\left(\frac{1}{(\ln\ln X)^2}\right)\right).
+\end{aligned}
+\end{equation}
+In particular, $\Delta_{\mathrm{loc}}(D) \in [\frac{3}{4}, \frac{5}{4}] \subset [\frac{1}{2}, 2]$ holds deterministically for \emph{every} $-D \in \cD^-(X)$.
+\end{lemma}
+
+\begin{proof}
+As in~\cite[Lemma~5.6]{Paper1}, the $d = 1$ summand of the Zone-1 main term $\mathcal{M}_{m_1}(D)$ equals $\frac{2^{\omega(m_1)}}{m_1^{\alpha}}\rho_B(X/2)(1 + O(\sqrt{\ln\ln X / \ln X}))$, and every modulus $d \ge 2$ with $(d, m_1) > 1$ has vanishing Ramanujan prefactor because for $p^e \parallel m_1$ ($p \in \cF_{\mathrm{split}}(D)$) and $j \ge 1$, Hensel's lemma gives $\rho_y(p^{e+j}) - \rho_y(p^{e+j-1}) = 2 - 2 = 0$. For $2 \le d \le Q_{\mathrm{sm}}$ with $(d, m_1) = 1$, CRT factors the Ramanujan-sum prefactor as
+\[
+\frac{2^{\omega(m_1)}}{m_1} \prod_{r^j \parallel d} \bigl(\rho_y(r^j) - \rho_y(r^{j-1})\bigr),
+\]
+where $\rho_y(r^j) := \#\{x \bmod r^j : y_x(D) \equiv 0 \pmod{r^j}\}$. We inspect every prime $r \mid d$:
+\begin{itemize}[leftmargin=1.6em]
+\item If $r \nmid D$: Hensel's lemma gives $\rho_y(r^j) = 1 + \chi_{-D}(r)$ for all $j \ge 1$ (including $r = 2$ in the odd case), so $\rho_y(r^j) - \rho_y(r^{j-1})$ equals $\chi_{-D}(r) \in \{\pm 1\}$ for $j = 1$ and $0$ for $j \ge 2$.
+\item If $r \mid D$ is an odd prime: since $-D$ is fundamental, $r \parallel D$. Thus $y_x(D) \equiv 0 \pmod r$ has the unique root $2x+1 \equiv 0 \pmod r$ (odd case) or $x \equiv 0 \pmod r$ (even case), giving $\rho_y(r) = 1$, while $r^2 \mid (2x+1)^2$ (resp.\ $r^2 \mid x^2$) forces $v_r(y_x(D)) = 1$, hence $\rho_y(r^j) = 0$ for all $j \ge 2$. Therefore $\rho_y(r^j) - \rho_y(r^{j-1})$ equals $0$ ($j = 1$), $-1$ ($j = 2$), and $0$ ($j \ge 3$).
+\item If $r = 2$ in the even case ($-D = -4m$, $m \equiv 1, 2 \pmod 4$): $x^2 + m \equiv 0 \pmod 2$ has $1$ root, while $x^2 + m \equiv 2 \pmod 4$ on that class gives $\rho_y(2^j) = 0$ for $j \ge 2$; again the difference equals $0$ ($j = 1$), $-1$ ($j = 2$), and $0$ ($j \ge 3$).
+\end{itemize}
+Hence every contributing $d \le Q_{\mathrm{sm}}$ has the exact form $d = d_0 k^2$ with $d_0, k$ squarefree, $(d_0, D) = 1$, $k \mid D$, and Ramanujan prefactor of modulus at most $2^{\omega(m_1)}/m_1$.
+
+Since $Q_{\mathrm{sm}} = \lfloor \exp(a E_H) \rfloor < B$ for large $X$, every prime $r \mid d$ satisfies $r \le Q_{\mathrm{sm}} < B$, so the smooth-number Dirichlet series factors identically for $\operatorname{Re}(s) > 0$ and $d = d_0 k^2$ as
+\[
+\sum_{z \in \cS(B)} \frac{\mu(d/(d,z))}{\varphi(d/(d,z))}\,z^{-s}
+\;=\; \zeta(s, B)\, E_d(s), \qquad E_d(s) \;:=\; \prod_{r \mid d_0} \frac{r^{1-s} - 1}{r - 1} \prod_{r \mid k} r^{-s}\,\frac{r^{1-s} - 1}{r - 1},
+\]
+where $\zeta(s, B) := \prod_{p \le B}(1 - p^{-s})^{-1}$. (Each prime factor $r$ is checked directly: for $r \parallel d$, $v_r(z) = 0$ gives $-\frac{1}{r-1}$ while $v_r(z) \ge 1$ gives $\frac{r^{-s}}{1 - r^{-s}}$, whose sum divided by $(1-r^{-s})^{-1}$ is $\frac{r^{1-s}-1}{r-1}$; for $r^2 \parallel d$, $v_r(z) = 0$ gives $0$, $v_r(z) = 1$ gives $-\frac{r^{-s}}{r-1}$, and $v_r(z) \ge 2$ gives $\frac{r^{-2s}}{1-r^{-s}}$, yielding $r^{-s}\frac{r^{1-s}-1}{r-1}$.)
+
+To invert cleanly without unsmoothed Perron convergence loss, let $f(t) := m_1 p_L(m_1 t; D)$ (supported on $[v_0/m_1, v_1/m_1] \subset (\frac{1}{2}t_0, 4t_0)$ with $t_0 := \frac{X}{2m_1}$ and $\int |f'| \ll t_0^{-1}$), fix a nonnegative $\psi \in C_c^\infty([-1, 1])$ with $\int \psi = 1$, set $\delta_0 := \exp(-\sqrt{\ln X}/(\ln\ln X)^2)$, $\tau_1 := \sigma_2^{-1/2}(\ln X)^{1/8}$, $\tau_2 := \delta_0^{-2}$, and form the multiplicative convolution $f_{\delta_0}(t) := \int_{-1}^1 \psi(v)\,f(t e^{-\delta_0 v})\,dv$, splitting $S_d(f) := \sum_{z \in \cS(B)} \frac{\mu(d/(d,z))}{\varphi(d/(d,z))} f(z) = S_d(f - f_{\delta_0}) + S_d(f_{\delta_0})$ exactly as in~\cite[Lemma~5.6]{Paper1}. For the smoothing difference, the short-interval upper bound $\Psi(v e^{\delta_0}, B) - \Psi(v e^{-\delta_0}, B) \ll \delta_0 v \rho_B(v)$ gives $\sum_{2 \le d \le Q_{\mathrm{sm}}} |S_d(f - f_{\delta_0})| \ll Q_{\mathrm{sm}} \delta_0 \rho_B(X/2) = o((\ln\ln X)^{-2}\rho_B(X/2))$. For the smoothed Mellin integral
+\[
+S_d(f_{\delta_0}) \;=\; \frac{1}{2\pi} \int_{-\infty}^{\infty} \zeta(\alpha + i\tau, B)\, E_d(\alpha + i\tau)\, \widetilde{f_{\delta_0}}(\alpha + i\tau)\, d\tau,
+\]
+we split the line $\operatorname{Re}(s) = \alpha$ into two regimes:
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Central saddle window ($|\tau| \le \tau_1$):} Since $|\tau|\ln Q_{\mathrm{sm}} \ll (\ln X)^{-1/8} \ll 1 - \alpha$, every prime $r \le Q_{\mathrm{sm}}$ satisfies $|r^{1-\alpha-i\tau} - 1| \ll (1 - \alpha)\ln r$. Summing over all $2 \le d = d_0 k^2 \le Q_{\mathrm{sm}}$ yields
+\[
+\sum_{2 \le d = d_0 k^2 \le Q_{\mathrm{sm}}} \bigl|E_d(\alpha + i\tau)\bigr|
+\;\le\; \prod_{r \le Q_{\mathrm{sm}}} \left(1 + O\!\left(\frac{(1-\alpha)\ln r}{r - 1}\right)\right) - 1
+\;\ll\; (1 - \alpha)\ln Q_{\mathrm{sm}} \;\asymp\; \frac{1}{(\ln\ln X)^2}.
+\]
+Integrating $|\zeta(\alpha + i\tau, B)| \le \zeta(\alpha, B) e^{-c_0 \tau^2 \sigma_2}$ over $|\tau| \le \tau_1$ gives total contribution $O((\ln\ln X)^{-2}\rho_B(X/2))$.
+\item \emph{Vertical tail ($|\tau| > \tau_1$):} For every $\tau \in \R$, the crude uniform bound $|E_r(\alpha + i\tau)| \le \frac{3}{r-1}$ and $|E_{r^2}(\alpha + i\tau)| \le \frac{3}{r^\alpha(r-1)}$ bounds the full sum over arbitrary fundamental $-D$ by
+\begin{align*}
+\Sigma_E(\tau) &\;:=\; \sum_{2 \le d = d_0 k^2 \le Q_{\mathrm{sm}}} |E_d(\alpha + i\tau)| \\
+&\;\le\; \prod_{r \le Q_{\mathrm{sm}}}\left(1 + \frac{3}{r-1} + \frac{3}{r^\alpha(r-1)}\right) \;\ll\; (\ln Q_{\mathrm{sm}})^3 \;\ll\; (\ln X)^{3/2}.
+\end{align*}
+Applying the effective vertical decay of $|\zeta(\alpha + i\tau, B)/\zeta(\alpha, B)|$ across $\tau_1 < |\tau| \le 4$ ($\le e^{-c_0' (\ln X)^{1/4}} + e^{-c_0 u / \ln^2 u}$ covering Ranges~A and~B), $4 < |\tau| \le \tau_2$ ($\le e^{-c_0 u / 2}$), and rapid Mellin decay $|\widetilde{f_{\delta_0}}(\alpha + i\tau)| \ll t_0^{\alpha - 1} (\delta_0 |\tau|)^{-4}$ on $|\tau| > \tau_2$ exactly as in~\cite[Lemma~5.6]{Paper1} crushes $(\ln X)^{3/2}$ to $o((\ln\ln X)^{-2}\rho_B(X/2))$.
+\end{itemize}
+Combining both parts with the $d = 1$ term proves~\eqref{eq:Delta-loc-mellin}.
+\end{proof}
+
+\paragraph{\emph{Super-polylog exceptional set and deletion of Event~$\cE_3$.}}
+In the Three-Zone Circle Method of~\cite[\S5]{Paper1}, replacing Region~I/IIa (which used Harper's Major Arc Estimate~2 and was capped at $\exp(-c(\ln X)^{1/4})$) by a single \emph{Region~$\mathrm{I}'$} applying disjoint Parseval directly with Harper's $L^p$ restriction estimate ($p \in (2, 4)$) balances Zone~1 ($\exp((a+2b-2)E_H)$), Zone~2 ($\exp(-\frac{4-p}{p} a E_H)$), and Region~$\mathrm{I}'$ ($\exp((a - \frac{p+2}{p} b) E_H)$). Solving the exact linear program $2 - a - 2b = \frac{4-p}{p}a = \frac{p+2}{p}b - a = s$ yields $s = \frac{5}{22}$ at $p = 3$ (and $s \to \frac{1}{2}$ as $p \to 2^+$), producing an unconditional, effective $L^2$ error saving of $\exp(-s E_H) = \exp(-c_1 \sqrt{\ln X} / (\ln\ln X)^{5/2})$ for every unsigned and signed observable with $m_1 \le B^2$.
+
+Furthermore, we eliminate Event~$\cE_3$ (which required $m_1 \le B^3$ in~\cite{Paper1}) by an exact pointwise Cauchy--Schwarz Loewner inequality: for any row $x \in \cX_{\mathrm{del}}(S)$ supported on at most $\omega_{\max} \le \lceil \log_2(2X) \rceil$ primes, every vector $u \in \R^M$ obeys $(r_x \cdot u)^2 \le \omega_{\max}\sum_p r_{x,p}^2 u_p^2$, so $r_x r_x^{\top} \preceq \omega_{\max}\,\diag(r_{x,p}^2)$ and therefore
+\begin{equation}\label{eq:cs-loewner}
+0 \;\preceq\; P(S)_{G,G} \;\preceq\; \omega_{\max}\,\diag\!\left(\sum_{q \in S} P^{(q)}_{pp}\right)_{p \in G},
+\end{equation}
+where $P(S)$ is the normalized Gram matrix of rows touching $S$, and
+\[
+P^{(q)}_{pp} \;:=\; \frac{1}{D_p}\,\E_{x \sim \nu_1*\nu_2}\!\bigl[\ind_{q \mid y_x}\,v_p(y_x)^2\,\ind_{\cS_{\mathrm{clean}}(B)}(y_x)\bigr].
+\]
+Setting the peeling threshold to $\theta_{\mathrm{alg}} := \frac{1}{8\lceil \log_2(2X) \rceil}$ directly forces $\omega_{\max}\sum_{q \in S_{\mathrm{final}}} P^{(q)}_{pp} < \frac{1}{8}$ on every surviving prime $p \in G_{\mathrm{final}}$, while the peeling contraction step needs only $\|\Delta_{C,\mathrm{off}}\|_{\op} \le \frac{\theta_{\mathrm{alg}}}{4\sqrt{10}}$ and $W(T_r) \le \frac{\theta_{\mathrm{alg}}}{8}$---both satisfied with vast margin by our super-polylog bound $\exp(-c_2\sqrt{\ln X}/(\ln\ln X)^{5/2}) \ll (\ln X)^{-10}$. Thus deleting Event~$\cE_3$ drops the maximum divisor from $m_1 \le B^3$ to $m_1 \le B^2$ and cuts the harvesting exponent to $C_{\mathrm{harv}} = 6 + o(1)$.
+
+\paragraph{\emph{Truncated vs.\ clean Gram matrices, dirty-row Loewner guard $S_{\mathrm{dirty}}(D)$, and single-multiplicity guard $S_{\ge 2}(D)$.}}
+Let $v_p^{\le B}(y) := \min(v_p(y), \lfloor \log_p B \rfloor)$ be the $B$-truncated valuation, let $r^{\mathrm{split}}_x := (\tau_p(x) v_p(y_x))_{p \in \cF_{\mathrm{split}}(D)}$ be the undoubled split-prime row (coinciding with $v_p^{\le B}$ on $\cS_{\mathrm{clean}}(B)$), and define on the full smooth set $\cS(B)$ (where Harper's smooth-number theorems apply directly) the truncated Gram and unsigned co-occurrence matrices ($p, q \in \cF_{\mathrm{split}}(D)$)
+\begin{align*}
+H^{\mathrm{trunc},\le B}_{p,q}(D) &\;:=\; \frac{1}{\sqrt{D_p D_q}}\,\E_{x \sim \nu_1*\nu_2}\!\bigl[\tau_p(x)v_p^{\le B}(y_x)\,\tau_q(x)v_q^{\le B}(y_x)\,\ind_{\cS(B)}(y_x)\bigr], \\
+\widetilde{C}^{\mathrm{trunc},\le B}_{p,q}(D) &\;:=\; \frac{1}{\sqrt{D_p D_q}}\,\E_{x \sim \nu_1*\nu_2}\!\bigl[v_p^{\le B}(y_x)^2 v_q^{\le B}(y_x)^2\,\ind_{\cS(B)}(y_x)\bigr],
+\end{align*}
+decomposing $H^{\mathrm{trunc},\le B} = H^{\mathrm{clean}} + H^{\mathrm{dirty},\le B}$ according to $\cS(B) = \cS_{\mathrm{clean}}(B) \sqcup (\cS(B) \setminus \cS_{\mathrm{clean}}(B))$, with diagonal dirty mass $\Delta^{\mathrm{dirty}}_{pp}(D) := H^{\mathrm{dirty},\le B}_{pp}(D)$. Together with the Zone-1 off-diagonal co-occurrence model ($p \neq q$)
+\begin{align*}
+M^{\mathrm{model}}_{p,q}(D) &\;:=\; \frac{1}{\sqrt{D_p D_q}} \sum_{\substack{e_1, e_2 \ge 1 \\ p^{e_1}, q^{e_2} \le B}} (2e_1 - 1)(2e_2 - 1)\,\mathcal{M}_{p^{e_1} q^{e_2}}(D), \\
+\Delta_{C,\mathrm{off}}(D) &\;:=\; \widetilde{C}^{\mathrm{trunc},\le B}_{\mathrm{off}}(D) - M^{\mathrm{model}}_{\mathrm{off}}(D),
+\end{align*}
+we have $\widetilde{C}^{\mathrm{clean}}_{p,q}(D) \le \widetilde{C}^{\mathrm{trunc},\le B}_{p,q}(D)$ entrywise and exact Cauchy--Schwarz Loewner dominance $0 \preceq H^{\mathrm{dirty},\le B}_{G,G} \preceq \omega_{\max}\,\diag(\Delta^{\mathrm{dirty}}_{pp})_{p \in G}$ (with $\omega_{\max} := \lceil \log_2(2X) \rceil$). To ensure every surviving prime $p \in G_{\mathrm{final}} \cap [100, B]$ retains substantial \emph{single-multiplicity} ($v_p(y_x) = 1$) mass for Theorem~\ref{thm:no-low-weight}, we also monitor the higher-power diagonal contribution
+\[
+H^{\ge 2}_{pp}(D) \;:=\; \frac{1}{D_p}\,\E_{x \sim \nu_1 * \nu_2}\!\Bigl[v_p^{\le B}(y_x)^2\,\ind_{p^2 \mid y_x}\,\ind_{\cS(B)}(y_x)\Bigr]
+\]
+and include both $S_{\mathrm{dirty}}(D) := \{p \in \cF_{\mathrm{split}}(D) : \omega_{\max}\Delta^{\mathrm{dirty}}_{pp}(D) \ge \frac{3}{64}\}$ and $S_{\ge 2}(D) := \{p \in \cF_{\mathrm{split}}(D) \cap [100, B] : H^{\ge 2}_{pp}(D) > \frac{3}{32}\}$ inside the concrete initial bad-prime set $S_0(D)$ prior to peeling.
+
+\begin{theorem}[Upgraded Events $\cE_1, \cE_2, \cE_4, \cE_5$ and Explicit Linear-Time Row-Peeling on $\cD^-(X)$]\label{thm:E-harv}
+Let $\alpha_0 = \frac{1}{2}$, $B = \lfloor L_X[1/2, \frac{1}{2}] \rfloor$, $\omega_{\max} := \lceil \log_2(2X) \rceil$, and let $\cX = \cV_1 + \cV_2$ be the asymmetric $2$-fold $\delta$-biased sumset of size $T = L_X[1/2, 6 + 4\eps_1 + o(1)]$. Define the explicit initial bad-prime set (requiring no knowledge of $\Delta_{\mathrm{loc}}(D)$)
+\begin{equation}\label{eq:S0-extended}
+\begin{aligned}
+S_0(D) &\;:=\; \Bigl\{ p \in \cF_{\mathrm{split}}(D) : H^{\mathrm{trunc},\le B}_{pp}(D) < \tfrac{3}{8} \Bigr\}
+\;\cup\; \Bigl\{ p \in \cF_{\mathrm{split}}(D) : \omega_{\max}\,\Delta^{\mathrm{dirty}}_{pp}(D) \ge \tfrac{3}{64} \Bigr\} \\
+&\qquad \cup\; \Bigl\{ p \in \cF_{\mathrm{split}}(D) \cap [100, B] : H^{\ge 2}_{pp}(D) > \tfrac{3}{32} \Bigr\}.
+\end{aligned}
+\end{equation} There exists an effective constant $c_{\mathrm{harv}} > 0$ such that for all sufficiently large $X$, outside an exceptional fraction of $\cD^-(X)$ at most
+\begin{equation}\label{eq:harv-exc}
+\exp\!\left(-c_{\mathrm{harv}}\frac{\sqrt{\ln X}}{(\ln\ln X)^{5/2}}\right),
+\end{equation}
+all four events hold simultaneously:
+\begin{itemize}[leftmargin=1.8em]
+\item $\cE_1(D)$: $\Delta_{\mathrm{loc}}(D) \in [\frac{3}{4}, \frac{5}{4}]$ (holds deterministically for all $-D \in \cD^-(X)$ by Lemma~\ref{lem:E1-mellin});
+\item $\cE_2(D)$: $\|H^{\mathrm{trunc},\le B}_{\mathrm{off}}(D)\|_{\Frob} \le \eta_X := \exp\!\bigl(-\frac{c_{\mathrm{harv}}}{4}\frac{\sqrt{\ln X}}{(\ln\ln X)^{5/2}}\bigr)$;
+\item $\cE_4(D)$: $W(S_0(D)) \le \eta_X$;
+\item $\cE_5(D)$: $\|\Delta_{C,\mathrm{off}}(D)\|_{\op} \le \|\Delta_{C,\mathrm{off}}(D)\|_{\Frob} \le \eta_X$.
+\end{itemize}
+Moreover, setting the deterministic peeling threshold $\theta_{\mathrm{alg}} := \frac{1}{8\omega_{\max}}$ and iterating
+\[
+B_{r+1} \;:=\; \left\{ p \in \cF_{\mathrm{split}}(D) \setminus S_0(D) : \sum_{\substack{q \in T_r \\ q \neq p}} P^{(q)}_{pp}(D) \ge \theta_{\mathrm{alg}} \right\}, \qquad T_{r+1} := S_0(D) \cup B_{r+1}
+\]
+from $T_0 := S_0(D)$ stabilizes at $S_{\mathrm{final}} := T_{r^*}$ with $G_{\mathrm{final}} := \cF_{\mathrm{split}}(D) \setminus S_{\mathrm{final}}$ obeying:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item $W(S_{\mathrm{final}}) \le \frac{10}{9} W(S_0(D)) \le \frac{10}{9}\eta_X$;
+\item $H^{\mathrm{pruned}}_{G_{\mathrm{final}}, G_{\mathrm{final}}} \succeq \frac{3}{16} I_{|G_{\mathrm{final}}|} \succ 0$, so both $R_{\mathrm{pruned}}^{\mathrm{split}}$ and the exact $\Cl(-D)$ relation matrix $R_{\mathrm{pruned}}$ of~\eqref{eq:row-ramified} have full $\Q$-rank $|G_{\mathrm{final}}|$;
+\item $G_{\mathrm{final}}$ and $R_{\mathrm{pruned}}$ are computed explicitly in deterministic time $O(R_{\mathrm{sm}} (\ln X)^2) = L_X[1/2, 5 + 4\eps_1 + o(1)]$ (where $R_{\mathrm{sm}} \le 4 T \rho_B(X/2)$ is the number of harvested $B$-smooth rows).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The variance collapse for $\cE_2$ (on $H^{\mathrm{trunc},\le B}_{\mathrm{off}}$), the diagonal part of $\cE_4$ (since $\Delta_{\mathrm{loc}}(D) = 1 + o(1) \ge \frac{3}{4}$ makes $H^{\mathrm{trunc},\le B}_{pp} < \frac{3}{8}$ deviate by $\ge \frac{3}{8}$ from $\mathcal{M}^{\mathrm{diag},\le B}_p / D_p$), and $\cE_5$ (on $\widetilde{C}^{\mathrm{trunc},\le B}_{\mathrm{off}}$) follows verbatim from~\cite[Theorem~5.7]{Paper1}, upgraded with $m_1 \le B^2$, Lemma~\ref{lem:E1-mellin}, and Region~$\mathrm{I}'$ (giving $L^2$ error $\exp(-s E_H)$). For $S_{\mathrm{dirty}}(D)$, the uniform clean-tail bound~\cite[Lemma~5.1]{Paper1} gives $\E_D[W(S_{\mathrm{dirty}}(D))] \ll L_X[1/2, -\frac{1}{4}+o(1)] \ll \exp(-2 E_H)$. For $S_{\ge 2}(D)$, every prime $p \in [100, B]$ obeys $p^{-\alpha} \le 100^{-0.9} < 0.016$ (once $\alpha \ge 0.9$), so the Zone-1 main term of $H^{\ge 2}_{pp}(D)$ satisfies
+\[
+\frac{\mathcal{M}^{\ge 2}_p(D)}{D_p} \;\le\; \Delta_{\mathrm{loc}}(D)\,(1+o(1))\,\frac{4 p^{-\alpha} - 3 p^{-2\alpha} + p^{-3\alpha}}{1 + p^{-\alpha}} \;\le\; 0.071 \;<\; \frac{3}{32} \;=\; 0.09375,
+\]
+since $\Delta_{\mathrm{loc}}(D) = 1 + o(1)$. Hence every $p \in S_{\ge 2}(D)$ deviates by $\ge 0.02$ from its Zone-1 main term, so the identical weighted $L^2$ sum over $p \in [100, B]$ bounds $\E_D[W(S_{\ge 2}(D))] \ll W_{\mathrm{tot}} \exp(-s E_H)$, giving $W(S_0(D)) \le \eta_X$ by Markov's inequality outside~\eqref{eq:harv-exc}.
+
+For peeling contraction~(i), because $P^{(q)}_{pp}(D)$ is dominated entrywise by $\widetilde{C}^{\mathrm{trunc},\le B}_{p,q}(D)$ and $\eta_X \ll (\ln X)^{-10} \ll \theta_{\mathrm{alg}}$, the induction of~\cite[Theorem~6.2(i)]{Paper1} gives $4 W(T_r) \le \frac{40}{9}\eta_X \le \frac{1}{2}\theta_{\mathrm{alg}}$ and $W(B_{r+1}) \le (2\eta_X/\theta_{\mathrm{alg}})^2 W(T_r) \le \frac{1}{10} W(T_r)$, whence $W(S_{\mathrm{final}}) \le \frac{10}{9}\eta_X$. For~(ii), write $H^{\mathrm{pruned}}_{G,G} = H^{\mathrm{trunc},\le B}_{G,G} - H^{\mathrm{dirty},\le B}_{G,G} - P(S_{\mathrm{final}})_{G,G}$ ($G := G_{\mathrm{final}}$). Every $p \in G$ lies outside $S_0(D) \cup S_{\mathrm{final}}$, so $H^{\mathrm{trunc},\le B}_{pp} \ge \frac{3}{8}$, $\omega_{\max}\Delta^{\mathrm{dirty}}_{pp} < \frac{3}{64}$, and $\omega_{\max}\sum_{q \in S_{\mathrm{final}}} P^{(q)}_{pp} < \frac{1}{8}$, while $\|H^{\mathrm{trunc},\le B}_{\mathrm{off}, G, G}\|_{\op} \le \eta_X$. Applying exact Cauchy--Schwarz Loewner dominance to both $H^{\mathrm{dirty},\le B}_{G,G}$ and $P(S_{\mathrm{final}})_{G,G}$ together with Weyl's inequality gives
+\[
+H^{\mathrm{pruned}}_{G, G}
+\;\succeq\; \left(\frac{3}{8} - \frac{3}{64} - \frac{1}{8} - \eta_X\right) I_{|G|}
+\;=\; \left(\frac{13}{64} - \eta_X\right) I_{|G|}
+\;\succeq\; \frac{3}{16}\,I_{|G|} \;\succ\; 0.
+\]
+Multiplying rows with $(y_x, D) > 1$ by $\sigma_D(y_x) = 2$ only increases every diagonal weight $r_{x,p}^2 \ge v_p(y_x)^2$ and preserves full $\Q$-rank $|G_{\mathrm{final}}|$ since scaling nonzero rows by $2 \in \Q^{\times}$ preserves $\rowspan_{\Q}$.
+
+Finally, for~(iii), maintaining an accumulator $\mathrm{loss}[p] := \sum_{q \in T_r,\, q \neq p} P^{(q)}_{pp}$ via an inverted index from each prime $q \in \cF_{\mathrm{split}}(D)$ to the harvested clean smooth rows divisible by $q$: each newly peeled prime $q \in T_r \setminus T_{r-1}$ is processed once, scanning each row $x$ divisible by $q$ and updating $\mathrm{loss}[p]$ for $p \mid y_x$. Since every clean smooth row has at most $\log_2(2X)$ prime factors, each row is scanned at most $\log_2(2X)$ times across the entire peeling loop, taking $O(R_{\mathrm{sm}} (\ln X)^2)$ operations. Moreover, applying Chebyshev's inequality to the $m_1 = 1$ Three-Zone Circle Method $L^2$-variance bound $\E_D[(\E_{x \sim \nu_1*\nu_2}[\ind_{\cS(B)}(y_x)] - \mathcal{M}_1(D))^2] \ll \rho_B(X/2)^2 e^{-s E_H}$ proves $R_{\mathrm{sm}} \le 4 T \rho_B(X/2) = L_X[1/2, 5 + 4\eps_1 + o(1)]$ outside the same super-polylogarithmic exceptional fraction~\eqref{eq:harv-exc}.
+\end{proof}
+
+%% ============================================================================
+\section{Unconditional Effective Generation of \texorpdfstring{$\Cl(-D)$}{Cl(-D)} by \texorpdfstring{$G_{\mathrm{final}}$}{G\_final}}\label{sec:generation}
+%% ============================================================================
+
+We now prove unconditionally and effectively that the surviving split prime set $G_{\mathrm{final}} = \cF_{\mathrm{split}}(D) \setminus S_{\mathrm{final}}$ of Theorem~\ref{thm:E-harv} generates the entire ideal class group $\Cl(-D)$ for all but a negligible fraction of fundamental discriminants $-D \in \cD^-(X)$. If $\langle [\fp_p] : p \in G_{\mathrm{final}} \rangle \subsetneq \Cl(-D)$, then there exists a non-trivial ideal class group character $\psi \in \widehat{\Cl(-D)} \setminus \{1\}$ such that $\psi([\fp_p]) = 1$ for every $p \in G_{\mathrm{final}}$. We rule out both non-real characters ($\psi^2 \neq 1$) and real genus characters ($\psi^2 = 1$) via effective zero-density estimates.
+
+\begin{lemma}[Effective Zero-Density for Non-Real Class-Group Hecke $L$-Functions]\label{lem:km-zd}
+For each $-D \in \cD^-(X)$ and each non-real character $\psi \in \widehat{\Cl(-D)}$ ($\psi^2 \neq 1$), let $L(s, \psi) := \sum_{\fa \subset \Ocal_K} \psi(\fa) (N\fa)^{-s} = \sum_{n \ge 1} \lambda_\psi(n) n^{-s}$ be its Hecke $L$-function. There exist effective absolute constants $\delta_1 \in (0, \frac{1}{10})$ and $B_0 > 0$ such that for all sufficiently large $X$ and $T := (\ln X)^{10}$, the total number of pairs $(-D, \psi)$ with $-D \in \cD^-(X)$ and $\psi^2 \neq 1$ for which $L(s, \psi)$ has a zero in the rectangle $\operatorname{Re}(s) \ge 1 - \delta_1$, $|\operatorname{Im}(s)| \le T$ is at most $O(X^{0.51})$.
+\end{lemma}
+
+\begin{proof}
+By Hecke's classical correspondence~\cite[\S12.3]{Iwaniec1997} (cf.~\cite[\S14.3, \S22.2]{IwaniecKowalski2004}), each conjugate pair $\{\psi, \bar{\psi}\}$ with $\psi \in \widehat{\Cl(-D)}$, $\psi^2 \neq 1$ corresponds to a primitive cuspidal dihedral newform $f_\psi \in S_1^{\mathrm{new}}(\Gamma_0(D), \chi_{-D})$ on $\mathrm{GL}_2/\Q$ of analytic conductor $D \in [X, 2X]$, with $L(s, f_\psi) = L(s, \psi)$ entire. These newforms are pairwise distinct across $\cS(X) := \{f_\psi : -D \in \cD^-(X),\, \psi \in \widehat{\Cl(-D)},\, \psi^2 \neq 1\}/(\psi \sim \bar{\psi})$: the central character $\det(f_\psi) = \chi_{-D}$ uniquely determines the fundamental discriminant $-D$, and for two characters $\psi, \psi'$ of the same $\Cl(-D)$, $L(s, f_\psi \times \overline{f_{\psi'}}) = L(s, \psi\bar{\psi'}) L(s, \psi\psi')$ has a pole at $s = 1$ if and only if $\psi' \in \{\psi, \bar{\psi}\}$.
+
+We verify directly the four hypotheses of the Kowalski--Michel zero-density theorem~\cite[Theorem~2]{KowalskiMichel2002} (pp.~412--413, cf.~\cite{KowalskiMichel1999}) for the $\mathrm{GL}_2$ family $\cS(X)$ ($n = 2$, $q = 2X$):
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
+\item \emph{Ramanujan--Petersson at all finite places:} exact bound $|\lambda_\psi(p)| \le 2$ (and $|\lambda_\psi(n)| \le \tau(n)$).
+\item \emph{Uniform conductor bound:} $\operatorname{Cond}(f_\psi) = D \le q^A$ with $A = 1$.
+\item \emph{Effective cardinality bound:} by elementary counting of reduced binary quadratic forms, $|\cS(X)| \le \sum_{-D \in \cD^-(X)} h(-D) \ll X^{3/2} = q^d$ with $d = \frac{3}{2}$ (completely effective).
+\item \emph{Uniform archimedean factor:} every weight-$1$ dihedral form $f_\psi \in \cS(X)$ shares the identical gamma factor $(2\pi)^{-s}\Gamma(s)$.
+\end{enumerate}
+(Note that the lower bound on $\sum_{r \le R,\, r \in R(f)} |\psi_f(r)|^{-1}$ in~\cite{KowalskiMichel2002} holds trivially with the single term $r = 1$ giving $\ge 1$, requiring no appeal to Hoffstein--Lockhart or Siegel's theorem.) Therefore~\cite[Theorem~2]{KowalskiMichel2002} holds effectively for any $c_0 > \frac{5 n A}{2} + d = \frac{13}{2}$ (in particular $c_0 = 7$) and an effective $B_0 > 0$: for all $\sigma \in (\frac{3}{4}, 1]$ and $T \ge 2$,
+\[
+\sum_{f \in \cS(X)} N(\sigma, T; L(s, f)) \;\ll\; T^{B_0}\, X^{c_0 \frac{1 - \sigma}{2\sigma - 1}}.
+\]
+Choosing $\delta_1 := \frac{1}{28}$ (so $\frac{7 \delta_1}{1 - 2\delta_1} = \frac{7/28}{13/14} = \frac{7}{26} < \frac{1}{2}$) and setting $T = (\ln X)^{10}$ bounds the right-hand side by $O((\ln X)^{10 B_0} X^{7/26}) \ll X^{0.51}$.
+\end{proof}
+
+\begin{lemma}[Effective Zero-Density and Beneficial Real-Zero Sign for Genus Characters]\label{lem:genus-zd}
+Let $B = \lfloor L_X[1/2, \alpha_0] \rfloor$, $T := (\ln X)^{10}$, and $Q_0 := \exp\!\bigl(c_3 \sqrt{\frac{\ln X}{\ln\ln X}}\bigr)$ with $c_3 := \frac{\alpha_0 c_{\mathrm{zfr}}}{40}$, where $c_{\mathrm{zfr}} > 0$ is the effective constant in the classical zero-free region for Dirichlet $L$-functions~\cite[Theorem~5.26]{IwaniecKowalski2004}. There exists an effective constant $c_4 > 0$ such that outside an exceptional subset $\cE_{\mathrm{gen}}(X) \subset \cD^-(X)$ of fraction at most $O(\exp(-c_4 \sqrt{\ln X / \ln\ln X}))$, every $-D \in \cD^-(X) \setminus \cE_{\mathrm{gen}}(X)$ satisfies:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item $L(s, \chi_{-D})$ has no zero at all (real or complex) in $\operatorname{Re}(s) \ge \frac{9}{10}$, $|\operatorname{Im}(s)| \le T$;
+\item for every non-trivial genus factorization $-D = d_1 d_2$ into coprime fundamental discriminants ($1 < |d_1|, |d_2| < 2X$), neither $L(s, \chi_{d_1})$ nor $L(s, \chi_{d_2})$ has any non-real zero in $\operatorname{Re}(s) \ge 1 - \frac{c_{\mathrm{zfr}}}{\ln(Q_0 T)}$, $|\operatorname{Im}(s)| \le T$, and any factor with $|d_i| > Q_0$ has no zero at all in $\operatorname{Re}(s) \ge \frac{9}{10}$, $|\operatorname{Im}(s)| \le T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Heath-Brown's effective zero-density theorem for quadratic Dirichlet $L$-functions~\cite[Theorem~3]{HeathBrown1995} (derived from his Quadratic Large Sieve~\cite[Theorem~1]{HeathBrown1995}), for any $Q \ge 2$, $\sigma \in (\frac{3}{4}, 1]$, and $T \ge 2$,
+\[
+\sum_{\substack{|d| \le Q \\ d \text{ fund.}}} N(\sigma, T; L(s, \chi_d)) \;\ll_\eps\; (QT)^\eps\, Q^{\frac{3(1-\sigma)}{2-\sigma}}\, T^{\frac{3-2\sigma}{2-\sigma}}.
+\]
+Setting $\sigma = \frac{9}{10}$ gives $\frac{3(1-\sigma)}{2-\sigma} = \frac{3}{11}$ and $\frac{3-2\sigma}{2-\sigma} = \frac{12}{11}$, so for every dyadic $Q \in [Q_0, 2X]$ the number of fundamental discriminants $d$ with $Q < |d| \le 2Q$ whose $L(s, \chi_d)$ has a zero in $\operatorname{Re}(s) \ge \frac{9}{10}$, $|\operatorname{Im}(s)| \le T$ is at most $O(Q^{1/3} T^{2})$.
+\begin{itemize}[leftmargin=1.6em]
+\item Taking $Q = X$ excludes at most $O(X^{1/3} (\ln X)^{20})$ discriminants $-D \in \cD^-(X)$ failing~(i) (covering also Landau's at most one exceptional discriminant with a real zero near $1$).
+\item Each bad fundamental discriminant $d_i$ with $Q < |d_i| \le 2Q$ divides at most $2X/Q$ discriminants $-D \in \cD^-(X)$. Summing over dyadic scales $Q = 2^j \in [Q_0/2, 2X]$ bounds the number of $-D \in \cD^-(X)$ possessing any bad genus factor $|d_i| > Q_0$ by
+\[
+\sum_{\substack{Q = 2^j \\ Q_0/2 \le Q \le 2X}} \frac{2X}{Q} \cdot O\bigl(Q^{1/3} T^2\bigr) \;\ll\; X\, (\ln X)^{20}\, Q_0^{-2/3} \;=\; O\!\left(X\,\exp\!\left(-c_4 \sqrt{\frac{\ln X}{\ln\ln X}}\right)\right).
+\]
+\item For every remaining factor $1 < |d_i| \le Q_0$, the classical effective zero-free region~\cite[Theorem~5.26]{IwaniecKowalski2004} guarantees that $L(s, \chi_{d_i})$ has no \emph{non-real} zero in $\operatorname{Re}(s) \ge 1 - \frac{c_{\mathrm{zfr}}}{\ln(|d_i| T)} \ge 1 - \frac{c_{\mathrm{zfr}}}{\ln(Q_0 T)}$, $|\operatorname{Im}(s)| \le T$ (at most one simple real zero $\beta_i \in (0, 1)$ may exist). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Unconditional Effective Generation of $\Cl(-D)$ by $G_{\mathrm{final}}$]\label{prop:gen-Gfinal}
+Let $-D \in \cD^-(X)$ satisfy Theorem~\ref{thm:E-harv} (so $W(S_{\mathrm{final}}) \le \frac{10}{9}\eta_X$) and avoid the exceptional sets of Lemmas~\ref{lem:km-zd} and~\ref{lem:genus-zd}. Then for all effectively large $X$, $\{[\fp_p] : p \in G_{\mathrm{final}}\}$ generates $\Cl(-D)$. The total exceptional fraction for certified generation is bounded by~\eqref{eq:harv-exc}.
+\end{proposition}
+
+\begin{proof}
+Fix a non-negative smooth bump function $\phi \in C_c^\infty([\frac{1}{2}, 1])$ with $\int_{1/2}^1 \phi(t)\,dt = 1$, so its Mellin transform $\widetilde{\phi}(s) := \int_0^\infty \phi(t) t^{s-1}\,dt$ satisfies $\widetilde{\phi}(1) = 1$, $\widetilde{\phi}(\beta) > 0$ for every real $\beta \in (0, 1)$, and $|\widetilde{\phi}(\sigma + it)| \ll_k (1 + |t|)^{-k}$ uniformly for $\sigma \in [0, 2]$ and every $k \ge 1$.
+
+First, bound the total prime-weighted contribution of all peeled primes $p \in S_{\mathrm{final}} \cap [B/2, B]$. Since $w_p \ge 2 p^{-\alpha} \ge 2 p^{-1} \ge 2 B^{-1}$ for every $p \le B$,
+\begin{equation}\label{eq:peel-prime-loss}
+\sum_{\substack{p \in S_{\mathrm{final}} \\ B/2 \le p \le B}} \phi\!\left(\frac{p}{B}\right) \ln p
+\;\le\; \|\phi\|_\infty (\ln B) \cdot \frac{B}{2} \sum_{p \in S_{\mathrm{final}}} w_p
+\;\le\; \|\phi\|_\infty B (\ln B)\,\frac{10}{9}\eta_X \;=\; o(B),
+\end{equation}
+because $\ln B \asymp \sqrt{\ln X \ln\ln X}$ while $\eta_X = \exp(-\frac{c_{\mathrm{harv}}}{4}\sqrt{\ln X}/(\ln\ln X)^{5/2})$.
+
+Now let $\psi \in \widehat{\Cl(-D)} \setminus \{1\}$ be any non-trivial character. By Mellin inversion on $-L'/L(s, \cdot)$ shifted to a zero-avoiding vertical line $\operatorname{Re}(s) = \sigma_0 \in [\frac{1}{4}, \frac{1}{3}]$ (using $T = (\ln X)^{10}$ and rapid decay $|\widetilde{\phi}(\sigma+it)| \ll (1+|t|)^{-4}$ to bound the tail $|\gamma| > T$ by $O(B \ln(DT)/T^3) = O(B(\ln X)^{-25})$), and noting that prime powers $p^m$ ($m \ge 2$) and ramified primes $p \mid D$ contribute at most $O(B^{1/2} \ln B + \ln D \ln B) = o(B)$:
+
+\emph{Case~1: $\psi^2 \neq 1$ (non-real character).} By Lemma~\ref{lem:genus-zd}(i), $\zeta_K(s) = \zeta(s) L(s, \chi_{-D})$ has a simple pole at $s = 1$ and no zeros in $\operatorname{Re}(s) \ge \frac{9}{10}$, $|\operatorname{Im}(s)| \le T$, giving $\sum_{p \in \cF_{\mathrm{split}}} \phi(p/B)(\ln p) \cdot 2 = (1 + o(1)) B$. By Lemma~\ref{lem:km-zd}, $L(s, \psi)$ is entire and has no zeros in $\operatorname{Re}(s) \ge 1 - \delta_1$, $|\operatorname{Im}(s)| \le T$, so its zero sum contributes at most $O(B^{1-\delta_1} T \ln(DT) + B(\ln X)^{-25}) = o(B)$, yielding
+\[
+\operatorname{Re}\sum_{p \in \cF_{\mathrm{split}}(D)} \phi\!\left(\frac{p}{B}\right)(\ln p)\bigl(2 - \psi(\fp_p) - \psi(\bar{\fp}_p)\bigr) \;=\; \bigl(1 + o(1)\bigr) B.
+\]
+Since $|2 - \psi(\fp_p) - \psi(\bar{\fp}_p)| \le 4$, subtracting the peeled primes $p \in S_{\mathrm{final}}$ via~\eqref{eq:peel-prime-loss} leaves $(1 - o(1)) B > 0$, forcing $\psi([\fp_p]) \neq 1$ for at least one $p \in G_{\mathrm{final}}$.
+
+\emph{Case~2: $\psi^2 = 1$, $\psi \neq 1$ (real genus character).} By Gauss genus theory, $\psi$ corresponds to a factorization $-D = d_1 d_2$ into coprime fundamental discriminants ($1 < |d_1|, |d_2| < 2X$), and for every split prime $p \in \cF_{\mathrm{split}}(D)$ we have $\chi_{-D}(p) = +1$ and $\psi([\fp_p]) = \chi_{d_1}(p) = \chi_{d_2}(p) \in \{\pm 1\}$. Therefore
+\[
+\sum_{p \in \cF_{\mathrm{split}}(D)} \phi\!\left(\frac{p}{B}\right)(\ln p)\bigl(1 - \psi([\fp_p])\bigr)
+\;=\; \frac{1}{2} \sum_{p \nmid D} \phi\!\left(\frac{p}{B}\right)(\ln p)\bigl(1 + \chi_{-D}(p) - \chi_{d_1}(p) - \chi_{d_2}(p)\bigr).
+\]
+By Lemma~\ref{lem:genus-zd}(i), $\chi_{-D}$ contributes $O(B^{9/10} T\ln X + B(\ln X)^{-25}) = o(B)$. For each $i \in \{1, 2\}$, every non-real zero $\rho = \beta + i\gamma$ of $L(s, \chi_{d_i})$ with $|\gamma| \le T$ obeys $\beta \le 1 - \frac{c_{\mathrm{zfr}}}{\ln(Q_0 T)}$ by Lemma~\ref{lem:genus-zd}(ii); since $\frac{c_{\mathrm{zfr}}}{\ln(Q_0 T)} \ln B \ge \frac{c_{\mathrm{zfr}}}{2 c_3 \sqrt{\ln X / \ln\ln X}} \cdot \alpha_0 \sqrt{\ln X \ln\ln X} = 20\ln\ln X$, we have $B^{\beta} \le B (\ln X)^{-20}$, so all non-real zeros contribute $o(B)$. Crucially, if $L(s, \chi_{d_i})$ possesses a real exceptional zero $\beta_i \in (0, 1)$, it enters $-\sum_p \chi_{d_i}(p) \phi(p/B)\ln p$ with a \emph{strictly positive} sign:
+\[
+-\sum_{p} \chi_{d_i}(p)\,\phi\!\left(\frac{p}{B}\right)\ln p \;=\; +\,\widetilde{\phi}(\beta_i)\,B^{\beta_i} + o(B) \;\ge\; -\,o(B),
+\]
+because $\widetilde{\phi}(\beta_i) > 0$. Combining all four terms gives
+\[
+\sum_{p \in \cF_{\mathrm{split}}(D)} \phi\!\left(\frac{p}{B}\right)(\ln p)\bigl(1 - \psi([\fp_p])\bigr) \;\ge\; \left(\frac{1}{2} - o(1)\right) B.
+\]
+Subtracting the peeled primes via~\eqref{eq:peel-prime-loss} (noting $|1 - \psi([\fp_p])| \le 2$) leaves at least $(\frac{1}{2} - o(1)) B > 0$, forcing $\psi([\fp_p]) = -1 \neq 1$ for at least one $p \in G_{\mathrm{final}}$. Thus no non-trivial character of $\Cl(-D)$ is trivial on $G_{\mathrm{final}}$, so $G_{\mathrm{final}}$ generates $\Cl(-D)$.
+\end{proof}
+
+%% ============================================================================
+\section{Deterministic HNF-Kernel \texorpdfstring{$q$}{q}-Saturation and Proof of Theorem~\ref{thm:main-cl}}\label{sec:saturation}
+%% ============================================================================
+
+Let $G$ be a finite generating set of a finite abelian group $\mathcal{G}$ (either $\Cl(-D)$ with $G = G_{\mathrm{final}}$ or $\F_p^*$ with $G = \cF$), with $|G| = M$, surjective homomorphism $\pi : \Z^M \to \mathcal{G}$, and full relation lattice $\Lambda_{\mathrm{full}} := \ker(\pi) \subseteq \Z^M$. Given any full-rank sublattice $\Lambda \subseteq \Lambda_{\mathrm{full}}$ with canonical upper-triangular row-HNF basis $B \in \Z^{M \times M}$ (so $\det(\Lambda) = \prod_{j=1}^M B_{jj} = I \cdot |\mathcal{G}|$ where $I := [\Lambda_{\mathrm{full}} : \Lambda]$), define the finite abelian groups
+\[
+A \;:=\; \Z^M / \Lambda, \qquad K \;:=\; \Lambda_{\mathrm{full}} / \Lambda \;\le\; A,
+\]
+sitting in the short exact sequence $0 \to K \to A \xrightarrow{\bar{\pi}} \mathcal{G} \to 0$. We show how to saturate $\Lambda$ completely at any prime $q$ \emph{without knowing $\Lambda_{\mathrm{full}}$}, in deterministic time proportional to $|\mathcal{G}[q]|^{1/2}$.
+
+\subsection{Left \texorpdfstring{$\F_q$}{Fq}-kernel lifting and multi-dimensional BSGS}
+
+\begin{lemma}[Left $\F_q$-Kernel Lifting Isomorphism]\label{lem:left-ker}
+Let $q$ be a prime and $B \in \Z^{M \times M}$ a full-rank row-HNF basis of $\Lambda \subseteq \Lambda_{\mathrm{full}}$. Let $\mathcal{W}_q := \{w \in \F_q^M : w B \equiv 0 \pmod q\}$ be the left $\F_q$-kernel of $B \bmod q$ ($r_q := \dim_{\F_q}\mathcal{W}_q \le M$), and lift each $w \in \mathcal{W}_q$ (with representative entries in $\{0, \dots, q-1\}$) to the integer vector $v(w) := \frac{1}{q} w B \in \Z^M$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item The map $\psi_q : \mathcal{W}_q \to A[q]$, $w \mapsto v(w) \bmod \Lambda$, is an explicit isomorphism of $\F_q$-vector spaces.
+\item For every $w \in \mathcal{W}_q$, $\pi(v(w)) \in \mathcal{G}[q]$ (i.e., $\pi(v(w))^q = 1$ in $\mathcal{G}$).
+\item Under $\psi_q$, the subgroup $K[q] \le A[q]$ coincides identically with $\ker_{\F_q}(\bar{\pi} \circ \psi_q)$, and adjoining $\{v(w) : w \in \ker_{\F_q}(\bar{\pi} \circ \psi_q)\}$ to $\Lambda$ produces a strictly larger sublattice $\Lambda_{\mathrm{next}} \subseteq \Lambda_{\mathrm{full}}$ satisfying
+\begin{equation}\label{eq:K-next}
+\Lambda_{\mathrm{full}} / \Lambda_{\mathrm{next}} \;\cong\; K / K[q] \qquad (\text{so }(\Lambda_{\mathrm{full}}/\Lambda_{\mathrm{next}})[q^\infty] \;\cong\; q\cdot K[q^\infty]).
+\end{equation}
+In particular, $\ker_{\F_q}(\bar{\pi} \circ \psi_q) = \{0\}$ if and only if $K[q] = 0$, if and only if $q \nmid [\Lambda_{\mathrm{full}} : \Lambda]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Every element of $A = \Z^M / \Lambda$ is represented by a vector $v \in \Z^M$ satisfying $q v \in \Lambda = \Z^M B$ if and only if $q v = \tilde{w} B$ for a unique $\tilde{w} \in \Z^M$; moreover $v \in \Lambda$ iff $\tilde{w} \in q\Z^M$, and $\frac{1}{q}\tilde{w} B \in \Z^M$ iff $\tilde{w} B \equiv 0 \pmod q$. Thus $w \mapsto \frac{1}{q} w B \bmod \Lambda$ is a well-defined $\F_q$-linear bijection $\mathcal{W}_q \xrightarrow{\sim} A[q]$.
+
+(ii) Since $q v(w) = w B \in \Lambda \subseteq \Lambda_{\mathrm{full}} = \ker(\pi)$, $\pi(v(w))^q = \pi(q v(w)) = 1$, so $\pi(v(w)) \in \mathcal{G}[q]$.
+
+(iii) By definition, $\psi_q(w) \in K[q] = \ker(\bar{\pi}|_{A[q]})$ iff $\pi(v(w)) = 1$ iff $v(w) \in \Lambda_{\mathrm{full}}$. Adjoining all $v(w)$ with $w \in \ker_{\F_q}(\bar{\pi} \circ \psi_q)$ yields $\Lambda_{\mathrm{next}} / \Lambda = K[q]$, so $\Lambda_{\mathrm{full}} / \Lambda_{\mathrm{next}} \cong K / K[q]$. For any finite abelian $q$-group $P$, the multiplication-by-$q$ map $P \to q P$ has kernel $P[q]$, giving $P / P[q] \cong q P$. Finally, by Cauchy's theorem, $K[q] = 0 \iff q \nmid |K| = [\Lambda_{\mathrm{full}} : \Lambda]$.
+\end{proof}
+
+\begin{lemma}[Deterministic Multi-Dimensional BSGS for $\ker_{\F_q}(\bar{\pi}|_{A[q]})$]\label{lem:md-bsgs}
+Given a basis $w_1, \dots, w_{r_q}$ of $\mathcal{W}_q$ and group elements $c_i := \pi(v(w_i)) \in \mathcal{G}[q]$ ($1 \le i \le r_q$) in an explicit finite abelian group $\mathcal{G}$ with group operation cost $\tau_{\mathcal{G}}$ (here $\tau_{\Cl(-D)} = \widetilde{O}((\ln D)^2)$ and $\tau_{\F_p^*} = \widetilde{O}(\ln p)$), Algorithm~\textup{\texttt{MultiDimBSGS}} computes a basis of $\ker_{\F_q}(\bar{\pi} \circ \psi_q)$ deterministically in at most
+\begin{equation}\label{eq:bsgs-cost}
+O\!\left(r_q \cdot |\mathcal{G}[q]|^{1/2} \cdot \tau_{\mathcal{G}}\,\ln\bigl(2|\mathcal{G}[q]|\bigr)\right)
+\end{equation}
+bit operations, and admits a deterministic guard aborting with \textup{\textsc{Fail}} if $|\langle c_1, \dots, c_i \rangle|$ ever exceeds a prescribed threshold $T_q$.
+\end{lemma}
+
+\begin{proof}
+Maintain an $\F_q$-independent basis $b_1, \dots, b_s \in \mathcal{G}[q]$ of the subgroup $H_s := \langle b_1, \dots, b_s \rangle \le \mathcal{G}[q]$ generated by the elements processed so far (so $|H_s| = q^s \le |\mathcal{G}[q]|$), together with a sorted lookup table (baby table) of size $O(q^{s/2})$ (specifically $q^k$ when $s = 2k$, and $\lceil\sqrt{q}\rceil q^k$ when $s = 2k+1$):
+\begin{itemize}[leftmargin=1.6em]
+\item If $s = 2k$ is even, store all $q^k$ products $\prod_{j=1}^k b_j^{a_j}$ ($a_j \in \{0, \dots, q-1\}$) in the baby table; to test membership of $c_i \in H_s$, enumerate all $q^k$ giant steps $c_i \prod_{j=k+1}^{2k} b_j^{-a_j}$ and binary-search the baby table.
+\item If $s = 2k+1$ is odd, set $m := \lceil \sqrt{q} \rceil$, store all $m q^k$ baby steps $\bigl(\prod_{j=1}^k b_j^{a_j}\bigr) b_{k+1}^{r_0}$ ($0 \le r_0 < m$), and test all $\lceil q/m \rceil q^k \le (m+1) q^k$ giant steps $c_i b_{k+1}^{-m r_1} \prod_{j=k+2}^{2k+1} b_j^{-a_j}$.
+\end{itemize}
+If a match occurs, we recover exact coordinates $(\alpha_1, \dots, \alpha_s) \in \F_q^s$ with $c_i = \prod_{j=1}^s b_j^{\alpha_j}$, immediately outputting the exact kernel relation $v(w_i) - \sum_{j=1}^s \alpha_j v(w_{\mathrm{idx}(j)}) \in \Lambda_{\mathrm{full}} \setminus \Lambda$. Otherwise $c_i \notin H_s$, so we append $b_{s+1} := c_i$ (aborting if $q^{s+1} > T_q$) and rebuild the baby table. Because $s$ increases at most $\log_q |\mathcal{G}[q]|$ times, the geometric series $\sum_{s=1}^{\log_q |\mathcal{G}[q]|} q^{s/2} \ll |\mathcal{G}[q]|^{1/2}$ bounds all table rebuilds, while $r_q$ queries cost $O(r_q |\mathcal{G}[q]|^{1/2})$ group operations and binary searches, proving~\eqref{eq:bsgs-cost}.
+\end{proof}
+
+\subsection{Unconditional Markov torsion bounds for \texorpdfstring{$q \in \{2, 3, 5\}$}{q in {2,3,5}}}
+
+\begin{proposition}[Subexponential Markov Torsion Tails for $q \in \{2, 3, 5\}$]\label{prop:torsion-235}
+For any fixed $\beta > 0$ and all sufficiently large $X$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item ($q = 2$, Gauss genus theory~\cite{Gauss1801}; effective)
+\[
+\Prob_{-D \in \cD^-(X)}\!\bigl[|\Cl(-D)[2]| > L_X[1/2, 2\beta]\bigr] \;\ll\; (\ln X)\,L_X[1/2, -2\beta] \;=\; L_X[1/2, -2\beta + o(1)].
+\]
+\item ($q = 3$, Davenport--Heilbronn~\cite{DavenportHeilbronn1971,BhargavaShankarTsimerman2013}; effective)
+\[
+\Prob_{-D \in \cD^-(X)}\!\bigl[|\Cl(-D)[3]| > L_X[1/2, 2\beta]\bigr] \;\le\; (2 + o(1))\,L_X[1/2, -2\beta].
+\]
+\item ($q = 5$, Pagano~\cite{Pagano2026}; unconditional)
+\[
+\Prob_{-D \in \cD^-(X)}\!\bigl[|\Cl(-D)[5]| > L_X[1/2, 2\beta]\bigr] \;\le\; (2 + o(1))\,L_X[1/2, -2\beta].
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By Gauss's genus theorem~\cite{Gauss1801}, $|\Cl(-D)[2]| = 2^{\omega(D)-1}$ for every negative fundamental discriminant $-D < -4$. Since $2^{\omega(D)} \le \tau(D)$ and $\sum_{n \le 2X} \tau(n) \ll X \ln X$ while $|\cD^-(X)| \asymp X$, Markov's inequality immediately yields
+\[
+\Prob_{-D \in \cD^-(X)}\!\bigl[|\Cl(-D)[2]| > L_X[1/2, 2\beta]\bigr] \;\le\; \frac{\frac{1}{2}\sum_{n \le 2X}\tau(n)}{|\cD^-(X)|\,L_X[1/2, 2\beta]} \;\ll\; \frac{\ln X}{L_X[1/2, 2\beta]}.
+\]
+(ii) By Davenport--Heilbronn~\cite{DavenportHeilbronn1971} (with effective power-saving error term by Bhargava--Shankar--Tsimerman~\cite{BhargavaShankarTsimerman2013}, noting that the average over $\cD^-(X) = \mathcal{F}^-(2X) \setminus \mathcal{F}^-(X)$ follows by differencing the cumulative counts $|\mathcal{F}^-(2X)| = 2|\mathcal{F}^-(X)| + O(X^{1/2})$),
+\[
+\frac{1}{|\cD^-(X)|}\sum_{-D \in \cD^-(X)} |\Cl(-D)[3]| \;=\; 2 + o(1).
+\]
+Markov's inequality yields $\Prob(|\Cl(-D)[3]| > L_X[1/2, 2\beta]) \le (2 + o(1)) L_X[1/2, -2\beta]$.
+
+(iii) By Pagano's December~2026 theorem~\cite{Pagano2026},
+\[
+\lim_{Y \to \infty} \frac{1}{\#\{-D \in [-Y, 0)\text{ fund.}\}}\sum_{-D \in [-Y, 0)\text{ fund.}} |\Cl(-D)[5]| \;=\; 2.
+\]
+Differencing $Y = 2X$ and $Y = X$ gives $|\cD^-(X)|^{-1}\sum_{-D \in \cD^-(X)} |\Cl(-D)[5]| = 2 + o(1)$, and Markov's inequality again gives $(2 + o(1)) L_X[1/2, -2\beta]$.
+\end{proof}
+
+\subsection{Explicit deterministic algorithm and proof of Theorem~\ref{thm:main-cl}}
+
+\begin{figure}[tbp]
+\centering
+\fbox{%
+\begin{minipage}{0.96\textwidth}
+\vspace{4pt}
+\noindent\textbf{Algorithm 1 (Deterministic Almost-All $L_D[1/2]$ Class-Group $\{2,3,5\}$-Sylow Algorithm $\mathcal{B}(-D)$).}
+\vspace{3pt}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.0em,itemsep=3pt]
+\item \textbf{Input and base case:} Negative fundamental discriminant $-D \le -5$ and optional cutoff $Y \in [2, L_D[1/2, \eps_0]]$ (default $Y = \lfloor L_D[1/2, 0.1] \rfloor$). If $D \le D_0$ (a fixed effective threshold), enumerate all reduced binary quadratic forms of discriminant $-D$ directly and output exact $\Cl(-D)$ and $h(-D)$. Otherwise set $X := 2^{\lfloor \log_2 D \rfloor}$, $\alpha_0 := \frac{1}{2}$, $B := \lfloor L_X[1/2, \frac{1}{2}] \rfloor$, $\beta := 2$, and torsion guard $T_{\mathrm{guard}} := \lfloor L_X[1/2, 4] \rfloor$.
+\item \textbf{Split factor base and deterministic harvesting:} Sieve primes up to $B$, form $\cF_{\mathrm{split}}(D) = \{p \le B : \chi_{-D}(p) = +1\}$, compute canonical prime forms $f_p$ and roots $b_p$ deterministically. Build the asymmetric $2$-fold $\delta$-biased sumset $\cX = \cV_1 + \cV_2 \subset [0, 2L_0)$ of Section~\ref{sec:harvester} ($T = L_X[1/2, 6+4\eps_1+o(1)]$). Evaluate $y_x(D)$ ($x^2+x+\frac{1+D}{4}$ for odd $D$, $x^2+m$ for even $D = 4m$) across $x \in \supp(\cX)$, extract all $B$-smooth values $y_x(D) \in \cS(B)$ via Bernstein's batch smoothness algorithm~\cite{Bernstein2004} (splitting into clean $\cS_{\mathrm{clean}}(B)$ and dirty $\cS(B)\setminus\cS_{\mathrm{clean}}(B)$ rows), and build the signed relation rows $r_x(D)$ of~\eqref{eq:row-ramified} for all clean rows. If the total number of $B$-smooth rows $R_{\mathrm{sm}} > T \cdot \rho_B(X/2) \cdot (\ln X)^4$, return \textsc{Fail}.
+\item \textbf{Explicit linear-time monotone row-peeling:} From the harvested $B$-smooth rows, compute the truncated diagonals $H^{\mathrm{trunc},\le B}_{pp}(D)$, dirty diagonals $\Delta^{\mathrm{dirty}}_{pp}(D)$, and higher-power diagonals $H^{\ge 2}_{pp}(D)$; form $S_0(D) := \{p : H^{\mathrm{trunc},\le B}_{pp} < \frac{3}{8}\} \cup \{p : \omega_{\max}\Delta^{\mathrm{dirty}}_{pp} \ge \frac{3}{64}\} \cup \{p \ge 100 : H^{\ge 2}_{pp} > \frac{3}{32}\}$ ($\omega_{\max} := \lceil \log_2(2X) \rceil$); discard dirty rows and iterate the inverted-index peeling loop of Theorem~\ref{thm:E-harv} over clean rows with $\theta_{\mathrm{alg}} = \frac{1}{8\omega_{\max}}$ to obtain $S_{\mathrm{final}}$, $G_{\mathrm{final}} := \cF_{\mathrm{split}}(D) \setminus S_{\mathrm{final}}$ ($M' := |G_{\mathrm{final}}|$), and $R_{\mathrm{pruned}} \in \Z^{R' \times M'}$.
+\item \textbf{Deterministic Hermite normal form:} Extract a nonsingular $M' \times M'$ submatrix $A_0$ of $R_{\mathrm{pruned}}$ directly by deterministic multimodular rank pivoting over $s = O(M'\ln M')$ primes (analogous to~\cite[Step~3.4]{Paper1} for $G$, returning \textsc{Fail} if $\rk_{\Q}(R_{\mathrm{pruned}}) < M'$), compute $H_0 := |\det(A_0)|$ via Bareiss elimination~\cite{Bareiss1968}, and compute the canonical upper-triangular row-HNF basis $B_{\mathrm{raw}} \in \Z^{M' \times M'}$ of $\Lambda := \rowspan_{\Z}(R_{\mathrm{pruned}})$ using Hafner--McCurley modular HNF modulo $H_0$~\cite{HafnerMcCurley1991}. Set $B_{\mathrm{cur}} := B_{\mathrm{raw}}$ and $H_{\mathrm{cur}} := \prod_{j=1}^{M'} (B_{\mathrm{cur}})_{jj}$.
+\item \textbf{Deterministic HNF-kernel $\{2,3,5\}$-saturation:} For each $q \in \{2, 3, 5\}$, repeat while $q \mid H_{\mathrm{cur}}$:
+  \begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt]
+  \item Compute a basis $w_1, \dots, w_{r_q}$ of the left $\F_q$-kernel $\mathcal{W}_q = \{w \in \F_q^{M'} : w B_{\mathrm{cur}} \equiv 0 \pmod q\}$.
+  \item Lift $v_i := \frac{1}{q} w_i B_{\mathrm{cur}} \in \Z^{M'}$ and evaluate $c_i := \prod_{p \in G_{\mathrm{final}}} f_p^{v_{i,p}} \in \Cl(-D)[q]$ by binary exponentiation (verifying $c_i^q = [1]$).
+  \item Run \texttt{MultiDimBSGS} (Lemma~\ref{lem:md-bsgs}) with deterministic size guard $T_{\mathrm{guard}}$ (returning \textsc{Fail} if exceeded) to find a basis $\{u_1, \dots, u_t\} \subset \Lambda_{\mathrm{full}} \setminus \Lambda$ of $\ker_{\F_q}(\bar{\pi} \circ \psi_q)$.
+  \item If $t = 0$, exit the $q$-loop (certified: $q \nmid I$). Otherwise update $B_{\mathrm{cur}}$ to the canonical HNF of $\binom{B_{\mathrm{cur}}}{U}$ modulo $H_{\mathrm{cur}}$ and update $H_{\mathrm{cur}} := \prod_{j=1}^{M'} (B_{\mathrm{cur}})_{jj}$.
+  \end{enumerate}
+  Set $B_{\mathrm{sat}} := B_{\mathrm{cur}}$, $\Lambda_{\mathrm{sat}} := \Z^{M'} B_{\mathrm{sat}}$, and $H_{\mathrm{sat}} := H_{\mathrm{cur}}$.
+\item \textbf{Exact $\{2,3,5\}$-Sylow extraction and Euler-product self-certificate:} For each $q \in \{2, 3, 5\}$, compute the exact Smith Normal Form of $B_{\mathrm{sat}}$ modulo $q^{v_q(H_{\mathrm{sat}})}$~\cite{HafnerMcCurley1991} to obtain the invariant factors of $S_q \cong (\Z^{M'}/\Lambda_{\mathrm{sat}})[q^\infty]$. Evaluate $\tilde{h}_Y(-D) := \frac{\sqrt{D}}{\pi}\prod_{p \le Y}(1 - \chi_{-D}(p)/p)^{-1}$. Output $(G_{\mathrm{final}}, B_{\mathrm{sat}}, S_2, S_3, S_5, \tilde{h}_Y(-D))$, together with the flag \textsc{ExactStructureCertified} whenever $H_{\mathrm{sat}} < 7(1-\eps)\tilde{h}_Y(-D)$ (in which case output exact $h(-D) = H_{\mathrm{sat}}$ and the full SNF of $B_{\mathrm{sat}}$).
+\end{enumerate}
+\vspace{3pt}
+\end{minipage}%
+}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-cl}]
+\emph{Almost-all correctness.}
+For $-D \in \cD^-(X)$, the dyadic scale $X_{\mathrm{alg}} = 2^{\lfloor \log_2 D \rfloor}$ takes at most two values $X_1, X_2 \asymp X$. Combining the exceptional fractions of Theorem~\ref{thm:E-harv} ($\exp(-c_{\mathrm{harv}}\sqrt{\ln X}/(\ln\ln X)^{5/2})$), Proposition~\ref{prop:gen-Gfinal} (absorbed into~\eqref{eq:harv-exc}), Proposition~\ref{prop:torsion-235} ($O(L_X[1/2, -4 + o(1)])$ at $\beta = 2$), and Theorem~\ref{thm:euler-recovery} ($O(L_X[1/2, -\eps_0])$ for $Y = L_D[1/2, \eps_0]$), the total exceptional fraction of $\cD^-(X)$ is bounded by~\eqref{eq:thm1-exc} for an absolute constant $c_{\mathrm{exc}} > 0$.
+
+For every non-exceptional $-D \in \cD^-(X)$:
+\begin{itemize}[leftmargin=1.6em]
+\item Theorem~\ref{thm:E-harv} guarantees $R_{\mathrm{sm}} \le T \rho_B(X/2) (\ln X)^4$ and $\rk_{\Q}(R_{\mathrm{pruned}}) = M' = |G_{\mathrm{final}}|$, so Steps~2--4 succeed and produce a full-rank HNF basis $B_{\mathrm{raw}}$ of $\Lambda \subseteq \Lambda_{\mathrm{full}}(G_{\mathrm{final}})$.
+\item Proposition~\ref{prop:gen-Gfinal} guarantees that $G_{\mathrm{final}}$ generates $\Cl(-D)$, so $\det(\Lambda) = I \cdot h(-D)$.
+\item Proposition~\ref{prop:torsion-235} guarantees $|\Cl(-D)[q]| \le T_{\mathrm{guard}} = L_X[1/2, 4]$ for $q \in \{2, 3, 5\}$, so the BSGS guard never triggers. By Lemma~\ref{lem:left-ker}(iii), each saturation round at $q$ replaces $K[q^\infty]$ by $q K[q^\infty]$, strictly decreasing $v_q(H_{\mathrm{cur}})$ until $K[q] = 0$, certifying $q \nmid I_{\mathrm{sat}}$. Thus $\gcd(I_{\mathrm{sat}}, 30) = 1$. Because $0 \to K_{\mathrm{sat}} \to \Z^{M'}/\Lambda_{\mathrm{sat}} \to \Cl(-D) \to 0$ is exact and $\gcd(|K_{\mathrm{sat}}|, 30) = 1$, taking $q$-Sylow parts ($q \in \{2, 3, 5\}$) induces an exact isomorphism $(\Z^{M'}/\Lambda_{\mathrm{sat}})[q^\infty] \xrightarrow{\sim} \Cl(-D)[q^\infty]$, which Step~6 reads off from the SNF of $B_{\mathrm{sat}} \bmod q^{v_q(H_{\mathrm{sat}})}$.
+\item By Theorem~\ref{thm:euler-recovery}, $\bigl|\tilde{h}_Y(-D)/h(-D) - 1\bigr| \le \frac{\eps}{2}$. If $H_{\mathrm{sat}} < 7(1-\eps)\tilde{h}_Y(-D)$, then $I_{\mathrm{sat}} = H_{\mathrm{sat}}/h(-D) < 7(1-\eps)(1+\frac{\eps}{2}) < 7$; combined with $\gcd(I_{\mathrm{sat}}, 30) = 1$, this forces $I_{\mathrm{sat}} = 1$, certifying $\Lambda_{\mathrm{sat}} = \Lambda_{\mathrm{full}}(G_{\mathrm{final}})$ and exact $\Cl(-D) \cong \Z^{M'}/\Lambda_{\mathrm{sat}}$.
+\end{itemize}
+
+\emph{Deterministic bit complexity on every input $-D \le -5$.}
+At $\alpha_0 = \frac{1}{2}$, we have $M' \le M \le L_X[1/2, \frac{1}{2} + o(1)]$, $T = L_X[1/2, 6 + 4\eps_1 + o(1)]$, and (enforced by Step~2's guard) $R_{\mathrm{sm}} \le L_X[1/2, 5 + 4\eps_1 + o(1)]$.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Harvesting and peeling (Steps~2--3):} $L_X[1/2, 6 + 4\eps_1 + o(1)]$ bit operations.
+\item \emph{Initial HNF (Step~4):} Every row of $R_{\mathrm{pruned}}$ has $\|r_x\|_2 \le 2\log_2(2D)$, so by Hadamard's inequality $\log_2 H_0 \le M' \log_2(2\log_2(2D)) = \widetilde{O}(M') = L_X[1/2, \frac{1}{2} + o(1)]$. Extracting $A_0$ via deterministic multimodular Gaussian elimination across $s = O(M'\ln M')$ primes costs $\widetilde{O}(R_{\mathrm{sm}} M'^3) = L_X[1/2, 6.5 + 4\eps_1 + o(1)]$, computing $H_0 = |\det(A_0)|$ via Bareiss elimination costs $\widetilde{O}(M'^4) = L_X[1/2, 2 + o(1)]$, and reducing all $R_{\mathrm{sm}}$ rows into the $M' \times M'$ canonical HNF modulo $H_0$~\cite{HafnerMcCurley1991} costs $\widetilde{O}(R_{\mathrm{sm}} M'^2 \log H_0) = \widetilde{O}(R_{\mathrm{sm}} M'^3) = L_X[1/2, 6.5 + 4\eps_1 + o(1)]$ bit operations.
+\item \emph{Deterministic $\{2,3,5\}$-saturation (Step~5):} Because $v_q(H_{\mathrm{raw}}) \le \log_2 H_0 = \widetilde{O}(M')$, each prime $q \in \{2, 3, 5\}$ runs at most $O(M' \ln\ln D)$ rounds. In each round: left $\F_q$-kernel takes $O(M'^3)$ ops; lifting $v_i = \frac{1}{q} w_i B_{\mathrm{cur}}$ produces entries with $\le \log_2 H_0 = \widetilde{O}(M')$ bits, so evaluating all $r_q \le M'$ lifts $c_i = \prod_{p} f_p^{v_{i,p}}$ takes $O(M'^2 \cdot \log_2 H_0 \cdot (\ln D)^2) = \widetilde{O}(M'^3) = L_X[1/2, 1.5 + o(1)]$ bit ops; \texttt{MultiDimBSGS} with guard $T_{\mathrm{guard}} = L_X[1/2, 4]$ takes $O(M' T_{\mathrm{guard}}^{1/2} (\ln D)^2) = L_X[1/2, 2.5 + o(1)]$ bit ops (Lemma~\ref{lem:md-bsgs}); and updating the $2M' \times M'$ HNF modulo $H_{\mathrm{cur}}$ takes $\widetilde{O}(M'^3 \log H_0) = \widetilde{O}(M'^4) = L_X[1/2, 2 + o(1)]$ bit ops. Multiplying by at most $O(M' \ln\ln D)$ rounds gives total saturation cost $L_X[1/2, 3 + o(1)] \ll L_X[1/2, 6]$.
+\item \emph{SNF and Euler product (Step~6):} Computing SNF modulo $q^{v_q(H_{\mathrm{sat}})}$ (and full SNF modulo $H_{\mathrm{sat}}$ when certified) takes $\widetilde{O}(M'^4 \log H_{\mathrm{sat}}) = \widetilde{O}(M'^5) = L_X[1/2, 2.5 + o(1)]$ bit ops via Hafner--McCurley~\cite{HafnerMcCurley1991} (strictly $\ll L_X[1/2, 6.5]$), and $\tilde{h}_Y(-D)$ takes $\widetilde{O}(Y \ln D) = L_X[1/2, \eps_0 + o(1)]$.
+\end{itemize}
+Choosing $\eps_1$ small enough gives total worst-case deterministic bit complexity $L_D[1/2, 6.5 + o(1)]$ (and $L_D[1/2, 6 + o(1)]$ for harvesting alone).
+\end{proof}
+
+%% ============================================================================
+\section{Truncated Dirichlet Euler Products and Proof of Theorem~\ref{thm:euler-recovery}}\label{sec:euler}
+%% ============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:euler-recovery}]
+For every fundamental discriminant $-D \in \cD^-(X)$ ($D > 4$), Dirichlet's class number formula $h(-D) = \frac{\sqrt{D}}{\pi} L(1, \chi_{-D})$ and the Euler product for $L(1, \chi_{-D})$ give
+\begin{equation}\label{eq:log-euler-tail}
+\ln\frac{h(-D)}{\tilde{h}_Y(-D)} \;=\; -\sum_{p > Y} \ln\!\left(1 - \frac{\chi_{-D}(p)}{p}\right) \;=\; \sum_{p > Y} \frac{\chi_{-D}(p)}{p} + O\!\left(\frac{1}{Y\ln Y}\right),
+\end{equation}
+since $\sum_{p > Y} \sum_{m \ge 2} \frac{1}{m p^m} \ll \sum_{p > Y} p^{-2} \ll \frac{1}{Y\ln Y}$ uniformly in $D$. Split the prime sum $\sum_{p > Y} \frac{\chi_{-D}(p)}{p} = \Sigma_1(D) + \Sigma_2(D) + \Sigma_3(D)$ at $X^{1/4}$ and $Z := \exp((\ln X)^3)$:
+
+\emph{Range~1 ($Y < p \le X^{1/4}$): exact P\'olya--Vinogradov $L^2$ bound with zero $\eps$-loss.}
+Enlarging the non-negative sum from $\cD^-_{\mathrm{odd}}(X)$ to the full arithmetic progression $\mathcal{I}_{\mathrm{odd}} := \{D \in [X, 2X] : D \equiv 3 \pmod 4\}$ (and identically on $\mathcal{I}_{\mathrm{even}}$ for $m \equiv 1, 2 \pmod 4$) and expanding the square yields
+\[
+\sum_{D \in \mathcal{I}_{\mathrm{odd}}} \bigl|\Sigma_1(D)\bigr|^2
+\;=\; \sum_{Y < p \le X^{1/4}} \frac{1}{p^2} \sum_{D \in \mathcal{I}_{\mathrm{odd}}} \leg{-D}{p}^2 \;+\; \sum_{\substack{Y < p, q \le X^{1/4} \\ p \neq q}} \frac{1}{pq} \sum_{D \in \mathcal{I}_{\mathrm{odd}}} \leg{-D}{pq}.
+\]
+The diagonal ($p = q$) is at most $|\mathcal{I}_{\mathrm{odd}}| \sum_{p > Y} p^{-2} \ll \frac{X}{Y\ln Y}$. For every off-diagonal pair $p \neq q \le X^{1/4}$, $pq \le X^{1/2}$ is squarefree and $D \mapsto \leg{-D}{pq}$ restricts to a non-principal Dirichlet character modulo $4pq$, so the P\'olya--Vinogradov inequality gives $\bigl|\sum_{D \in \mathcal{I}_{\mathrm{odd}}} \leg{-D}{pq}\bigr| \ll \sqrt{pq}\ln(pq)$. Summing over all $p \neq q \le X^{1/4}$ bounds the off-diagonal by
+\[
+\ll\; (\ln X)\left(\sum_{p \le X^{1/4}} p^{-1/2}\right)^2 \;\ll\; (\ln X) \cdot \frac{X^{1/4}}{(\ln X)^2} \;=\; \frac{X^{1/4}}{\ln X} \;\ll\; \frac{X}{Y\ln Y}
+\]
+uniformly for all $Y \in [2, X^{1/4}]$. Summing the odd and even progressions and dividing by $|\cD^-(X)| \asymp X$ proves $\frac{1}{|\cD^-(X)|}\sum_{-D \in \cD^-(X)} |\Sigma_1(D)|^2 \ll \frac{1}{Y\ln Y}$.
+
+\emph{Range~2 ($X^{1/4} < p \le Z = \exp((\ln X)^3)$): Montgomery zero-density.}
+By Montgomery's effective zero-density theorem for primitive Dirichlet characters~\cite[Theorem~10.4]{IwaniecKowalski2004} (cf.~\cite{Montgomery1971}),
+\[
+\sum_{q \le 2X} \sum_{\chi \bmod q}^* N(\sigma, T; \chi) \;\ll\; (X^2 T)^{\frac{3(1-\sigma)}{2-\sigma}} (\ln XT)^9.
+\]
+Taking $\sigma = \frac{19}{20}$ and $T = X^{1/10}$ gives $\frac{3(1-\sigma)}{2-\sigma} = \frac{1}{7}$, so at most $O((X^{21/10})^{1/7}(\ln X)^9) = O(X^{0.3}(\ln X)^9) \ll X^{0.31}$ fundamental discriminants $-D \in \cD^-(X)$ (a fraction $O(X^{-0.69})$) have any zero of $L(s, \chi_{-D})$ in $\operatorname{Re}(s) \ge \frac{19}{20}$, $|\operatorname{Im}(s)| \le X^{1/10}$. Let $\cE_{\mathrm{ZD}}(X)$ denote this exceptional set (together with Landau's at most one Siegel-zero discriminant in $\cD^-(X)$). For every $-D \in \cD^-(X) \setminus \cE_{\mathrm{ZD}}(X)$ and every $t \in [X^{1/4}, Z]$, the truncated explicit formula for $\psi(t, \chi_{-D}) = \sum_{n \le t}\Lambda(n)\chi_{-D}(n)$ at height $T = X^{1/10}$ yields
+\[
+|\psi(t, \chi_{-D})| \;\ll\; t^{19/20} (\ln(tX))^2 + \frac{t (\ln(tX))^2}{X^{1/10}} \;\ll\; t\,X^{-1/80}\,(\ln X)^6.
+\]
+Partial summation over $t \in [X^{1/4}, Z]$ gives $|\Sigma_2(D)| \ll (\ln Z)\,X^{-1/80}(\ln X)^6 = X^{-1/80}(\ln X)^9$.
+
+\emph{Range~3 ($p > Z = \exp((\ln X)^3)$): classical zero-free region.}
+For every $-D \in \cD^-(X) \setminus \cE_{\mathrm{ZD}}(X)$, $L(s, \chi_{-D})$ has no Landau--Siegel zero, so the classical effective zero-free region~\cite[Theorem~5.26]{IwaniecKowalski2004} at height $T_t := \exp(\sqrt{\ln t})$ yields $|\psi(t, \chi_{-D})| \ll t \exp(-c''\sqrt{\ln t})$ for all $t \ge Z$. Partial summation gives $|\Sigma_3(D)| \ll \exp(-c''\sqrt{\ln Z}) = \exp(-c''(\ln X)^{3/2}) \ll_A X^{-A}$ for every $A > 0$.
+
+Combining Ranges~1--3 with~\eqref{eq:log-euler-tail} and noting that for every $Y \in [2, X^{1/60}]$ we have $|\Sigma_2(D)|^2 + |\Sigma_3(D)|^2 \ll X^{-1/40}(\ln X)^{18} + \exp(-2c''(\ln X)^{3/2}) \ll \frac{1}{Y\ln Y}$ (with a full $X^{1/40 - 1/60} = X^{1/120}$ polynomial margin) proves~\eqref{eq:euler-var}. Applying Chebyshev's inequality to $|\ln(h(-D)/\tilde{h}_Y(-D))| > \frac{1}{2}\eta$ (since $|\tilde{h}_Y(-D)/h(-D) - 1| > \eta$ implies $|\ln(h(-D)/\tilde{h}_Y(-D))| > \frac{1}{2}\eta$ for every $\eta \in (0, \frac{1}{2})$) proves~\eqref{eq:euler-tail}.
+
+For part~(b), substituting $Y = \lfloor L_X[1/2, 2c+\eps] \rfloor$ and $\eta = \frac{1}{4 L_X[1/2, c]}$ (which satisfies $\eta < \frac{1}{3 L_D[1/2, c]}$ for all $D \in [X, 2X]$ once $X$ is large) into~\eqref{eq:euler-tail} bounds the failing fraction by $O(L_X[1/2, 2c] / (L_X[1/2, 2c+\eps]\ln Y)) + O(X^{-0.69}) = O(L_X[1/2, -\eps])$. Whenever $|\tilde{h}_Y(-D)/h(-D) - 1| < \frac{1}{3 L_D[1/2, c]}$ and $1 \le I \le L_D[1/2, c]$, we have
+\[
+\left|\frac{H_{\mathrm{rel}}}{\tilde{h}_Y(-D)} - I\right|
+\;=\; I \cdot \left|\frac{h(-D)}{\tilde{h}_Y(-D)} - 1\right|
+\;<\; L_D\!\left[\tfrac{1}{2}, c\right] \cdot \frac{\frac{1}{3} L_D[1/2, c]^{-1}}{1 - \frac{1}{3} L_D[1/2, c]^{-1}} \;<\; \frac{1}{2},
+\]
+so $\round(H_{\mathrm{rel}}/\tilde{h}_Y(-D)) = I$ and $H_{\mathrm{rel}}/I = h(-D)$ identically.
+\end{proof}
+
+%% ============================================================================
+\section{Proofs of Theorem~\ref{thm:no-low-weight} and Theorem~\ref{thm:dlp-transfer}}\label{sec:lw-dlp}
+%% ============================================================================
+
+\subsection{Proof of Theorem~\ref{thm:no-low-weight} (Unconditional No-Low-Weight-Kernel)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:no-low-weight}]
+Let $-D \in \cD^-(X)$ satisfy the events of Theorem~\ref{thm:E-harv}, and let $R_{\mathrm{pruned}}^{\mathrm{split}} = (\tau_p(x) v_p(y_x))_{x \in \cX_{\mathrm{pruned}},\, p \in G_{\mathrm{final}}}$ be the undoubled split-prime exponent matrix (recall that for every odd prime $q \ge 3$, $\ker_{\F_q}(R_{\mathrm{pruned}}) = \ker_{\F_q}(R_{\mathrm{pruned}}^{\mathrm{split}})$ identically since multiplying a row by $2 \in \F_q^\times$ preserves its $\F_q$-kernel, while on every row with $(y_x, D) = 1$ the two matrices coincide verbatim).
+
+Let $q \ge 2$ be \emph{any} prime and let $v \in \ker_{\F_q}(R_{\mathrm{pruned}}^{\mathrm{split}}) \setminus \{0\}$, with nonempty support $S := \supp(v) \subseteq G_{\mathrm{final}}$.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Case~1 ($S \cap [2, 97] \neq \emptyset$):} Pick $p_0 \in S$ with $p_0 \le 97$. Then $W(S) \ge w_{p_0} \ge 2 p_0^{-\alpha} \ge \frac{2}{97} > \frac{1}{65}$.
+\item \emph{Case~2 ($S \subseteq G_{\mathrm{final}} \cap [100, B]$):} By Theorem~\ref{thm:E-harv}, every $p \in S$ lies outside $S_{\mathrm{final}} \supseteq S_0(D)$, so $H^{\mathrm{trunc},\le B}_{pp}(D) \ge \frac{3}{8}$, $\Delta^{\mathrm{dirty}}_{pp}(D) < \frac{3}{64\omega_{\max}} \le \frac{3}{64}$, $\sum_{q' \in S_{\mathrm{final}}} P^{(q')}_{pp}(D) < \theta_{\mathrm{alg}} \le \frac{1}{8}$, and $H^{\ge 2}_{pp}(D) \le \frac{3}{32}$. Using $v_p(y_x)^2 = \ind_{v_p(y_x) = 1} + v_p(y_x)^2 \ind_{p^2 \mid y_x}$ on $\cS_{\mathrm{clean}}(B)$ and $H^{\mathrm{pruned}}_{pp} \ge H^{\mathrm{trunc},\le B}_{pp} - \Delta^{\mathrm{dirty}}_{pp} - \sum_{q' \in S_{\mathrm{final}}} P^{(q')}_{pp} \ge \frac{13}{64}$, we obtain for every $p \in S$:
+\begin{equation}\label{eq:single-mult-lb}
+\begin{aligned}
+\frac{1}{D_p}\,\E_{x \sim \nu_1*\nu_2}\!\bigl[\ind_{x \in \cX_{\mathrm{pruned}}}\,\ind_{\cS_{\mathrm{clean}}(B)}(y_x)\,\ind_{v_p(y_x) = 1}\bigr]
+&\;\ge\; H^{\mathrm{pruned}}_{pp}(D) - H^{\ge 2}_{pp}(D) \\
+&\;\ge\; \frac{13}{64} - \frac{6}{64} \;=\; \frac{7}{64} \;>\; \frac{1}{16}.
+\end{aligned}
+\end{equation}
+Now fix any row $x \in \cX_{\mathrm{pruned}}$ and any $p \in S$ with $v_p(y_x) = 1$. Since $r_{x,p} = \pm 1$ and $v_p \not\equiv 0 \pmod q$, the congruence $\sum_{p' \in S} r_{x,p'} v_{p'} \equiv 0 \pmod q$ forces the existence of at least one other prime $p' \in S \setminus \{p\}$ with $r_{x,p'} \neq 0$ (i.e., $p' \mid y_x$). Hence we have the \emph{exact, $q$-independent pointwise inequality}
+\[
+\ind_{v_p(y_x) = 1} \;\le\; \sum_{p' \in S \setminus \{p\}} \ind_{v_p(y_x) = 1}\,\ind_{p' \mid y_x} \;\le\; \sum_{p' \in S \setminus \{p\}} v_p(y_x)^2\, v_{p'}(y_x)^2.
+\]
+Multiplying~\eqref{eq:single-mult-lb} by $w_p$, summing over all $p \in S$, and noting $w_p / D_p = \rho_B(X/2)^{-1} = \sqrt{w_p w_{p'}} / \sqrt{D_p D_{p'}}$ yields
+\begin{align*}
+\frac{1}{16}\,W(S)
+&\;\le\; \sum_{p \in S} \sum_{p' \in S \setminus \{p\}} \sqrt{w_p w_{p'}}\,\widetilde{C}^{\mathrm{trunc},\le B}_{p, p'}(D) \\
+&\;=\; \sum_{p \neq p' \in S} \sqrt{w_p w_{p'}}\,M^{\mathrm{model}}_{p, p'}(D) \;+\; u_S^{\top}\,\Delta_{C,\mathrm{off}}(D)\,u_S,
+\end{align*}
+where $(u_S)_p := \sqrt{w_p}\,\ind_{p \in S}$ has $\|u_S\|_2 = \sqrt{W(S)}$. By Lemma~\ref{lem:E1-mellin}, $M^{\mathrm{model}}_{p, p'}(D) \le 4\sqrt{w_p w_{p'}}$ (since $\Delta_{\mathrm{loc}}(D) \le 2$), and by Event~$\cE_5$, $|u_S^{\top}\Delta_{C,\mathrm{off}}(D)u_S| \le \|\Delta_{C,\mathrm{off}}(D)\|_{\op} W(S) \le \eta_X W(S)$. Therefore
+\[
+\frac{1}{16}\,W(S) \;\le\; 4\,W(S)^2 + \eta_X\,W(S).
+\]
+Dividing both sides by $W(S) > 0$ gives $W(S) \ge \frac{1/16 - \eta_X}{4} \ge \frac{1}{65}$ for all sufficiently large $X$, proving~\eqref{eq:no-low-weight}. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:dlp-transfer} (Transfer to \texorpdfstring{$\F_p^*$}{Fp*} Discrete Logarithms)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dlp-transfer}]
+(a) Fix any prime $p \ge 5$, primitive root $g \in \F_p^*$, $\eps > 0$, and $B := \lfloor L_p[1/2, \frac{1}{2}] \rfloor$, so $\rho_B(p) := \frac{\Psi(p-1, B)}{p-1} = L_p[1/2, -1 + o(1)]$. Set $\delta := \rho_B(p)^{1/2}\, L_p[1/2, -\eps] = L_p[1/2, -\frac{1}{2} - \eps + o(1)]$. To build an explicit $\delta$-biased multiset $\cS \subset \Z/(p-1)\Z$ deterministically without factoring $p - 1$: first construct the Razborov--Szemer\'edi--Wigderson constant-bias base set~\cite{RazborovSzemerediWigderson1993}
+\[
+S_{\mathrm{init}} \;:=\; \bigl\{ \lfloor a(p-1)/q \rfloor : q \in [Q, 2Q] \text{ prime},\; q \nmid (p-1),\; 0 \le a < q \bigr\} \subset \Z/(p-1)\Z
+\]
+with $Q = \Theta(\ln p)$ (cardinality $|S_{\mathrm{init}}| = O((\ln p)^2)$, Fourier bias $\le 0.1$, constructible in $O((\ln p)^3)$ bit operations with no knowledge of the factorization of $p - 1$); then apply the explicit Ta-Shma / Jalan--Moshkovitz $s$-wide replacement-product amplification~\cite{TaShma2017,JalanMoshkovitz2021} instantiated with an explicit Alon--Goldreich--H\aa stad--Peralta outer expander~\cite{AlonGoldreichHastadPeralta1992} (as in~\cite[Proposition~4.1(a)]{Paper1}). This yields an explicit deterministic multiset $\cS \subset \Z/(p-1)\Z$ of size $|\cS| = O(\delta^{-2-O((\ln\ln(1/\delta)/\ln(1/\delta))^{1/3})}(\ln p)^{O(1)}) = L_p[1/2, 1 + 2\eps + o(1)]$ satisfying
+\[
+\max_{1 \le j \le p-2} \left|\frac{1}{|\cS|} \sum_{s \in \cS} e\!\left(\frac{j s}{p-1}\right)\right| \;\le\; \delta.
+\]
+Identify each $h \in \F_p^*$ with its canonical integer in $\{1, \dots, p-1\}$, let $f(h) := \ind_{\cS(B)}(h)$ (so $\E_{h \in \F_p^*}[f(h)] = \rho_B(p)$), and define the deterministic smooth-shift hit rate $F_{\cS}(h) := \frac{1}{|\cS|}\sum_{s \in \cS} f(h g^s)$. Since $h \mapsto h g^s$ permutes $\F_p^*$, $\E_{h \in \F_p^*}[F_{\cS}(h)] = \rho_B(p)$. Expanding in multiplicative characters $\chi \in \widehat{\F_p^*}$, every non-trivial $\chi \neq \chi_0$ satisfies $\chi(g) = e(j/(p-1))$ for a unique $1 \le j \le p-2$, whence $|\widehat{F_{\cS}}(\chi)| = |\widehat{f}(\chi)|\cdot\bigl|\frac{1}{|\cS|}\sum_{s \in \cS} \chi(g^s)\bigr| \le \delta\,|\widehat{f}(\chi)|$. By exact multiplicative Parseval on $\F_p^*$,
+\begin{equation}\label{eq:fp-parseval}
+\Var_{h \in \F_p^*}\!\bigl(F_{\cS}(h)\bigr)
+\;=\; \sum_{\chi \neq \chi_0} \bigl|\widehat{F_{\cS}}(\chi)\bigr|^2
+\;\le\; \delta^2 \sum_{\chi \neq \chi_0} \bigl|\widehat{f}(\chi)\bigr|^2
+\;=\; \delta^2\,\rho_B(p)\bigl(1 - \rho_B(p)\bigr)
+\;\le\; \delta^2\,\rho_B(p).
+\end{equation}
+By Chebyshev's inequality,
+\[
+\Prob_{h \in \F_p^*}\!\bigl[F_{\cS}(h) = 0\bigr] \;\le\; \frac{\Var_h(F_{\cS}(h))}{\rho_B(p)^2} \;\le\; \frac{\delta^2}{\rho_B(p)} \;=\; L_p\!\left[\tfrac{1}{2},\, -2\eps\right].
+\]
+Testing $h g^s \bmod p$ for $B$-smoothness across all $s \in \cS$ via Bernstein's batch smoothness algorithm~\cite{Bernstein2004} takes deterministic time $|\cS|\cdot (\ln p)^{O(1)} = L_p[1/2, 1 + 2\eps + o(1)]$.
+
+(b)(i) By Fermat's little theorem, $\ell_i^{p-1} \equiv 1 \pmod p$ for every $1 \le i \le M$, so $(p-1)\Z^M \subseteq \Lambda_{\mathrm{full}}(\cF)$. Hence $\Lambda' := \Lambda + (p-1)\Z^M \subseteq \Lambda_{\mathrm{full}}(\cF)$, and the finite abelian quotient $K' := \Lambda_{\mathrm{full}}(\cF) / \Lambda'$ is a quotient of $\Lambda_{\mathrm{full}}(\cF) / (p-1)\Z^M$, whose exponent divides $p - 1$. Therefore every prime $q \mid |K'| = I'$ divides $p - 1$.
+
+(b)(ii) Because $\F_p^*$ is cyclic of order $p-1$, for every prime $q \mid (p-1)$ we have $|\F_p^*[q]| = q$. Moreover, since the exponent of $K'$ divides $p-1$, the $q$-Sylow subgroup $K'[q^\infty]$ has exponent at most $q^{v_q(p-1)}$. By Lemma~\ref{lem:left-ker}(iii), each round of deterministic HNF-kernel $q$-saturation replaces $K'[q^\infty]$ by $q K'[q^\infty]$, so the loop terminates in at most $v_q(p-1) \le \log_2 p$ rounds with $K'[q] = 0$, certifying $q \nmid I_{\mathrm{sat}}$. By Lemma~\ref{lem:md-bsgs}, each round executes 1-dimensional Shanks BSGS in $\F_p^*[q]$ in $\widetilde{O}(M q^{1/2} \ln p)$ bit operations plus an HNF update modulo $H_{\mathrm{cur}}$ (note that since $(p-1)\Z^M \subseteq \Lambda'$, every diagonal entry of the HNF of $\Lambda'$ divides $p - 1$, so $\log_2 H_{\mathrm{cur}} \le M \log_2 p$). If the small prime divisors $q \mid (p-1)$ up to $L_p[1/2, 2C_1]$ are not given as input, deterministic Pollard--Strassen factor-finding locates all of them in $L_p[1/2, C_1 + o(1)]$ bit operations. For $q \le L_p[1/2, 2C_1]$, this totals $L_p[1/2, \max(C_1 + \alpha_0, 4\alpha_0) + o(1)]$ bit operations. (Note that when $p - 1$ is itself $L_p[1/2, 2C_1]$-smooth, Pohlig--Hellman + Shanks BSGS already solves DLP in $L_p[1/2, C_1 + o(1)]$ time; the point of Theorem~\ref{thm:dlp-transfer}(b) is that for \emph{arbitrary} $p$, every spurious prime $q \nmid (p-1)$ and every small prime divisor $q \mid (p-1)$ is eliminated unconditionally, isolating the entire obstruction at large primes $Q \mid (p-1)$.)
+\end{proof}
+
+%% ============================================================================
+\section{Proof of Theorem~\ref{thm:obstructions}: The Four Exact \texorpdfstring{$\F_q$}{Fq}-Rank Obstructions}\label{sec:obstructions}
+%% ============================================================================
+
+\subsection{Obstruction 1: Hadamard determinant ceiling and PSD Loewner blindness}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}(i)]
+For any harvested clean smooth relation row $r_x(D)$, $\sum_{p \in G} |r_{x,p}| \le 2\log_2(2D)$, so $\|r_x\|_2 \le 2\log_2(2D)$. Selecting any $M$ linearly independent rows $b_1, \dots, b_M$ of $R_{\mathrm{pruned}}$ and applying Hadamard's inequality yields
+\[
+\det(\Lambda) \;\le\; \prod_{j=1}^M \|b_j\|_2 \;\le\; \bigl(2\log_2(2D)\bigr)^M \;=\; \exp\!\bigl(M\ln(2\log_2(2D))\bigr) \;=\; \exp\!\left(L_D\!\left[\tfrac{1}{2}, \alpha_0 + o(1)\right]\right).
+\]
+Because $h(-D) \ll D^{1/2}\ln D = \exp(O(\ln D))$, this upper bound on $I = \det(\Lambda)/h(-D)$ is doubly subexponential in $\ln D$, whereas Theorem~\ref{thm:euler-recovery} requires $I \le L_D[1/2, c]$ (singly subexponential in $\ln D$).
+
+For PSD blindness, let $R \in \Z^{R \times M}$ have $\rk_{\Q}(R) = M$ and Gram matrix $H = R^{\top} R$ with $\lambda_{\min}(H) > 0$. Replacing $R$ by $q R$ ($q \ge 2$ prime) scales $(qR)^{\top}(qR) = q^2 H$, raising $\lambda_{\min}$ by $q^2 > 1$ (and preserving every normalized Gram/co-occurrence ratio identically), yet forces $qR \equiv 0 \pmod q$ so $\rk_{\F_q}(qR) = 0$ and $[\Lambda_{\mathrm{full}} : q\Lambda] = q^M [\Lambda_{\mathrm{full}} : \Lambda]$.
+\end{proof}
+
+\subsection{Obstruction 2: Hyperplane wall, Shannon entropy collapse, and zero-sum filter adversary}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}(ii)]
+(a) The number of 1-dimensional subspaces of $\F_q^M$ is $\frac{q^M - 1}{q - 1} = \exp(M\ln q - O(1)) = \exp(L_X[1/2, \alpha_0 + o(1)])$, whereas $|\cD^-(X)| \asymp X = \exp(\ln X)$, so $\log_2(q^M) / \log_2 X = L_X[1/2, \alpha_0 + o(1)] \to \infty$.
+
+(b) Let $D$ be drawn uniformly from the subset of $\cD^-_{\mathrm{odd}}(X)$ for which $y_0(D) = (1+D)/4 \in \cS(B)$. Since $D \mapsto y_0(D)$ is injective onto squarefree-discriminant $B$-smooth integers in $[\frac{X+1}{4}, \frac{2X+1}{4}]$, write uniquely $y_0(D) = s \cdot a^2$ with $s$ squarefree and $a \in \cS(B)$. Observe that the parity vector $r_0 \bmod 2 = (v_p(y_0) \bmod 2)_{p \le B}$ determines the squarefree part $s = \prod_{v_p(y_0) \text{ odd}} p$ \emph{uniquely}, and once $(s, a)$ is known, $y_0 = s a^2$ and $D = 4 y_0 - 1$ are uniquely determined. By the chain rule and conditioning-reduces-entropy for Shannon entropy,
+\[
+H\bigl(D \;\big|\; r_0 \bmod 2,\; y_0 \in \cS(B)\bigr)
+\;=\; H\bigl(a \;\big|\; s,\; y_0 \in \cS(B)\bigr)
+\;\le\; H\bigl(a \;\big|\; y_0 \in \cS(B)\bigr).
+\]
+For each integer $k \ge 1$, the probability $p_k := \Prob(a = k \mid y_0 \in \cS(B))$ satisfies
+\[
+p_k \;\le\; \frac{\Psi\bigl(\frac{2X+1}{4k^2}, B\bigr)}{\#\bigl\{D \in \cD^-_{\mathrm{odd}}(X) : y_0(D) \in \cS(B)\bigr\}} \;\ll\; \frac{\Psi(X/k^2, B)}{\Psi(X, B)} \;\ll\; k^{-2\alpha}
+\]
+by de la Bret\`eche--Tenenbaum uniform divisibility shifting~\cite[Th\'eor\`eme~2.4(i)]{delaBretecheTenenbaum2005} (the denominator is unconditionally $\asymp \Psi(X, B)$ for every fixed $\alpha_0 > 0$ by writing $\mu^2(4y-1) = \sum_{d^2 \mid (4y-1)}\mu(d)$, bounding the small-modulus error $d \le L_X[1/2, \frac{1}{2\alpha_0} + 1]$ via Harper's Bombieri--Vinogradov theorem for smooth numbers~\cite{Harper2012} summed over all $q \le L_X[1/2, \frac{1}{\alpha_0} + 2] \ll \Psi(X, B)^{1/2 - \eps}$ to dominate squares $q = d^2$, and bounding the tail $d > L_X[1/2, \frac{1}{2\alpha_0} + 1]$ trivially by $\sum_{d > L_X[1/2, \frac{1}{2\alpha_0} + 1]}(X/d^2 + 1) \ll \Psi(X, B)/L_X[1/2, 1 - o(1)]$). Because $\alpha = 1 - o(1) \ge \frac{3}{4}$ and $t \mapsto -t\log_2 t$ is increasing on $[0, e^{-1}]$,
+\[
+H\bigl(a \;\big|\; y_0 \in \cS(B)\bigr) \;=\; \sum_{k \ge 1} p_k \log_2(1/p_k) \;\ll\; 1 + \sum_{k \ge 1} k^{-3/2}\ln(k+1) \;=\; O(1),
+\]
+proving~\eqref{eq:entropy-collapse}. (Moreover, revealing a second row $r_1 \bmod 2$ fixes $s_1, s_2$ in the binary Pell equation $s_2 a_2^2 - s_1 a_1^2 = y_1 - y_0 = 2$, collapsing the empirical entropy on $D \in [10003, 50000]$ to $0.000$ bits; see Section~\ref{sec:empirical}.) Likewise, by CRT, fixing divisibility patterns across $k$ primes $p_1, \dots, p_k \asymp B$ imposes a congruence modulus $\prod_{i=1}^k p_i \approx B^k$, which exceeds $X$ as soon as $k > \frac{\ln X}{\ln B} = u \asymp \sqrt{\frac{\ln X}{\ln\ln X}} \ll M$.
+
+(c) Fix any prime $q \ge 2$ and define the deterministic zero-sum filtered matrix $R^{(\F_q)}(D)$ by~\eqref{eq:zero-sum-adv} (filtering on the undoubled split-prime row $r^{\mathrm{split}}_x$).
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em]
+\item \emph{Unconditional exact CRT involution invariance:} Under $x \mapsto \iota(x)$ ($-1-x$ for odd $D$, $-x$ for even $D$), $r^{\mathrm{split}}_{\iota(x)} = -r^{\mathrm{split}}_x$, so $\sum_p r^{\mathrm{split}}_{\iota(x),p} \equiv -\sum_p r^{\mathrm{split}}_{x,p} \equiv 0 \pmod q \iff \sum_p r^{\mathrm{split}}_{x,p} \equiv 0 \pmod q$. Thus $R^{(\F_q)}(D)$ retains exact CRT major-arc annihilation identically on every odd or even fundamental discriminant.
+\item \emph{Unconditional forced $\F_q$-rank collapse and $q \mid I^{(\F_q)}$:} Every row $r_x = \sigma_D(y_x) r^{\mathrm{split}}_x$ of $R^{(\F_q)}(D)$ satisfies $r_x \cdot \mathbf{1} = \sigma_D(y_x) \sum_p r^{\mathrm{split}}_{x,p} \equiv 0 \pmod q$, so $\mathbf{1} \in \ker_{\F_q}(R^{(\F_q)}(D))$ and $\rk_{\F_q}(R^{(\F_q)}(D)) \le |G_{\mathrm{final}}| - 1$. Defining the surjective homomorphism $\phi_q : \Z^{|G_{\mathrm{final}}|} \to \F_q$, $v \mapsto \sum_p v_p \bmod q$, we have $\Lambda^{(\F_q)} \subseteq \Lambda_{\mathrm{full}} \cap \ker(\phi_q)$. Whenever $q \nmid h(-D)$, the quotient $\Z^{|G_{\mathrm{final}}|}/\Lambda_{\mathrm{full}} \cong \Cl(-D)$ has order coprime to $q$, so $\Lambda_{\mathrm{full}}$ surjects onto $\Z^{|G_{\mathrm{final}}|}/q\Z^{|G_{\mathrm{final}}|}$ and hence $\phi_q(\Lambda_{\mathrm{full}}) = \F_q$. Therefore $[\Lambda_{\mathrm{full}} : \Lambda_{\mathrm{full}} \cap \ker(\phi_q)] = q$, which forces $q \mid [\Lambda_{\mathrm{full}} : \Lambda^{(\F_q)}] = I^{(\F_q)}$ on $100\%$ of fundamental discriminants with $q \nmid h(-D)$.
+\item \emph{Rigorous statistical preservation in the independent-row split-prime smooth-relation model:} Fix any non-exceptional $-D$ avoiding Lemma~\ref{lem:genus-zd}(i) (so $\sum_{p \in G_{\mathrm{final}}} p^{-\alpha} = (\frac{1}{2}+o(1))\sum_{p \le B} p^{-\alpha} \asymp u$). Consider the independent-row split-prime Hildebrand--Tenenbaum smooth-relation model with the actual harvester row count $R \asymp T\rho_B(X/2) = L_X[1/2, 5 + 4\eps_1 + o(1)] \gg M^3 \eta_X^{-2}$, in which $R$ independent rows $r^{\mathrm{split}}_i = (\tau_{i,p} v_{i,p})_{p \in G_{\mathrm{final}}}$ have independent $B$-truncated split-prime valuations $\Prob(v_{i,p} = 0) \propto 1$, $\Prob(v_{i,p} = e) \propto 2 p^{-e\alpha}$ ($1 \le e \le \lfloor \log_p B \rfloor$, matching $\E[v_{i,p}^2] = w_p(1+O(p^{-\alpha}))$ with $w_p = 2 c_p p^{-\alpha}$) and independent uniform signs $\tau_{i,p} \in \{\pm 1\}$ whenever $v_{i,p} \ge 1$. Write the zero-sum indicator by discrete Fourier expansion over $\Z/q\Z$:
+\[
+\ind_{\sum_p r^{\mathrm{split}}_{i,p} \equiv 0 \bmod q} \;=\; \frac{1}{q} + \frac{1}{q}\sum_{a=1}^{q-1} \prod_{p \in G_{\mathrm{final}}} e\!\left(\frac{a\,r^{\mathrm{split}}_{i,p}}{q}\right).
+\]
+For every $1 \le a \le q - 1$, averaging over $\tau_{i,p} \in \{+1, -1\}$ produces at every prime $p \in G_{\mathrm{final}}$ the real local expectation $(1 + 2\cos(2\pi a/q)p^{-\alpha} + O(p^{-2\alpha}))/(1 + 2p^{-\alpha} + O(p^{-2\alpha}))$ (bounded trivially in modulus by $1$ for $p \le 5$, and equal to $1 - 4p^{-\alpha} + O(p^{-2\alpha})$ at $q = 2$ and $\le 1 - \frac{4}{q^2} p^{-\alpha} + O(p^{-2\alpha})$ for all $p \ge 7$, since $1 - \cos(2\pi a/q) \ge 2/q^2$). Consequently, for any fixed $k$-tuple of primes $p_1, \dots, p_k$ ($k = o(u)$) and fixed exponents/signs at $p_1, \dots, p_k$, independence across primes yields the exact population damping ratio for every $1 \le a \le q - 1$:
+\[
+\prod_{\substack{p \in G_{\mathrm{final}} \\ p \notin \{p_1, \dots, p_k\},\, p \ge 7}} \frac{1 + 2\cos(2\pi a/q) p^{-\alpha} + O(p^{-2\alpha})}{1 + 2 p^{-\alpha} + O(p^{-2\alpha})}
+\;\ll\; \exp\!\left(-\frac{4}{q^2} \sum_{\substack{p \in G_{\mathrm{final}} \\ p \ge 7}} p^{-\alpha}\right)
+\;\ll\; \exp\!\left(-c_q u\right) \;\to\; 0.
+\]
+Hence every $a \neq 0$ mode is exponentially negligible relative to the $a = 0$ mode $\frac{1}{q}$, preserving every \emph{population} $k$-column marginal distribution ($k = o(u)$) to relative error $O(e^{-c_q u})$. For \emph{empirical} $R$-row statistics, normalize $H^{(\F_q)}_{p,p'} := \frac{1}{R\sqrt{w_p w_{p'}}}\sum_{i=1}^R r^{\mathrm{split}}_{i,p} r^{\mathrm{split}}_{i,p'} \ind_{i \text{ kept}}$ and $\widetilde{C}^{(\F_q)}_{p,p'} := \frac{1}{R\sqrt{w_p w_{p'}}}\sum_{i=1}^R v_{i,p}^2 v_{i,p'}^2 \ind_{i \text{ kept}}$ (and let $q H^{(\F_q)}, q\widetilde{C}^{(\F_q)}$ denote the row-density-renormalized matrices dividing by the expected surviving count $R/q$). Because $u \asymp \sqrt{\ln X/\ln\ln X} \gg \sqrt{\ln X}/(\ln\ln X)^{5/2}$, the $a \neq 0$ bias obeys $\|\E[q H^{(\F_q)}_{\mathrm{off}}]\|_{\Frob} + \|\E[q\widetilde{C}^{(\F_q)}_{\mathrm{off}}] - M^{\mathrm{model}}_{\mathrm{off}}\|_{\Frob} \ll q W_{\mathrm{tot}} e^{-c_q u} \ll \eta_X / 2$. Applying \emph{entrywise scalar Bernstein} across all $M^2$ entries: each off-diagonal summand of $q H^{(\F_q)}$ or $q\widetilde{C}^{(\F_q)}$ has variance $\Theta(q)$ and max magnitude $K_{p,p'} \ll q M (\ln B)^4$, so at threshold $t = \eta_X/(2M)$ (where $K_{p,p'} t \ll q(\ln B)^4 \eta_X = o(1)$), a union bound over all $M^2$ pairs yields $\|q H^{(\F_q)}_{\mathrm{off}}\|_{\Frob} \le \eta_X$ and $\|q\widetilde{C}^{(\F_q)}_{\mathrm{off}} - M^{\mathrm{model}}_{\mathrm{off}}\|_{\Frob} \le \eta_X$ with failure probability $\le 4 M^2 \exp(-\Omega(R\eta_X^2 / (q M^2))) \le \exp(-\Omega(M))$ (since $R \gg M^3 \eta_X^{-2}$ with an $M^7$ margin). Likewise, diagonal entries have variance $O(q M)$ and max $K_{\mathrm{diag}} \ll q M (\ln B)^4$ (with $K_{\mathrm{diag}}\eta_X = o(q M)$), so scalar Bernstein at $t = \eta_X$ fails with probability $\le 2M\exp(-\Omega(R\eta_X^2/(qM))) \le \exp(-\Omega(M))$, and Chernoff concentrates the surviving row fraction at $\frac{1}{q}(1+o(1))$. Combining diagonal concentration with $\|H^{(\F_q)}_{\mathrm{off}}\|_{\op} \le \|H^{(\F_q)}_{\mathrm{off}}\|_{\Frob} \le \eta_X/q$ gives Events $\cE_1\text{--}\cE_5$ verbatim for $(q H^{(\F_q)}, q\widetilde{C}^{(\F_q)})$ and $H^{(\F_q)}_{G,G} = \frac{1}{q} H_{G,G} + o(1) \succeq \frac{1}{2q} I_{|G|} \succ 0$ (retaining full $\Q$-rank $|G_{\mathrm{final}}|$) with probability $1 - \exp(-\Omega(M))$. This rigorously rules out any black-box proof of $q \nmid I$ relying solely on $\cE_1\text{--}\cE_5$, CRT-involution symmetry, and $k$-column marginals. (On deterministic quadratic rows $y_x(D)$, bounding the $a = 1$ mode for $q = 2$ requires Liouville cancellation $\lambda(y_x(D))$ over smooth quadratic values, an open Chowla-type problem; live verification on both odd and even discriminants is reported in Section~\ref{sec:empirical}.) \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Obstruction 3: Dimension--Smoothness Conservation Law and Hafner--McCurley audit}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}(iii)]
+(a) \emph{In $\Cl(-D)$ ($D > 4$):} Let $r \in \Lambda_{\mathrm{full}}(G) \setminus \{0\}$. Decompose $r = r^+ - r^-$ with $r^+, r^- \in \Z_{\ge 0}^{|G|}$ of disjoint supports, and set $\fa_+ := \prod_{p} \fp_p^{r^+_p}$, $\fa_- := \prod_{p} \fp_p^{r^-_p}$. Since $[\fa_+] = [\fa_-]$ in $\Cl(-D)$, the integral ideal $\fa_+ \bar{\fa}_- = (\alpha)$ is principal for some nonzero $\alpha = \frac{u + v\sqrt{-D}}{2} \in \Ocal_K$ of norm $N(\alpha) = N(\fa_+) N(\fa_-) = \prod_{p \in G} p^{|r_p|}$. Because $r^+$ and $r^-$ have disjoint supports, no split prime $p \in G$ has both $\fp_p$ and $\bar{\fp}_p$ dividing $\fa_+ \bar{\fa}_-$, so no rational prime $p$ divides $\alpha$ in $\Ocal_K$. In particular $\alpha \notin \Z$, so $v \neq 0$ and
+\[
+\prod_{p \in G} p^{|r_p|} \;=\; N(\alpha) \;=\; \frac{u^2 + v^2 D}{4} \;\ge\; \frac{D}{4}.
+\]
+\emph{In $\F_p^*$:} Write $r = r^+ - r^-$ with disjoint supports, $A := \prod \ell_i^{r^+_i} \ge 1$, and $B := \prod \ell_i^{r^-_i} \ge 1$. Since $r \neq 0$, unique factorization in $\Z$ gives $A \neq B$, while $r \in \Lambda_{\mathrm{full}}(\cF)$ gives $A \equiv B \pmod p$. Hence $|A - B| \ge p$, forcing $\max(A, B) \ge \min(A, B) + p \ge p + 1$ (and $\ge \frac{p}{2}$ even if signed relations $A \equiv \pm B \pmod p$ are allowed).
+
+(b) Suppose a prime $p_j \in G$ admits a unit-pivot relation $r^{(j)} \in \Lambda$ with $|r^{(j)}_j| = 1$ and $r^{(j)}_k = 0$ for all $k > j$. Performing exact integer column elimination against $r^{(j)}$ (dividing by $\pm 1 \in \Z^\times$) projects $\Lambda$ onto $\Lambda_{\mathrm{core}} \subset \Z^{j-1}$ with $\det(\Lambda_{\mathrm{core}}) = \det(\Lambda)$ identically, preserving $I$ exactly.
+
+Now suppose we eliminate all columns above a cutoff $B_0 = L_D[1/2, \alpha_0']$, leaving a core $G_0 = G \cap [2, B_0]$ of dimension $M_0 = |G_0| \asymp B_0 / (2\ln B_0) = L_D[1/2, \alpha_0' + o(1)]$. By~\eqref{eq:norm-lb}, any nonzero relation supported purely inside $G_0$ requires a principal ideal $(\alpha) = \fa_+ \bar{\fa}_-$ of norm $N(\fa_+) N(\fa_-) \ge D/4$; hence $\max(N(\fa_+), N(\fa_-)) \ge \frac{1}{2} D^{1/2}$ (so $\theta \ge \frac{1}{2}$ universally, and $\theta = 1$ for one-sided $y_x$-relations). Under any generic-density smooth-norm harvester, harvesting even a single $B_0$-smooth value of magnitude $\ge D^{\theta}$ within time budget $T \le L_D[1/2, C]$ requires smoothness density $\rho_{B_0}(D^\theta) \ge T^{-1} = L_D[1/2, -C]$. By Hildebrand--Tenenbaum~\cite{HildebrandTenenbaum1986},
+\[
+\rho_{B_0}(D^\theta) \;=\; L_D\!\left[\tfrac{1}{2},\, -\frac{\theta}{2\alpha_0'} + o(1)\right] \;\ge\; L_D\!\left[\tfrac{1}{2}, -C\right]
+\;\Longrightarrow\; \alpha_0' \;\ge\; \frac{\theta}{2C} - o(1),
+\]
+proving~\eqref{eq:dim-smooth-law}. Conversely, forcing $M_0 \le c_1 \log_2 D$ (the hyperplane-counting threshold $2^{M_0} \le D^{c_1}$) forces $B_0 = O((\ln D)\ln\ln D)$ by the Prime Number Theorem, giving $u_0 = \frac{\theta \ln D}{\ln B_0} \sim \frac{\theta \ln D}{\ln\ln D}$ and smoothness cost $\rho_{B_0}(D^\theta)^{-1} = \exp(u_0 \ln u_0 (1+o(1))) = D^{\theta(1+o(1))}$, strictly exponential in $\ln D$.
+
+(c) In Hafner--McCurley's smooth-$A$ reduction~\cite{HafnerMcCurley1989}, one forms a smooth primitive ideal $\fa = (A, \frac{b_A + \sqrt{-D}}{2})$ with $-A < b_A \le A$ and applies Lagrange reduction to the form $(A, b_A, c_A)$ where $c_A = (b_A^2 + D)/(4A)$. Whenever $A < \frac{1}{2}\sqrt{D}$, we have $c_A = \frac{b_A^2 + D}{4A} \ge \frac{D}{4A} > A$ strictly, so $(A, b_A, c_A)$ is \emph{already reduced} (equivalently, by~\eqref{eq:norm-lb} no distinct ideal of norm $< \frac{1}{2}\sqrt{D}$ lies in the same class), yielding the tautological relation $r = e(\fa) - e(\fa) = 0$. Taking $A \asymp \sqrt{D}$ produces $c_A \asymp \sqrt{D}$ (i.e.\ $\theta = \frac{1}{2}$), so the resulting multi-polynomial relations $A x^2 + b_A x + c_A$ are still governed by~\eqref{eq:dim-smooth-law} with $M_0 \ge L_D[1/2, \frac{1}{4C} - o(1)]$ and remain susceptible to the identical zero-sum filter adversary~\eqref{eq:zero-sum-adv} (verified live in Section~\ref{sec:empirical}).
+\end{proof}
+
+\subsection{Obstruction 4: Exact \texorpdfstring{$\F_p^*$}{Fp*} DLP equivalence at large \texorpdfstring{$Q \mid \gcd(p-1, I)$}{Q | gcd(p-1, I)}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstructions}(iv)]
+Let $\Lambda' = \Lambda + (p-1)\Z^M \subseteq \Lambda_{\mathrm{full}}(\cF)$ in $\F_p^*$ with $Q \parallel (p-1)$ and $Q \parallel I' = [\Lambda_{\mathrm{full}}(\cF) : \Lambda']$, and consider the exact sequence $0 \to K' \to A \xrightarrow{\bar{\pi}} \F_p^* \to 0$ ($A = \Z^M / \Lambda'$). Taking $Q$-Sylow parts gives the exact sequence of abelian $Q$-groups
+\[
+0 \;\longrightarrow\; \Z/Q\Z \;\longrightarrow\; A[Q^\infty] \;\xrightarrow{\;\bar{\pi}\;}\; \F_p^*[Q] \cong \Z/Q\Z \;\longrightarrow\; 0.
+\]
+Because $(p-1)\Z^M \subseteq \Lambda'$ and $Q \parallel (p-1)$, the exponent of $A[Q^\infty]$ divides $Q$, so $A[Q^\infty] = A[Q] \cong (\Z/Q\Z)^2$ has $\dim_{\F_Q}(A[Q]) = 2$. By Lemma~\ref{lem:left-ker}, the left $\F_Q$-kernel of the HNF basis $B'$ of $\Lambda'$ has basis $w_1, w_2 \in \F_Q^M$, lifting in polynomial time to $v_1, v_2 \in \Z^M$ with $c_1 := \pi(v_1), c_2 := \pi(v_2) \in \F_p^*[Q]$ not both $1$ (if either $c_i = 1$, then $v_i$ already saturates $\Lambda'$ at $Q$; otherwise both $c_1, c_2$ generate $\F_p^*[Q]$). A nonzero vector $(\alpha_1, \alpha_2) \in \F_Q^2$ lies in $\ker_{\F_Q}(\bar{\pi} \circ \psi_Q)$ if and only if $c_1^{\alpha_1} c_2^{\alpha_2} \equiv 1 \pmod p$, i.e., $-\alpha_1 \alpha_2^{-1} \equiv \log_{c_1}(c_2) \pmod Q$. Conversely, an oracle for DLP in $\F_p^*[Q]$ immediately outputs $\alpha = \log_{c_1}(c_2)$ and hence the saturating relation $v_2 - \alpha v_1 \in \Lambda_{\mathrm{full}}(\cF) \setminus \Lambda'$.
+\end{proof}
+
+%% ============================================================================
+\section{Empirical Verification and Computational Audits}\label{sec:empirical}
+%% ============================================================================
+
+Every positive algorithm and structural obstruction proved in Theorems~\ref{thm:main-cl}--\ref{thm:obstructions} has been verified numerically via two self-contained Python scripts in the companion repository:
+\begin{itemize}[leftmargin=1.8em]
+\item \texttt{scratch/paper2-cl-dlp.py} (all assertions exit~$0$), verifying truncated Dirichlet Euler products on $180$ consecutive fundamental discriminants ($120$ at $D \sim 10^4$, $60$ at $D \sim 10^5$), exact HNF index distributions of $y_x$-relations on $40$ discriminants, PSD Loewner blindness on $q R$ ($q = 2, 3, 5$), the hyperplane wall $2^M \gg X$, exact multiplicative Parseval smoothing on safe prime $p = 10{,}007$, and two-sided smooth relations across $8$ safe primes.
+\item \texttt{scratch/paper2-fq-rank.py} (executes in $0.73\text{ s}$, all assertions exit~$0$), auditing all four angles: subexponential Euler-product RMS decay and $800/800$ exact index recovery (Theorem~\ref{thm:euler-recovery}), live deterministic $\{2,3,5\}$-saturation on tight-budget class groups and adversarial $30^M$-index lattices plus $\F_{9871}^*$ saturation and $Q=47$ DLP equivalence (Theorems~\ref{thm:main-cl}, \ref{thm:dlp-transfer}, \ref{thm:obstructions}(iv)), exact Shannon entropy collapse ($k = 1, 2$), No-Low-Weight-Kernel verification across $q \in \{2,3,5,7,101\}$, the live Liouville/zero-sum filter adversary $R^{(\F_q)}$ and its $100\%$ repair by Theorem~\ref{thm:main-cl} (Theorems~\ref{thm:no-low-weight}, \ref{thm:obstructions}(ii)), universal norm lower bounds, live unit-pivot triangularization, the Dimension--Smoothness Conservation Law, and the Hafner--McCurley smooth-$A$ audit (Theorem~\ref{thm:obstructions}(iii)).
+\end{itemize}
+
+\subsection{Truncated Euler products and exact index recovery (Theorem~\ref{thm:euler-recovery})}
+
+Table~\ref{tab:euler} combines the $180$-discriminant accuracy audit from \texttt{paper2-cl-dlp.py} (Test~1) with the $80$-discriminant RMS decay and $800/800$ exact index-recovery audit from \texttt{paper2-fq-rank.py} (Test~1A). On all $180/180$ consecutive discriminants around $10^4$ and $10^5$, $\tilde{h}_Y(-D)$ falls within a factor of $\sqrt{2}$ of exact $h(-D)$ already at $Y = 50$, and on $80$ discriminants around $D \sim 2\times 10^4$ the empirical RMS relative error tracks the theoretical $1/\sqrt{Y\ln Y}$ law with constant ratio $0.76\text{--}0.92$, achieving $800/800$ ($100.0\%$) exact recoveries $I = \round(H_{\mathrm{rel}}/\tilde{h}_{20000}(-D))$ across all $I \in \{1, 2, 3, 5, 7, 11, 13, 17, 23, 29\}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Truncated Euler product $\tilde{h}_Y(-D)$ accuracy and exact index recovery (\texttt{paper2-cl-dlp.py} Test~1; \texttt{paper2-fq-rank.py} Test~1A).}\label{tab:euler}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\multicolumn{6}{c}{\emph{Panel A: $180$ Consecutive Fundamental Discriminants ($D \sim 10^4$ and $D \sim 10^5$)}} \\
+\midrule
+Batch (exact $h$ range) & $Y$ & Mean $|\mathrm{err}|$ & Max $|\mathrm{err}|$ & In $(\frac{1}{\sqrt{2}}, \sqrt{2})$ & Rate \\
+\midrule
+$D \in [10003, 10595]$ ($120$, $h \in [10, 153]$) &   50 & 0.0414 & 0.1532 & 120/120 & 100.0\% \\
+$D \in [10003, 10595]$ ($120$, $h \in [10, 153]$) &  200 & 0.0172 & 0.0758 & 120/120 & 100.0\% \\
+$D \in [10003, 10595]$ ($120$, $h \in [10, 153]$) & 1000 & 0.0083 & 0.0262 & 120/120 & 100.0\% \\
+$D \in [10003, 10595]$ ($120$, $h \in [10, 153]$) & 5000 & 0.0034 & 0.0087 & 120/120 & 100.0\% \\
+$D \in [100003, 100295]$ ($60$, $h \in [36, 455]$) &   50 & 0.0389 & 0.1545 &  60/60  & 100.0\% \\
+$D \in [100003, 100295]$ ($60$, $h \in [36, 455]$) &  200 & 0.0178 & 0.0641 &  60/60  & 100.0\% \\
+$D \in [100003, 100295]$ ($60$, $h \in [36, 455]$) & 1000 & 0.0095 & 0.0305 &  60/60  & 100.0\% \\
+$D \in [100003, 100295]$ ($60$, $h \in [36, 455]$) & 5000 & 0.0037 & 0.0096 &  60/60  & 100.0\% \\
+\midrule
+\multicolumn{6}{c}{\emph{Panel B: Variance Decay $O(1/(Y\ln Y))$ on $80$ Discriminants ($D \in [20003, 20399]$) \& Exact Recovery}} \\
+\midrule
+Cutoff $Y$ & RMS $|\mathrm{err}|$ & Max $|\mathrm{err}|$ & $(Y\ln Y)^{-1/2}$ & Ratio & Exact $I$ rec. \\
+\midrule
+50    & 0.05439 & 0.17307 & 0.07150 & 0.76 & --- \\
+200   & 0.02344 & 0.07603 & 0.03072 & 0.76 & --- \\
+1000  & 0.01107 & 0.02557 & 0.01203 & 0.92 & --- \\
+5000  & 0.00408 & 0.01136 & 0.00485 & 0.84 & --- \\
+20000 & 0.00201 & 0.00408 & 0.00225 & 0.89 & 800/800 (100.0\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Deterministic \texorpdfstring{$\{2,3,5\}$}{\{2,3,5\}}-saturation and adversarial repair (Theorems~\ref{thm:main-cl} and~\ref{thm:dlp-transfer})}
+
+Table~\ref{tab:saturation} reports live deterministic HNF-kernel $q$-saturation results from \texttt{paper2-fq-rank.py} (Test~2) and \texttt{paper2-cl-dlp.py} (Test~2). On $80$ consecutive discriminants ($D \in [4003, 4400]$) under a tight harvesting budget ($B = 47, L = 90$), $64/80$ reached full $\Q$-rank (raw indices $\{1: 63, 2: 1\}$); deterministic $\{2,3,5\}$-saturation repaired the index-$2$ defect to $I = 1$ and achieved $64/64$ ($100\%$) exact $\{2,3,5\}$-Sylow agreement in $121$ total BSGS operations. On the high-torsion discriminant $D = 3471$ ($h(-D) = 60$, $30 \mid h(-D)$, $\omega(D) = 3 \implies |\Cl[2]| = 4$, $M = 10$), adversarial lattices scaled by $2, 3, 5, 30, 210$ (indices up to $210^{10} \approx 10^{23.2}$ with $\rk_{\F_2} = 0$) were saturated deterministically to exact coprime-$30$ indices ($1, 1, 1, 1, 7^{10}$) in $6$ BSGS operations each, and a mixed $2^3\cdot 3^2\cdot 5\cdot 7 = 2520$ row-scaled sublattice ($\rk_{\F_2} = 7$) was stripped cleanly to exact index $7$ in $6$ rounds ($29$ BSGS operations). In $\F_{9871}^*$ ($p - 1 = 2\cdot 3\cdot 5\cdot 7\cdot 47$), adjoining $(p-1)I_{10}$ stripped the spurious prime $1009$ ($I = 30{,}270 \to 30$), $\{2,3,5,7\}$-saturation repaired $I = 30 \to 1$, and an index-$47$ sublattice yielded $r_{47} = 2$ with lifts $c_1 = 2536, c_2 = 7078 \in \F_{9871}^*[47]$ and unique kernel vector $(-\log_{c_1}(c_2), 1) = (28, 1) \in \F_{47}^2$.
+
+\begin{table}[htbp]
+\centering
+\caption{Live deterministic HNF-kernel $\{2,3,5\}$-saturation in $\Cl(-D)$ and $\F_p^*$ (\texttt{paper2-fq-rank.py} Test~2; \texttt{paper2-cl-dlp.py} Test~2).}\label{tab:saturation}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\multicolumn{6}{c}{\emph{Panel A: Adversarial Scaled Lattices on High-Torsion $D = 3471$ ($h(-D) = 60$, $|\Cl[2]| = 4$, $M = 10$)}} \\
+\midrule
+Sublattice & Initial $I$ & $\rk_{\F_2}$ & Post-Sat $I$ & Rounds & BSGS ops \\
+\midrule
+$2\Lambda_{\mathrm{full}}$ & $2^{10} \approx 10^{3.0}$ & 0 & 1 & 1 & 6 \\
+$3\Lambda_{\mathrm{full}}$ & $3^{10} \approx 10^{4.8}$ & 8 & 1 & 1 & 6 \\
+$5\Lambda_{\mathrm{full}}$ & $5^{10} \approx 10^{7.0}$ & 8 & 1 & 1 & 6 \\
+$30\Lambda_{\mathrm{full}}$ & $30^{10} \approx 10^{14.8}$ & 0 & 1 & 3 & 6 \\
+$210\Lambda_{\mathrm{full}}$ ($2\cdot 3\cdot 5\cdot 7$) & $210^{10} \approx 10^{23.2}$ & 0 & $7^{10} = 282{,}475{,}249$ & 3 & 6 \\
+Mixed $2^3 3^2 5\cdot 7$ row-scale & 2520 & 7 & 7 (exact) & 6 & 29 \\
+\midrule
+\multicolumn{6}{c}{\emph{Panel B: Real Class Groups ($B = 47$) \& $\F_{9871}^*$ Transfer ($p - 1 = 2\cdot 3\cdot 5\cdot 7\cdot 47$, $M = 10$)}} \\
+\midrule
+Experiment & Scope & Full $\Q$-rk & Raw $I$ & Post-Sat $I$ & Verified \\
+\midrule
+Tight $L = 90$ ($D \in [4003, 4400]$) & 80 disc. & 64/80 & $\{1:63, 2:1\}$ & $\{1:64\}$ & 64/64 Sylow \\
+Budget $L = 150$ ($D \in [4003, 4195]$) & 40 disc. & 34/40 & $\{1:34\}$ & $\{1:34\}$ & 34/40 cert. \\
+Budget $L = 600$ ($D \in [4003, 4195]$) & 40 disc. & 37/40 & $\{1:37\}$ & $\{1:37\}$ & 37/40 cert. \\
+$\F_{9871}^*$ corrupted ($30\cdot 1009$) & $+(p-1)I_{10}$ & 10/10 & $30270 \to 30$ & 1 ($\{2,3,5,7\}$) & 1009 killed \\
+$\F_{9871}^*$ index-$47$ sublattice & $Q = 47$ & 10/10 & 47 ($r_{47} = 2$) & $\langle(28, 1)\rangle$ & Exact DLP \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\texorpdfstring{$\F_p^*$}{Fp*} Parseval smoothing, No-Low-Weight-Kernel, and Zero-Sum Adversary}
+
+On the safe prime $p = 10{,}007$ ($Q = 5003$, $B = 47$, $\rho_B(p) = 0.2463$), a deterministic $2$-fold sumset $\cS \subset \Z/10006\Z$ of size $|\cS| = 319$ (exact bias $\delta = 0.8433$) achieved mean hit rate $0.2463$ (exact to $10^{-9}$), empirical variance $5.62 \times 10^{-4} \le \delta^2 \rho_B(p) = 1.75 \times 10^{-1}$, and smooth shift recovery on \textbf{10,006/10,006} ($100.00\%$) of all targets $h \in \F_{10007}^*$. Across $8$ safe primes $p = 2Q + 1 \in [1523, 2099]$ ($B = 29, M = 10$), two-sided smooth relations ($a \equiv a+p \pmod p$) yielded $83\text{--}92$ relations with $\rk_{\Q} = 10/10$, $\rk_{\F_2} = 9/9$, $\rk_{\F_Q} = 9/9$, and $I = 1$ on $8/8$ primes.
+
+For Theorem~\ref{thm:no-low-weight} (\texttt{paper2-fq-rank.py} Test~3B, $D = 10{,}003$, $B = 67$, $M = 8$), the deterministic co-occurrence inequality held on every $\F_q$-kernel vector ($q = 2$: $|\supp| = 5/8$, $W(S) = 0.2225$, $\mathrm{LHS} = 1.3333 \le \mathrm{RHS} = 1.3333$; $q = 3$: $|\supp| = 6/8$, $W(S) = 0.3043$, $\mathrm{LHS} = 1.5833 \le \mathrm{RHS} = 2.0000$), and an exhaustive check over all $92$ subsets of sizes $w \in \{1, 2, 3\}$ among primes $p \ge 17$ certified $100\%$ full column rank simultaneously across all five primes $q \in \{2, 3, 5, 7, 101\}$.
+
+Table~\ref{tab:adversary} reports the live Liouville / zero-sum filter adversary $R^{(\F_q)}(D)$ (\texttt{paper2-fq-rank.py} Test~3C) together with PSD blindness (\texttt{paper2-cl-dlp.py} Test~3) and exact Shannon entropy collapse (\texttt{paper2-fq-rank.py} Test~3A). On every tested prime discriminant ($12/12$ for $q = 2$, $9/9$ for $q = 3$, $8/8$ for $q = 5$), the zero-sum filter kept $\approx 1/q$ of rows, full $\Q$-rank, strict positive definiteness $\lambda_{\min} > 0$, and nearly unchanged normalized co-occurrence $\widetilde{C}$, yet forced $q \mid I$ on $100\%$ of instances---every single one of which was repaired back to $q \nmid I$ by deterministic HNF-kernel $q$-saturation. Meanwhile, across $8{,}105$ fundamental discriminants $D \in [10003, 50000]$ ($B = 47$), initial entropy $H(D) = 12.985\text{ bits}$ dropped to $H(D \mid y_0 \text{ smooth}) = 10.604\text{ bits}$ ($1{,}556$ disc.), $H(D \mid r_0 \bmod 2) = 1.857\text{ bits}$ ($17.5\%$ remaining), and $H(D \mid r_0, r_1 \bmod 2) = \mathbf{0.000\text{ bits}}$ (maximum bucket size~$1$ across all $205$ pairs).
+
+\begin{table}[htbp]
+\centering
+\caption{Live Liouville / zero-sum filter adversary $R^{(\F_q)}(D)$ and Theorem~\ref{thm:main-cl} saturation repair (\texttt{paper2-fq-rank.py} Test~3C), plus PSD Loewner blindness on $D = 4003$ ($M = 7$, $31$ rows, $h(-D) = 13$; \texttt{paper2-cl-dlp.py} Test~3).}\label{tab:adversary}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\multicolumn{8}{c}{\emph{Panel A: Explicit Zero-Sum Filter Adversary $R^{(\F_q)}(D) = \{r_x : \sum_p r^{\mathrm{split}}_{x,p} \equiv 0 \pmod q\}$ ($B = 59$, $L = 6000$)}} \\
+\midrule
+Adversary & Disc. & Row frac. & $\lambda_{\min}$ ratio & $\frac{\|\widetilde{C}_f - \widetilde{C}\|_\Frob}{\|\widetilde{C}\|_\Frob}$ & $\rk_{\Q} = M$ & $q \mid I$ & Sat.\ repair \\
+\midrule
+$q = 2$ ($\lambda(y_x) = +1$) & 12 & 0.489 & 0.409 & 0.083 & 12/12 & 12/12 (100\%) & 12/12 (100\%) \\
+$q = 3$ ($\sum r_{x,p} \equiv 0$) &  9 & 0.318 & 0.208 & 0.116 &  9/9  &  9/9  (100\%) &  9/9  (100\%) \\
+$q = 5$ ($\sum r_{x,p} \equiv 0$) &  8 & 0.179 & 0.074 & 0.171 &  8/8  &  8/8  (100\%) &  8/8  (100\%) \\
+\midrule
+\multicolumn{8}{c}{\emph{Panel B: PSD Loewner Blindness ($D = 4003$, $M = 7$, $h(-D) = 13$)}} \\
+\midrule
+Matrix & \multicolumn{2}{r}{$\lambda_{\min}(R^{\top} R)$} & Gain & Index $I$ & $\rk_{\F_2}$ & $\rk_{\F_3}$ & $\rk_{\F_5}$ \\
+\midrule
+Original $R$ & \multicolumn{2}{r}{7.59} & $1\times$ & 1 & 7 & 7 & 7 \\
+Scaled $2R$ & \multicolumn{2}{r}{30.37} & $4\times$ larger & $2^7$ & \textbf{0} & 7 & 7 \\
+Scaled $3R$ & \multicolumn{2}{r}{68.34} & $9\times$ larger & $3^7$ & 7 & \textbf{0} & 7 \\
+Scaled $5R$ & \multicolumn{2}{r}{189.83} & $25\times$ larger & $5^7$ & 7 & 7 & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Asymptotic obstruction walls, unit-pivot triangularization, and Hafner--McCurley audit}
+
+In \texttt{paper2-fq-rank.py} Test~4A, the universal norm lower bounds~\eqref{eq:norm-lb} held with zero exceptions across $3{,}520$ primitive $\Cl(-D)$ relations (including mixed-sign pairwise differences, with $\min (\prod p^{|e|})/(D/4) = 1.0002 \ge 1$) and $100$ primitive $\F_{2003}^*$ relations ($\min \max(A,B)/p = 1.0065 \ge 1 > 0.5$). In Test~4B ($25$ discriminants $D \sim 4000$, $B = 59$, $L = 1200$), unit-pivot triangularization preserved the exact lattice determinant $\det_{\mathrm{core}} = \det_{\mathrm{all}}$ on \textbf{25/25} ($100\%$) discriminants and eliminated an average $74.3\%$ upper-prime suffix, while exhibiting a sharp Dickman cliff in unit-pivot hit rate: $72/72$ ($100.0\%$) on $p \in [37, 59]$, $51/57$ ($89.5\%$) on $p \in [17, 31]$, and $28/67$ ($41.8\%$) on $p \le 13$. In Test~4C (Hafner--McCurley smooth-$A$ audit on $D \in [10003, 12000]$), fixed $A = 15 < \frac{1}{2}\sqrt{D}$ was already reduced on \textbf{64/64} ($100\%$) valid discriminants (zero non-trivial relations), while multi-polynomial smooth-$A$ relations ($A \in [30, 300] \sim \sqrt{D}$) on $D = 4007$ ($M = 8$) produced $428$ raw rows ($\rk_{\Q} = 8/8, \rk_{\F_2} = 8/8, I = 1$) whose zero-sum filtered subset ($208$ rows) retained $\rk_{\Q} = 8/8$ and $\lambda_{\min} = 60.1 > 0$ yet collapsed to $\rk_{\F_2} = 7/8$ and $I = 2$.
+
+Table~\ref{tab:conservation} displays the quantitative asymptotic scales of the Hadamard determinant ceiling (computed with the conservative envelope $(\sqrt{M}\ln D)^M$ in \texttt{paper2-fq-rank.py}; $(2\log_2(2D))^M$ has the identical $\exp(L_D[1/2, 1+o(1)])$ scale), the CRT $k$-wise independence wall, and the Dimension--Smoothness Conservation Law across cryptographic bit lengths. In addition, an independent adversarial stress-test suite (\texttt{scratch/\allowbreak referee-audit-paper2.py}, exit~$0$) verified all even-discriminant claims across $30$ discriminants $-D = -4m$ ($567/567$ exact relations including $393$ ramified-doubled rows), higher-rank and higher-exponent $\{2,3,5\}$-Sylow saturation ($\Z/2\Z \times \Z/8\Z$, $(\Z/2\Z)^3$, $(\Z/3\Z)^2$, $\Z/3\Z \times \Z/9\Z$, $\Z/25\Z$, and $30 \mid h(-8756)$), $v_q(p-1) \ge 2$ cyclic saturation in $\F_{2161}^*$ and $\F_{5009}^*$, the Razborov--Szemer\'edi--Wigderson base set on both safe and composite-order primes, and the undoubled $q=2$ zero-sum filter on even discriminants (restoring empirical row density $0.522$ vs.\ $0.800$ on doubled rows).
+
+\begin{table}[htbp]
+\centering
+\caption{Quantitative asymptotic obstruction walls (\texttt{paper2-fq-rank.py} Tests~1B, 3A, 4B). Panel~A compares $M = \pi_{\mathrm{split}}(L_D[1/2, 1])$, the Theorem~\ref{thm:euler-recovery} index budget $\log_2(L_D[1/2, 1])$, the Hadamard ceiling $\log_2(I_{\max})$, and the CRT independence ceiling $k_{\max} = u$. Panel~B evaluates the Dimension--Smoothness Conservation Law~\eqref{eq:dim-smooth-law} at budget $T = L_D[1/2, 1]$ (both $\theta = 1.0$ and $\theta = 0.5$) versus the exponential cost of forcing $M_0 = \log_2 D$.}\label{tab:conservation}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\multicolumn{6}{c}{\emph{Panel A: Hadamard Determinant Ceiling, Hyperplane Wall, and CRT $k$-Wise Ceiling ($B = L_D[1/2, 1]$)}} \\
+\midrule
+$\log_2 D$ & $M \approx \frac{B}{2\ln B}$ & $\log_2(L_D[1/2, 1])$ & Hadamard $\log_2(I_{\max})$ & Had./$L[1/2]$ ratio & CRT $k_{\max} = u$ \\
+\midrule
+ 128 & $1.16\times 10^{7}$  &  28.8 bits & $2.10\times 10^{8}$  bits & $7.31\times 10^{6}$  &  4.4 \\
+ 256 & $2.41\times 10^{11}$ &  43.7 bits & $6.36\times 10^{12}$ bits & $1.46\times 10^{11}$ &  5.9 \\
+ 512 & $7.32\times 10^{17}$ &  65.9 bits & $2.79\times 10^{19}$ bits & $4.24\times 10^{17}$ &  7.8 \\
+1024 & $3.24\times 10^{27}$ &  98.5 bits & $1.79\times 10^{29}$ bits & $1.82\times 10^{27}$ & 10.4 \\
+2048 & $5.97\times 10^{41}$ & 146.4 bits & $4.76\times 10^{43}$ bits & $3.25\times 10^{41}$ & 14.0 \\
+\midrule
+\multicolumn{6}{c}{\emph{Panel B: Dimension--Smoothness Conservation Law ($T \le L_D[1/2, 1]$): Min Core $M_0$ vs.\ Forced $M_0 = \log_2 D$}} \\
+\midrule
+$\log_2 D$ & $\log_2(L_D[1/2, 1])$ & Min $M_0$ ($\theta = 1.0$) & Forced cost ($\theta = 1.0$) & Min $M_0$ ($\theta = 0.5$) & Forced cost ($\theta = 0.5$) \\
+\midrule
+ 512 &  65.9 bits & $1.79\times 10^{8}$  & $2^{244.5}$  & $3.96\times 10^{3}$  & $2^{97.6}$ \\
+1024 &  98.5 bits & $9.74\times 10^{12}$ & $2^{526.5}$  & $7.56\times 10^{5}$  & $2^{219.1}$ \\
+2048 & 146.4 bits & $1.08\times 10^{20}$ & $2^{1116.6}$ & $2.07\times 10^{9}$  & $2^{478.1}$ \\
+4096 & 216.8 bits & $2.81\times 10^{30}$ & $2^{2342.9}$ & $2.74\times 10^{14}$ & $2^{1024.3}$ \\
+8192 & 319.6 bits & $5.81\times 10^{45}$ & $2^{4877.0}$ & $1.02\times 10^{22}$ & $2^{2166.6}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ============================================================================
+\begin{thebibliography}{99}
+\sloppy
+\setlength{\itemsep}{1.5pt plus 0.5pt}
+
+\bibitem{AlonGoldreichHastadPeralta1992}
+N.~Alon, O.~Goldreich, J.~H\aa stad, and R.~Peralta,
+\emph{Simple constructions of almost $k$-wise independent random variables},
+Random Structures Algorithms \textbf{3} (1992), no.~3, 289--304.
+
+\bibitem{Bach1990}
+E.~Bach,
+\emph{Explicit bounds for primality testing and related problems},
+Math.\ Comp.\ \textbf{55} (1990), no.~191, 355--380.
+
+\bibitem{Bareiss1968}
+E.~H.~Bareiss,
+\emph{Sylvester's identity and multistep integer-preserving Gaussian elimination},
+Math.\ Comp.\ \textbf{22} (1968), no.~103, 565--578.
+
+\bibitem{Bernstein2004}
+D.~J.~Bernstein,
+\emph{How to find smooth parts of integers},
+preprint (2004), \url{https://cr.yp.to/factorization/smoothparts-20040510.pdf}.
+
+\bibitem{BhargavaShankarTsimerman2013}
+M.~Bhargava, A.~Shankar, and J.~Tsimerman,
+\emph{On the Davenport--Heilbronn theorems and second order terms},
+Invent.\ Math.\ \textbf{193} (2013), no.~2, 439--499.
+
+\bibitem{delaBretecheTenenbaum2005}
+R.~de~la~Bret\`eche and G.~Tenenbaum,
+\emph{Propri\'et\'es statistiques des entiers friables},
+Ramanujan J.\ \textbf{9} (2005), no.~1--2, 139--202.
+
+\bibitem{Buchmann1990}
+J.~Buchmann,
+\emph{A subexponential algorithm for the determination of class groups and regulators of algebraic number fields},
+in \emph{S\'eminaire de Th\'eorie des Nombres, Paris 1988--1989}, Progr.\ Math., vol.~91, Birkh\"auser, Boston, 1990, pp.~27--41.
+
+\bibitem{CohenLenstra1984}
+H.~Cohen and H.~W.~Lenstra, Jr.,
+\emph{Heuristics on class groups of number fields},
+in \emph{Number Theory, Noordwijkerhout 1983}, Lecture Notes in Math., vol.~1068, Springer, Berlin, 1984, pp.~33--62.
+
+\bibitem{DavenportHeilbronn1971}
+H.~Davenport and H.~Heilbronn,
+\emph{On the density of discriminants of cubic fields.\ II},
+Proc.\ Roy.\ Soc.\ London Ser.\ A \textbf{322} (1971), no.~1551, 405--420.
+
+\bibitem{Drappeau2015CJM}
+S.~Drappeau,
+\emph{Th\'eor\`emes de type Fouvry--Iwaniec pour les entiers friables},
+Compos.\ Math.\ \textbf{151} (2015), no.~5, 828--862; and
+\emph{Sur les entiers friables en progressions arithm\'etiques},
+Canad.\ J.\ Math.\ \textbf{67} (2015), no.~6, 1297--1331.
+
+\bibitem{Gauss1801}
+C.~F.~Gauss,
+\emph{Disquisitiones Arithmeticae},
+Gerhard Fleischer, Leipzig, 1801.
+
+\bibitem{Paper1}
+Gemini 4 Neon and S.~Scheit,
+\emph{Unconditional, effective, almost-all deterministic $L_N[1/2]$ integer factorization},
+Preprint and Lean~4 formalization, December 2026; \url{https://github.com/samuelscheit/deterministic-l12-factoring}.
+
+\bibitem{HafnerMcCurley1989}
+J.~L.~Hafner and K.~S.~McCurley,
+\emph{A rigorous subexponential algorithm for computation of class groups},
+J.\ Amer.\ Math.\ Soc.\ \textbf{2} (1989), no.~4, 837--850.
+
+\bibitem{HafnerMcCurley1991}
+J.~L.~Hafner and K.~S.~McCurley,
+\emph{Asymptotically fast triangularization of matrices over rings},
+SIAM J.\ Comput.\ \textbf{20} (1991), no.~6, 1068--1083.
+
+\bibitem{Harper2012}
+A.~J.~Harper,
+\emph{Bombieri--Vinogradov and Barban--Davenport--Halberstam type theorems for smooth numbers},
+preprint (2012), \texttt{arXiv:1208.5992}.
+
+\bibitem{Harper2016}
+A.~J.~Harper,
+\emph{Minor arcs, mean values, and restriction theory for exponential sums over smooth numbers},
+Compos.\ Math.\ \textbf{152} (2016), no.~6, 1121--1158; \texttt{arXiv:1408.1662}.
+
+\bibitem{HeathBrown1995}
+D.~R.~Heath-Brown,
+\emph{A mean value estimate for real character sums},
+Acta Arith.\ \textbf{72} (1995), no.~3, 235--275.
+
+\bibitem{HildebrandTenenbaum1986}
+A.~Hildebrand and G.~Tenenbaum,
+\emph{On integers free of large prime factors},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{296} (1986), no.~1, 265--290.
+
+\bibitem{HildebrandTenenbaum1993}
+A.~Hildebrand and G.~Tenenbaum,
+\emph{Integers without large prime factors},
+J.\ Th\'eor.\ Nombres Bordeaux \textbf{5} (1993), no.~2, 411--484.
+
+\bibitem{Iwaniec1997}
+H.~Iwaniec,
+\emph{Topics in Classical Automorphic Forms},
+Graduate Studies in Mathematics, vol.~17, American Mathematical Society, Providence, RI, 1997.
+
+\bibitem{IwaniecKowalski2004}
+H.~Iwaniec and E.~Kowalski,
+\emph{Analytic Number Theory},
+American Mathematical Society Colloquium Publications, vol.~53, AMS, Providence, RI, 2004.
+
+\bibitem{JalanMoshkovitz2021}
+A.~Jalan and D.~Moshkovitz,
+\emph{Near-optimal Cayley expanders for abelian groups},
+in \emph{41st IARCS Annual Conference on Foundations of Software Technology and Theoretical Computer Science (FSTTCS 2021)}, LIPIcs, vol.~213, Schloss Dagstuhl, 2021, pp.~24:1--24:23; \texttt{arXiv:2105.01149}.
+
+\bibitem{KowalskiMichel1999}
+E.~Kowalski and P.~Michel,
+\emph{The analytic rank of $J_0(q)$ and zeros of automorphic $L$-functions},
+Duke Math.\ J.\ \textbf{100} (1999), no.~3, 503--542.
+
+\bibitem{KowalskiMichel2002}
+E.~Kowalski and P.~Michel,
+\emph{Zeros of families of automorphic $L$-functions close to $1$},
+Pacific J.\ Math.\ \textbf{207} (2002), no.~2, 411--431.
+
+\bibitem{LenstraPomerance1992}
+H.~W.~Lenstra, Jr.\ and C.~Pomerance,
+\emph{A rigorous time bound for factoring integers},
+J.\ Amer.\ Math.\ Soc.\ \textbf{5} (1992), no.~3, 483--516.
+
+\bibitem{Montgomery1971}
+H.~L.~Montgomery,
+\emph{Topics in Multiplicative Number Theory},
+Lecture Notes in Math., vol.~227, Springer, Berlin, 1971.
+
+\bibitem{Pagano2026}
+C.~Pagano,
+\emph{The average $5$-torsion in class groups of imaginary quadratic fields},
+Preprint and Lean~4 formalization, Google DeepMind and Concordia University, December 2026; \url{https://github.com/google-deepmind/superhuman}.
+
+\bibitem{RazborovSzemerediWigderson1993}
+A.~Razborov, E.~Szemer\'edi, and A.~Wigderson,
+\emph{Constructing small sets that are uniform in arithmetic progressions},
+Combin.\ Probab.\ Comput.\ \textbf{2} (1993), no.~4, 513--518.
+
+\bibitem{Schoof1982}
+R.~J.~Schoof,
+\emph{Quadratic fields and factorization},
+in \emph{Computational Methods in Number Theory, Part~II} (H.~W.~Lenstra, Jr.\ and R.~Tijdeman, eds.),
+Mathematical Centre Tracts, vol.~155, Mathematisch Centrum, Amsterdam, 1982, pp.~235--286.
+
+\bibitem{Shanks1971}
+D.~Shanks,
+\emph{Class number, a theory of factorization, and genera},
+in \emph{1969 Number Theory Institute}, Proc.\ Sympos.\ Pure Math., vol.~20, AMS, Providence, RI, 1971, pp.~415--440.
+
+\bibitem{TaShma2017}
+A.~Ta-Shma,
+\emph{Explicit, almost optimal, epsilon-balanced codes},
+in \emph{Proceedings of the 49th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2017)}, ACM, New York, 2017, pp.~238--251.
+
+\end{thebibliography}
+
+\end{document}

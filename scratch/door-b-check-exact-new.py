@@ -6,9 +6,10 @@
 """
 
 import math
+import os
 import numpy as np
 import sys
-sys.path.insert(0, "/Users/user/Documents/personal/gedanken/prime/scratch")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
 def make_cross_row(N: int) -> np.ndarray:
@@ -253,7 +254,7 @@ def test_fermion_exact_N8_and_crossover():
     print("\n=== PART 3: EXACT F_p RANKS OF d-FERMION NS VOA AT N=8 (d=4, E2=3) ===")
     import importlib.util
     spec = importlib.util.spec_from_file_location(
-        "fvoa", "/Users/user/Documents/personal/gedanken/prime/scratch/door-b-fermion-voa-exact.py"
+        "fvoa", os.path.join(os.path.dirname(os.path.abspath(__file__)), "door-b-fermion-voa-exact.py")
     )
     fvoa = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(fvoa)

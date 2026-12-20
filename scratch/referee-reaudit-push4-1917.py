@@ -67,7 +67,7 @@ from typing import Dict, List, Tuple
 import numpy as np
 from scipy.optimize import minimize
 
-PUSH4_PATH = pathlib.Path("/Users/user/Documents/personal/gedanken/prime/scratch/push4-smooth-mod-obstruction2-gnfs.py")
+PUSH4_PATH = pathlib.Path(__file__).resolve().parent / "push4-smooth-mod-obstruction2-gnfs.py"
 
 C_HEUR_GNFS = (64.0 / 9.0) ** (1.0 / 3.0)
 C_HEUR_MNFS = ((92.0 + 26.0 * math.sqrt(13.0)) / 27.0) ** (1.0 / 3.0)
