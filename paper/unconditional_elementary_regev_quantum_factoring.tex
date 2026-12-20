@@ -93,9 +93,9 @@ with Zero $L$-Functions}
 We give a completely elementary, $100\%$ effective, zero-$L$-function proof of Pilatte's unconditional theorem for Regev-type quantum factoring and Eker\aa--G\"artner discrete logarithms over $(\Z/N\Z)^\times$, and simultaneously break Pilatte's gate, qubit, and call-count barriers:
 \begin{enumerate}[label=(\roman*),leftmargin=2.0em,itemsep=1pt,topsep=3pt]
 \item \emph{Simultaneous gate, qubit, and call-count records (Theorem~\ref{thm:circuit-frontier}):} Rebalancing the dimension to $d = \lceil\sqrt{\ln N/\ln\ln N}\rceil$ inside a block-partitioned Ragavan--Vaikuntanathan architecture yields an unconditional, fully effective quantum algorithm for ALL-$N$ factoring and discrete logarithms in $(\Z/N\Z)^\times$ using $O(n^{3/2}\log^{5/2} n)$ gates per call, $O(n\log n)$ qubits, and $O(\sqrt{n/\log n})$ calls ($n := \lceil\log_2 N\rceil$)---strictly improving Pilatte (\emph{Forum Math.\ Pi}, 2026) simultaneously in gates (by $\sqrt{\log n}$), qubits (by $\log n$ to $\log^2 n$), \emph{and} calls (by $\sqrt{\log n}$). Pairing Blocked-RV with the Kahanamoku-Meyer--Yao out-of-place multiplier yields unconditional $O(n)$ qubits ($\approx 20n$) and $O_\eps(n^{3/2+\eps})$ gates; we also document an honest split for Blocked-Van~Kirk--Gidney + Luo et al.\ ($(4+o(1))n$ qubits and $O(n^{5/2}\log^5 n)$ gates after classical $p \le n^3$ stripping, noting that Shor+KMY strictly dominates it in both qubits and gates).
-\item \emph{5-line zero-$L$-function $2k$-th moment lemma \& $L^1$ Discrete Gaussian $2\times$ exponent slash (Theorem~\ref{thm:short-basis}):} Replacing Pilatte's explicit formula and Jutila's non-effective fixed-modulus zero-density estimate by a $5$-line character-orthogonality + unique-factorization $2k$-th moment lemma, and replacing Pilatte's sharp-box hyperplane geometry by strictly positive Discrete Gaussian sums $G_{\chi, s} > 0$, direct $L^1$ Markov decoupling (eliminating Cauchy--Schwarz squaring), and Banaszczyk's covering-radius transference, slashes the short-basis norm from $e^{42(d+r)}$ to $e^{(2+o(1))d}$ asymptotically and $e^{2.689 d}$ explicitly ($15.6\times$ smaller exponent) with strict ceiling-$k$ prime bound $X \le d^{12 d}$ ($>83\times$ smaller exponent than $d^{1000 d}$), passing all six explicit inequalities by $\log_2 N = 65{,}536$.
-\item \emph{Tight $3$-way Dickman-entropy barrier and sharp negative obstructions (Theorem~\ref{thm:barriers}):} We prove the exact conservation law $\ell\, d\, m = \Omega(n^{3/2}\sqrt{\ln n})$ (saturated tightly by Regime~A), prove that Regev's $\eps$-tradeoff at $d = n^{1/2+\eps}$ is unconditionally blocked ($\ell d m = \Omega(n^{3/2+\eps}\ln n)$), and rule out random-$m$ algebraic-norm and shared-$K$-prime generator families.
-\item \emph{Machine-checked Lean~4.37.1 formalization (Theorem~\ref{thm:lean}):} All core algebraic, combinatorial, analytic-inequality, and circuit-balance pillars are formally verified in \texttt{lean/RegevQuantum/} ($36$ \texttt{\#print axioms}-audited headline theorems, $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ custom axioms, $0$ \texttt{native\_decide}).
+\item \emph{5-line zero-$L$-function $2k$-th moment lemma \& $L^1$ Discrete Gaussian $2\times$ exponent slash (Theorem~\ref{thm:short-basis}):} Replacing Pilatte's explicit formula and Jutila's non-effective fixed-modulus zero-density estimate by a $5$-line character-orthogonality + unique-factorization $2k$-th moment lemma, and replacing Pilatte's sharp-box hyperplane geometry by strictly positive Discrete Gaussian sums $G_{\chi, s} > 0$, direct $L^1$ Markov decoupling (eliminating Cauchy--Schwarz squaring), and Banaszczyk's covering-radius transference, slashes the short-basis norm from $e^{42(d+r)}$ to $e^{(2+o(1))d}$ asymptotically and, including the exact polynomial prefactor, to $e^{2.720 d}$ uniformly for all $\log_2 N \ge 65{,}536$ ($>15.4\times$ smaller exponent; dropping strictly below $e^{2.689 d}$ for $\log_2 N \ge 2^{35}$) with strict ceiling-$k$ prime bound $X \le d^{12 d}$ ($>83\times$ smaller exponent than $d^{1000 d}$), passing all six explicit inequalities by $\log_2 N = 65{,}536$.
+\item \emph{Tight $3$-way Dickman-entropy barrier and negative obstructions (Theorem~\ref{thm:barriers} and Remark~\ref{rem:obstruction-c}):} We prove the exact conservation law $\ell\, d\, m = \Omega(n^{3/2}\sqrt{\ln n})$ (saturated tightly by Regime~A) and prove that Regev's $\eps$-tradeoff at $d = n^{1/2+\eps}$ is unconditionally blocked ($\ell d m = \Omega(n^{3/2+\eps}\ln n)$); in a separate heuristic remark we also discuss why random-$m$ algebraic-norm and shared-$K$-prime generator families fail to beat Regev's gate budget.
+\item \emph{Machine-checked Lean~4.37.1 formalization (Theorem~\ref{thm:lean}):} Core algebraic, combinatorial, analytic-inequality, and circuit-balance building blocks are formally verified in \path{lean/RegevQuantum.lean} plus $4$ modules in \path{lean/RegevQuantum/} ($1{,}826$ lines, $36$ \texttt{\#print axioms}-audited headline theorems, $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ custom axioms, $0$ \texttt{native\_decide}).
 \end{enumerate}
 \end{abstract}
 
@@ -124,7 +124,7 @@ However, Pilatte's proof left two major limitations open:
 \item \emph{Non-effective analytic machinery and large exponents:} Jutila's~\cite{Jutila1977} zero-density estimate has an uncomputed constant; substituting the explicit log-free zero-density estimate of Thorner and Zaman~\cite{ThornerZaman2024} ($C_{\mathrm{TZ}} = 99$, prefactor $10^{88}$) forces $X \ge d^{29{,}700 d}$ and crossover $\log_2 N \ge 2.3\times 10^7$. Meanwhile, Pilatte's sharp-box character sums and hyperplane-covering geometry incur exponential $(5/2)^d$ and $2^d$ losses, yielding the basis norm bound $e^{42(d+r)}$.
 \end{itemize}
 
-This paper removes \emph{all} analytic number theory ($0$ $L$-functions, $0$ zero-density estimates, $0$ Siegel-zero case splits), slashes the short-basis exponent by $15.6\times$ explicitly ($21\times$ asymptotically) with a $100\%$ effective crossover at $\log_2 N = 65{,}536$, and simultaneously breaks Pilatte's gate, qubit, and call-count barriers while establishing tight conservation laws showing exactly where the remaining logarithmic gap comes from.
+This paper removes \emph{all} analytic number theory ($0$ $L$-functions, $0$ zero-density estimates, $0$ Siegel-zero case splits), slashes the short-basis exponent by $>15.4\times$ explicitly ($21\times$ asymptotically) with a $100\%$ effective crossover at $\log_2 N = 65{,}536$, and simultaneously breaks Pilatte's gate, qubit, and call-count barriers while establishing tight conservation laws showing exactly where the remaining logarithmic gap comes from.
 
 \begin{table}[htbp]
 \centering
@@ -145,7 +145,7 @@ Eker\aa--G\"artner~\cite{EkeraGartner2024} & Heur. & ALL-$N$+DLP & $O(n^{3/2}\lo
 VKG~\cite{VanKirkGidney2026} + Luo~\cite{LuoEtAl2026} & Heur. & ALL-$N$ & $O(n^{5/2}\log n)$ & $4n+O(\sqrt{n})$ & $O(\sqrt{n})$ & Heur.\ (EEA) \\
 \midrule
 Pilatte~\cite{Pilatte2026} & Uncond. & ALL-$N$+DLP & $O(n^{3/2}\log^3 n)$ & $O(n\log^3 n)^\dagger$ & $O(\sqrt{n})$ & Jutila ZD \\
-\textbf{Regime~A (Reb.\ Blk-RV)} & \textbf{Uncond.} & \textbf{ALL-$N$+DLP} & $O(n^{3/2}\log^{5/2} n)$ & $O(n\log n)$ & $O(\sqrt{n/\log n})$ & \textbf{$0$ $L$-fn, $e^{2.69 d}$} \\
+\textbf{Regime~A (Reb.\ Blk-RV)} & \textbf{Uncond.} & \textbf{ALL-$N$+DLP} & $O(n^{3/2}\log^{5/2} n)$ & $O(n\log n)$ & $O(\sqrt{n/\log n})$ & \textbf{$0$ $L$-fn, $e^{2.692 L}$} \\
 \textbf{Regime~B1 (Blk-RV+KMY)} & \textbf{Uncond.} & \textbf{ALL-$N$+DLP} & $O_\eps(n^{3/2+\eps})$ & $O(n)$ ($\approx 20n$) & $O(\sqrt{n/\log n})$ & \textbf{$0$ $L$-fn, eff.} \\
 Regime~B2 (Blk-VKG+Luo) & Uncond. & ALL-$N$+DLP$^\ddagger$ & $O(n^{5/2}\log^5 n)$ & $(4+o(1))n$ & $O(\sqrt{n})$ & Shor+KMY dom. \\
 \bottomrule
@@ -169,7 +169,7 @@ For generators $\mathbf{b} = (b_1, \dots, b_d) \in G^d$ and $\underline{x} = (x_
 a full-rank sublattice of $\Z^{d+r}$ of exact determinant $\det\cL(\mathbf{b}, \underline{x}) = |\langle b_1, \dots, b_d, x_1, \dots, x_r\rangle| \le \varphi(N)$.
 
 \begin{theorem}[Unconditional Effective Quantum Factoring and DLP Circuit Frontier]\label{thm:circuit-frontier}
-There exist explicit, $100\%$ effective quantum algorithms with classical polynomial-time LLL and Hermite Normal Form post-processing that factor every composite integer $N \ge 3$ (arbitrary $\omega(N)$, non-squarefree prime powers, and QR-adversaries) and solve the discrete logarithm problem $g^x \equiv y \pmod N$ in $(\Z/N\Z)^\times$ (for any $N \ge 3$, $g \in G$, $y \in \langle g\rangle$, recovering both $\ord_N(g)$ and $x$ oracle-free) with constant success probability per classical retry, achieving the following unconditional resource trade-offs:
+There exist explicit, $100\%$ effective quantum algorithms with classical polynomial-time LLL~\cite{LenstraLenstraLovasz1982} and Hermite Normal Form post-processing---preceded for factoring by classical parity division (even~$N$) and $\widetilde{O}(n)$ classical perfect-power detection ($N = a^k$, $k \ge 2$)---that factor every composite integer $N \ge 3$ (arbitrary $\omega(N)$, non-squarefree composites with $\omega(N) \ge 2$ such as $p^2 q$, and QR-adversaries) and solve the discrete logarithm problem $g^x \equiv y \pmod N$ in $(\Z/N\Z)^\times$ (for any $N \ge 3$, $g \in G$, $y \in \langle g\rangle$, recovering both $\ord_N(g)$ and $x$ oracle-free) with constant success probability per classical retry, achieving the following unconditional resource trade-offs:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
 \item \emph{Regime~A (Rebalanced Blocked-RV, Headline Record):} Setting $d = \lceil\sqrt{\ln N / \ln\ln N}\rceil$ and partitioning the $d$ primes into $B_{\mathrm{grp}} = \Theta(\log n)$ blocks of bit-length $L_{\mathrm{blk}} \le n / \log_2 n$ inside the Ragavan--Vaikuntanathan Fibonacci multiplier yields
 \[
@@ -184,7 +184,7 @@ O_\eps\!\left(n^{3/2+\eps}\right) \text{ gates/call}, \qquad
 O(n) \text{ qubits } (\approx 20n), \qquad
 O\!\left(\sqrt{n / \log n}\right) \text{ calls}.
 \]
-\item \emph{Regime~B2 (Blocked-VKG + Luo et al.~\cite{LuoEtAl2026}, with $p \le n^3$ classical stripping):} Pre-stripping all prime divisors $p \le n^3$ of $N$ classically (reducing the approximate-mask total-variation error to $\delta_{\mathrm{mask}} \le (d+4)/n = O(n^{-1/2}) \ll 1/4$ on composite DLP instances) and streaming $B_{\mathrm{grp}} = \Theta(\log^4 n)$ blocks via Van~Kirk--Gidney~\cite{VanKirkGidney2026} and Luo et al.~\cite{LuoEtAl2026} yields $(4 + o(1))n$ qubits and $O(n^{5/2}\log^5 n)$ gates/call ($O(n^{5/2}\log^{9/2} n)$ when rebalanced). Because Luo et al.'s in-place modular multiplication invokes two $O(n^2)$-Toffoli Extended Euclidean Algorithm inversions per step, Shor+KMY~\cite{KMY2024} ($2n + O(\log n)$ qubits, $O_\eps(n^{2+\eps})$ gates) strictly dominates Regime~B2 in both qubits and gates.
+\item \emph{Regime~B2 (Blocked-VKG + Luo et al.~\cite{LuoEtAl2026}, with $p \le n^3$ classical stripping):} Pre-stripping all prime divisors $p \le n^3$ of $N$ classically (reducing the approximate-mask total-variation error to $\delta_{\mathrm{mask}} \le (d + r + 4)/n = O(n^{-1/2}) \ll 1/4$ on composite DLP instances) and streaming $B_{\mathrm{grp}} = \Theta(\log^4 n)$ blocks via Van~Kirk--Gidney~\cite{VanKirkGidney2026} and Luo et al.~\cite{LuoEtAl2026} yields $(4 + o(1))n$ qubits and $O(n^{5/2}\log^5 n)$ gates/call ($O(n^{5/2}\log^{9/2} n)$ when rebalanced with $B_{\mathrm{grp}} = \Theta(\log^3 n)$ blocks). Because Luo et al.'s in-place modular multiplication invokes two $O(n^2)$-Toffoli Extended Euclidean Algorithm inversions per step, Shor+KMY~\cite{KMY2024} ($2n + O(\log n)$ qubits, $O_\eps(n^{2+\eps})$ gates) strictly dominates Regime~B2 in both qubits and gates.
 \end{enumerate}
 \end{theorem}
 
@@ -199,18 +199,18 @@ O\!\left(\sqrt{n / \log n}\right) \text{ calls}.
 Consequently, for every $V > 0$, the bad-character set $\cE_V := \{\chi \in \widehat{G} : |\E_{p \in \cP}[\chi(p)]| > V\}$ satisfies $|\cE_V| \le \varphi(N)\, k! / (|\cP|^k V^{2k})$. The proof uses zero $L$-functions, zero zero-density estimates, and zero Siegel-zero analysis.
 \item \emph{Unified $L^1$ Positive Discrete Gaussian Short-Basis Theorem:} Let $r \in \{1, 2\}$, let $\underline{x} = (x_1, \dots, x_r) \in G^r$ be arbitrary worst-case fixed elements, let $L_{\mathrm{scale}} := (\ln N) / d$, and draw $\mathbf{b} = (b_1, \dots, b_d)$ independently and uniformly from $\cP_N(X)$ with $X := \lfloor(N-1)^{1/k}\rfloor$.
 \begin{itemize}[leftmargin=1.5em,itemsep=2pt]
-\item \emph{Fixed-$d$ $L^1$ asymptotic \& explicit record ($d = \lceil\sqrt{\ln N}\rceil$):} For every $\delta > 0$ and all effectively computable $N \ge N_0(\delta)$, choosing $k = \lceil \ln N / (C_X d \ln d)\rceil$ ($X \le d^{C_X d}$ strictly) yields $\lambda_{d+r}(\cL(\mathbf{b}, \underline{x})) \le e^{(2+\delta) d}$ with probability $\ge 1 - e^{-\Omega(d\ln d)}$. Explicitly, the parameter set $(\alpha_0, \beta, c_v, C_0, C_X, \gamma) = (0.72, 0.92, 1.12, 1.30, 12, 3)$ satisfies all six explicit inequalities for every $\log_2 N \ge 65{,}536$, certifying
+\item \emph{Fixed-$d$ $L^1$ asymptotic \& explicit record ($d = \lceil\sqrt{\ln N}\rceil$):} For every $\delta > 0$ and all effectively computable $N \ge N_0(\delta)$, choosing $k = \lceil \ln N / (C_X d \ln d)\rceil$ ($X \le d^{C_X d}$ strictly) yields $\lambda_{d+r}(\cL(\mathbf{b}, \underline{x})) \le e^{(2+\delta) d}$ with probability $\ge 1 - e^{-\Omega(d\ln d)}$. Explicitly, with unified $\Omega_0 := \exp(C_0 L_{\mathrm{scale}})$, the parameter set $(\alpha_0, \beta, c_v, C_0, C_X, \gamma) = (0.72, 0.92, 1.12, 1.30, 12, 3)$ satisfies all six explicit inequalities for every $\log_2 N \ge 65{,}536$, certifying (including the full polynomial prefactor $2\sqrt{d+r}\sqrt{\ln(\Omega_0^2(d+r)^2)}$)
 \[
-X \;\le\; d^{12 d} \qquad\text{and}\qquad \lambda_{d+r}\bigl(\cL(\mathbf{b}, \underline{x})\bigr) \;\le\; e^{2.689\, d}
+X \;\le\; d^{12 d} \qquad\text{and}\qquad \lambda_{d+r}\bigl(\cL(\mathbf{b}, \underline{x})\bigr) \;\le\; 2\sqrt{d+r}\sqrt{\ln\bigl(\Omega_0^2(d+r)^2\bigr)}\, e^{2.6889 d} \;\le\; e^{2.720\, d}
 \]
-with probability $\ge 1 - e^{-260}$---a $15.6\times$ reduction in short-basis exponent over Pilatte's $e^{42(d+r)}$ and a $>83\times$ reduction in prime exponent over $d^{1000 d}$.
-\item \emph{Rebalanced regime ($d = \lceil\sqrt{\ln N / \ln\ln N}\rceil$):} Taking $k = \lfloor c_k d \rfloor$ (so $d\ln X = \Theta(\ln N)$ and $L_{\mathrm{scale}} = \Theta(\sqrt{n\ln n})$) yields $\lambda_{d+r}(\cL(\mathbf{b}, \underline{x})) \le e^{C_{\mathrm{basis}} L_{\mathrm{scale}}}$ with probability $\ge 1 - e^{-\Omega(d\ln d)}$, verified explicitly across $\log_2 N \in [2^{20}, 2^{40}]$ both for the $L^2$ set $(c_k, C_0, C_{\mathrm{basis}}) = (0.02, 2.55, 5.883)$ and the $L^1$ set $(c_k, C_0, C_{\mathrm{basis}}) = (0.015, 1.30, 2.689)$.
-\item \emph{Flipped Case~2 ($d = \lceil\sqrt{\ln N}\rceil$, $X = e^{100 d}$):} Taking $k = \lceil \ln N / (100 d)\rceil$ and $\Omega_0 = e^{d\ln d}$ yields $\lambda_{d+r}(\cL(\mathbf{b}, \underline{x})) \le e^{(1+o(1)) d\ln d}$ (sharpening Pilatte's sharp-box $e^{(3+o(1)) d\ln d}$ by $3\times$), verified explicitly for all $\log_2 N \ge 65{,}536$.
+with probability $\ge 1 - e^{-260}$---a $>15.4\times$ reduction in short-basis exponent over Pilatte's $e^{42(d+r)}$ (dropping strictly below $e^{2.689 d}$ for all $\log_2 N \ge 2^{35}$) and a $>83\times$ reduction in prime exponent over $d^{1000 d}$.
+\item \emph{Rebalanced regime ($d = \lceil\sqrt{\ln N / \ln\ln N}\rceil$):} Taking $k = \lfloor c_k d \rfloor$ (so $d\ln X = \Theta(\ln N)$ and $L_{\mathrm{scale}} = \Theta(\sqrt{n\ln n})$) yields $\lambda_{d+r}(\cL(\mathbf{b}, \underline{x})) \le e^{C_{\mathrm{basis}} L_{\mathrm{scale}}}$ with probability $\ge 1 - e^{-\Omega(d\ln d)}$, certified including the polynomial prefactor across $\log_2 N \in [2^{20}, 2^{40}]$ both for the $L^2$ set $(c_k, C_0, C_{\mathrm{basis}}) = (0.02, 2.55, 5.886)$ and the $L^1$ set $(c_k, C_0, C_{\mathrm{basis}}) = (0.015, 1.30, 2.692)$.
+\item \emph{Flipped Case~2 ($d = \lceil\sqrt{\ln N}\rceil$, $X = e^{100 d}$):} Taking $k = \lceil \ln N / (100 d)\rceil$ and $\Omega_0 = e^{d\ln d}$ yields $\lambda_{d+r}(\cL(\mathbf{b}, \underline{x})) \le e^{(1+o(1)) d\ln d}$ ($3\times$ tighter than the $e^{(3+o(1)) d\ln d}$ bound that Pilatte's sharp-box Lemma~3.8 geometry would yield), verified explicitly for all $\log_2 N \ge 65{,}536$.
 \end{itemize}
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Tight $3$-Way Conservation Barrier and Negative Obstructions]\label{thm:barriers}
+\begin{theorem}[Tight $3$-Way Conservation Barrier and Blockage of Regev's $\eps$-Tradeoff]\label{thm:barriers}
 Let $n = \lceil\log_2 N\rceil$, $d$ be the number of random prime generators $b_i \le X$, $m = \log_2 X$ their bit-length, and $\ell = \log_2 R \ge \log_2 \lambda_{d+r}(\cL)$ the exponent bit-length.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
 \item \emph{Tight $3$-way Dickman--Minkowski--Moment barrier:} Any unconditional prime-sampling proof obeying (1)~Minkowski volume $d\,\ell \ge c_1 n$, (2)~moment/subgroup non-triviality $d\,m \ge c_2 n$, and (3)~the Dickman--entropy wall $\ell\,m \ge c_3 n\ln n$ (enforced identically by zero-density, $2k$-th moments, and smooth-number Parseval $\varphi(N)/\Psi(N,X) \approx u^u$) satisfies
@@ -221,12 +221,11 @@ Let $n = \lceil\log_2 N\rceil$, $d$ be the number of random prime generators $b_
 \end{equation}
 This barrier is \emph{tight}, attained simultaneously with equality in all three constraints by Regime~A at $d = \Theta(\sqrt{n/\ln n})$ and $\ell = m = \Theta(\sqrt{n\ln n})$.
 \item \emph{Obstruction~B (Unconditional blockage of Regev's $\eps$-tradeoff):} Attempting Regev's classical/quantum tradeoff $d = n^{1/2+\eps}$ ($\eps > 0$) with Minkowski-minimal $\ell = c_1 n / d = \Theta(n^{1/2-\eps})$ forces $m \ge (c_3/c_1)\, d\ln n = \Omega(n^{1/2+\eps}\ln n)$ under the Dickman wall, driving total bit-volume UP to $\ell\, d\, m = \Omega(n^{3/2+\eps}\ln n)$ rather than down to $n^{3/2-\eps}$.
-\item \emph{Obstruction~C (Failure of Lever-2 random-$m$ and shared-prime generators):} Generating $b_i = a_i - c_i m \pmod N$ with $n$-bit random $m$ incurs $\Omega(d\cdot n\log n)$ gates per squaring step when evaluating degree-$d$ quantum-coefficient polynomials $P_t(m) \bmod N$, collapsing to $O(n^2\log n)$ (Shor's complexity). Generating $b_i = \prod_{s=1}^K p_s^{A_{i,s}}$ from a shared pool of $K$ primes subject to the gate budget $K\log Y \le O(n/\log n)$ leaves $\exp(n - cK) = \exp((1-o(1))n)$ uncancelled Hoeffding-bad characters.
 \end{enumerate}
 \end{theorem}
 
 \begin{theorem}[Machine-Checked Lean~4.37.1 Formalization]\label{thm:lean}
-The Lean~4.37.1 / Mathlib~4 library \texttt{RegevQuantum} (\texttt{lean/RegevQuantum/}, $1{,}826$ lines across $5$ files) compiles with $0$ errors, $0$ linter warnings, $0$ \texttt{sorry}, $0$ custom axioms, and $0$ \texttt{native\_decide}. It formally verifies the $5$-line zero-$L$-function $2k$-th moment lemma from unique prime factorization and Dirichlet character orthogonality, unified Pilatte Lemma~3.4, strict positivity and off-zero decay of 1D Discrete Gaussian sums, worst-case fixed-$\underline{x}$ $L^1$ Markov expectation decoupling, exact deterministic injective binomial Lemma~3.8, $L^1$ geometric tail, Banaszczyk covering-radius-to-$\lambda_{d+r}$ transfer, the tight $3$-way barrier and rebalanced circuit optimality, Obstruction~B, the exact $L^1$ lower bound $C_{\mathrm{basis}} > 2$ and rational $2.689$ certificate, the Ragavan--Vaikuntanathan inverse bit-product identity, VKG mask TV error under $p \le n^3$ stripping, and concrete kernel-checked relation-lattice and QR-adversary ($N = 15, 21, 77$, and $16{,}969 = 71 \cdot 239$) witnesses. All $36$ headline theorems depend strictly on Lean's standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+The Lean~4.37.1 / Mathlib~4 library \texttt{RegevQuantum} (\texttt{lean/RegevQuantum.lean} plus $4$ modules in \texttt{lean/RegevQuantum/}, totaling $1{,}826$ lines) compiles with $0$ errors, $0$ linter warnings, $0$ \texttt{sorry}, $0$ custom axioms, and $0$ \texttt{native\_decide}. It formally verifies the $5$-line zero-$L$-function $2k$-th moment lemma from unique prime factorization and Dirichlet character orthogonality, unified Pilatte Lemma~3.4 (for abstract multiplicative kernel size~$K$), strict positivity and off-zero decay of 1D Discrete Gaussian sums, worst-case fixed-$\underline{x}$ $L^1$ Markov expectation decoupling, exact deterministic injective binomial Lemma~3.8, $L^1$ geometric tail, Banaszczyk covering-radius-to-$\lambda_{d+r}$ transfer, the tight $3$-way barrier and rebalanced circuit optimality, Obstruction~B, the exact $L^1$ lower bound $C_{\mathrm{basis}} > 2$ and rational verification of the asymptotic $L^1$ parameter inequalities, the Ragavan--Vaikuntanathan inverse bit-product identity, VKG mask TV error under $p \le n^3$ stripping, and concrete kernel-checked relation-lattice and QR-adversary ($N = 15, 21, 77$, and $16{,}969 = 71 \cdot 239$) witnesses. All $36$ headline theorems depend strictly on Lean's standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
 \end{theorem}
 
 %% ============================================================================
@@ -260,7 +259,7 @@ The second equality is orthogonality of Dirichlet characters modulo~$N$. The thi
 \end{proof}
 
 \begin{remark}[Strict necessity of $X^k < N$]
-The condition $X^k < N$ is sharp. For instance, at $N = 143 = 11 \cdot 13$, $k = 2$, and $X = 37$ ($X^2 = 1369 \ge 143$, $|\cP_N(X)| = 9$), modular wrap-around collisions produce $\sum_{\chi \bmod 143} |\E_{p\in\cP}[\chi(p)]|^4 = 4.531 > \varphi(143)\cdot 2!/9^2 = 2.963$, violating~\eqref{eq:2k-moment}.
+The condition $X^k < N$ is sharp. For instance, at $N = 143 = 11 \cdot 13$, $k = 2$, and $X = 37$ ($X^2 = 1369 \ge 143$, $|\cP_{143}(37)| = 10$), modular wrap-around collisions produce $\sum_{\chi \bmod 143} |\E_{p\in\cP}[\chi(p)]|^4 = 2.616 > \varphi(143)\cdot 2!/10^2 = 120\cdot 2!/10^2 = 2.400$, violating~\eqref{eq:2k-moment}.
 \end{remark}
 
 \subsection{Explicit constants, ceiling-\texorpdfstring{$k$}{k} prime bound, and \texorpdfstring{$\omega(N)/\pi(X)$}{omega(N)/pi(X)} control}
@@ -275,14 +274,14 @@ X \;:=\; \left\lfloor (N - 1)^{1/k} \right\rfloor.
 Then $X^k \le N - 1 < N$ holds identically, and $\ln X \le (\ln N)/k \le C_X d \ln d$, so $X \le d^{C_X d}$ holds \emph{strictly} for every $N$. (In the rebalanced regime $d = \lceil\sqrt{\ln N/\ln\ln N}\rceil$, we take $k := \lfloor c_k d\rfloor$, so $X^k < N$ and $d\ln X = \Theta(\ln N)$.)
 
 \begin{corollary}[100\% Explicit Bad-Character Bound]\label{cor:explicit-EV}
-Assume $k \ge 2$, $\ln X \ge 20$, $k / X \le 0.005$, and $\delta_\omega := (\log_2 N)\,\frac{\ln X}{X} \le 0.01$. Then for every $V > 0$,
+Let $X := \lfloor (N - 1)^{1/k} \rfloor$, and assume $k \ge 2$, $\ln X \ge 20$, $k / X \le 0.005$, and $\delta_\omega := (\log_2 N)\,\frac{\ln X}{X} \le 0.01$. Then for every $V > 0$,
 \begin{equation}\label{eq:EV-explicit}
 |\cE_V| \;\le\; 3\sqrt{k}\,\bigl(0.38\,\ln N\bigr)^k\, V^{-2k}.
 \end{equation}
 \end{corollary}
 
 \begin{proof}
-Since $X = \lfloor (N-1)^{1/k}\rfloor > N^{1/k} - 1$, we have $N / X^k \le (1 - X^{-1})^{-k} \le \exp(2k/X) \le e^{0.01}$. By Rosser--Schoenfeld~\cite[Corollary~1]{RosserSchoenfeld1962}, $\pi(X) > X/\ln X$ for all $X \ge 17$, and the number of distinct prime divisors of $N$ obeys $\omega(N) \le \log_2 N$; hence
+Since $X = \lfloor (N-1)^{1/k}\rfloor \ge N^{1/k} - 1$ (with equality when $N = m^k$), we have $N^{1/k} \le X + 1$, hence $N / X^k \le (1 + X^{-1})^k \le \exp(k/X) \le e^{0.005} < e^{0.01}$. By Rosser--Schoenfeld~\cite[Corollary~1]{RosserSchoenfeld1962}, $\pi(X) > X/\ln X$ for all $X \ge 17$, and the number of distinct prime divisors of $N$ obeys $\omega(N) \le \log_2 N$; hence
 \[
 |\cP_N(X)| \;\ge\; \pi(X) - \omega(N) \;>\; \frac{X}{\ln X}\,(1 - \delta_\omega).
 \]
@@ -292,7 +291,7 @@ Applying Robbins's explicit Stirling bound $k! \le \sqrt{2\pi k}\,(k/e)^k e^{1/(
 \;<\; \frac{N}{X^k}\sqrt{2\pi k}\, e^{1/(12k)}\left(\frac{k\ln X}{e(1 - \delta_\omega)}\right)^k
 \;\le\; \bigl(e^{0.01}\sqrt{2\pi}\, e^{1/24}\bigr)\sqrt{k}\left(\frac{\ln N}{e(1 - 0.01)}\right)^k.
 \]
-Since $e^{0.01}\sqrt{2\pi}\, e^{1/24} = 2.640\ldots < 3$ and $1/(e\cdot 0.99) = 0.3716\ldots < 0.38$,~\eqref{eq:EV-explicit} follows.
+Since $e^{0.01}\sqrt{2\pi}\, e^{1/24} = 2.63954\ldots < 3$ and $1/(e\cdot 0.99) = 0.3716\ldots < 0.38$,~\eqref{eq:EV-explicit} follows.
 \end{proof}
 
 \subsection{Unified Pilatte Lemma~3.4 for general dimension scaling}
@@ -315,53 +314,53 @@ By multiplicativity, $M_*^{\alpha_0 d} = \prod_p p^{\alpha_0 d m_p} \le \prod_p 
 \section{\texorpdfstring{$L^1$}{L1} Positive Discrete Gaussian Sums and Banaszczyk Short-Basis Proof}\label{sec:l1-gaussian}
 %% ============================================================================
 
-We now prove Theorem~\ref{thm:short-basis}(b) in full detail, showing how strict positivity of 1D Discrete Gaussian sums eliminates Cauchy--Schwarz squaring and slashes the short-basis norm from $e^{42(d+r)}$ down to $e^{(2+o(1)) L_{\mathrm{scale}}}$ ($e^{2.689 d}$ explicit).
+We now prove Theorem~\ref{thm:short-basis}(b) in full detail, showing how strict positivity of 1D Discrete Gaussian sums eliminates Cauchy--Schwarz squaring and slashes the short-basis norm from $e^{42(d+r)}$ down to $e^{(2+o(1)) L_{\mathrm{scale}}}$ ($e^{2.720 d}$ uniformly for $\log_2 N \ge 65{,}536$, dropping strictly below $e^{2.689 d}$ for $\log_2 N \ge 2^{35}$).
 
 \subsection{Exact character-sum identity, coset cancellation, and deterministic Lemma~3.8}
 
-Let $\mathbf{b} = (b_1, \dots, b_d) \in \cP_N(X)^d$, let $\underline{x} = (x_1, \dots, x_r) \in G^r$ be arbitrary worst-case fixed elements, set $k_{\mathrm{dim}} := d + r$, and denote the tuple of $M_*$-th powers by $\mathbf{c} = (c_1, \dots, c_{k_{\mathrm{dim}}}) := (b_1^{M_*}, \dots, b_d^{M_*}, x_1^{M_*}, \dots, x_r^{M_*})$. Define the $M_*$-powered relation lattice
+Let $\mathbf{b} = (b_1, \dots, b_d) \in \cP_N(X)^d$, let $\underline{x} = (x_1, \dots, x_r) \in G^r$ be arbitrary worst-case fixed elements, set $k_{\mathrm{dim}} := d + r \ge 2$, and denote the unpowered generator tuple by $\mathbf{a} = (a_1, \dots, a_{k_{\mathrm{dim}}}) := (b_1, \dots, b_d, x_1, \dots, x_r) \in G^{k_{\mathrm{dim}}}$. Define the $M_*$-powered relation lattice
 \[
-\cL_{M_*} \;:=\; \left\{ z \in \Z^{k_{\mathrm{dim}}} : \prod_{i=1}^{k_{\mathrm{dim}}} c_i^{z_i} \equiv 1 \pmod N \right\},
+\cL_{M_*} \;:=\; \left\{ z \in \Z^{k_{\mathrm{dim}}} : \prod_{i=1}^{k_{\mathrm{dim}}} (a_i^{M_*})^{z_i} \equiv 1 \pmod N \right\},
 \]
-so $M_* \cdot \cL_{M_*} \subseteq \cL(\mathbf{b}, \underline{x})$, whence $\lambda_{k_{\mathrm{dim}}}(\cL(\mathbf{b}, \underline{x})) \le M_* \cdot \lambda_{k_{\mathrm{dim}}}(\cL_{M_*})$. Let $H := \langle c_1, \dots, c_{k_{\mathrm{dim}}}\rangle \le G^{M_*}$, so $\det(\cL_{M_*}) = |H|$, and let $H^\perp := \{\chi \in \widehat{G}^{M_*} : \chi|_H \equiv 1\}$ be its annihilator inside $\widehat{G}^{M_*} := \{\psi^{M_*} : \psi \in \widehat{G}\}$, with quotient $\overline{H} := \widehat{G}^{M_*} / H^\perp$ of exact order $|\overline{H}| = |H| = \det(\cL_{M_*})$.
+so $M_* \cdot \cL_{M_*} \subseteq \cL(\mathbf{b}, \underline{x})$, whence $\lambda_{k_{\mathrm{dim}}}(\cL(\mathbf{b}, \underline{x})) \le M_* \cdot \lambda_{k_{\mathrm{dim}}}(\cL_{M_*})$. Let $H_0 := \langle a_1, \dots, a_{k_{\mathrm{dim}}}\rangle \le G$, so $H := H_0^{M_*} = \langle a_1^{M_*}, \dots, a_{k_{\mathrm{dim}}}^{M_*}\rangle \le G^{M_*}$ has exact order $|H| = \det(\cL_{M_*})$. Let $\widehat{G}^{M_*} := \{\psi^{M_*} : \psi \in \widehat{G}\}$ and define the annihilator $H^\perp := \{\chi \in \widehat{G}^{M_*} : \chi|_{H_0} \equiv 1\}$. Because every character of $H_0$ extends to $G$, restriction to $H_0$ maps $\widehat{G}^{M_*}$ surjectively onto $\widehat{H_0}^{M_*}$ with kernel $H^\perp$, giving the quotient $\overline{H} := \widehat{G}^{M_*} / H^\perp \cong \widehat{H_0}^{M_*} \cong \widehat{H}$ of exact order $|\overline{H}| = |H| = \det(\cL_{M_*})$.
 
-For any Gaussian width $s > 0$, write $\rho_s(v) := e^{-\pi\|v\|_2^2 / s^2}$ and $\rho_s(\cL_{M_*}) := \sum_{z \in \cL_{M_*}} \rho_s(z)$. By character orthogonality over $\widehat{G}^{M_*}$ and 1D Poisson summation,
+For any Gaussian width $s > 0$, write $\rho_s(v) := e^{-\pi\|v\|_2^2 / s^2}$ and $\rho_s(\cL_{M_*}) := \sum_{z \in \cL_{M_*}} \rho_s(z)$ (following the Discrete Gaussian smoothing framework of~\cite{Banaszczyk1993,MicciancioRegev2007}). For every $\chi = \psi^{M_*} \in \widehat{G}^{M_*}$ we have $\chi(\prod_i a_i^{z_i}) = \psi(\prod_i (a_i^{M_*})^{z_i})$, so averaging over $\chi \in \widehat{G}^{M_*}$ yields $\ind_{\cL_{M_*}}(z)$ with no double-powering by $M_*$. By character orthogonality over $\widehat{G}^{M_*}$ and 1D Poisson summation,
 \begin{equation}\label{eq:gauss-char-id}
 \rho_s(\cL_{M_*})
-\;=\; \frac{1}{|\widehat{G}^{M_*}|} \sum_{\chi \in \widehat{G}^{M_*}} \prod_{i=1}^{k_{\mathrm{dim}}} G_{\chi, s}(c_i),
+\;=\; \frac{1}{|\widehat{G}^{M_*}|} \sum_{\chi \in \widehat{G}^{M_*}} \prod_{i=1}^{k_{\mathrm{dim}}} G_{\chi, s}(a_i),
 \end{equation}
-where for any $c \in G$ with $\chi(c) = e(\theta)$ ($\theta \in (-1/2, 1/2]$),
+where for any $a \in G$ with $\chi(a) = e(\theta)$ ($\theta \in (-1/2, 1/2]$),
 \begin{equation}\label{eq:gauss-1d}
-G_{\chi, s}(c) \;:=\; \sum_{z \in \Z} e^{-\pi z^2/s^2}\,\chi(c)^z \;=\; s \sum_{k \in \Z} e^{-\pi s^2 (k - \theta)^2} \;>\; 0.
+G_{\chi, s}(a) \;:=\; \sum_{z \in \Z} e^{-\pi z^2/s^2}\,\chi(a)^z \;=\; s \sum_{k \in \Z} e^{-\pi s^2 (k - \theta)^2} \;>\; 0.
 \end{equation}
 Two properties of~\eqref{eq:gauss-1d} drive the entire $2\times$ exponent improvement:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
-\item \emph{Strict positivity:} $G_{\chi, s}(c) > 0$ for every $\chi \in \widehat{G}$ and every $c \in G$.
-\item \emph{Universal peak at $\theta = 0$:} Since $\operatorname{Re}(\chi(c)^z) = \cos(2\pi\theta z) \le 1$, we have $0 < G_{\chi, s}(c) \le G_0(s) := \sum_{z \in \Z} e^{-\pi z^2/s^2} = s\sum_{k \in \Z} e^{-\pi s^2 k^2}$, so for worst-case fixed $\underline{x}$ (even $x_j = 1$ where $\chi(x_j) \equiv 1$!) we have $\prod_{j=1}^r (G_{\chi, s}(x_j)/s) \le (G_0(s)/s)^r$ identically.
+\item \emph{Strict positivity:} $G_{\chi, s}(a) > 0$ for every $\chi \in \widehat{G}$ and every $a \in G$.
+\item \emph{Universal peak at $\theta = 0$:} Since $\operatorname{Re}(\chi(a)^z) = \cos(2\pi\theta z) \le 1$, we have $0 < G_{\chi, s}(a) \le G_0(s) := \sum_{z \in \Z} e^{-\pi z^2/s^2} = s\sum_{k \in \Z} e^{-\pi s^2 k^2}$, so for worst-case fixed $\underline{x}$ (even $x_j = 1$ where $\chi(x_j) \equiv 1$!) we have $\prod_{j=1}^r (G_{\chi, s}(x_j)/s) \le (G_0(s)/s)^r$ identically.
 \end{enumerate}
 
-By $k_{\mathrm{dim}}$-dimensional Poisson summation, $\rho_s(\cL_{M_*}) = \frac{s^{k_{\mathrm{dim}}}}{\det(\cL_{M_*})}\bigl(1 + \rho_{1/s}(\cL_{M_*}^* \setminus \{0\})\bigr)$. Comparing with~\eqref{eq:gauss-char-id} and noting that $\prod_i G_{\chi, s}(c_i)$ is constant on cosets of $H^\perp$ (each of size $|H^\perp| = |\widehat{G}^{M_*}|/\det(\cL_{M_*})$) yields the \emph{exact coset-cancelled dual-tail identity}:
+By $k_{\mathrm{dim}}$-dimensional Poisson summation, $\rho_s(\cL_{M_*}) = \frac{s^{k_{\mathrm{dim}}}}{\det(\cL_{M_*})}\bigl(1 + \rho_{1/s}(\cL_{M_*}^* \setminus \{0\})\bigr)$. Comparing with~\eqref{eq:gauss-char-id} and noting that $\prod_i G_{\chi, s}(a_i)$ is constant on cosets of $H^\perp$ (each of size $|H^\perp| = |\widehat{G}^{M_*}|/\det(\cL_{M_*})$) yields the \emph{exact coset-cancelled dual-tail identity}:
 \begin{equation}\label{eq:exact-dual-tail}
 \rho_{1/s}\bigl(\cL_{M_*}^* \setminus \{0\}\bigr)
 \;=\; \left(\left(\frac{G_0(s)}{s}\right)^{k_{\mathrm{dim}}} - 1\right)
-\;+\; \sum_{\bar{\chi} \in \overline{H} \setminus \{1\}} \prod_{i=1}^{k_{\mathrm{dim}}} \frac{G_{\bar{\chi}, s}(c_i)}{s}.
+\;+\; \sum_{\bar{\chi} \in \overline{H} \setminus \{1\}} \prod_{i=1}^{k_{\mathrm{dim}}} \frac{G_{\bar{\chi}, s}(a_i)}{s}.
 \end{equation}
-Crucially, every character $\chi \in H^\perp$ (including any hypothetical Siegel-zero or QR-adversary character vanishing identically on $\mathbf{b}, \underline{x}$) is absorbed into the main term $s^{k_{\mathrm{dim}}}/\det(\cL_{M_*})$ automatically, without any separate surjectivity hypothesis.
+Crucially, every character $\chi \in H^\perp$ (including any hypothetical Siegel-zero or QR-adversary character vanishing identically on $H_0$) is absorbed into the main term $s^{k_{\mathrm{dim}}}/\det(\cL_{M_*})$ automatically, without any separate surjectivity hypothesis.
 
 \begin{lemma}[Deterministic Injective Binomial Small-Order Tail]\label{lem:binom-38}
-Let $\Omega_0 \ge 2$ and $s \ge \Omega_0$. For \emph{every} tuple $\mathbf{c} = (c_1, \dots, c_{k_{\mathrm{dim}}}) \in (G^{M_*})^{k_{\mathrm{dim}}}$ (zero randomness needed),
+Let $\Omega_0 \ge 2$ and $s \ge \Omega_0$. For \emph{every} tuple $\mathbf{a} = (a_1, \dots, a_{k_{\mathrm{dim}}}) \in G^{k_{\mathrm{dim}}}$ (zero randomness needed),
 \begin{equation}\label{eq:binom-38}
 \left(\left(\frac{G_0(s)}{s}\right)^{k_{\mathrm{dim}}} - 1\right)
-\;+\; \sum_{\substack{\bar{\chi} \in \overline{H} \setminus \{1\} \\ \ord_{\overline{H}}(\bar{\chi}) \le \Omega_0}} \prod_{i=1}^{k_{\mathrm{dim}}} \frac{G_{\bar{\chi}, s}(c_i)}{s}
+\;+\; \sum_{\substack{\bar{\chi} \in \overline{H} \setminus \{1\} \\ \ord_{\overline{H}}(\bar{\chi}) \le \Omega_0}} \prod_{i=1}^{k_{\mathrm{dim}}} \frac{G_{\bar{\chi}, s}(a_i)}{s}
 \;\le\; \left(1 + 3 e^{-\pi s^2} + 3 \Omega_0^2\, e^{-\pi (s/\Omega_0)^2}\right)^{k_{\mathrm{dim}}} - 1.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-The evaluation homomorphism $\Phi : \overline{H} \hookrightarrow (\C^\times)^{k_{\mathrm{dim}}}$, $\bar{\chi} \mapsto (\bar{\chi}(c_1), \dots, \bar{\chi}(c_{k_{\mathrm{dim}}}))$, is injective by definition of $H^\perp$. Every $\bar{\chi} \in \overline{H} \setminus \{1\}$ of order $q \le \Omega_0$ maps into $(\{1\} \cup U_{\Omega_0}^*)^{k_{\mathrm{dim}}} \setminus \{(1,\dots,1)\}$, where $U_{\Omega_0}^* := \{e(a/q) : 2 \le q \le \Omega_0,\, 1 \le a < q,\, \gcd(a,q) = 1\}$ has size $|U_{\Omega_0}^*| = \sum_{q=2}^{\Omega_0} \varphi(q) \le \Omega_0^2$. For every $\zeta = e(\theta) \in U_{\Omega_0}^*$, $|\theta| \in [1/\Omega_0, 1/2]$, so comparing with a geometric series gives $G_{\zeta, s}/s \le 3 e^{-\pi(s/\Omega_0)^2}$ (formalized as \texttt{gaussDual\_off\_zero\_le}), while $G_0(s)/s \le 1 + 3 e^{-\pi s^2}$. Summing the nonnegative product weights over the injective image and applying the binomial expansion cancels $(G_0(s)/s)^{k_{\mathrm{dim}}}$ cleanly to yield~\eqref{eq:binom-38}.
+The evaluation homomorphism $\Phi : \overline{H} \hookrightarrow (\C^\times)^{k_{\mathrm{dim}}}$, $\bar{\chi} \mapsto (\bar{\chi}(a_1), \dots, \bar{\chi}(a_{k_{\mathrm{dim}}}))$, is injective by definition of $H^\perp$. Every $\bar{\chi} \in \overline{H} \setminus \{1\}$ of order $q \le \Omega_0$ maps into $(\{1\} \cup U_{\Omega_0}^*)^{k_{\mathrm{dim}}} \setminus \{(1,\dots,1)\}$, where $U_{\Omega_0}^* := \{e(a/q) : 2 \le q \le \Omega_0,\, 1 \le a < q,\, \gcd(a,q) = 1\}$ has size $|U_{\Omega_0}^*| = \sum_{q=2}^{\Omega_0} \varphi(q) \le \Omega_0^2$. For every $\zeta = e(\theta) \in U_{\Omega_0}^*$, $|\theta| \in [1/\Omega_0, 1/2]$, so comparing with a geometric series gives $G_{\zeta, s}/s \le 3 e^{-\pi(s/\Omega_0)^2}$ (formalized as \texttt{gaussDual\_off\_zero\_le}), while $G_0(s)/s \le 1 + 3 e^{-\pi s^2}$. Summing the nonnegative product weights over the injective image and applying the binomial expansion cancels $(G_0(s)/s)^{k_{\mathrm{dim}}}$ cleanly to yield~\eqref{eq:binom-38}.
 \end{proof}
 
-Choosing $s := \Omega_0\sqrt{\ln(\Omega_0^2 k_{\mathrm{dim}}^2)}$ makes the right-hand side of~\eqref{eq:binom-38} strictly $< 10^{-3}$ for all $\Omega_0 \ge 100$.
+Choosing $s := \Omega_0\sqrt{\ln(\Omega_0^2 k_{\mathrm{dim}}^2)}$ makes the right-hand side of~\eqref{eq:binom-38} strictly $< 10^{-3}$ for all $\Omega_0 \ge 100$, and satisfies $s \ge 10\Omega_0$ whenever $\Omega_0 k_{\mathrm{dim}} \ge e^{50}$ (which holds comfortably for all $\log_2 N \ge 65{,}536$, where $\ln(\Omega_0 k_{\mathrm{dim}}) > 281$).
 
 \subsection{Direct \texorpdfstring{$L^1$}{L1} Markov decoupling, spacing bounds, and Banaszczyk transference}
 
@@ -403,11 +402,11 @@ Now fix parameters $(\alpha_0, \beta, c_v, C_0, \gamma)$ satisfying
 \begin{equation}\label{eq:l1-constraints}
 0 < \alpha_0, \qquad 0 < \beta < 1 < c_v, \qquad c_v \alpha_0 < \beta, \qquad \frac{c_v}{\beta} < C_0,
 \end{equation}
-and set $\Omega_0 := \exp(C_0 L_{\mathrm{scale}})$, $V_1 := d^{-\gamma}$. Whenever $4.8\,|\cE_{V_1}| d^\gamma < \Omega_0$, Lemma~\ref{lem:l1-spacing}(a) gives $\mu(\chi) < 1.3\, d^{-\gamma} = e^{-t_{\min}}$ for every $\chi$ with $\ord(\chi) > \Omega_0$, where $t_{\min} := \gamma \ln d - \ln(1.3)$ (twice as large as the $L^2$ threshold $\frac{\gamma}{2}\ln d$). Partition $\{\chi \in \widehat{G}^{M_*} : \ord(\chi) > \Omega_0\}$ into integer level sets
+and set $\Omega_0 := \exp(C_0 L_{\mathrm{scale}})$, $V_1 := d^{-\gamma}$ (assuming $d \ge 22$ and $\Omega_0 k_{\mathrm{dim}} \ge e^{50}$, both holding for every $\log_2 N \ge 65{,}536$). Whenever $4.8\,|\cE_{V_1}| d^\gamma < \Omega_0$, Lemma~\ref{lem:l1-spacing}(a) gives $\mu(\chi) < 1.3\, d^{-\gamma} = e^{-t_{\min}}$ for every $\chi$ with $\ord(\chi) > \Omega_0$, where $t_{\min} := \gamma \ln d - \ln(1.3)$ (twice as large as the $L^2$ threshold $\frac{\gamma}{2}\ln d$). Partition $\{\chi \in \widehat{G}^{M_*} : \ord(\chi) > \Omega_0\}$ into integer level sets
 \[
 S_m \;:=\; \bigl\{\chi \in \widehat{G}^{M_*} : \ord(\chi) > \Omega_0 \text{ and } e^{-(m+1)} < \mu(\chi)^d \le e^{-m}\bigr\}, \qquad m \ge m_0 := \lceil t_{\min} d \rceil.
 \]
-For $m > \lfloor \ln N / \beta \rfloor$, we trivially have $|S_m| \le \varphi(N) < N \le e^{\beta m}$. For $m \in [m_0, \lfloor \ln N / \beta \rfloor]$, write $t := m/d \in [t_{\min}, t_{\max}]$ with $t_{\max} := L_{\mathrm{scale}} / \beta$, and set $V := e^{-c_v t}$, $\Delta := \lceil e^{c_v t}\rceil$. Provided $(c_v - 1) t_{\min} > \ln(2.2)$ (absorbing the $+1/d$ level-set fencepost) and $\Omega_0 \ge 20 e^{c_v t_{\max}}$, any $\chi \in S_m$ satisfies $\mu(\chi) > e^{-t - 1/d} > 2.1 V$, so by the contrapositive of Lemma~\ref{lem:l1-spacing}(b), $B_V(\chi)$ contains distinct $z_1, z_2$ with $1 \le h := |z_2 - z_1| < \Delta$. Thus $\chi^h = \chi^{z_2}\chi^{-z_1} \in \cE_V \cdot \cE_V^{-1}$, and Lemma~\ref{lem:unified-34}(2) bounds the fiber size of $\chi \mapsto \chi^h$ on $\widehat{G}^{M_*}$ by $K(M_* h)/K(M_*) \le h^{\alpha_0 d}$, giving the analogue of Pilatte Lemma~3.13:
+For $m > \lfloor \ln N / \beta \rfloor$, we trivially have $|S_m| \le \varphi(N) < N \le e^{\beta m}$. For $m \in [m_0, \lfloor \ln N / \beta \rfloor]$, write $t := m/d \in [t_{\min}, t_{\max}]$ with $t_{\max} := L_{\mathrm{scale}} / \beta$, and set $V := e^{-c_v t}$, $\Delta := \lceil e^{c_v t}\rceil$. Provided $(c_v - 1) t_{\min} > \ln(2.2)$ (since $d \ge 22$ gives $\ln(2.1) + 1/d < \ln(2.2)$, absorbing the $+1/d$ level-set fencepost) and $\Omega_0 \ge 20 e^{c_v t_{\max}}$, any $\chi \in S_m$ satisfies $\mu(\chi) > e^{-t - 1/d} > 2.1 V$, so by the contrapositive of Lemma~\ref{lem:l1-spacing}(b), $B_V(\chi)$ contains distinct $z_1, z_2$ with $1 \le h := |z_2 - z_1| < \Delta$. Thus $\chi^h = \chi^{z_2}\chi^{-z_1} \in \cE_V \cdot \cE_V^{-1}$, and Lemma~\ref{lem:unified-34}(2) bounds the fiber size of $\chi \mapsto \chi^h$ on $\widehat{G}^{M_*}$ by $K(M_* h)/K(M_*) \le h^{\alpha_0 d}$, giving the analogue of Pilatte Lemma~3.13:
 \begin{equation}\label{eq:lem313}
 |S_m| \;\le\; \sum_{h=1}^{\Delta - 1} |\cE_V|^2 \cdot \frac{K(M_* h)}{K(M_*)}
 \;\le\; |\cE_V|^2\, \Delta^{1 + \alpha_0 d}
@@ -421,7 +420,15 @@ Summing the geometric tail over all $m \ge m_0$ yields
 \end{equation}
 By Markov's inequality, with probability $\ge 1 - \frac{10.01\, e^{-(1-\beta) m_0}}{1 - e^{-(1-\beta)}}$ over $\mathbf{b} \in \cP_N(X)^d$, we have $\Sigma_{\mathrm{large}}(\mathbf{b}) \le 0.1$, whence~\eqref{eq:exact-dual-tail} and Lemma~\ref{lem:binom-38} give $\rho_{1/s}(\cL_{M_*}^* \setminus \{0\}) < 0.11 < 1/2$.
 
-Finally, by Poisson summation on every shifted coset $\cL_{M_*} - u$ ($u \in \R^{k_{\mathrm{dim}}}$), $\rho_s(\cL_{M_*} - u) \ge \frac{s^{k_{\mathrm{dim}}}}{\det(\cL_{M_*})}(1 - \rho_{1/s}(\cL_{M_*}^* \setminus \{0\})) > \frac{1}{2}\frac{s^{k_{\mathrm{dim}}}}{\det(\cL_{M_*})}$, while Banaszczyk's Lemma~1.5~\cite{Banaszczyk1993} gives $\rho_s((\cL_{M_*} - u) \setminus B(0, \sqrt{k_{\mathrm{dim}}}\, s)) \le (\sqrt{2\pi e}\, e^{-\pi})^{k_{\mathrm{dim}}} \rho_s(\cL_{M_*}) < 0.18 \cdot \frac{3}{2}\frac{s^{k_{\mathrm{dim}}}}{\det(\cL_{M_*})} < \rho_s(\cL_{M_*} - u)$. Thus every $u \in \R^{k_{\mathrm{dim}}}$ lies at strict distance $< R := \sqrt{k_{\mathrm{dim}}}\, s$ from $\cL_{M_*}$.
+Finally, by Poisson summation on every shifted coset $\cL_{M_*} - u$ ($u \in \R^{k_{\mathrm{dim}}}$), $\rho_s(\cL_{M_*} - u) \ge \frac{s^{k_{\mathrm{dim}}}}{\det(\cL_{M_*})}(1 - \rho_{1/s}(\cL_{M_*}^* \setminus \{0\})) > \frac{1}{2}\frac{s^{k_{\mathrm{dim}}}}{\det(\cL_{M_*})}$, while Banaszczyk's Lemma~1.5(ii)~\cite{Banaszczyk1993} for shifted cosets (including the factor~$2$) gives
+\begin{align*}
+\rho_s\bigl((\cL_{M_*} - u) \setminus B(0, \sqrt{k_{\mathrm{dim}}}\, s)\bigr)
+&\;<\; 2\bigl(\sqrt{2\pi e}\, e^{-\pi}\bigr)^{k_{\mathrm{dim}}} \rho_s(\cL_{M_*}) \\
+&\;\le\; 2(0.1786)^2 \cdot \frac{3}{2}\frac{s^{k_{\mathrm{dim}}}}{\det(\cL_{M_*})}
+\;<\; 0.096\,\frac{s^{k_{\mathrm{dim}}}}{\det(\cL_{M_*})}
+\;<\; \rho_s(\cL_{M_*} - u),
+\end{align*}
+using $k_{\mathrm{dim}} = d + r \ge 2$ (as $2\cdot 0.1786^2 \cdot 1.5 = 0.0957 < 0.5$). Thus every $u \in \R^{k_{\mathrm{dim}}}$ lies at strict distance $< R := \sqrt{k_{\mathrm{dim}}}\, s$ from $\cL_{M_*}$.
 
 \begin{lemma}[3-Line Covering-Radius-to-$\lambda_n$ Transfer]\label{lem:cov-to-lambda}
 Let $\cL \subseteq \R^n$ be any subset (not even assumed discrete) and $R > 0$ satisfy $\forall u \in \R^n,\, \exists v \in \cL,\, \|v - u\|_2 < R$. Then $\operatorname{span}_\R\{v \in \cL : \|v\|_2 < 2R\} = \R^n$, so $\cL$ contains $n$ linearly independent vectors of Euclidean norm $< 2R$.
@@ -432,18 +439,20 @@ Let $V := \operatorname{span}_\R\{v \in \cL : \|v\|_2 < 2R\}$. If $V \neq \R^n$,
 \end{proof}
 
 Scaling the resulting $k_{\mathrm{dim}}$ linearly independent vectors of $\cL_{M_*}$ by $M_* < e^{L_{\mathrm{scale}}/\alpha_0}$ yields $d+r$ linearly independent vectors in $\cL(\mathbf{b}, \underline{x})$ of Euclidean norm
-\[
-<\; 2\sqrt{d+r}\, M_* s \;=\; \exp\!\left(\left(\frac{1}{\alpha_0} + C_0 + o(1)\right) L_{\mathrm{scale}}\right).
-\]
-Under the $L^1$ constraints~\eqref{eq:l1-constraints}, we always have $1/\alpha_0 + C_0 > 2$ (proved in Lean as \texttt{l1\_\allowbreak basis\_\allowbreak exponent\_\allowbreak lower\_\allowbreak bound\_\allowbreak two}), and letting $(c_v, \beta, \alpha_0, C_0) \to (1^+, 1^-, 1^-, 1^+)$ attains the exact asymptotic limit $e^{(2+o(1)) L_{\mathrm{scale}}}$. In Flipped Case~2 ($X = e^{100 d}$, $\Omega_0 = e^{d\ln d}$), $M_* = e^{O(d)}$ is absorbed into $o(d\ln d)$, giving basis norm $e^{(1+o(1)) d\ln d}$ ($3\times$ tighter than Pilatte's sharp-box $e^{(3+o(1)) d\ln d}$).
+\begin{align*}
+<\; 2\sqrt{d+r}\, M_* s
+&\;<\; 2\sqrt{d+r}\sqrt{\ln\bigl(\Omega_0^2(d+r)^2\bigr)}\,\exp\!\left(\left(\frac{1}{\alpha_0} + C_0\right) L_{\mathrm{scale}}\right) \\
+&\;=\; \exp\!\left(\left(\frac{1}{\alpha_0} + C_0 + o(1)\right) L_{\mathrm{scale}}\right).
+\end{align*}
+For our explicit $L^1$ tuple $(\alpha_0, C_0) = (0.72, 1.30)$, the leading exponent is $1/\alpha_0 + C_0 = 968/360 = 2.6888\ldots \le 2.6889$. Including the exact polynomial prefactor $2\sqrt{d+r}\sqrt{\ln(\Omega_0^2(d+r)^2)}$ certifies $\lambda_{d+r} \le e^{2.720 d}$ uniformly for every $\log_2 N \ge 65{,}536$ (worst-case $2.71950\, d$ when $L_{\mathrm{scale}} = d = 214$, and $2.6978\, d$ at $\log_2 N = 65{,}536$; dropping strictly below $e^{2.689 d}$ for all $\log_2 N \ge 2^{35}$), and certifies $\lambda_{d+r} \le e^{2.692 L_{\mathrm{scale}}}$ ($L^1$) and $\lambda_{d+r} \le e^{5.886 L_{\mathrm{scale}}}$ ($L^2$, where $1/0.30 + 2.55 = 5.8833\ldots$) uniformly for all $\log_2 N \ge 2^{20}$ in the rebalanced regime. Under the $L^1$ constraints~\eqref{eq:l1-constraints}, we always have $1/\alpha_0 + C_0 > 2$ (proved in Lean as \texttt{l1\_\allowbreak basis\_\allowbreak exponent\_\allowbreak lower\_\allowbreak bound\_\allowbreak two}), and letting $(c_v, \beta, \alpha_0, C_0) \to (1^+, 1^-, 1^-, 1^+)$ attains the exact asymptotic limit $e^{(2+o(1)) L_{\mathrm{scale}}}$. In Flipped Case~2 ($X = e^{100 d}$, $\Omega_0 = e^{d\ln d}$), $M_* = e^{O(d)}$ is absorbed into $o(d\ln d)$, giving basis norm $e^{(1+o(1)) d\ln d}$ ($3\times$ tighter than the $e^{(3+o(1)) d\ln d}$ bound that Pilatte's sharp-box Lemma~3.8 geometry would yield).
 
 \subsection{Multi-scale explicit verification of all six inequalities}
 
-Table~\ref{tab:multiscale} records the complete multi-scale audit (from \path{scratch/door2-unconditional-regev-quantum-factoring.py}) of all six explicit inequalities---(1)~$k \ge 2$, Rosser--Schoenfeld, $k/X \le 0.005$, and $\omega(N)/\pi(X) < 0.01$; (2)~Lemma~\ref{lem:binom-38} error $< 10^{-3}$; (3)~Lemma~3.11 log-ratio $< 0$; (4)~Lemma~3.12 margin $> 0$ at both $t_{\min}$ and $t_{\max}$; (5)~Lemma~3.13 log-margin $< 0$ at both $t_{\min}$ and $t_{\max}$ including the exact $\lceil e^{c_v t}\rceil$ rounding term; and (6)~Proposition~3.14 geometric tail $\ln < -10$ with exact ceiling $m_0 = \lceil t_{\min} d\rceil$.
+Table~\ref{tab:multiscale} records the complete multi-scale audit (from \path{scratch/door2-unconditional-regev-quantum-factoring.py}) of all six explicit inequalities---(1)~$k \ge 2$, Rosser--Schoenfeld, $k/X \le 0.005$, and $\omega(N)/\pi(X) < 0.01$; (2)~Lemma~\ref{lem:binom-38} error $< 10^{-3}$ together with $\Omega_0 k_{\mathrm{dim}} \ge e^{50}$ and $d \ge 22$; (3)~Lemma~3.11 log-ratio $< 0$; (4)~Lemma~3.12 margin $> 0$ at both $t_{\min}$ and $t_{\max}$; (5)~Lemma~3.13 log-margin $< 0$ at both $t_{\min}$ and $t_{\max}$ including the exact $\lceil e^{c_v t}\rceil$ rounding term; and (6)~Proposition~3.14 geometric tail $\ln < -10$ with exact ceiling $m_0 = \lceil t_{\min} d\rceil$.
 
 \begin{table}[htbp]
 \centering
-\caption{Multi-scale $100\%$ explicit verification of all six inequalities across Fixed-$d$ $L^1$ (strict ceiling-$k$, $X \le d^{12 d}$, norm $\le e^{2.689 d}$), Rebalanced Regime~A ($d = \lceil\sqrt{\ln N/\ln\ln N}\rceil$, both $L^2$ $C_0=2.55$ and $L^1$ $C_0=1.30$), and Flipped Case~2 ($X = e^{100 d}$, norm $\le e^{(1+o(1)) d\ln d}$). All checks include worst-case $r = 2$ (covering both factoring and DLP).}\label{tab:multiscale}
+\caption{Multi-scale $100\%$ explicit verification of all six inequalities (with unified $\Omega_0 = \exp(C_0 L_{\mathrm{scale}})$) across Fixed-$d$ $L^1$ (strict ceiling-$k$, $X \le d^{12 d}$, certified prefactor-inclusive norm $\le e^{2.720 d}$ for $\log_2 N \ge 65{,}536$ and $< e^{2.689 d}$ for $\log_2 N \ge 2^{35}$), Rebalanced Regime~A ($d = \lceil\sqrt{\ln N/\ln\ln N}\rceil$, certified $L^2$ $e^{5.886 L}$ and $L^1$ $e^{2.692 L}$), and Flipped Case~2 ($X = e^{100 d}$, norm $\le e^{(1+o(1)) d\ln d}$). All checks include worst-case $r = 2$ (covering both factoring and DLP).}\label{tab:multiscale}
 \scriptsize
 \setlength{\tabcolsep}{2.8pt}
 \renewcommand{\arraystretch}{1.12}
@@ -451,27 +460,27 @@ Table~\ref{tab:multiscale} records the complete multi-scale audit (from \path{sc
 \toprule
 Regime & $\log_2 N$ & $d$ & $k$ & eff.\ $C_X$ / $\frac{dm}{n}$ & L3.11 & gap~3.12 & worst~3.13 & $\ln$P3.14 & Status \\
 \midrule
-\multicolumn{10}{@{}l}{\textbf{Panel A: Fixed-$d$ $L^1$ Ceiling-$k$ ($\alpha_0{=}0.72,\ \beta{=}0.92,\ c_v{=}1.12,\ C_0{=}1.30,\ C_X{=}12,\ \gamma{=}3 \Rightarrow e^{2.689 d}$)}} \\
+\multicolumn{10}{@{}l}{\textbf{Panel A: Fixed-$d$ $L^1$ Ceiling-$k$ ($\alpha_0{=}0.72,\ \beta{=}0.92,\ c_v{=}1.12,\ C_0{=}1.30,\ C_X{=}12,\ \gamma{=}3$; norm $\le e^{2.720 d}$)}} \\
 \midrule
-Fixed-$d$ $L^1$ & $2^{14}$ & 107 & 2 & 11.36 & $-4.9{\times}10^1$ & 0.86 & $+0.0053$ & $-115.2$ & pre-as \\
-\textbf{Fixed-$d$ $L^1$} & \textbf{$2^{16}$} & \textbf{214} & \textbf{4} & \textbf{9.89} & \textbf{$-9.1{\times}10^1$} & \textbf{1.11} & \textbf{$-0.0005$} & \textbf{$-268.6$} & \textbf{PASS} \\
+Fixed-$d$ $L^1$ & $2^{14}$ & 107 & 2 & 11.36 & $-4.8{\times}10^1$ & 0.86 & $+0.0053$ & $-115.2$ & pre-as \\
+\textbf{Fixed-$d$ $L^1$} & \textbf{$2^{16}$} & \textbf{214} & \textbf{4} & \textbf{9.89} & \textbf{$-8.9{\times}10^1$} & \textbf{1.11} & \textbf{$-0.0005$} & \textbf{$-268.6$} & \textbf{PASS} \\
 Fixed-$d$ $L^1$ & $2^{20}$ & 853 & 11 & 11.48 & $-5.0{\times}10^2$ & 1.61 & $-0.0381$ & $-1361.2$ & PASS \\
 Fixed-$d$ $L^1$ & $2^{30}$ & 27282 & 223 & 11.98 & $-1.7{\times}10^4$ & 2.86 & $-0.0665$ & $-66302.7$ & PASS \\
 Fixed-$d$ $L^1$ & $2^{40}$ & 872997 & 5319 & 12.00 & $-5.6{\times}10^5$ & 4.10 & $-0.0784$ & $-2.85{\times}10^6$ & PASS \\
 \midrule
-\multicolumn{10}{@{}l}{\textbf{Panel B: Rebalanced Regime~A ($d = \lceil\sqrt{\ln N/\ln\ln N}\rceil$; $L^2$ $c_k{=}0.02, C_0{=}2.55$; $L^1$ $c_k{=}0.015, C_0{=}1.30$)}} \\
+\multicolumn{10}{@{}l}{\textbf{Panel B: Rebalanced Regime~A ($L^2$: $\alpha_0{=}0.30,\beta{=}0.90,c_v{=}2.15,C_0{=}2.55,c_k{=}0.02,\gamma{=}6$; $L^1$: Panel~A, $c_k{=}0.015$)}} \\
 \midrule
-Rebal.\ $L^2$ ($e^{5.88 L}$) & $2^{20}$ & 233 & 4 & $dm/n=58.2$ & $-7.6{\times}10^3$ & 1.35 & $-0.0703$ & $-370.0$ & PASS \\
-Rebal.\ $L^2$ ($e^{5.88 L}$) & $2^{28}$ & 3126 & 62 & $dm/n=50.4$ & $-1.4{\times}10^5$ & 2.52 & $-0.0535$ & $-7428.6$ & PASS \\
-Rebal.\ $L^2$ ($e^{5.88 L}$) & $2^{40}$ & 166902 & 3338 & $dm/n=50.0$ & $-1.1{\times}10^7$ & 4.31 & $-0.0534$ & $-5.96{\times}10^5$ & PASS \\
-\textbf{Rebal.\ $L^1$ ($e^{2.69 L}$)} & \textbf{$2^{20}$} & \textbf{233} & \textbf{3} & \textbf{$dm/n=77.7$} & \textbf{$-3.9{\times}10^3$} & \textbf{1.14} & \textbf{$-0.0302$} & \textbf{$-297.4$} & \textbf{PASS} \\
-Rebal.\ $L^1$ ($e^{2.69 L}$) & $2^{28}$ & 3126 & 46 & $dm/n=68.0$ & $-7.4{\times}10^4$ & 2.08 & $-0.0250$ & $-5969.4$ & PASS \\
-Rebal.\ $L^1$ ($e^{2.69 L}$) & $2^{40}$ & 166902 & 2503 & $dm/n=66.7$ & $-5.7{\times}10^6$ & 3.51 & $-0.0243$ & $-4.78{\times}10^5$ & PASS \\
+Rebal.\ $L^2$ ($e^{5.886 L}$) & $2^{20}$ & 233 & 4 & $dm/n=58.2$ & $-7.6{\times}10^3$ & 1.35 & $-0.0703$ & $-370.0$ & PASS \\
+Rebal.\ $L^2$ ($e^{5.886 L}$) & $2^{28}$ & 3126 & 62 & $dm/n=50.4$ & $-1.4{\times}10^5$ & 2.52 & $-0.0535$ & $-7428.6$ & PASS \\
+Rebal.\ $L^2$ ($e^{5.886 L}$) & $2^{40}$ & 166902 & 3338 & $dm/n=50.0$ & $-1.1{\times}10^7$ & 4.31 & $-0.0534$ & $-5.96{\times}10^5$ & PASS \\
+\textbf{Rebal.\ $L^1$ ($e^{2.692 L}$)} & \textbf{$2^{20}$} & \textbf{233} & \textbf{3} & \textbf{$dm/n=77.7$} & \textbf{$-3.9{\times}10^3$} & \textbf{1.14} & \textbf{$-0.0302$} & \textbf{$-297.4$} & \textbf{PASS} \\
+Rebal.\ $L^1$ ($e^{2.692 L}$) & $2^{28}$ & 3126 & 46 & $dm/n=68.0$ & $-7.4{\times}10^4$ & 2.08 & $-0.0250$ & $-5969.4$ & PASS \\
+Rebal.\ $L^1$ ($e^{2.692 L}$) & $2^{40}$ & 166902 & 2503 & $dm/n=66.7$ & $-5.7{\times}10^6$ & 3.51 & $-0.0243$ & $-4.78{\times}10^5$ & PASS \\
 \midrule
 \multicolumn{10}{@{}l}{\textbf{Panel C: Flipped Case~2 ($X = e^{100 d}$, $\Omega_0 = e^{d\ln d}$, basis norm $\le e^{(1+o(1)) d\ln d}$)}} \\
 \midrule
-Flipped~C2 & $2^{16}$ & 214 & 3 & --- & $<0$ & 1.11 & $-0.0273$ & $-268.6$ & PASS \\
-Flipped~C2 & $2^{30}$ & 27282 & 273 & --- & $<0$ & 2.86 & $-0.0559$ & $-66302.7$ & PASS \\
+Flipped~C2 & $2^{16}$ & 214 & 3 & --- & $-1.0{\times}10^3$ & 1.11 & $-0.0273$ & $-268.6$ & PASS \\
+Flipped~C2 & $2^{30}$ & 27282 & 273 & --- & $-2.6{\times}10^5$ & 2.86 & $-0.0559$ & $-66302.7$ & PASS \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -482,7 +491,7 @@ Flipped~C2 & $2^{30}$ & 27282 & 273 & --- & $<0$ & 2.86 & $-0.0559$ & $-66302.7$
 \section{Quantum Circuit Architecture: Rebalanced Blocked-RV, Blocked-RV+KMY, and Honest Blocked-VKG}\label{sec:circuits}
 %% ============================================================================
 
-We now prove Theorem~\ref{thm:circuit-frontier} by combining Theorem~\ref{thm:short-basis} with block-partitioned Ragavan--Vaikuntanathan~\cite{RagavanVaikuntanathan2024} Fibonacci exponentiation and analyzing all three qubit/gate regimes honestly.
+We now prove Theorem~\ref{thm:circuit-frontier} by pairing Theorem~\ref{thm:short-basis} with block-partitioned Fibonacci exponentiation~\cite{RagavanVaikuntanathan2024} and analyzing all three qubit/gate regimes honestly.
 
 \subsection{Blocked-RV exponentiation and the RV inverse identity}
 
@@ -515,7 +524,7 @@ Set $d := \lceil\sqrt{\ln N / \ln\ln N}\rceil = \Theta(\sqrt{n/\log n})$ and $k 
 \log_2 R \;=\; \Theta\!\left(d + \frac{\ln \det(\cL)}{d + 4} + \log_2 \lambda_{d+r}(\cL)\right) \;=\; \Theta\!\left(\sqrt{n\log n}\right) \;=:\; \ell,
 \]
 because the LLL approximation factor $2^{(d+m_{\mathrm{runs}})/2} = 2^{O(\sqrt{n/\log n})}$ is strictly dominated by $\exp(\Theta(\sqrt{n\log n}))$. Hence the exponent register holds $d\,\ell = \Theta(n)$ qubits!
-\item Choosing $k_1 := \max\!\bigl(1,\, \lfloor n / (m \log_2 n) \rfloor\bigr)$ gives block bit-length $L_{\mathrm{blk}} = k_1 m \le n / \log_2 n$ and $B_{\mathrm{grp}} = \lceil d / k_1\rceil = \Theta(\log n)$ blocks (asymptotically for $n \ge 2^{30}$; for pre-asymptotic $n \le 2^{28}$, $k_1 = 1$, where the binary tree vanishes and each prime multiplies directly into the Fibonacci register).
+\item Choosing $k_1 := \max\!\bigl(1,\, \lfloor n / (m \log_2 n) \rfloor\bigr)$ gives block bit-length $L_{\mathrm{blk}} = k_1 m \le n / \log_2 n$ and $B_{\mathrm{grp}} = \lceil d / k_1\rceil = \Theta(\log n)$ blocks (asymptotically for $n \ge 2^{29}$ in $L^1$ and $n \ge 2^{28}$ in $L^2$; for pre-asymptotic $n \le 2^{28}$ in $L^1$, $k_1 = 1$, where the binary tree vanishes and each prime multiplies directly into the Fibonacci register).
 \end{itemize}
 Summing the costs using Harvey--van~der~Hoeven~\cite{HarveyVanDerHoeven2021} $O(n\log n)$-gate reversible multiplication:
 \begin{align*}
@@ -525,20 +534,21 @@ Summing the costs using Harvey--van~der~Hoeven~\cite{HarveyVanDerHoeven2021} $O(
 &\;=\; O\!\left(n^{3/2}\log^{5/2} n\right), \\
 \text{Quantum calls} &\;=\; d + r + 4 \;=\; O\!\left(\sqrt{n / \log n}\right).
 \end{align*}
-Across $\log_2 N = 2^{20}\dots 2^{40}$, the normalized gate metric $G / (n^{3/2}\log_2^{5/2} n)$ converges cleanly to a constant ($\approx 180$ in $L^1$ and $\approx 294$ in $L^2$), achieving $>200\times$ to $>5400\times$ concrete gate reduction over Pilatte's parameters.
+Across the valid range $\log_2 N \in [2^{20}, 2^{40}]$ (where $k = \lfloor c_k d\rfloor \ge 2$), the normalized gate metric $G / (n^{3/2}\log_2^{5/2} n)$ converges cleanly to a constant ($\approx 203$ in $L^1$ and $\approx 334$ in $L^2$ including block-tree gates $Q_{\mathrm{tree}}$, versus $\approx 180$ and $\approx 294$ for Fibonacci multiplications alone), achieving $>220\times$ to $>1970\times$ concrete gate reduction over Pilatte's parameters.
 
 \subsection{Proof of Theorem~\ref{thm:circuit-frontier}(b)--(c): Regimes~B1 and B2 (Honest Linear-Qubit Split)}
 
 \smallskip\noindent\textbf{Regime~B1 (Blocked-RV + KMY~\cite{KMY2024}).}
-To reach $O(n)$ qubits while preserving $O_\eps(n^{3/2+\eps})$ gates, we replace the Harvey--van~der~Hoeven out-of-place multiplier inside Rebalanced Blocked-RV by Kahanamoku-Meyer and Yao's~\cite{KMY2024} $O(n)$-qubit, $O_\eps(n^{1+\eps})$-gate out-of-place integer multiplier, and shrink the block size to $k_2 := \max(1, \lfloor n / (m \log_2^3 n)\rfloor)$ ($L_{\mathrm{blk}} \le n / \log_2^3 n$, $B_{\mathrm{grp}} = O(\log^3 n)$). Even naive reversible compilation of the block binary tree uses $O(L_{\mathrm{blk}}\log k_2 \log L_{\mathrm{blk}}) = O(n/\log n) = o(n)$ ancilla qubits, while the exponent register ($d\ell = O(n)$, or $O(d) = o(n)$ under semiclassical QFT~\cite{GriffithsNiu1996}) plus RV Fibonacci registers and KMY workspace use $O(n)$ ($\approx 20n$) qubits total. Total gates per call are $\ell\cdot B_{\mathrm{grp}}\cdot O_\eps(n^{1+\eps}) = O_\eps(n^{3/2+\eps})$ across $O(\sqrt{n/\log n})$ calls.
+To reach $O(n)$ qubits while preserving $O_\eps(n^{3/2+\eps})$ gates, we replace the Harvey--van~der~Hoeven out-of-place multiplier inside Rebalanced Blocked-RV by Kahanamoku-Meyer and Yao's~\cite{KMY2024} $O(n)$-qubit, $O_\eps(n^{1+\eps})$-gate out-of-place integer multiplier, and shrink the block size to $k_2 := \max(1, \lfloor n / (m \log_2^3 n)\rfloor)$ ($L_{\mathrm{blk}} \le n / \log_2^3 n$, $B_{\mathrm{grp}} = O(\log^3 n)$). Even naive reversible compilation of the block binary tree uses $O(L_{\mathrm{blk}}\log k_2 \log L_{\mathrm{blk}}) = O(n/\log n) = o(n)$ ancilla qubits. Following Ragavan and Vaikuntanathan~\cite[Main Theorem~1.1 and Corollary~1.3]{RagavanVaikuntanathan2024} (whose Algorithm~5.2 holds the $d\ell = \Theta(n)$ exponent qubits concurrently and achieves $(10.32 + o(1))n$ qubits heuristically when paired with KMY), combining the $d\ell = \Theta(n)$ exponent register, the RV Fibonacci registers, and KMY's linear-space workspace uses $O(n)$ ($\approx 20n$) qubits unconditionally. Total gates per call are $\ell\cdot B_{\mathrm{grp}}\cdot O_\eps(n^{1+\eps}) = O_\eps(n^{3/2+\eps})$ across $O(\sqrt{n/\log n})$ calls.
 
 \smallskip\noindent\textbf{Regime~B2 (Blocked-VKG + Luo et al.~\cite{LuoEtAl2026}, honest audit).}
-Van~Kirk and Gidney~\cite{VanKirkGidney2026} combine semiclassical QFT streaming ($O(d) = o(n)$ exponent qubits) with the $3n + O(\log n)$-qubit in-place modular multiplier of Luo et al.~\cite{LuoEtAl2026}, obtaining $4n + O(\sqrt{n})$ qubits heuristically. Crucially, Luo et al.'s in-place modular multiplication executes two reversible Extended Euclidean Algorithm modular inversions $|x\rangle \mapsto |x^{-1} \bmod N\rangle$ costing $O(n^2)$ Toffoli gates each (\cite[Section~5.4.1, Corollary~5.9, Appendix~B]{VanKirkGidney2026}; KMY~\cite{KMY2024} accelerates out-of-place multiplication, \emph{not} EEA inversion). Thus heuristic VKG+Luo runs in $O(n^{5/2}\log n)$ gates/call (not $O_\eps(n^{3/2+\eps})$), and pairing it with $B_{\mathrm{grp}} = \Theta(\log^4 n)$ blocks ($L_{\mathrm{blk}} = \Theta(n/\log^3 n)$ so tree ancillas are $o(n)$) yields unconditional $(4+o(1))n$ qubits and $O(n^{5/2}\log^5 n)$ gates/call ($O(n^{5/2}\log^{9/2} n)$ rebalanced).
+Van~Kirk and Gidney~\cite{VanKirkGidney2026} combine semiclassical QFT streaming~\cite{GriffithsNiu1996} ($O(d) = o(n)$ exponent qubits) with the $3n + O(\log n)$-qubit in-place modular multiplier of Luo et al.~\cite{LuoEtAl2026}, obtaining $4n + O(\sqrt{n})$ qubits heuristically. Crucially, Luo et al.'s in-place modular multiplication executes two reversible Extended Euclidean Algorithm modular inversions $|x\rangle \mapsto |x^{-1} \bmod N\rangle$ costing $O(n^2)$ Toffoli gates each (\cite[Section~5.4.1, Corollary~5.9, Appendix~B]{VanKirkGidney2026}; KMY~\cite{KMY2024} accelerates out-of-place multiplication, \emph{not} EEA inversion). Thus heuristic VKG+Luo runs in $O(n^{5/2}\log n)$ gates/call (not $O_\eps(n^{3/2+\eps})$), and pairing it with $B_{\mathrm{grp}} = \Theta(\log^4 n)$ blocks ($L_{\mathrm{blk}} = \Theta(n/\log^3 n)$ so tree ancillas are $o(n)$) yields unconditional $(4+o(1))n$ qubits and $O(n^{5/2}\log^5 n)$ gates/call ($O(n^{5/2}\log^{9/2} n)$ when rebalanced with $B_{\mathrm{grp}} = \Theta(\log^3 n)$ blocks).
 
-Furthermore, VKG's approximate modular-masking step incurs total-variation error $\delta_{\mathrm{mask}} = (d + 4)\sqrt{1 - \varphi(N)/N}$. On a balanced semiprime this is exponentially small, but on a composite-modulus DLP instance such as $N = 3\cdot 5\cdot 7\cdot q$ ($n = 2048$), $\delta_{\mathrm{mask}} = 30.95 \gg 1/4$ breaks the masking step completely! We repair this unconditionally by classically stripping all prime divisors $p \le n^3$ of $N$ (for factoring this splits $N$ immediately; for composite DLP we extract $p^e \parallel N$, solve the DLP modulo $p^e$ classically in $\tilde{O}(p^{1/2}) = \tilde{O}(n^{3/2})$ time via Pohlig--Hellman + BSGS, run Blocked-VKG on the $n^3$-rough cofactor $N'$, and recombine via CRT). On $N'$, every prime factor exceeds $n^3$ and $\omega(N') \le n$, so by Bernoulli's inequality (verified in Lean as \texttt{vkg\_\allowbreak mask\_\allowbreak tv\_\allowbreak error\_\allowbreak after\_\allowbreak stripping}):
+Furthermore, VKG's approximate modular-masking step incurs total-variation error $\delta_{\mathrm{mask}} \le (d + r + 4)\sqrt{1 - \varphi(N)/N}$ across the $d + r + 4$ calls ($r \in \{1, 2\}$). On a balanced semiprime this is exponentially small, but on a composite-modulus DLP instance such as $N = 3\cdot 5\cdot 7\cdot q$ ($n = 2048$, $r = 2$), $\delta_{\mathrm{mask}} = 32.42 \gg 1/4$ breaks the masking step completely! We repair this unconditionally by classically stripping all prime divisors $p \le n^3$ of $N$ (for factoring this splits $N$ immediately; for composite DLP we extract $p^e \parallel N$, solve the DLP modulo $p^e$ classically in $\tilde{O}(p^{1/2}) = \tilde{O}(n^{3/2})$ time via Pohlig--Hellman + BSGS, run Blocked-VKG on the $n^3$-rough cofactor $N'$, and recombine via CRT). On $N'$, every prime factor exceeds $n^3$ and $\omega(N') \le n$, so by Bernoulli's inequality (verified in Lean as \texttt{vkg\_\allowbreak mask\_\allowbreak tv\_\allowbreak error\_\allowbreak after\_\allowbreak stripping}):
 \begin{align*}
 1 - \frac{\varphi(N')}{N'} &\;=\; 1 - \prod_{p \mid N'}\!\left(1 - \frac{1}{p}\right) \;\le\; \sum_{p \mid N'} \frac{1}{p} \;\le\; \frac{n}{n^3} \;=\; \frac{1}{n^2}, \\
-\delta_{\mathrm{mask}} &\;\le\; \frac{d + 4}{n} \;=\; O\!\left(n^{-1/2}\right) \;\ll\; \frac{1}{4}.
+\delta_{\mathrm{mask}} &\;\le\; \frac{d + r + 4}{n} \;=\; O\!\left(n^{-1/2}\right) \;\ll\; \frac{1}{4}
+\qquad (\text{e.g., } 0.0215 \text{ for } r = 2,\ n = 2048).
 \end{align*}
 Even with this repair, we emphasize candidly that Shor+KMY~\cite{KMY2024} ($2n + O(\log n)$ qubits, $O_\eps(n^{2+\eps})$ gates, $O(1)$ calls) strictly dominates Regime~B2 in every resource dimension; Regime~B1 is the genuine linear-qubit sub-$n^2$-gate milestone.
 
@@ -558,16 +568,17 @@ Any unconditional prime-sampling proof over $\cP_N(X)$ satisfies three independe
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
 \item \emph{Minkowski volume:} Since $\det\cL(\mathbf{b}, \underline{x}) = N^{1-o(1)}$ for generic $x$, Minkowski's second theorem forces $\lambda_{d+r}(\cL) \ge N^{1/(d+r)} / 2^{O(1)}$, hence $d\,\ell \ge c_1 n$.
 \item \emph{Lemma~3.13 / moment non-triviality:} In~\eqref{eq:lem313}, controlling $|\cE_V|^2 \Delta^{1+\alpha_0 d} \le e^{\beta t d}$ at $V = e^{-c_v t}$ requires $4 k c_v t \le (\beta - \alpha_0 c_v) t d$, hence $k = O(d)$. Since $X^k < N$ requires $k\,m \ge \Omega(n)$, we obtain $d\,m \ge c_2 n$.
-\item \emph{Dickman--entropy wall:} Ruling out confinement of all primes $p \le X$ inside an index-$\Omega_0$ subgroup ($\ln \Omega_0 = O(\ell)$) via $2k$-th moments, zero-density estimates, or smooth-number Parseval ($\varphi(N)/\Psi(N, X) \asymp u^u$ with $u = (\ln N)/\ln X \asymp n/m$) universally enforces $u\ln u \le O(\ell)$, i.e., $(n/m)\ln n \le O(\ell)$, hence $\ell\,m \ge c_3 n\ln n$.
+\item \emph{Dickman--entropy wall:} If $m > n^{0.6}$, then Minkowski's bound $d\,\ell \ge c_1 n$ already forces $d\,\ell\,m > c_1 n^{1.6} \gg n^{3/2}\sqrt{\ln n}$, so we may assume without loss of generality that $m \le n^{0.6}$, whence $u := (\ln N)/\ln X \asymp n/m \ge \Omega(n^{0.4})$ satisfies $\ln u = \Theta(\ln n)$. Ruling out confinement of all primes $p \le X$ inside an index-$\Omega_0$ subgroup ($\ln \Omega_0 = O(\ell)$) via $2k$-th moments, zero-density estimates, or smooth-number Parseval ($\varphi(N)/\Psi(N, X) \asymp u^u$) then universally enforces $u\ln u \le O(\ell)$, i.e., $(n/m)\ln n \le O(\ell)$, hence $\ell\,m \ge c_3 n\ln n$.
 \end{enumerate}
 Multiplying~(1), (2), and~(3) yields $(d\,\ell\,m)^2 \ge c_1 c_2 c_3\, n^3 \ln n$, i.e., $\ell\, d\, m = \Omega(n^{3/2}\sqrt{\ln n})$. At $d = \sqrt{n/\ln n}$ and $\ell = m = \sqrt{n\ln n}$, all three inequalities hold with equality simultaneously, proving tightness. (Note that under a fixed $d = \sqrt{n}$, constraint~(3) forces $\ell\, m = \Omega(n\ln n)$, giving the strictly weaker $\ell\, d\, m = \Omega(n^{3/2}\ln n)$ and locking gates at $O(n^{3/2}\log^3 n)$; rebalancing to $d = \sqrt{n/\ln n}$ breaks that $d = \sqrt{n}$ lock-in!)
 
 \textbf{(ii) Obstruction~B (Regev's $\eps$-tradeoff).}
 Under Regev's heuristic~\cite{Regev2025}, increasing the dimension to $d = n^{1/2+\eps}$ ($\eps > 0$, classical BKZ time $\exp(\tilde{O}(n^{2\eps}))$) drops $\ell = \Theta(n/d) = \Theta(n^{1/2-\eps})$ and gates per call to $\tilde{O}(n^{3/2-\eps})$. Unconditionally, however, setting $\ell = c_1 n / d$ inside the Dickman wall $\ell\, m \ge c_3 n\ln n$ forces $m \ge (c_3/c_1)\, d\ln n = \Omega(n^{1/2+\eps}\ln n)$, so total bit-volume rises to $\ell\, d\, m \ge c_3\, n^{3/2+\eps}\ln n$---strictly worse than $d = \sqrt{n/\ln n}$ for every $\eps > 0$.
-
-\textbf{(iii) Obstruction~C (Lever-2 alternative generators).}
-To bypass prime-sampling smoothness walls, one might try algebraic generators $b_i = a_i - c_i m \pmod N$ with $n$-bit random $m$ (leveraging character-sum cancellation over $m \in \Z/N\Z$). Inside a quantum bit-slice, however, multiplying $\prod_{i=1}^d (a_i - c_i m)^{z_{i,t}} \bmod N$ requires evaluating a degree-$d$ polynomial with quantum-superposed coefficients at an $n$-bit point $m$, costing $\Omega(d\cdot n\log n)$ gates per slice and $\ell\cdot d\cdot n\log n = \Omega(n^2\log n)$ gates per call (returning to Shor's complexity), while restricting $m$ to small shifts destroys $d$-fold independence. Alternatively, forming $b_i = \prod_{s=1}^K p_s^{A_{i,s}}$ from a shared pool of $K$ small primes $\le Y$ requires $K \log Y \le O(n/\log n)$ to beat Shor's gate budget, leaving $K \le O(n/\log^2 n)$; by Hoeffding's inequality, $\Prob(|\frac{1}{K}\sum_{s=1}^K \chi(p_s)| > 1/2) \approx e^{-cK}$, leaving $\varphi(N) e^{-cK} = e^{(1-o(1))n}$ bad characters uncancelled.
 \end{proof}
+
+\begin{remark}[Heuristic Obstruction~C: Lever-2 random-$m$ and shared-prime generators]\label{rem:obstruction-c}
+To bypass prime-sampling smoothness walls, one might try algebraic generators $b_i = a_i - c_i m \pmod N$ with $n$-bit random $m$ (leveraging character-sum cancellation over $m \in \Z/N\Z$). Inside a quantum bit-slice, however, multiplying $\prod_{i=1}^d (a_i - c_i m)^{z_{i,t}} \bmod N$ naively requires evaluating a degree-$d$ polynomial with quantum-superposed coefficients at an $n$-bit point $m$, costing $\Omega(d\cdot n\log n)$ gates per slice and $\ell\cdot d\cdot n\log n = \Omega(n^2\log n)$ gates per call (returning to Shor's complexity), while restricting $m$ to small shifts destroys $d$-fold independence. Alternatively, forming $b_i = \prod_{s=1}^K p_s^{A_{i,s}}$ from a shared pool of $K$ small primes $\le Y$ requires $K \log Y \le O(n/\log n)$ to stay within Regev's $O(n^{3/2}\log n)$ gate budget, leaving $K \le O(n/\log^2 n)$; heuristically, Hoeffding's inequality gives $\Prob(|\frac{1}{K}\sum_{s=1}^K \chi(p_s)| > 1/2) \approx e^{-cK}$, leaving $\varphi(N) e^{-cK} = e^{(1-o(1))n}$ bad characters uncancelled. We separate this heuristic analysis from Theorem~\ref{thm:barriers} so that Theorem~\ref{thm:barriers} contains exclusively proved barriers.
+\end{remark}
 
 %% ============================================================================
 \section{Machine-Checked Lean~4.37.1 Formalization and Live Numerical Verification}\label{sec:verification}
@@ -575,11 +586,11 @@ To bypass prime-sampling smoothness walls, one might try algebraic generators $b
 
 \subsection{The Lean~4.37.1 formalization (\texorpdfstring{\texttt{RegevQuantum}}{RegevQuantum})}
 
-Table~\ref{tab:lean} summarizes the modular Lean~4.37.1 / Mathlib~4 library \texttt{RegevQuantum} (\texttt{lean/RegevQuantum/}), which compiles via \texttt{lake build RegevQuantum} with $0$ errors, $0$ linter warnings, $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ custom axioms, and $0$ \texttt{native\_decide}. Every headline theorem is audited with \texttt{\#print axioms} in \texttt{WitnessAndAxioms.lean} and depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
+Table~\ref{tab:lean} summarizes the modular Lean~4.37.1 / Mathlib~4 library \texttt{RegevQuantum} (\texttt{lean/RegevQuantum.lean} plus $4$ modules in \texttt{lean/RegevQuantum/}, totaling $1{,}826$ lines), which compiles via \texttt{lake build RegevQuantum} with $0$ errors, $0$ linter warnings, $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ custom axioms, and $0$ \texttt{native\_decide}. Every headline theorem is audited with \texttt{\#print axioms} in \texttt{WitnessAndAxioms.lean} and depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
 
 \begin{table}[htbp]
 \centering
-\caption{Structure and axiom audit of the Lean~4.37.1 library \texttt{RegevQuantum} ($1{,}826$ lines across $5$ files, $36$ audited headline theorems, $0$ \texttt{sorry}, $0$ custom axioms, $0$ \texttt{native\_decide}).}\label{tab:lean}
+\caption{Structure and axiom audit of the Lean~4.37.1 library \texttt{RegevQuantum} (\texttt{lean/RegevQuantum.lean} plus $4$ modules in \texttt{lean/RegevQuantum/}, $1{,}826$ lines, $36$ audited headline theorems, $0$ \texttt{sorry}, $0$ custom axioms, $0$ \texttt{native\_decide}).}\label{tab:lean}
 \scriptsize
 \setlength{\tabcolsep}{2.6pt}
 \renewcommand{\arraystretch}{1.15}
@@ -641,7 +652,9 @@ Module (\texttt{RegevQuantum.*}) & Lines & Paper Results & Audited Headline Theo
 \end{table}
 
 \begin{remark}[Honest scope of the Lean~4 formalization]
-The \texttt{RegevQuantum} library machine-checks the full $5$-line zero-$L$-function $2k$-th moment lemma (including exact character orthogonality over \texttt{DirichletCharacter} and unique prime factorization), unified Pilatte Lemma~3.4, Discrete Gaussian positivity and exponential decay, worst-case fixed-$\underline{x}$ $L^1$ Markov decoupling, exact deterministic injective binomial Lemma~3.8, Banaszczyk covering-radius-to-$\lambda_{d+r}$ transfer, the tight $3$-way barrier and rebalanced circuit optimization, Obstruction~B, the sharp $L^1$ constant bounds ($C_{\mathrm{basis}} > 2$ and $2.689 < 42/15.6$), the RV inverse bit-product identity, VKG mask TV error under $p \le n^3$ stripping, and concrete kernel-checked lattice and QR-adversary witnesses. External analytical inputs---Rosser--Schoenfeld~\cite{RosserSchoenfeld1962} ($\pi(X) > X/\ln X$), Robbins's Stirling bound, $k_{\mathrm{dim}}$-dimensional Poisson summation, Banaszczyk's Lemma~1.5~\cite{Banaszczyk1993}, and the quantum circuit and LLL post-processing reductions of Regev~\cite{Regev2025}, Ragavan--Vaikuntanathan~\cite{RagavanVaikuntanathan2024}, Eker\aa--G\"artner~\cite{EkeraGartner2024}, Kahanamoku-Meyer--Yao~\cite{KMY2024}, Luo et al.~\cite{LuoEtAl2026}, and Van~Kirk--Gidney~\cite{VanKirkGidney2026}---are invoked from the cited literature and audited numerically across all scales in \path{scratch/door2-unconditional-regev-quantum-factoring.py}.
+The \texttt{RegevQuantum} library machine-checks the standalone algebraic, combinatorial, analytic-inequality, and circuit-balance building blocks listed in Table~\ref{tab:lean}: the full $5$-line zero-$L$-function $2k$-th moment lemma (including exact character orthogonality over \texttt{DirichletCharacter} and unique prime factorization), unified Pilatte Lemma~3.4 (for an abstract multiplicative function~$K$ bounded by~$N$), strict positivity and exponential decay of 1D Discrete Gaussian sums, worst-case fixed-$\underline{x}$ $L^1$ Markov decoupling, exact deterministic injective binomial Lemma~3.8, the $L^1$ geometric tail, Banaszczyk covering-radius-to-$\lambda_{d+r}$ transfer, the tight $3$-way barrier and rebalanced circuit optimization, Obstruction~B, the exact $L^1$ lower bound $C_{\mathrm{basis}} > 2$ and rational verification of the asymptotic $L^1$ parameter inequalities ($1/\alpha_0 + C_0 = 968/360 < 2.689$), the RV inverse bit-product identity, the Bernoulli inequality bound for VKG mask TV error under $p \le n^3$ stripping, and concrete kernel-checked lattice and QR-adversary witnesses.
+
+We explicitly note the paper-level bridge steps that are \emph{not} formalized end-to-end inside Lean: the spacing bounds of Lemma~\ref{lem:l1-spacing} (analogues of Pilatte Lemmas~3.11--3.12), the level-set fiber bound~\eqref{eq:lem313} (analogue of Pilatte Lemma~3.13), finite-$N$ assembly of Theorem~\ref{thm:short-basis}(b), concrete instantiation of $K(h)$ on Mathlib's \texttt{DirichletCharacter} $\C\ N$, 1D Poisson summation linking \texttt{gaussDual} and \texttt{gaussPrimal}, and the Euler-product bridge $1 - \varphi(N')/N' \le \sum_{p \mid N'} 1/p$ feeding \texttt{vkg\_\allowbreak mask\_\allowbreak tv\_\allowbreak error\_\allowbreak after\_\allowbreak stripping}. External analytical inputs---Rosser--Schoenfeld~\cite{RosserSchoenfeld1962} ($\pi(X) > X/\ln X$), Robbins's Stirling bound, $k_{\mathrm{dim}}$-dimensional Poisson summation, Banaszczyk's Lemma~1.5~\cite{Banaszczyk1993}, and the quantum circuit and LLL post-processing reductions of~\cite{LenstraLenstraLovasz1982,Regev2025,RagavanVaikuntanathan2024,EkeraGartner2024,KMY2024,LuoEtAl2026,VanKirkGidney2026}---are invoked from the cited literature and audited numerically across all scales in \path{scratch/door2-unconditional-regev-quantum-factoring.py}.
 \end{remark}
 
 \subsection{Live end-to-end quantum dual-lattice simulations and exact audits}
@@ -650,7 +663,7 @@ Beyond the multi-scale analytic audit (Table~\ref{tab:multiscale}), our verifica
 \begin{itemize}[leftmargin=1.6em]
 \item \emph{Exact brute-force $2k$-th moment and Poisson checks:} Across semiprime $N = 1517$, non-squarefree $1183 = 7\cdot 13^2$, $4$-prime $1155$, prime $1009$, and $k = 3$ ($N = 2491$), the brute-force sum over all $\varphi(N)$ Dirichlet characters matches the exact combinatorial collision count to $< 10^{-8}$ and stays strictly below $\varphi(N) k!/|\cP|^k$. At $N = 221$, $\mathbf{b} = (2, 3, 5)$, $M = 2$, $s = 8.0$, direct lattice summation $\rho_s(\cL_M) = 10.8279561319$ agrees with the character-sum identity~\eqref{eq:gauss-char-id} to relative error $5.74 \times 10^{-15}$, with dual tail $\delta = 1.512\times 10^{-2} < 1/2$ and actual LLL basis max norm $6.56 \le 2\sqrt{3}\,s = 27.71$.
 \item \emph{Adversarial smooth-$\varphi(N)$ Lemma~3.4 checks:} At $\alpha_0 = 0.72$, both early-break $M_{\mathrm{early}}$ and literal Pilatte $M_{\mathrm{Pil}}$ pass Lemma~\ref{lem:unified-34} across $N = 4{,}849{,}845 = 3\cdot 5\cdot 7\cdot 11\cdot 13\cdot 17\cdot 19$ ($M = 48 \le 209.6$), $85{,}276{,}009$, Fermat product $17\cdot 257\cdot 65537$, and non-squarefree $13^3\cdot 17^2\cdot 19^2$.
-\item \emph{Live QR-adversary lockout and end-to-end factoring/DLP (Table~\ref{tab:live-sims}):} On $N = 479 \cdot 1151 = 551{,}329$ ($p, q \equiv 3 \pmod 4$, primes $2, 3, 5, 7, 11$ all quadratic residues mod both $p$ and $q$), pure small-prime Regev lattices yield $0/5$ non-trivial square roots, whereas adjoining a single random $x$ splits $N$ immediately. Table~\ref{tab:live-sims} records $7/7$ end-to-end simulated quantum dual-lattice + exact LLL factorizations and $6/6$ completely oracle-free 2D HNF discrete logarithm recoveries. Across $30$ random $20$-bit semiprimes ($d = 4$), actual LLL short-basis norms track Minkowski's bound tightly (median ratio $0.665$, max $0.974$), with $\max \ln(\|v_i\|)/(2.689 d) = 0.3498 \ll 1$.
+\item \emph{Live QR-adversary lockout and end-to-end factoring/DLP (Table~\ref{tab:live-sims}):} On $N = 479 \cdot 1151 = 551{,}329$ ($p, q \equiv 3 \pmod 4$, primes $2, 3, 5, 7, 11$ all quadratic residues mod both $p$ and $q$), pure small-prime Regev lattices yield $0/5$ non-trivial square roots, whereas adjoining a single random $x$ splits $N$ immediately. Table~\ref{tab:live-sims} records $7/7$ end-to-end simulated quantum dual-lattice + exact LLL factorizations and $6/6$ completely oracle-free 2D HNF discrete logarithm recoveries. Across $30$ random $20$-bit semiprimes ($d = 4$), actual LLL short-basis norms track Minkowski's bound tightly (median ratio $0.665$, max $0.974$), with $\max \ln(\|v_i\|)/(2.720 d) = 0.3458 \ll 1$.
 \end{itemize}
 
 \begin{table}[htbp]
@@ -688,7 +701,7 @@ $N$ & Group & $d$ & $\ord_{\mathrm{rec}}(g)$ & $x_{\mathrm{true}}$ & $x_{\mathrm
 \end{table}
 
 \FloatBarrier
-\enlargethispage{2\baselineskip}
+\newpage
 
 %% ============================================================================
 \begingroup\sloppy\footnotesize
@@ -735,8 +748,8 @@ A.~K.~Lenstra, H.~W.~Lenstra, Jr., and L.~Lov\'asz,
 Math.\ Ann.\ \textbf{261} (1982), no.~4, 515--534.
 
 \bibitem{LuoEtAl2026}
-Y.~Luo et al.,
-\emph{In-place quantum modular multiplication in $3n + O(\log n)$ qubits},
+H.~Luo, Z.~Yang, J.~Luo, Z.~Wang, Y.~Su, X.~Sun, L.~Li, and T.~Li,
+\emph{Quantum Algorithm for Elliptic Curve Discrete Logarithms with Space-Efficient Point Addition},
 preprint (July 2026), \texttt{arXiv:2607.13816}.
 
 \bibitem{MicciancioRegev2007}
@@ -746,14 +759,14 @@ SIAM J.\ Comput.\ \textbf{37} (2007), no.~1, 267--302.
 
 \bibitem{Pilatte2026}
 C.~Pilatte,
-\emph{An unconditional variant of Regev's factoring algorithm},
-Forum of Mathematics, Pi \textbf{14} (2026), \texttt{arXiv:2404.16450}.
+\emph{Unconditional correctness of recent quantum algorithms for factoring and computing discrete logarithms},
+Forum of Mathematics, Pi \textbf{14} (2026), e5; \texttt{arXiv:2404.16450}.
 
 \bibitem{RagavanVaikuntanathan2024}
 S.~Ragavan and V.~Vaikuntanathan,
-\emph{Optimizing space in Regev's factoring algorithm},
+\emph{Space-Efficient and Noise-Robust Quantum Factoring},
 in \emph{Advances in Cryptology --- CRYPTO 2024},
-Lecture Notes in Comput.\ Sci., vol.~14921, Springer, Cham, 2024, pp.~225--256; \texttt{arXiv:2310.00899}.
+Lecture Notes in Comput.\ Sci., vol.~14925, Springer, Cham, 2024, pp.~107--140; \texttt{arXiv:2310.00899}.
 
 \bibitem{Regev2025}
 O.~Regev,
@@ -783,7 +796,7 @@ Forum Math.\ \textbf{36} (2024), no.~4, 1059--1080; \texttt{arXiv:2208.11123}.
 
 \bibitem{VanKirkGidney2026}
 K.~Van~Kirk and C.~Gidney,
-\emph{Streaming Regev's factoring algorithm in $4n + O(\sqrt{n})$ qubits},
+\emph{Streaming Regev's Quantum Factoring Algorithm},
 preprint (October 2026), \texttt{arXiv:2610.06733}.
 
 \end{thebibliography}

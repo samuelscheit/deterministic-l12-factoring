@@ -30,7 +30,8 @@ and verifies our unconditional improvements + sharp structural obstructions:
       X <= d^{12 d} (using ceiling k = ceil(ln N / (C_X d ln d)), >83x reduction
       in prime bit-length m = log_2 X) and slashes Pilatte's short-basis norm
       exponent from e^{42(d+r)} down to asymptotic e^{(2 + o(1)) d} and explicit
-      e^{2.689 d} (15.6x smaller than Pilatte's 42!), passing ALL 6 explicit
+      prefactor-inclusive e^{2.720 d} (>15.4x smaller than Pilatte's 42; dropping
+      strictly below e^{2.689 d} for log_2 N >= 2^{35}), passing ALL 6 explicit
       inequalities by log_2(N) = 65,536!
 
   BREAKTHROUGH 2 (Rebalanced Blocked-RV — Strictly Beating Pilatte 2026 in
@@ -52,7 +53,8 @@ and verifies our unconditional improvements + sharp structural obstructions:
     - REGIME B2 (Blocked-VKG + Luo et al. 2026, arXiv:2607.13816, with classical
                  small-prime stripping p <= n^3 for VKG mask TV error):
         Unconditional (4 + o(1)) n qubits and O(n^{5/2} log^5 n) gates/call
-        (VKG + Luo et al. incurs O(n^2) EEA modular inversions per step, giving
+        (O(n^{5/2} log^{9/2} n) when rebalanced with B_grp = Theta(log^3 n);
+         VKG + Luo et al. incurs O(n^2) EEA modular inversions per step, giving
          O(n^{5/2} log n) heuristic gates, NOT O_eps(n^{3/2+eps}); note honestly
          that Shor + KMY achieves 2n + O(log n) qubits and O_eps(n^{2+eps}) gates!).
 
@@ -68,16 +70,18 @@ and verifies our unconditional improvements + sharp structural obstructions:
       Setting d = n^{1/2 + eps} (eps > 0) forces m = Omega(d ln n) under the
       Dickman wall ell * m >= Omega(n ln n), driving ell * d * m UP to
       Omega(n^{3/2 + eps} ln n) instead of down to n^{3/2 - eps}!
-    - OBSTRUCTION C (Lever 2 Random-m / Algebraic-Norm / Shared-Prime Generators):
+    - HEURISTIC OBSTRUCTION C (Lever 2 Random-m / Shared-Prime Generators):
       Evaluating degree-d quantum-coefficient P_t(m) mod N at n-bit m costs
       Omega(d * n log n) per step -> O(n^2 log n) (back to Shor); small-m shifts
-      destroy d-fold independence; shared K-prime products with K log Y <= n/log n
-      suffer Hoeffding explosion e^{n - c K} ~ N.
+      destroy d-fold independence; shared K-prime products subject to Regev's
+      O(n^{3/2} log n) gate budget K log Y <= O(n/log n) suffer Hoeffding
+      explosion e^{n - c K} ~ N.
 
 ALL 5 VERIFICATION SECTIONS (must exit 0 with every assertion passing):
   SECTION 1 — Exact L^1 Optimization & Multi-Scale Explicit Audit (Fixed-d
-              ceiling-k e^{2.689 d}, Rebalanced M1 d=ceil(sqrt(lnN/lnlnN)),
-              and Complete 6-Check Flipped Case 2 e^{(1+o(1)) d ln d}).
+              ceiling-k e^{2.720 d} / <e^{2.689 d} at 2^{35}, Rebalanced M1
+              e^{2.692 L_scale} & e^{5.886 L_scale}, and Complete 6-Check Flipped
+              Case 2 e^{(1+o(1)) d ln d}).
   SECTION 2 — Exact Brute-Force Character-Sum Verification of the 5-Line 2k-th
               Moment Lemma, Discrete Gaussian Poisson Identity (with worst-case
               adjoined x_j), Banaszczyk Covering Radius, and Lemma 3.4/3.5 M_*
@@ -584,21 +588,42 @@ def section1_elementary_vs_pilatte_audit():
     print(f"       Grid optimum C_basis = {best_L1['C_basis']:.3f} d -> asymptotic limit e^{{(2+o(1)) d}} "
           f"(21.0x below Pilatte e^{{42 d}}!)")
     print(f"       Explicit headline L^1 set: alpha_0=0.72, beta=0.92, c_v=1.12, C_0=1.30, C_X=12, gamma=3.0")
-    print(f"       => Short-basis norm <= e^{{2.689 d}} ({42.0/(1.0/0.72 + 1.30):.1f}x below Pilatte's e^{{42 d}}!)")
+    print(f"       => Asymptotic 1/alpha_0 + C_0 = 968/360 = {1.0/0.72 + 1.30:.6f}; prefactor-inclusive")
+    print(f"          norm <= e^{{2.720 d}} for ALL log2(N) >= 65,536 ({42.0/2.720:.2f}x below Pilatte's e^{{42(d+r)}}),")
+    print(f"          dropping strictly below e^{{2.689 d}} for all log2(N) >= 2^35!")
 
     # 1B. Multi-scale 100% EXPLICIT verification with STRICT CEILING-k = ceil(ln N / (C_X * d * ln d))
-    #     (guaranteeing X <= d^{C_X d} strictly!), explicit omega(N)/pi(X) check, and m_0 = ceil(t_min * d)!
+    #     (guaranteeing X <= d^{C_X d} strictly!), unified Omega_0 = exp(C_0 * L_scale), explicit
+    #     omega(N)/pi(X) check, s >= 10*Omega_0 (Omega_0*(d+r) >= e^50), d >= 22, m_0 = ceil(t_min * d),
+    #     and TRUE prefactor-inclusive effective exponent 2*sqrt(d+r)*sqrt(ln(Omega_0^2*(d+r)^2))!
     r_extra = 2  # covers BOTH factoring (r=1) and DLP (r=2) with worst-case fixed x_1,...,x_r!
     alpha_0, beta, c_v, C_0, C_X, gamma_v1 = 0.72, 0.92, 1.12, 1.30, 12.0, 3.0
-    C_basis_L1 = 1.0 / alpha_0 + C_0
-    print(f"\n  [1B] Headline L^1 Explicit Audit with STRICT Ceiling-k (X <= d^{{{C_X:.0f} d}}, norm <= e^{{{C_basis_L1:.3f} d}}, r={r_extra}):")
+    C_basis_L1 = 1.0 / alpha_0 + C_0  # 968/360 = 2.688888...
+    # Worst-case over all log2(N) >= 65,536 (achieved at L_scale = d = 214, e.g. log2(N) = 66,069):
+    d_min_16 = int(math.ceil(math.sqrt(65536 * math.log(2.0))))
+    worst_eff_d_all = (
+        C_basis_L1 * d_min_16
+        + math.log(2.0 * math.sqrt(d_min_16 + r_extra))
+        + 0.5 * math.log(2.0 * (C_0 * d_min_16 + math.log(d_min_16 + r_extra)))
+    ) / d_min_16
+    assert worst_eff_d_all < 2.720, f"Prefactor-inclusive bound exceeded 2.720: {worst_eff_d_all}"
+    d_min_35 = int(math.ceil(math.sqrt((2**35) * math.log(2.0))))
+    worst_eff_d_35 = (
+        C_basis_L1 * d_min_35
+        + math.log(2.0 * math.sqrt(d_min_35 + r_extra))
+        + 0.5 * math.log(2.0 * (C_0 * d_min_35 + math.log(d_min_35 + r_extra)))
+    ) / d_min_35
+    assert worst_eff_d_35 < 2.689, f"Expected < 2.689 at log2(N)>=2^35, got {worst_eff_d_35}"
+
+    print(f"\n  [1B] Headline L^1 Explicit Audit with STRICT Ceiling-k (X <= d^{{{C_X:.0f} d}}, Omega_0=e^{{C_0 L_scale}}, norm <= e^{{2.720 d}}, r={r_extra}):")
     print(f"       {'log2(N)':>13} {'d':>7} {'k_cl':>5} {'effCX':>6} {'om/pi':>8} {'L3.11':>9} "
-          f"{'g3.12':>6} {'w3.13':>8} {'ln3.14':>9} {'PASS?'}")
+          f"{'g3.12':>6} {'w3.13':>8} {'ln3.14':>9} {'effExp':>7} {'PASS?'}")
 
     first_pass_L1 = None
-    for log2N in [2**14, 2**16, 2**18, 2**20, 2**24, 2**30, 2**40]:
+    for log2N in [2**14, 2**16, 2**18, 2**20, 2**24, 2**30, 2**35, 2**40]:
         lnN = log2N * math.log(2.0)
         d = int(math.ceil(math.sqrt(lnN)))
+        L_scale = lnN / d  # unified scale (L_scale <= d for fixed d = ceil(sqrt(ln N)))
         # STRICT ceiling-k guarantees ln X = ln N / k <= C_X * d * ln d => X <= d^{C_X d} ALWAYS!
         k = int(math.ceil(lnN / (C_X * d * math.log(d))))
         lnX = lnN / k
@@ -611,18 +636,20 @@ def section1_elementary_vs_pilatte_audit():
         ok_rs = (k >= 2) and (lnX > 20.0) and (math.log(k) - lnX < math.log(0.005)) and (delta_omega < 0.01)
         ln_base = math.log(3.0 * math.sqrt(k)) + k * math.log(0.38 * lnN)
 
-        # Check 2 (Deterministic Binomial Lemma 3.8): s = Omega_0 * sqrt(ln(Omega_0^2 * (d+r)^2))
-        ln_Om = C_0 * d
+        # Check 2 (Deterministic Binomial Lemma 3.8 + s >= 10*Omega_0 + d >= 22):
+        # Unified Omega_0 = exp(C_0 * L_scale), s = Omega_0 * sqrt(ln(Omega_0^2 * (d+r)^2))
+        ln_Om = C_0 * L_scale
+        ok_side = (ln_Om + math.log(d + r_extra) >= 50.0) and (d >= 22)
         ln_term38 = math.log(3.0) + (2.0 - 2.0 * math.pi) * ln_Om - 2.0 * math.pi * math.log(d + r_extra)
         err_38 = (d + r_extra) * math.exp(max(ln_term38, -700.0))
-        ok_38 = err_38 < 1e-3
+        ok_38 = (err_38 < 1e-3) and ok_side
 
         # Check 3 (L^1 Lemma 3.11): mu(chi) <= 1.001*V_1 + 1.2*|E_{V_1}|/Omega_0 < 1.3*V_1 at V_1 = d^{-gamma_v1}
         ln_Ev1 = ln_base + 2.0 * k * gamma_v1 * math.log(d)
         ln_rat_311 = math.log(4.8) + ln_Ev1 - ln_Om + gamma_v1 * math.log(d)
         ok_311 = ln_rat_311 < 0.0
         t_min = gamma_v1 * math.log(d) - math.log(1.3)
-        t_max = lnN / (beta * d)
+        t_max = L_scale / beta
         m_0 = int(math.ceil(t_min * d))  # exact ceiling fencepost!
 
         # Check 4 (L^1 Lemma 3.12): (c_v - 1)*t_min > ln(2.2) AND Omega_0 >= 20*exp(c_v * t_max)
@@ -637,36 +664,49 @@ def section1_elementary_vs_pilatte_audit():
         )
         ok_313 = worst_313 < 0.0
 
-        # Check 6 (L^1 Proposition 3.14 geometric tail & Banaszczyk covering radius)
+        # Check 6 (L^1 Proposition 3.14 geometric tail & Markov failure prob < e^{-260} by 2^16)
         ln_314 = -math.log(1.0 - math.exp(-(1.0 - beta))) - (1.0 - beta) * m_0
         ok_314 = ln_314 < -10.0
 
+        # Exact prefactor-inclusive effective exponent ln(2*sqrt(d+r)*M_* * s) / d:
+        eff_exp_d = (
+            L_scale / alpha_0 + ln_Om
+            + math.log(2.0 * math.sqrt(d + r_extra))
+            + 0.5 * math.log(2.0 * (ln_Om + math.log(d + r_extra)))
+        ) / d
+
         all_pass = ok_rs and ok_38 and ok_311 and ok_312 and ok_313 and ok_314
+        if log2N >= 2**16:
+            assert all_pass and (eff_exp_d < 2.720) and (math.log(10.01) + ln_314 < -260.0)
+        if log2N >= 2**35:
+            assert eff_exp_d < 2.689
         if all_pass and first_pass_L1 is None:
             first_pass_L1 = log2N
         print(f"       {log2N:>13d} {d:>7d} {k:>5d} {eff_CX:>6.2f} {delta_omega:>8.1e} {ln_rat_311:>9.1e} "
-              f"{gap_312:>6.2f} {worst_313:>8.4f} {ln_314:>9.1f} {'PASS' if all_pass else 'pre-as'}")
+              f"{gap_312:>6.2f} {worst_313:>8.4f} {ln_314:>9.1f} {eff_exp_d:>7.4f} {'PASS' if all_pass else 'pre-as'}")
 
     assert first_pass_L1 is not None and first_pass_L1 <= 2**16, (
         f"Expected L^1 ceiling-k crossover by log2(N)=65,536, got {first_pass_L1}"
     )
-    print(f"       => 100% EXPLICIT L^1 + STRICT CEILING-k CROSSOVER AT log2(N) = {first_pass_L1} (norm <= e^{{2.689 d}}, X <= d^{{12 d}})!")
+    print(f"       => 100% EXPLICIT L^1 + STRICT CEILING-k CROSSOVER AT log2(N) = {first_pass_L1}:")
+    print(f"          Uniform worst-case (L_scale=d=214) prefactor-inclusive bound: {worst_eff_d_all:.5f} < 2.720 d (>15.4x below Pilatte 42)!")
+    print(f"          At log2(N) >= 2^35 (d >= {d_min_35}): worst-case prefactor-inclusive bound = {worst_eff_d_35:.6f} < 2.689 d!")
 
     tz_cx = 990.0 * 30.0  # ~ 29700
     print(f"       vs Explicit Thorner-Zaman (C_TZ=99, prefactor 10^88): C_X >= ~{tz_cx:.0f} (~{tz_cx/C_X:.0f}x larger than our C_X=12!)")
 
     # 1C. M1: REBALANCED DIMENSION d = ceil(sqrt(ln N / ln ln N)) — STRICTLY BEATS PILATTE IN GATES, QUBITS & CALLS!
-    # Verify BOTH the exact audited L^2 set (k=floor(0.02 d), Omega_0=exp(2.55 lnN/d))
-    # AND the L^1-sharpened rebalanced set (k=floor(0.015 d), Omega_0=exp(1.30 lnN/d), norm <= e^{2.689 L_scale})!
+    # Verify BOTH the exact audited L^2 set (k=floor(0.02 d), Omega_0=exp(2.55 L_scale), norm <= e^{5.886 L_scale})
+    # AND the L^1-sharpened rebalanced set (k=floor(0.015 d), Omega_0=exp(1.30 L_scale), norm <= e^{2.692 L_scale})!
     print("\n  [1C] M1 Rebalanced Dimension d = ceil(sqrt(ln N / ln ln N)) — ALL 6 Explicit Inequalities (2^20 .. 2^40):")
     rebal_configs = [
-        ("M1-Standard (L^2, c_k=0.02, C_0=2.55, C_basis=5.88)", 0.30, 0.90, 2.15, 2.55, 0.02,  6.0, False),
-        ("M1-L^1 Sharp (L^1, c_k=0.015, C_0=1.30, C_basis=2.69)", 0.72, 0.92, 1.12, 1.30, 0.015, 3.0, True),
+        ("M1-Standard (L^2, a0=0.30, b=0.90, cv=2.15, gam=6, ck=0.02, C0=2.55, cert<=5.886)", 0.30, 0.90, 2.15, 2.55, 0.02,  6.0, 5.886, False),
+        ("M1-L^1 Sharp (L^1, a0=0.72, b=0.92, cv=1.12, gam=3, ck=0.015, C0=1.30, cert<=2.692)", 0.72, 0.92, 1.12, 1.30, 0.015, 3.0, 2.692, True),
     ]
-    for tag, a0, b_r, cv_r, C0_r, ck_r, gam_r, is_l1 in rebal_configs:
+    for tag, a0, b_r, cv_r, C0_r, ck_r, gam_r, C_cert, is_l1 in rebal_configs:
         print(f"       --- {tag} ---")
         print(f"       {'log2(N)':>13} {'d':>7} {'k':>5} {'d*m/n':>6} {'L3.11':>9} {'g3.12':>6} "
-              f"{'w3.13':>8} {'ln3.14':>9} {'G/(n^1.5 lg^2.5)':>17} {'PASS?'}")
+              f"{'w3.13':>8} {'ln3.14':>9} {'effC':>7} {'G_fib':>7} {'G_tot':>7} {'PASS?'}")
         for log2N in [2**20, 2**24, 2**28, 2**32, 2**40]:
             lnN = log2N * math.log(2.0)
             d = int(math.ceil(math.sqrt(lnN / math.log(lnN))))
@@ -677,8 +717,9 @@ def section1_elementary_vs_pilatte_audit():
             ok_rs = (k >= 2) and (lnX > 20.0) and (math.log(k) - lnX < math.log(0.005)) and (delta_omega < 0.01)
             ln_base = math.log(3.0 * math.sqrt(k)) + k * math.log(0.38 * lnN)
             ln_Om = C0_r * L_scale
+            ok_side = (ln_Om + math.log(d + r_extra) >= 50.0) and (d >= 22)
             ln_term38 = math.log(3.0) + (2.0 - 2.0 * math.pi) * ln_Om - 2.0 * math.pi * math.log(d + r_extra)
-            ok_38 = ((d + r_extra) * math.exp(max(ln_term38, -700.0))) < 1e-3
+            ok_38 = (((d + r_extra) * math.exp(max(ln_term38, -700.0))) < 1e-3) and ok_side
             ln_Ev1 = ln_base + 2.0 * k * gam_r * math.log(d)
             ln_rat_311 = math.log(4.8 if is_l1 else 6.0) + ln_Ev1 - ln_Om + gam_r * math.log(d)
             ok_311 = ln_rat_311 < 0.0
@@ -698,6 +739,12 @@ def section1_elementary_vs_pilatte_audit():
             m_0 = int(math.ceil(t_min * d))
             ln_314 = -math.log(1.0 - math.exp(-(1.0 - b_r))) - (1.0 - b_r) * m_0
             ok_314 = ln_314 < -10.0
+            # Exact prefactor-inclusive effective exponent over L_scale:
+            eff_C = (
+                (1.0 / a0 + C0_r)
+                + (math.log(2.0 * math.sqrt(d + r_extra)) + 0.5 * math.log(2.0 * (ln_Om + math.log(d + r_extra)))) / L_scale
+            )
+            assert eff_C < C_cert, f"{tag} eff_C={eff_C:.6f} exceeded certified {C_cert}"
             all_ok = ok_rs and ok_38 and ok_311 and ok_312 and ok_313 and ok_314
             assert all_ok, f"{tag} failed at log2N={log2N}"
 
@@ -705,11 +752,18 @@ def section1_elementary_vs_pilatte_audit():
             log2_n = math.log2(log2N)
             k_1 = max(1, int(math.floor(log2N / (m_bits * log2_n))))
             B_grp = math.ceil(d / k_1)
-            ell_bits = ((1.0 / a0 + C0_r) * L_scale) / math.log(2.0)
-            G_est = ell_bits * B_grp * (log2N * log2_n)
-            norm_G = G_est / ((log2N ** 1.5) * (log2_n ** 2.5))
+            ell_bits = (C_cert * L_scale) / math.log(2.0)
+            Q_tree = 0.0 if k_1 <= 1 else (k_1 * m_bits) * math.log2(k_1) * math.log2(k_1 * m_bits)
+            denom = (log2N ** 1.5) * (log2_n ** 2.5)
+            norm_G_fib = (ell_bits * B_grp * (log2N * log2_n)) / denom
+            norm_G_tot = (ell_bits * B_grp * (log2N * log2_n + Q_tree)) / denom
+            if log2N == 2**40:
+                if is_l1:
+                    assert 179.0 < norm_G_fib < 181.0 and 202.0 < norm_G_tot < 204.0
+                else:
+                    assert 293.0 < norm_G_fib < 295.0 and 333.0 < norm_G_tot < 335.0
             print(f"       {log2N:>13d} {d:>7d} {k:>5d} {(d*m_bits)/log2N:>6.1f} {ln_rat_311:>9.1e} "
-                  f"{gap_312:>6.2f} {worst_313:>8.4f} {ln_314:>9.1f} {norm_G:>17.2f} {'PASS'}")
+                  f"{gap_312:>6.2f} {worst_313:>8.4f} {ln_314:>9.1f} {eff_C:>7.4f} {norm_G_fib:>7.2f} {norm_G_tot:>7.2f} {'PASS'}")
 
     # 1D. Complete ALL-6-Inequality Check on Flipped Case 2 (X = e^{100 d}, Omega_0 = e^{d ln d},
     #     Discrete Gaussian + Banaszczyk basis norm <= e^{(1 + o(1)) d ln d}!)
@@ -727,7 +781,8 @@ def section1_elementary_vs_pilatte_audit():
         ln_term38 = math.log(3.0) + (2.0 - 2.0 * math.pi) * ln_Om - 2.0 * math.pi * math.log(d + r_extra)
         ok_38 = ((d + r_extra) * math.exp(max(ln_term38, -700.0))) < 1e-3
         ln_Ev1 = ln_base + 2.0 * k * gamma_v1 * math.log(d)
-        ok_311 = (math.log(4.8) + ln_Ev1 - ln_Om + gamma_v1 * math.log(d)) < 0.0
+        ln_rat_311 = math.log(4.8) + ln_Ev1 - ln_Om + gamma_v1 * math.log(d)
+        ok_311 = ln_rat_311 < 0.0
         t_min = gamma_v1 * math.log(d) - math.log(1.3)
         t_max = lnN / (beta * d)
         gap_312 = min((c_v - 1.0) * t_min - math.log(2.2), ln_Om - c_v * t_max - math.log(20.0))
@@ -742,7 +797,7 @@ def section1_elementary_vs_pilatte_audit():
         ln_314 = -math.log(1.0 - math.exp(-(1.0 - beta))) - (1.0 - beta) * m_0
         ok_314 = ln_314 < -10.0
         assert ok_rs and ok_38 and ok_311 and ok_312 and ok_313 and ok_314, f"Flipped Case 2 failed at log2N={log2N}"
-        print(f"       log2(N)={log2N:>10d} d={d:>5d} k={k:>4d}: g3.12={gap_312:>5.2f} "
+        print(f"       log2(N)={log2N:>10d} d={d:>5d} k={k:>4d}: L3.11={ln_rat_311:>9.2e} g3.12={gap_312:>5.2f} "
               f"w3.13={worst_313:>8.4f} ln3.14={ln_314:>9.1f} [ALL 6 PASS; norm <= e^{{(1+o(1)) d ln d}}]")
 
 
@@ -814,8 +869,21 @@ def section2_exact_character_and_gaussian_checks():
         print(f"       N={N:>4d} ({desc:<22s}), k={k}, X={X:>2d}, |P_N(X)|={len(primes_X):>2d}: "
               f"LHS={moment_2k:>9.4f} == ExactComb={exact_comb:>9.4f} <= Bound={upper_bound:>9.4f} (PASS)")
 
-    # 2B. Exact verification of Discrete Gaussian Poisson identity:
-    #       rho_s(L_M) == (1 / |G^M|) * sum_{chi in G^M} prod_i G_{chi, s}(b_i)
+    # Exact Remark 2.2 necessity counterexample when X^k >= N: N=143, k=2, X=37!
+    P_143 = [p for p in sieve_primes(37) if 143 % p != 0]
+    assert len(P_143) == 10
+    from itertools import product as _prod
+    mod_ctr = Counter((p * q) % 143 for p, q in _prod(P_143, repeat=2))
+    mom_143 = euler_phi(143) * sum(c * c for c in mod_ctr.values()) / (len(P_143) ** 4)
+    ub_143 = euler_phi(143) * math.factorial(2) / (len(P_143) ** 2)
+    assert abs(mom_143 - 2.616) < 1e-9 and abs(ub_143 - 2.400) < 1e-9 and mom_143 > ub_143
+    print(f"       Necessity check (X^k>=N): N=143, k=2, X=37, |P_143(37)|={len(P_143)}: "
+          f"4th moment={mom_143:.3f} > UB={ub_143:.3f} [X^k<N NECESSARY!]")
+
+    # 2B. Exact verification of Discrete Gaussian Poisson identity (F1-clean, zero double-powering by M!):
+    #       rho_s(L_M) == (1 / |G_hat^M|) * sum_{chi in G_hat^M} prod_i G_{chi, s}(a_i)
+    #     where chi = psi^M is evaluated on UNPOWERED generators a_i = (b_1,...,b_d,x_1,...,x_r)
+    #     (NOT a_i^M!), so chi(a_i) = psi(a_i^M) with H_0 = <a_i>, H = H_0^M, |H_bar| = |H| = det(L_M),
     #     AND Banaszczyk covering radius bound mu(L_M) <= sqrt(d)*s => lambda_d(L_M) <= 2*sqrt(d)*s!
     print("\n  [2B] Exact Discrete Gaussian Character Identity & Banaszczyk Covering-Radius Verification:")
     N_g = 221  # 13 * 17, phi(221) = 192
@@ -944,15 +1012,17 @@ def section3_quantum_circuit_and_obstructions():
     print("SECTION 3: QUANTUM CIRCUIT FRONTIER (REGIMES A, B1, B2) + TIGHT 3-WAY BARRIER & OBSTRUCTIONS")
     print("=" * 102)
 
-    # 3A. Exact bit-length check (fixing ln X vs log2 X, d = ceil(sqrt(n*ln 2)), and honest pre-asymptotic k_1=1)!
+    # 3A. Exact bit-length check across valid Regime A range log2(N) in [2^20, 2^40] (dropping pre-asymptotic
+    #     n=2^16 where floor(0.015*d)=0 clamped to k=1!), using certified prefactor-inclusive C_basis=2.692!
     # Compares Pilatte (2026), Standard Blocked-RV (d=ceil(sqrt(ln N))), Rebalanced Blocked-RV (Regime A headline!),
     # Regime B1 (Blocked-RV + KMY: O(n) qubits, O_eps(n^{3/2+eps}) gates), and
-    # Regime B2 (Blocked-VKG + Luo et al.: (4+o(1))n qubits, O(n^{5/2} log^5 n) gates).
-    print("  [3A] Exact Bit-Length Scaling (Fixed log2 vs ln, d=ceil(sqrt(n ln 2)), Honest k_1=1 Pre-Asymptotics):")
+    # Regime B2 (Blocked-VKG + Luo et al.: (4+o(1))n qubits, O(n^{5/2} log^5 n) gates; O(n^{5/2} log^{9/2} n) rebal.).
+    print("  [3A] Exact Bit-Length Scaling on Valid Range [2^20, 2^40] (Certified C_basis=2.692, Honest k_1 Crossover):")
     print(f"       {'n (bits)':>13} {'Std_k1':>7} {'Reb_k1':>7} {'Reb_Q/n':>8} {'B1_Q/n':>7} "
           f"{'B2_Q/n':>7} {'G_Pil/Reb':>11} {'Std_Regime':>15}")
 
-    for n in [2**16, 2**20, 2**24, 2**28, 2**32, 2**40]:
+    speedups_valid = []
+    for n in [2**20, 2**24, 2**28, 2**29, 2**32, 2**40]:
         lnN = n * math.log(2.0)
         log2_n = math.log2(n)
 
@@ -963,19 +1033,24 @@ def section3_quantum_circuit_and_obstructions():
         L_pil = d_std * m_pil_bits
         G_pil = ell_pil_bits * (n * log2_n + L_pil * math.log2(d_std) * math.log2(L_pil))
 
-        # Standard Blocked-RV (d = ceil(sqrt(ln N)), L^1 C_X = 12, C_basis = 2.689, strict ceiling-k):
+        # Standard Blocked-RV (d = ceil(sqrt(ln N)), L^1 C_X = 12, certified C_basis = 2.720, strict ceiling-k):
         k_std = math.ceil(lnN / (12.0 * d_std * math.log(d_std)))
         m_std_bits = math.ceil(n / k_std)
         k1_std = max(1, math.floor(n / (m_std_bits * log2_n)))
         std_regime = "k1=1 (pre-as)" if k1_std == 1 else "ASYMP O(n lg n)"
 
-        # REGIME A (HEADLINE): Rebalanced Blocked-RV (d = ceil(sqrt(ln N / ln ln N)), L^1 c_k = 0.015, C_basis = 2.689):
+        # REGIME A (HEADLINE): Rebalanced Blocked-RV (d = ceil(sqrt(ln N / ln ln N)), L^1 c_k = 0.015, cert C_basis = 2.692):
         d_reb = math.ceil(math.sqrt(lnN / math.log(lnN)))
-        k_reb = max(1, math.floor(0.015 * d_reb))
+        k_reb = math.floor(0.015 * d_reb)
+        assert k_reb >= 2, f"Expected k_reb >= 2 on valid range, got {k_reb} at n={n}"
         m_reb_bits = math.ceil(n / k_reb)
         L_sc = lnN / d_reb
-        ell_reb_bits = (2.689 * L_sc) / math.log(2.0)
+        ell_reb_bits = (2.692 * L_sc) / math.log(2.0)
         k1_reb = max(1, math.floor(n / (m_reb_bits * log2_n)))
+        if n == 2**28:
+            assert k1_reb == 1
+        if n == 2**29:
+            assert k1_reb >= 2  # L^1 k_1 >= 2 crossover at n = 2^29!
         B_reb = math.ceil(d_reb / k1_reb)
         L_blk_reb = k1_reb * m_reb_bits
         Q_tree_reb = 0.0 if k1_reb <= 1 else L_blk_reb * math.log2(k1_reb) * math.log2(L_blk_reb)
@@ -988,29 +1063,36 @@ def section3_quantum_circuit_and_obstructions():
         Q_tree_b1 = 0.0 if k1_b1 <= 1 else L_blk_b1 * math.log2(k1_b1) * math.log2(L_blk_b1)
         Q_regB1 = 20.0 * n + Q_tree_b1  # O(n) (~20n)!
 
-        # REGIME B2: Blocked-VKG + Luo et al. (2607.13816) with p <= n^3 stripping -> (4 + o(1)) n qubits, O(n^{5/2} log^5 n) gates!
+        # REGIME B2: Blocked-VKG + Luo et al. (2607.13816) with p <= n^3 stripping -> (4 + o(1)) n qubits,
+        #            O(n^{5/2} log^5 n) gates/call (O(n^{5/2} log^{9/2} n) rebalanced with B_grp = Theta(log^3 n))!
         Q_regB2 = 4.0 * n + d_reb + Q_tree_b1  # (4 + o(1)) n!
 
+        rat = G_pil / G_regA
+        speedups_valid.append(rat)
         assert Q_regA / (n * log2_n) < 3.0
         assert Q_regB1 / n < 22.0 if n >= 2**24 else True
         assert Q_regB2 / n < 4.5 if n >= 2**24 else True
-        assert G_pil / G_regA > 100.0
+        assert rat > 220.0
         print(f"       {n:>13d} {k1_std:>7d} {k1_reb:>7d} {Q_regA/n:>8.1f} {Q_regB1/n:>7.2f} "
-              f"{Q_regB2/n:>7.3f} {G_pil/G_regA:>10.1f}x {std_regime:>15}")
+              f"{Q_regB2/n:>7.3f} {rat:>10.1f}x {std_regime:>15}")
+    assert min(speedups_valid) > 220.0 and max(speedups_valid) > 1970.0
+    print(f"       => Valid Regime A gate speedup over Pilatte across [2^20, 2^40]: {min(speedups_valid):.1f}x to {max(speedups_valid):.1f}x (>220x to >1970x; L^1 k1>=2 starts at 2^29)!")
 
-    # 3B. VKG Approximate Mask TV Error delta_mask = (d+4)*sqrt(1 - phi(N)/N) on Composite N (DLP Trap -> p <= n^3 stripping!)
-    print("\n  [3B] Regime B2 (Blocked-VKG) Mask TV Error delta_mask & Mandatory Classical p <= n^3 Stripping:")
+    # 3B. VKG Approximate Mask TV Error delta_mask <= (d+r+4)*sqrt(1 - phi(N)/N) on Composite N (DLP r=2 -> p <= n^3 stripping!)
+    print("\n  [3B] Regime B2 (Blocked-VKG) Mask TV Error delta_mask <= (d+r+4)*sqrt(1 - phi(N)/N) & Mandatory p <= n^3 Stripping:")
+    r_dlp = 2
     for desc, phi_over_N, n_bits in [
-        ("Balanced 2048-bit semiprime", 1.0 - 2.0 * (2.0 ** -1024), 2048),
-        ("Composite 3*5*7*q (2048-bit DLP, unstripped)", (2 * 4 * 6) / (3 * 5 * 7), 2048),
-        ("After classical stripping all p <= n^3", 1.0 - 2048.0 / (2048.0 ** 3), 2048),
+        ("Balanced 2048-bit semiprime (r=2)", 1.0 - 2.0 * (2.0 ** -1024), 2048),
+        ("Composite 3*5*7*q (2048-bit DLP r=2, unstripped)", (2 * 4 * 6) / (3 * 5 * 7), 2048),
+        ("After classical stripping all p <= n^3 (r=2)", 1.0 - 2048.0 / (2048.0 ** 3), 2048),
     ]:
         d_m = math.ceil(math.sqrt(n_bits * math.log(2.0)))
-        delta_mask = (d_m + 4) * math.sqrt(max(0.0, 1.0 - phi_over_N))
-        verdict = "OK (<< 1/4)" if delta_mask < 0.05 else "FAILS (>= 1/4!)"
+        delta_mask_r2 = (d_m + r_dlp + 4) * math.sqrt(max(0.0, 1.0 - phi_over_N))
+        delta_mask_r0 = (d_m + 4) * math.sqrt(max(0.0, 1.0 - phi_over_N))
+        verdict = "OK (<< 1/4)" if delta_mask_r2 < 0.05 else "FAILS (>= 1/4!)"
         if "stripping" in desc:
-            assert delta_mask < 0.05
-        print(f"       {desc:<45s}: delta_mask = {delta_mask:>8.4f} [{verdict}]")
+            assert delta_mask_r2 < 0.025 and abs(delta_mask_r2 - 0.021484) < 1e-4
+        print(f"       {desc:<48s}: delta_mask(r=2)={delta_mask_r2:>7.4f} (r=0:{delta_mask_r0:>7.4f}) [{verdict}]")
 
     # 3C. Tight 3-Way Barrier (Corrected Obstruction A) & Obstruction B (Regev eps-Tradeoff Blockage at n = 10^{12})!
     print("\n  [3C] Tight 3-Way Barrier ell*d*m = Omega(n^{3/2} sqrt(ln n)) & Obstruction B (Regev eps-Tradeoff, n=10^12):")
@@ -1037,13 +1119,13 @@ def section3_quantum_circuit_and_obstructions():
         print(f"       eps={eps:+.2f} (d=n^{0.5+eps:.2f}, ell=n^{0.5-eps:.2f}): "
               f"m=max(d ln n, n/d)~n^{math.log(m_req)/ln_n:.3f} => ell*d*m ~ n^{vol_exp:.3f} [{tag}]")
 
-    # 3D. Verify OBSTRUCTION C (Lever 2: Random-m polynomial evaluation & shared-prime Hoeffding wall)
-    print("\n  [3D] Obstruction C (Lever 2 Random-m & Shared-Prime Generator Audit):")
+    # 3D. Verify HEURISTIC OBSTRUCTION C (Lever 2: Random-m polynomial evaluation & shared-prime Hoeffding wall)
+    print("\n  [3D] Heuristic Obstruction C (Lever 2 Random-m & Shared-Prime Generator Audit under Regev O(n^{3/2} log n) Budget):")
     for n_c in [10**4, 10**6, 10**8]:
         K_max = n_c / (math.log(n_c) ** 2)
         frac_killed = K_max / n_c
         assert frac_killed < 0.02
-        print(f"       n={n_c:>9d}: max shared-prime count K <= n/log^2(n) = {K_max:>9.1f} => "
+        print(f"       n={n_c:>9d}: max shared-prime count K <= n/log^2(n) = {K_max:>9.1f} (Regev budget) => "
               f"Hoeffding exponent loss K/n = {frac_killed:.5f} << 1 (leaves e^{{(1-o(1))n}} bad chars!)")
 
 
@@ -1435,7 +1517,7 @@ def section4_live_regev_pilatte_simulations():
                     break
         assert solved_dlp, f"Live oracle-free quantum+LLL DLP failed on N={N_d} ({desc})"
 
-    # 4D. Statistical Audit of Actual Short Basis Norms max_i ||v_i|| vs. Minkowski, Our L^1 e^{2.689 d}, and Pilatte e^{42 d}
+    # 4D. Statistical Audit of Actual Short Basis Norms max_i ||v_i|| vs. Minkowski, Our L^1 e^{2.720 d}, and Pilatte e^{42(d+1)}
     print("\n  [4D] Statistical Comparison: Actual LLL Short-Basis Norms vs. Bounds (30 Random Semiprimes):")
     ratios_mink = []
     ratios_ours = []
@@ -1456,12 +1538,12 @@ def section4_live_regev_pilatte_simulations():
         max_v = max(math.sqrt(sum(c * c for c in row)) for row in L_r)
         mink = math.sqrt(d + 1) * (det_s ** (1.0 / (d + 1)))
         ratios_mink.append(max_v / mink)
-        ratios_ours.append(math.log(max_v) / (2.689 * d))
+        ratios_ours.append(math.log(max_v) / (2.720 * d))
         ratios_pil.append(math.log(max_v) / (42.0 * (d + 1)))
     assert max(ratios_mink) < 4.0
     print(f"       30 random ~20-bit semiprimes (d=4, k=5):")
     print(f"       max||v_i|| / Minkowski: median = {np.median(ratios_mink):.3f}, max = {max(ratios_mink):.3f} (tight!)")
-    print(f"       ln(max||v_i||) / (2.689 d) [Ours L^1]: max = {max(ratios_ours):.4f} << 1")
+    print(f"       ln(max||v_i||) / (2.720 d) [Ours L^1]: max = {max(ratios_ours):.4f} << 1")
     print(f"       ln(max||v_i||) / (42(d+1)) [Pilatte]:  max = {max(ratios_pil):.4f} << 1")
 
 
@@ -1481,7 +1563,7 @@ def section5_consolidated_summary():
         ("Ekera-Gartner (PQCrypto 2024)",    "Heur.",   "ALL N + DLP", "O(n^{3/2} log n)",    "O(n log n)",       "O(sqrt(n))",      "Heuristic"),
         ("Van Kirk-Gidney (2610.06733)+Luo", "Heur.",   "ALL N",       "O(n^{5/2} log n)",    "4n + O(sqrt(n))",  "O(sqrt(n))",      "Heuristic (EEA)"),
         ("Pilatte (FoM Pi 2026)",            "Uncond.", "ALL N + DLP", "O(n^{3/2} log^3 n)",  "O(n log^3 n)*",    "O(sqrt(n))",      "Jutila ZD (non-expl)"),
-        ("OURS Reg. A (Rebal. Blocked-RV)",  "Uncond.", "ALL N + DLP", "O(n^{3/2} log^{5/2}n)","O(n log n)",      "O(sqrt(n/log n))","0 L-fn, L^1 e^{2.69d}"),
+        ("OURS Reg. A (Rebal. Blocked-RV)",  "Uncond.", "ALL N + DLP", "O(n^{3/2} log^{5/2}n)","O(n log n)",      "O(sqrt(n/log n))","0 L-fn, L^1 e^{2.692L}"),
         ("OURS Reg. B1 (Blocked-RV + KMY)",  "Uncond.", "ALL N + DLP", "O_e(n^{3/2+e})",      "O(n) [~20n]",      "O(sqrt(n/log n))","0 L-fn, 100% expl!"),
         ("OURS Reg. B2 (Blocked-VKG + Luo)", "Uncond.", "ALL N + DLP**","O(n^{5/2} log^5 n)", "(4 + o(1)) n",     "O(sqrt(n))",      "0 L-fn (Shor+KMY beats)"),
     ]
