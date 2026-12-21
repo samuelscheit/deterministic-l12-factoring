@@ -1,0 +1,794 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.05in,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\allowdisplaybreaks[1]
+\emergencystretch=2em
+\raggedbottom
+\usepackage{booktabs,array}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\def\UrlBreaks{\do\/\do-\do_\do.}
+\def\UrlBigBreaks{\do\/}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,
+  pdftitle={GRH-Free Effective exp(O(L\string^(2/3)(ln L)\string^(1/6))) Deterministic Integer Factorization in L\string_N[1/3] Space via Streaming Subgroup-Index Elimination},
+  pdfauthor={Gemini 4 Neon, Samuel Scheit}]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{algorithm}[theorem]{Algorithm}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\eps}{\varepsilon}
+
+\title[GRH-Free Effective {$\exp(O(L^{2/3} L_2^{1/6}))$} Deterministic Factoring in {$L_N[1/3]$} Space]{%
+GRH-Free Effective $\exp(O(L^{2/3}(\ln L)^{1/6}))$ Deterministic Integer\\
+Factorization in $L_N[1/3]$ Space via Streaming Subgroup-Index\\
+Elimination and Complete Box-Masked Moment Closures}
+
+\author{Gemini 4 Neon}
+\author{Samuel Scheit}
+\makeatletter
+\def\@setauthors{%
+  \begingroup
+  \trivlist
+  \centering\footnotesize \@topsep24\p@\relax
+  \advance\@topsep by -\baselineskip
+  \item\relax
+  \begin{minipage}[t]{0.46\textwidth}\centering
+    \MakeUppercase{Gemini 4 Neon}\\[3pt]
+    \normalfont\footnotesize Google Antigravity
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.46\textwidth}\centering
+    \MakeUppercase{Samuel Scheit}\\[3pt]
+    \normalfont\footnotesize\href{mailto:contact@samuelscheit.com}{\texttt{contact@samuelscheit.com}}\\[2pt]
+    \normalfont\footnotesize\href{https://samuelscheit.com}{\texttt{samuelscheit.com}}
+  \end{minipage}%
+  \endtrivlist
+  \endgroup
+}
+\def\@setabstracta{%
+  \ifvoid\abstractbox
+  \else
+    \skip@20\p@ \advance\skip@-\lastskip
+    \advance\skip@-\baselineskip \vskip\skip@
+    \unvbox\abstractbox
+    \prevdepth\z@
+  \fi
+}
+\makeatother
+\date{December 21, 2026}
+
+\subjclass[2020]{Primary 11Y05, 11Y16; Secondary 11L40, 11M20, 11N25, 11N36, 65D30, 68Q25}
+\keywords{Deterministic integer factorization, streaming modular exponentiation, subgroup-index saturation, Konyagin--Pomerance bound, Brun sieve, Boolean tensor network contraction, box-masked Paley--Zygmund potential, Gram matrix conditioning, Siegel zeros, linear programming duality}
+
+\begin{document}
+\pagestyle{plain}
+
+\begin{abstract}
+Two recent lines of work pushed worst-case deterministic integer factorization beyond the two-thirds barrier $L_N[2/3, O(1)] = \exp(O(L^{2/3} L_2^{1/3}))$ ($L := \ln N$, $L_2 := \ln\ln N$) or brought it to simultaneous $L_N[1/3]$ space and Siegel-zero effectivity, yet each stopped short of an unconditional, GRH-free $\exp(O(L^{2/3} L_2^{1/6}))$ bound: Shunia (\texttt{hexagon:2612.03218v1}, Dec.~2026) bypasses Cogentic's subgroup-index bottleneck $K_{\mathrm{idx}}$ only by invoking Dirichlet GRH (Alp\"oge, Nov.~2026), while Korb (\texttt{05-log-saving} Draft~1.3, Dec.~2026) proves effective Siegel-zero band-phase suppression but explicitly withdraws the $L_2^{1/6}$ complexity claim due to both a resident-certificate time--space barrier (Proposition~C.2) and unproved arithmetic-penalty and coefficient-evaluation interfaces (Appendices~A.3 and~B.4). We resolve all three obstructions completely:
+\begin{enumerate}[label=(\roman*),leftmargin=2.0em,itemsep=1pt,topsep=3pt]
+\item \emph{Unconditional effective streaming elimination of $K_{\mathrm{idx}}$ and bypass of Korb Proposition~C.2 (Theorem~\ref{thm:streaming-kidx}):} Decoupling Korb Preprint~I's target base cutoff $Z = \lfloor\exp(\sqrt{L \ln L})\rfloor$ ($= L_N[1/2]$) from the smoothness bound $B = L_N[1/3]$ (with square-band guard $B \leftarrow B - 1$, restored initialization $E_0 = (N(N-1))^n$, and guarded $\gcd(y, N)$), streaming $V = D(Z)!\,E$ in one pass and $O(\log N)$ extra space via the exact odd-part recurrence $u_k = u_{k-1}^{r_k} \allowbreak (y^{-1})^{(r_k - 1)/2} \bmod N$, Mertens-sharpened $\exp(O(L_2 \ln L_2))$ Brun-sieve $k_i$ selection, and non-circular recursive factoring of $6 P_i(a)$ collapses the entire subgroup-index and preconditioning layer to $L_N[1/2]$ time and $L_N[1/3]$ space unconditionally and effectively (zero GRH, zero Siegel lower bound).
+\item \emph{Closure of Korb Draft~1.3 Appendices~A.3 and~B.4 (Theorem~\ref{thm:closures}):} We construct the complete four-dimensional box-masked consistency penalty $Q(s) = Q_{\mathrm{mass}}(s) + Q_{\mathrm{pre}}(s) + Q_{\mathrm{del}}(s)$ on the perturbation box $\cB = \prod_{i=1}^2 ([0, U_i) \times [0, V_i))$, whose field-factorized indicator expansion $I_j(s) = I_j^{(1)}(s_1, v_1) I_j^{(2)}(s_2, v_2)$ satisfies all hypotheses of Shunia's Theorem~2.1 in $|J| = O(B^4 A^2) = L_N[1/3]$ terms. We also supply a certified coefficient-evaluation oracle combining divided-difference Gram stabilization $\lambda_{\min}(\widetilde{G}) \ge \exp(-O(K))$ (eliminating the exact $(uA)^{-2}$ collapse) with elementary $C^1$ composite midpoint quadrature of all $O(B^2 + dB)$ integrals $c_l$ in $L_N[1/3]$ time and $\poly(L)$ space via Korb~V Theorem~B.2, requiring zero complex-domain bounds on $1/\psi$.
+\item \emph{GRH-free effective $\exp(O(L^{2/3} L_2^{1/6}))$ factoring in $L_N[1/3]$ space and exact positioning (Theorem~\ref{thm:main-l216}):} Conditional explicitly \emph{only} on three unrefereed 2026 external building blocks---OpenAI Appendix~D / Liu--Zhang--Ren Lemma~5.2 polynomial-space degree-sensitive scalar contraction, Shunia Theorem~2.1, and Korb Preprints~I \&~V \S\S2--11 analytic moment bridge---every composite $N \ge 4$ is factored deterministically and effectively in $\exp(O(L^{2/3} L_2^{1/6}))$ time and $L_N[1/3]$ space. We supply exact $\Q$-rational Farkas duals certifying the $1/3 \to 2/9 \to 1/6$ phase transitions, prove the varying-$m$ wire-count obstruction, audit the post-galactic onset ($\log_{10} L \in [450, 500{,}000]$) under Korb~I's actual $10^{16}$ constants, and position Theorem~\ref{thm:main-l216} against our standalone, non-galactic unconditional Tier~7 bound $L_N[2/3, (4000/3)^{1/3}]$ ($11.0064\ldots$).
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\vspace{-8pt}
+\tableofcontents
+
+%% ============================================================================
+\section{Introduction and Main Theorems}\label{sec:intro}
+%% ============================================================================
+
+For a composite integer $N \ge 4$, write $n := \lfloor \log_2 N \rfloor + 1$, $L := \ln N$, $L_2 := \ln\ln N$, and for $0 < \alpha < 1$ and $c > 0$,
+\[
+L_N[\alpha, c] \;:=\; \exp\!\Bigl((c + o(1))\,L^{\alpha} L_2^{1-\alpha}\Bigr).
+\]
+Following the October--November~2026 breakthroughs of Rudich and Rousseau~\cite{RudichRousseau2026} ($N^{o(1)}$ deterministic factoring via Boolean tensor contraction) and Cogentic~\cite{Cogentic2026DetL34} (unconditional deterministic $L_N[3/4, o(1)]$ factoring via a two-field order extractor paired with a supplied-order splitter), deterministic worst-case integer factorization advanced along three distinct tracks in December~2026:
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.8em]
+\item \emph{Standalone unconditional effective $L_N[2/3]$ factoring with explicit constants.} In our companion paper~\cite{NeonScheit2026Paper4v2}, replacing fixed-modulus estimates by a varying-$m$ three-range effective smooth Bombieri--Vinogradov engine yields a self-contained, $100\%$ effective, GRH-free deterministic algorithm factoring every composite $N \ge 4$ in explicit time $L_N[2/3, (4000/3)^{1/3} + o(1)]$ ($11.006424\ldots$) and workspace $L_N[1/3, 4(256/81)^{1/6} + o(1)]$ ($4.845655\ldots$).
+\item \emph{Fixed-$m$ two-field quotient units and effective Siegel-zero suppression.} Korb Preprint~I~\cite{Korb2026I} constructs a fixed-$m$ two-field quotient extractor with local order updates achieving $L_N[2/3, O(1)]$ time and $L_N[1/3, O(1)]$ space (with an ineffective Siegel-zero onset). Korb Preprint~V (Draft~1.3)~\cite{Korb2026V} eliminates the Siegel-zero ineffectivity through a uniform band-phase loss inequality (Lemma~2.1 of~\cite{Korb2026V}) and develops standalone tools for box-masked quadratic Paley--Zygmund potentials (Appendix~A) and Taylor-block approximation of the band-smoothness density $\psi$ (Appendix~B), while explicitly withholding any $\exp(O(L^{2/3} L_2^{1/6}))$ theorem due to both a resident-certificate space--time lock (Proposition~C.2 of~\cite{Korb2026V}) and unclosed arithmetic-penalty and coefficient-evaluation interfaces (Appendices~A.3--A.4 and~B.4 of~\cite{Korb2026V}).
+\item \emph{Counting-network contraction saving $(\ln L)^{1/6}$ under Dirichlet GRH.} Shunia~\cite{Shunia2026LogSaving} adapts the Cauchy--Hermite Boolean tensor network (BTN) contraction of OpenAI~\cite[Appendix~D]{OpenAI2026ETH} and the degree-sensitive scalar contraction of Liu, Zhang, and Ren~\cite[Lemma~5.2]{LiuZhangRen2026} to contract exact smoothness counts over fixed-$m$ affine boxes in time $2^{O(W/(\log W)^{1/6})}$ on $W = \Theta(L^{2/3} L_2^{1/3})$ wires. However, because Cogentic's unconditional subgroup-index bound $K_{\mathrm{idx}} = \exp(\Theta(L^{2/3} L_2^{1/3}))$ cannot be contracted by a low-wire BTN and locks any $L_N[1/3]$-space scheme back at $L_2^{1/3}$, Shunia~\cite[\S5.3]{Shunia2026LogSaving} eliminates $K_{\mathrm{idx}}$ only by assuming the Dirichlet critical-line theorem (GRH) of Alp\"oge~\cite{Alpoge2026} to guarantee a splitting prime $\ell \in (Y/2, Y]$.
+\end{enumerate}
+
+The purpose of the present paper is to unify and complete these mechanisms so as to \emph{remove Dirichlet GRH (Alp\"oge) completely}, \emph{preserve effective Siegel-zero immunity}, \emph{bypass Korb Draft~1.3 Proposition~C.2}, and \emph{close both Korb Draft~1.3 Appendix~A.3 and Appendix~B.4} with self-contained proofs. Table~\ref{tab:positioning} situates our three main theorems in the 2026 deterministic factoring landscape.
+
+\begin{table}[htbp]
+\centering
+\caption{Positioning of Theorems~\ref{thm:streaming-kidx}--\ref{thm:main-l216} among worst-case deterministic integer factorization results.}\label{tab:positioning}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.21\textwidth} l l c c >{\raggedright\arraybackslash}p{0.27\textwidth} @{}}
+\toprule
+Work & Worst-Case Time & Workspace & GRH-Free & Eff. & External Dependencies / Onset \\
+\midrule
+Cogentic (Nov.~2026)~\cite{Cogentic2026DetL34} & $L_N[3/4, o(1)]$ & $L_N[1/2, O(1)]$ & Yes & Yes & Self-contained (two-field + $K_{\mathrm{idx}}$) \\
+Paper~\#4 v2~\cite{NeonScheit2026Paper4v2} & $L_N[2/3, 11.0064\ldots]$ & $L_N[1/3, 4.8456\ldots]$ & Yes & Yes & Self-contained; explicit non-galactic \\
+Korb~I + V~\cite{Korb2026I,Korb2026V} & $L_N[2/3, O(1)]$ & $L_N[1/3, O(1)]$ & Yes & Yes & Unrefereed Korb~I/V bridge; $d \ge 100$ \\
+Shunia~\cite{Shunia2026LogSaving} & $\exp(O(L^{2/3} L_2^{1/6}))$ & $L_N[1/3, O(1)]$ & \textbf{No} & Yes & \textbf{Dirichlet GRH}~\cite{Alpoge2026} + OAI/LZR; $W \ge 2^{900}$ \\
+\textbf{Thm.~\ref{thm:main-l216} (This paper)} & \textbf{$\exp(O(L^{2/3} L_2^{1/6}))$} & \textbf{$L_N[1/3, O(1)]$} & \textbf{Yes} & \textbf{Yes} & \textbf{Zero GRH}; OAI/LZR + Shunia + Korb~I/V; $W \ge 2^{900}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Statements of the main theorems}
+
+Throughout, we adopt the parameter schedule of Korb Preprint~I~\cite[\S2]{Korb2026I} with one decisive modification: we \emph{decouple} the base-scan cutoff $Z$ down to the $L_N[1/2]$ scale, install a square-band endpoint guard, and represent the subgroup-saturation multiple $V = D(Z)!\,E$ symbolically rather than as a resident binary integer.
+
+\begin{theorem}[Unconditional Effective Streaming Elimination of $K_{\mathrm{idx}}$ and Bypass of Korb Proposition~C.2]\label{thm:streaming-kidx}
+Let $N \ge 4$ be an odd composite integer not divisible by $3$ and not a perfect power, with $n = \lfloor \log_2 N \rfloor + 1$, $L = \ln N$, and $L_2 = \ln\ln N$. Choose the largest even integer $d \ge 100$ satisfying $10^{16} d^3 \lceil \log_2 d \rceil \le n$ (handling bounded sizes by trial division), and set
+\begin{equation}\label{eq:params}
+M := \lceil N^{1/d} \rceil, \quad A := \lfloor M^{1/d} \rfloor, \quad B_0 := \lfloor A^{1/40} \rfloor, \quad
+B := \begin{cases} B_0 - 1 & \text{if } B_0 \text{ is a square},\\ B_0 & \text{otherwise}, \end{cases}
+\end{equation}
+together with $K := d \ln d = \Theta(L^{1/3} L_2^{2/3})$ and the decoupled base cutoff
+\begin{equation}\label{eq:Z-decoupled}
+Z := \bigl\lfloor \exp(\sqrt{L \ln L}) \bigr\rfloor = L_N[1/2, 1 + o(1)].
+\end{equation}
+Suppose we have access to an effective base-exponent subroutine $\mathcal{O}_{\mathrm{base}}(N, t)$ which, for any prime $5 \le t \le Z$, returns either a proper divisor of $N$ or a verified positive integer $E_t$ with $t^{E_t} \equiv 1 \pmod N$ and $\bits(E_t) \le \exp(O(K))$. Then there is a uniform, unconditional, $100\%$ effective deterministic procedure (using zero GRH and zero Siegel-zero bounds) that:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.0em]
+\item makes at most $U < \frac{L}{2 \ln Z} = \frac{1}{2}\sqrt{L / \ln L}$ calls to $\mathcal{O}_{\mathrm{base}}(N, t)$, starting from $E_0 := (N(N-1))^n$, and maintains a single multiplier $E$ of bit length $\bits(E) = \exp(O(K)) = L_N[1/3, O(1)]$;
+\item either splits $N$ during the adaptive base scan or outputs the symbolic pair $(D(Z), E)$ where $D(Z) := 2(2 C_0 J)^J$ with $C_0 := \max_{8 \le v \le Z,\, v = 2^i} \lceil v / t(v) \rceil$, $J := \min\{j \ge 1 : Z^j \ge N\}$, satisfies $p - 1 \mid D(Z)!\,E$ for every prime $p \mid N$ and $\ln D(Z) = (1 + o(1))\sqrt{L \ln L}$;
+\item executes the entire supplied-multiple quadratic-field splitting phase of Korb~I~\cite[\S11]{Korb2026I} (following Brox~\cite{Brox2026}) \emph{without ever materializing $D(Z)!$ in memory}, evaluating $a^R \bmod N$ and $y^{(R+1)/2} \bmod N$ for $R := \odd(N E) \cdot \odd(D(Z)!)$ via the guarded one-pass $O(\log N)$-extra-space recurrence
+\begin{equation}\label{eq:streaming-rec}
+u_0 \equiv y^{(R_E + 1)/2} \pmod N, \qquad u_k \equiv u_{k-1}^{r_k} \cdot (y^{-1})^{(r_k - 1)/2} \pmod N
+\end{equation}
+($R_E := \odd(N E)$, $r_k := \odd(k)$, $1 \le k \le D(Z)$), bypassing the resident-certificate hypothesis of Korb Draft~1.3 Proposition~C.2~\cite{Korb2026V};
+\item performs all preconditioning per base call---finding a $d^{1006}$-rough shift $k_i \in (G_i(m)/N,\allowbreak G_i(m)/N + M^2]$ in the reduced class $k_i N \equiv F_i(m) \pmod{6 H_i(m)}$ via a Brun pure sieve in $\exp(O(L_2 \ln L_2))$ time (elementary Bonferroni: $\exp(O(L_2^2))$) and $\poly(L)$ space, and computing $\phi(6 P_i(a))$ for all $a \in [A, 2A]$ via non-circular recursive factoring in $\exp(O(L^{4/9} L_2^{5/9}))$ time and $\exp(O(L^{2/9} L_2^{7/9}))$ space; and
+\item runs outside the $\le U$ calls to $\mathcal{O}_{\mathrm{base}}$ in total bit time $\exp(O(\sqrt{L \ln L})) = L_N[1/2, O(1)]$ and peak workspace $\exp(O(K)) = L_N[1/3, O(1)]$.
+\end{enumerate}
+Moreover, $[\sqrt{B}, B] \cap \PP = (\sqrt{B}, B] \cap \PP$, and every inequality in Korb~I~\cite[\S\S3--10]{Korb2026I} requiring $u \le M^{1/8}$ holds strictly for all $u \le Z \ll M^{1/8}$.
+\end{theorem}
+
+Next, we close the two technical interfaces explicitly left open in Korb Draft~1.3~\cite[Appendices~A.3--A.4 and~B.4]{Korb2026V} so that Korb's fixed-$m$ two-field search plugs directly into Shunia's exact counting network~\cite[Theorem~2.1]{Shunia2026LogSaving}.
+
+\begin{theorem}[Complete 4D Box-Masked Consistency Penalty and Certified Coefficient-Evaluation Oracle]\label{thm:closures}
+Fix a half-call $(u, m) \in \{(t, M), (1, tM)\}$ with $1 \le t \le Z$ in the parameter regime~\eqref{eq:params}--\eqref{eq:Z-decoupled}, and let $\cB := [0, U_1) \times [0, V_1) \times [0, U_2) \times [0, V_2) \subset \Omega := \{0, 1\}^\ell$ ($\ell = \sum_{i=1}^2 (\lceil \log_2 U_i \rceil + \lceil \log_2 V_i \rceil) \le 400 \log_2 M + 4$, $\alpha_{\cB} := |\cB|/|\Omega| > 1/16$) be Korb~I's four-dimensional perturbation box for $f_i(T; s_i, v_i) = g_i(T) + 6(T - m) H_i(T)(s_i + v_i T)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.0em]
+\item \emph{Complete arithmetic penalty and Shunia compatibility (closing Korb~V App.~A.3):} Define the nonnegative penalty
+\begin{equation}\label{eq:full-Q}
+Q(s) \;:=\; Q_{\mathrm{mass}}(s) \;+\; Q_{\mathrm{pre}}(s) \;+\; Q_{\mathrm{del}}(s)
+\end{equation}
+on $\cB$, combining the finite-row mass deviation $Q_{\mathrm{mass}}$, the pre-deletion weighted $\ell^2$ Gram discrepancy $Q_{\mathrm{pre}}$ (omitting same-prime off-diagonals and $O(Z_0 \nu_j^2)$ diagonal offsets, which are deterministically $\ll d^{-100}$ from $Z_0 < 16$), and the deletion-occupancy majorant $Q_{\mathrm{del}}$ of Korb~V Lemma~A.5. Under Korb~I's moment bounds (effective via Korb~V Corollary~4.1), $\E_{\cB}[Q] = o(1)$, and any $s^* \in \Omega$ with $\widetilde{\Psi}(s^*) := \ind_{\cB}(s^*)(Z_0(s^*) - Z_0(s^*)^2/16 - 1/2 - 8 Q(s^*)) > 0$ satisfies all hypotheses of Korb~I Lemma~6 and \S9, guaranteeing consistency of the real system $(R, \cL)$ and certified exponent extraction via Korb~I Lemma~3 in $\exp(O(K))$ time and space. Furthermore, $\widetilde{\Psi}(s) = \sum_{j \in J} c_j I_j(s)$ expands into $|J| = O(B^4 A^2) = \exp(O(K))$ field-factorized bounded-arity indicators $I_j(s) = I_j^{(1)}(s_1, v_1) I_j^{(2)}(s_2, v_2)$, each testable by at most $4$ positive squarefree open-band $(\sqrt{B}, B]$ product tests, $6$ affine congruences, and $4$ box-interval tests on $W = \Theta(L^{2/3} L_2^{1/3})$-bit affine forms with $h = \lceil \log_2 B \rceil = \Theta(L^{1/3} L_2^{2/3}) = o(W^{9/10})$.
+\item \emph{Uniform Gram stabilization and certified $C^1$ quadrature (closing Korb~V App.~B.4):} Let $G$ be the $L^2([1,2])$ Gram matrix of Korb~I's reference basis $\{1, \ln(x - \rho_j)\}_{j=1}^{2d}$ where $\rho_{1,0} = (uA)^{-1}$, $\rho_{2,0} = 0$, and $\rho_k = k/(4d+2)$ ($1 \le k \le 2d-2$). Then
+\begin{equation}\label{eq:gram-floor}
+\lambda_{\min}(G) \;\ge\; \exp\!\bigl(-O(\ln(uA) + d\ln d)\bigr),
+\end{equation}
+and replacing $\ln(x - (uA)^{-1})$ by the divided difference $g_1(x) := uA(\ln(x - (uA)^{-1}) - \ln x)$ eliminates the exact $(uA)^{-2}$ collapse completely, yielding a stabilized Gram matrix $\widetilde{G}$ with
+\begin{equation}\label{eq:gram-stab}
+\lambda_{\min}(\widetilde{G}) \;\ge\; \exp\!\bigl(-O(d \ln d)\bigr) = \exp(-O(K))
+\end{equation}
+uniformly as $uA \to \infty$. Pairing the resulting $\poly(L)$-bit Cholesky orthonormal basis $v(x)$ with Korb~V Theorem~B.2 ($R, p = \Theta(K)$) and Korb~I's proved derivative bound $|F_l'(x)| \le d^{60}$ on $[1,2]$, the elementary composite midpoint rule with $N_{\mathrm{mid}} = \lceil d^{60}/\eps_{\mathrm{quad}} \rceil = \exp(O(K))$ nodes computes dyadic approximations $\hat{c}_j$ to every coefficient $c_j$ to uniform absolute error $\eps \le (320 |J|)^{-1} = \exp(-O(K))$ in total time $\exp(O(K)) = L_N[1/3, O(1)]$ and workspace $\poly(L)$---requiring no complex-domain lower bound on $\psi$.
+\end{enumerate}
+\end{theorem}
+
+Combining Theorems~\ref{thm:streaming-kidx} and~\ref{thm:closures} with Korb~V's effective Siegel-zero band-phase suppression and Shunia's exact counting-network contraction yields our main factorization theorem.
+
+\begin{theorem}[GRH-Free Effective {$\exp(O(L^{2/3} L_2^{1/6}))$} Deterministic Factoring in {$L_N[1/3]$} Space]\label{thm:main-l216}
+Assume the following three external 2026 results:
+\begin{enumerate}[label=\textup{(D\arabic*)},leftmargin=2.4em,itemsep=1pt,topsep=2pt]
+\item \emph{Polynomial-space degree-sensitive BTN scalar contraction:} OpenAI~\cite[Theorem~D.1 \& \S D.4.7]{OpenAI2026ETH} and its degree-sensitive extension Liu--Zhang--Ren~\cite[Lemma~5.2]{LiuZhangRen2026}, retaining polynomial depth-first scalar-recursion workspace $\poly(W)$ apart from leaf-entry workspace;
+\item \emph{Linear-wire exact smoothness counting:} Shunia~\cite[Theorem~2.1]{Shunia2026LogSaving}, contracting fixed-dimension bounded-arity affine box counts on $O(W)$-bit forms with band parameter $h \le W^{9/10}$ in time $2^{O(W/(\log W)^{1/6})}$ and workspace $\poly(W)$;
+\item \emph{Fixed-$m$ two-field effective moment bridge:} Korb Preprint~I~\cite[\S\S3--10]{Korb2026I} with Korb Preprint~V~\cite[Theorems~3.1, 3.3 \& Corollary~4.1]{Korb2026V} supplying effective, GRH-free, Siegel-zero-immune moment bounds $\E_{\cB}[Z_0] = 1 + o(1)$, $\E_{\cB}[Z_0^2] \le e + o(1) < 3$, and Lemma~5--6 conditional second-moment bounds on the finite box $\cB$.
+\end{enumerate}
+Then there exists a uniform, GRH-free, $100\%$ effective deterministic multitape Turing machine that computes the complete prime factorization of every integer $N \ge 2$ in worst-case time and space
+\begin{equation}\label{eq:main-bound}
+T(N) \;=\; \exp\!\Bigl(O\bigl(L^{2/3} L_2^{1/6}\bigr)\Bigr), \qquad
+S(N) \;=\; \exp\!\Bigl(O\bigl(L^{1/3} L_2^{2/3}\bigr)\Bigr) \;=\; L_N[1/3, O(1)].
+\end{equation}
+Its active contraction onset is post-galactic: Shunia's parameter positivity $u = \lfloor \lambda/(100 r) \rfloor \ge 1$ requires $\lambda = \lceil \log_2 W \rceil \ge 900$ ($\ln N \gtrsim 10^{406}$), strict second-network wire contraction $u \ge 2$ requires $\lambda \ge 2600$ ($\ln N \gtrsim 10^{1160}$), and $r/\sqrt{u} \to 10$ as $N \to \infty$.
+\end{theorem}
+
+\subsection{Honest conditional scope and companion verification}
+
+We emphasize two points of mathematical rigor. First, dependencies~(D1)--(D3) rely on unrefereed late-2026 preprints whose journal peer review remains ongoing; in particular, Korb~I~\cite[\S12]{Korb2026I} and Korb~V~\cite[\S5]{Korb2026V} explicitly note that their four-dimensional conditional moment arguments await independent specialist review, and while OpenAI~\cite[\S D.4.7]{OpenAI2026ETH} proves polynomial depth-first space for Theorem~D.1, the overall discrete-logarithm theorem of Liu--Zhang--Ren~\cite{LiuZhangRen2026} uses $2^{O(b/(\log b)^{1/4})}$ space due to its factor base and treats OpenAI Appendix~D as an external interface in its formalization. Theorems~\ref{thm:streaming-kidx} and~\ref{thm:closures}, by contrast, are proved \emph{completely and unconditionally} in Sections~\ref{sec:streaming} and~\ref{sec:closures} below. Second, because Theorem~\ref{thm:main-l216} has a galactic onset ($W \ge 2^{900}$ bits), our self-contained, unconditional, explicit-constant Tier~7 algorithm in~\cite{NeonScheit2026Paper4v2} ($L_N[2/3, 11.0064\ldots]$ time, $L_N[1/3, 4.8456\ldots]$ space) remains the sharpest non-galactic unconditional bound. Every algebraic identity, counterexample, numerical conditioning theorem, Taylor-block recurrence, alias-free phase bound, post-galactic scale table, and $\Q$-rational Farkas dual in this manuscript has been independently verified by a self-contained, zero-warning companion Python verification suite (summarized in Section~\ref{sec:verification}).
+
+%% ============================================================================
+\section{Unconditional Streaming Elimination of \texorpdfstring{$K_{\mathrm{idx}}$}{K\_idx}}\label{sec:streaming}
+%% ============================================================================
+
+This section proves Theorem~\ref{thm:streaming-kidx} in three stages: (i)~decoupling $Z = L_N[1/2]$ from $B = L_N[1/3]$ inside Korb~I's quotient-unit extractor, (ii)~one-pass $O(\log N)$-space streaming of $V = D(Z)!\,E$ bypassing Korb~V Proposition~C.2, and (iii)~unconditional Brun-sieve $k_i$ selection plus non-circular recursive factoring of $6 P_i(a)$.
+
+\subsection{Quotient-unit decoupling, square-band guard, and load-bearing \texorpdfstring{$E_0 = (N(N-1))^n$}{E\_0 = (N(N-1))\string^n}}
+
+In Cogentic~\cite{Cogentic2026DetL34} and Shunia~\cite[\S5.1]{Shunia2026LogSaving}, the target prime $\ell$ is restricted to the smoothness band $(Y/2, Y]$, tying the base-scan cutoff to the factor-base bound $Y = L_N[1/3]$. Korb Preprint~I~\cite[\S3]{Korb2026I} breaks that coupling using two rational quotient evaluations: for any target integer $t \ge 1$ with $\gcd(t, 6) = 1$ and $t \le Z_{\mathrm{Korb}} = \lfloor M^{1/8} \rfloor$, one performs two separate calls $(u, m) = (t, M)$ and $(u, m) = (1, t M)$, each seeking a certified exponent for
+\[
+v(u, m) \;:=\; \frac{u m - 1}{m} \bmod N, \qquad \text{so that} \qquad \frac{v(t, M)}{v(1, t M)} \equiv t \pmod N.
+\]
+With $H_1(T) := u T - 1$, $H_2(T) := T$, leading coefficient $c \ge M^{100}$ satisfying $c \equiv 1 \pmod u$ and $c \equiv 3 \pmod 6$, and polynomials $f_1(T) = T^d + H_1(T) P_1(T)$, $f_2(T) = 1 + H_2(T) P_2(T)$, the identities $u^d f_1(1/u) = 1$ and $f_2(0) = 1$ force $H_i(\alpha_i)$ to be local algebraic units at every prime $r \nmid c$, while $(a - \alpha_i)/H_i(\alpha_i)$ is a unit at every $r \mid c$~\cite[\S4]{Korb2026I}. Consequently, the target base $t$ \emph{never} needs to belong to the smoothness band $\cJ = [\sqrt{B}, B] \cap \PP$: smooth relations factor $f_1(a), f_2(a)$ solely over $\cJ$.
+
+\begin{lemma}[Monotonicity Under Lowered $Z$ and Square-Band Guard]\label{lem:Z-monotone}
+In~\eqref{eq:params}--\eqref{eq:Z-decoupled}, for all sufficiently large $N$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em]
+\item $Z = \lfloor \exp(\sqrt{L \ln L}) \rfloor \ll M^{1/8} = \exp(\Theta(L^{2/3} L_2^{1/3}))$, so every upper bound on $u \le Z$, $m \le Z M$, $c = M^{100} + O(u)$, $U_i, V_i \in [M^{98}, M^{100}]$, $q_{2i} = O(B^2 m u A^2) < M^2$, and $\|g_i - G_i\|_{[-3A,3A]} = O(X M^{-95})$ in Korb~I~\cite[\S\S3--10]{Korb2026I} holds strictly.
+\item Since $B$ in~\eqref{eq:params} is never a perfect square, the closed band $[\sqrt{B}, B] \cap \PP$ of Korb~I coincides identically with the open band $(\sqrt{B}, B] \cap \PP$ required by Shunia~\cite[Theorem~2.1]{Shunia2026LogSaving}, while $\ln B = \ln B_0 + O(1/B_0) = \ln B_0 + o(1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) is immediate since $\ln Z = \sqrt{L \ln L} = o(L^{2/3} L_2^{1/3}) = o(\ln M)$ and Korb~I~\cite[\S\S3--10]{Korb2026I} requires no lower bound on $u$ beyond $u \ge 1$ (indeed, the second call $(u, m) = (1, t M)$ already uses $u = 1$). For~(ii), if $B_0 = p_0^2$ for a prime $p_0$ (for example $B_0 = 121 = 11^2$), then $p_0 \in [\sqrt{B_0}, B_0] \setminus (\sqrt{B_0}, B_0]$. Decrementing $B = B_0 - 1$ whenever $B_0$ is a square ensures $\sqrt{B} \notin \Z$, so $[\sqrt{B}, B] \cap \PP = (\sqrt{B}, B] \cap \PP$ while shifting $b = \ln B$ by at most $1/(B_0 - 1)$.
+\end{proof}
+
+We now verify the adaptive base-update loop of Korb~I~\cite[\S2]{Korb2026I} at $Z = \lfloor \exp(\sqrt{L \ln L}) \rfloor$ and establish why the initialization $E_0 = (N(N-1))^n$ is strictly load-bearing.
+
+\begin{proposition}[Adaptive Update Bound and Load-Bearing Role of $E_0 = (N(N-1))^n$]\label{prop:update-bound}
+After removing even inputs, multiples of $3$, perfect powers, and prime divisors $p \le Z$ by sequential trial division (costing $Z^{3/2}\poly(L) = L_N[1/2, O(1)]$ time and $O(L)$ space, while simultaneously recording $C_0 = \max_{8 \le v \le Z,\, v=2^i} \lceil v / t(v) \rceil$), initialize $E \leftarrow E_0 := (N(N-1))^n$. Process each prime $5 \le t \le Z$ sequentially: compute $x := t^E \bmod N$; if $x = 1$, continue; otherwise test $\gcd(x^j - 1, N)$ for $1 \le j \le Z$, returning any proper divisor; if none is found, call $\mathcal{O}_{\mathrm{base}}(N, t)$ to obtain $E_t$ with $t^{E_t} \equiv 1 \pmod N$ and set $E \leftarrow E \cdot E_t$. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em]
+\item If the local scan $1 \le j \le Z$ fails to split $N$, then for every prime $p \mid N$ the order $h_p := \ord_p(x)$ satisfies $h_p > Z$, so updating $E \leftarrow E \cdot E_t$ multiplies $|\ker(a \mapsto a^E \bmod p)|$ by a factor strictly exceeding $Z$ for every $p \mid N$.
+\item Consequently, the total number of calls to $\mathcal{O}_{\mathrm{base}}$ is strictly bounded by
+\[
+U \;<\; \frac{\ln N}{2 \ln Z} \;=\; \frac{1}{2}\sqrt{\frac{L}{\ln L}},
+\]
+and the maintained multiplier $E$ satisfies $\bits(E) \le O(L^2) + U \cdot \exp(O(K)) = \exp(O(K)) = L_N[1/3, O(1)]$.
+\item The entire prime scan and all small-order checks take at most
+\[
+\pi(Z) \cdot \bits(E) \cdot \poly(L) + (U + 1) \cdot Z \cdot \poly(L) \;=\; \exp\bigl((1 + o(1))\sqrt{L \ln L}\bigr)
+\]
+bit operations and $L_N[1/3, O(1)]$ bits of workspace.
+\item Upon completion without splitting, $p - 1 \mid D(Z)!\,E$ for every prime $p \mid N$, where $D(Z) = 2(2 C_0 J)^J$, $J = \lceil L/\ln Z \rceil$, satisfies $\ln D(Z) = (1 + o(1))\sqrt{L \ln L}$ effectively.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), let $p^e \parallel N$. Because $(N(N-1))^n \mid E$ and every prime-power divisor of $p^{e-1}(p-1)$ has exponent $< n$, the order $\ord_{p^e}(x)$ is coprime to $N(N-1)$; in particular $\gcd(\ord_{p^e}(x), p) = 1$, so $\ord_{p^e}(x) = \ord_p(x) =: h_p$. If all $h_p$ ($p \mid N$) were equal to a common value $h$, then $p \equiv 1 \pmod h$ for every $p \mid N$, hence $N = \prod p^e \equiv 1 \pmod h$, so $h \mid (N - 1)$; coprimality to $N(N-1)$ forces $h = 1$, contradicting $x \not\equiv 1 \pmod N$. Thus the values $\{h_p : p \mid N\}$ are not all equal, and $j_{\min} := \min_{p \mid N} h_p$ yields $1 < \gcd(x^{j_{\min}} - 1, N) < N$. Failure of the scan $1 \le j \le Z$ therefore forces $h_p > Z$ for every $p \mid N$.
+
+For~(ii), let $p_{\min} \le \sqrt{N}$ be the least prime divisor of $N$. After $U$ updates, $Z^U < |\ker(a \mapsto a^E \bmod p_{\min})| \le p_{\min} - 1 < \sqrt{N}$, giving $U < \frac{\ln N}{2 \ln Z}$. Since $\bits(E_0) = O(n^2) = O(L^2)$ and each update adds $\bits(E_t) \le \exp(O(K))$ bits, $\bits(E) \le O(L^2) + U \cdot \exp(O(K)) = \exp(O(K))$. Part~(iii) follows immediately from $\pi(Z) \le Z$ and $L_N[1/3] \cdot L_N[1/2] = \exp((1+o(1))\sqrt{L\ln L})$.
+
+For~(iv), Konyagin--Pomerance multiset counting~\cite{KonyaginPomerance1997} in the form proved in Korb~I~\cite[\S2]{Korb2026I} (and Lean-verified there as \texttt{ProductCount.simultaneous} for every $Z \ge 128$) gives $p - 1 \mid D(Z)!\,E$ for every $p \mid N$. By Rosser--Schoenfeld's effective bound~\cite{RosserSchoenfeld1962}, $\pi(v) \ge v/\ln v$ for $v \ge 17$, whence $t(v) = \pi(v) - 2 \ge v/(2\ln v)$ for all $v \ge 16$, and direct checking at $v = 8$ gives $t(8) = 2$, $\lceil 8/2 \rceil = 4 < 2\ln 8 = 4.158\ldots$; thus $C_0 \le 2 \ln Z$ holds effectively for all $Z \ge 8$. With $J = \lceil L/\ln Z \rceil = \sqrt{L/\ln L} + O(1)$, we have $2 C_0 J \le 4 L + O(\sqrt{L \ln L})$, so
+\[
+\ln D(Z) \;=\; \ln 2 + J \ln(2 C_0 J) \;=\; \sqrt{\frac{L}{\ln L}}\cdot\bigl(\ln L + O(1)\bigr) \;=\; (1 + o(1))\sqrt{L \ln L}. \qedhere
+\]
+\end{proof}
+
+\begin{example}[Failure Without $(N(N-1))^n \mid E$]\label{ex:bad-init}
+The initialization $(N(N-1))^n \mid E$ in Proposition~\ref{prop:update-bound} cannot be omitted. Take $N = 11 \cdot 31 = 341$ (so $N - 1 = 340 = 4 \cdot 5 \cdot 17$), $E = 6$ (omitting the common factor $5 \mid (N - 1)$), $t = 7$, and $Z = 10$. Then $x = 7^6 \bmod 341 = 4 \ne 1$, yet $\ord_{11}(4) = \ord_{31}(4) = 5 \le Z$. Testing $\gcd(x^j - 1, 341)$ for $1 \le j \le 10$ produces $1$ for $5 \nmid j$ and $341$ for $5 \mid j$---zero splits---while the kernel grows only by factor $5 \le Z$, invalidating $U < \frac{\ln N}{2 \ln Z}$. Initializing $E_0 = (N(N-1))^n$ kills $5 \mid (N - 1)$ immediately, yielding $\ord_{11}(7^{E_0}) = 1$, $\ord_{31}(7^{E_0}) = 3$, and the instant split $\gcd(7^{E_0} - 1, 341) = 11$.
+\end{example}
+
+\subsection{One-pass \texorpdfstring{$O(\log N)$}{O(log N)}-space streaming of \texorpdfstring{$V = D(Z)!\,E$}{V = D(Z)! E} and bypass of Korb Proposition~C.2}
+
+Storing $V = D(Z)!\,E$ explicitly in binary requires $\log_2(D(Z)!) = \Theta(D(Z) \log D(Z)) = \exp(\Theta(\sqrt{L\ln L}))$ bits, violating $L_N[1/3]$ space. This is precisely the resident-certificate hypothesis of Korb~V Proposition~C.2~\cite{Korb2026V}: in any model where worst-case time $T$ dominates a prime scan through $U$ ($\ln T \ge c \ln U$) and worst-case workspace $S$ holds the expanded binary integer $V = D(U)!\,E$ ($\ln S \ge \ln D(U) \ge J \ln J$), one is locked to $(\ln T)(\ln S) = \Omega(L \ln(L / \ln T))$, forcing $\ln T = \Omega(L^{2/3} L_2^{1/3})$ whenever $\ln S = O(L^{1/3} L_2^{2/3})$.
+
+We observe that Korb~I~\cite[\S11]{Korb2026I} (Brox's quadratic-field splitting lemma~\cite{Brox2026}) \emph{never inspects the binary digits of $D(Z)!$ as an integer}; a line-by-line audit of~\cite[\S11]{Korb2026I} confirms that $V = D(Z)!\,E$ enters exclusively through three operations on $NV = 2^h R$ ($R$ odd):
+\begin{enumerate}[label=(\arabic*),leftmargin=2.0em,itemsep=1pt,topsep=2pt]
+\item the capped $2$-adic valuation $\min(h, n)$, where $h = v_2(NE) + \sum_{k=1}^{\lfloor \log_2 D(Z)\rfloor} \lfloor D(Z)/2^k \rfloor$ is computed by Legendre's formula in $O((\log D(Z))^2)$ bit operations and $O(\log D(Z))$ bits;
+\item odd-part exponentiation $a^R \bmod N$ (used in the two-adic test~(S1) and in $b_\ell = \ell^R \bmod N$);
+\item square-root extraction $y^{(R+1)/2} \bmod N$ for odd-order radicands $y = d_i g^{-2 u_i} \bmod N$ satisfying $y^R \equiv 1 \pmod N$, producing $s_i = y^{(R+1)/2} g^{u_i} \bmod N$ with $s_i^2 \equiv d_i \pmod N$.
+\end{enumerate}
+
+\begin{lemma}[Exact One-Pass $O(\log N)$-Space Streaming Recurrence]\label{lem:streaming-rec}
+Let $N \ge 3$ be odd, $R_E := \odd(N E) \ge 1$ be odd, $D \ge 1$, and $R := R_E \cdot \odd(D!)$. Let $r_k := \odd(k) = k / 2^{v_2(k)}$ for $1 \le k \le D$. For any integer $y$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.0em]
+\item Define $x_0 := y^{R_E} \bmod N$ and $x_k := x_{k-1}^{r_k} \bmod N$ for $1 \le k \le D$. Then $x_D \equiv y^R \pmod N$.
+\item Compute $g := \gcd(y \bmod N, N)$. If $1 < g < N$, $g$ is a proper divisor of $N$. If $g = 1$, set $y^{-1} := (y \bmod N)^{-1} \bmod N$, $u_0 := y^{(R_E + 1)/2} \bmod N$, and
+\[
+u_k \;:=\; u_{k-1}^{r_k} \cdot (y^{-1})^{(r_k - 1)/2} \bmod N \qquad (1 \le k \le D).
+\]
+Then $u_D \equiv y^{(R + 1)/2} \pmod N$.
+\item Both recurrences run in $(\bits(E) + D \log D)\poly(L)$ bit operations and $O(\log N + \log D)$ extra bits of workspace beyond read-only access to $E$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(i) is immediate from $R = R_E \prod_{k=1}^D r_k$. For~(ii), put $P_0 := R_E$ and $P_k := P_{k-1} r_k$ for $1 \le k \le D$. Every $P_k$ and $r_k$ is odd, so $h_k := (P_k + 1)/2 \in \Z_{\ge 1}$ and $(r_k - 1)/2 \in \Z_{\ge 0}$ satisfy the exact linear identity
+\[
+r_k h_{k-1} - \frac{r_k - 1}{2}
+\;=\; r_k \cdot \frac{P_{k-1} + 1}{2} - \frac{r_k - 1}{2}
+\;=\; \frac{r_k P_{k-1} + 1}{2}
+\;=\; \frac{P_k + 1}{2}
+\;=\; h_k.
+\]
+Since $\gcd(y, N) = 1$, induction on $k$ gives $u_k \equiv y^{r_k h_{k-1} - (r_k - 1)/2} = y^{h_k} \pmod N$, and at $k = D$ we have $h_D = (P_D + 1)/2 = (R + 1)/2$. Part~(iii) holds because step $k$ performs $O(\log r_k) = O(\log D)$ modular multiplications modulo $N$, retaining only $y^{-1}$, $u_k$, and the loop counter $k$.
+\end{proof}
+
+\begin{remark}[Symbolic Bypass of Korb Proposition~C.2]\label{rem:c2-bypass}
+As Korb explicitly notes~\cite[line~603]{Korb2026V}, Proposition~C.2 applies only to resident expanded integers and ``gives no lower bound \dots\ for symbolic representations of certificates.'' Storing $(D(Z), E)$ symbolically decouples workspace from $D(Z)$ completely: $S = \exp(O(K)) = L_N[1/3, O(1)]$ regardless of $Z$, while the cutoff-dependent time $\max(\ln Z, \ln D(Z)) = \max(z, (1+o(1)) L (\ln L)/z)$ is uniquely minimized at $z = \sqrt{L \ln L}$, achieving $\exp((1+o(1))\sqrt{L\ln L}) = L_N[1/2, 1+o(1)]$. In Korb~I~\cite[\S11]{Korb2026I}, the total number of calls to Lemma~\ref{lem:streaming-rec} is $\exp(O(\sqrt{L \ln L}))$, so the entire splitting phase executes in $\exp(O(\sqrt{L \ln L})) \cdot L_N[1/2] = L_N[1/2, O(1)]$ bit operations and $L_N[1/3, O(1)]$ workspace.
+\end{remark}
+
+\subsection{Unconditional Brun-sieve \texorpdfstring{$k_i$}{k\_i} selection and non-circular recursive \texorpdfstring{$\phi(6 P_i(a))$}{phi(6 P\_i(a))}}
+
+Two preconditioning steps in Korb~I~\cite[\S3, \S7]{Korb2026I} require attention once the search phase is accelerated below $L_N[2/3, O(1)]$:
+
+\begin{lemma}[Effective Brun Pure-Sieve Selection of $k_i$]\label{lem:brun-ki}
+In each half-call $(u, m) \in \{(t, M),\allowbreak (1, t M)\}$ with $1 \le t \le Z$, put $q_i := 6 H_i(m)$ and let $a_{0,i} \in (G_i(m)/N,\allowbreak G_i(m)/N + q_i]$ be the least integer with $a_{0,i} N \equiv F_i(m) \pmod{q_i}$. Let $R_0 := \lfloor d^{1006} \rfloor$. Then $\gcd(a_{0,i}, q_i) = 1$, and scanning the first $T_{\mathrm{scan}}$ terms $a_{0,i} + q_i \tau$ ($0 \le \tau < T_{\mathrm{scan}}$) is guaranteed unconditionally and effectively to find an integer $k_i \in (G_i(m)/N,\allowbreak G_i(m)/N + M^2]$ having no prime divisor $\le R_0$ with
+\begin{equation}\label{eq:brun-bound}
+T_{\mathrm{scan}} \;=\; \exp\bigl(O(L_2 \ln L_2)\bigr) \qquad \text{\textup{(elementary Bonferroni: }} \exp(O(L_2^2))\text{\textup{)}},
+\end{equation}
+in deterministic time $T_{\mathrm{scan}} R_0 \poly(L) = \exp(O(L_2 \ln L_2))$ and workspace $\poly(L)$.
+\end{lemma}
+
+\begin{proof}
+Because $F_1(m) \equiv m^d \pmod{u m - 1}$, $F_2(m) \equiv 1 \pmod m$, $F_i(m) \equiv 1 \pmod 6$, and $\gcd(N, 6 u m (u m - 1)) = 1$ (checked beforehand), we have $\gcd(a_{0,i}, q_i) = 1$. Let $\cP := \{p \le R_0 : p \nmid q_i\}$ and $P(R_0) := \prod_{p \in \cP} p$. For any odd truncation order $r \ge 1$, Bonferroni's inequality (Brun's pure sieve) gives
+\[
+\#\bigl\{0 \le \tau < T_{\mathrm{scan}} : \gcd(a_{0,i} + q_i \tau, P(R_0)) = 1\bigr\}
+\;\ge\; T_{\mathrm{scan}}\!\left(\prod_{p \in \cP}\!\left(1 - \frac{1}{p}\right) - \sum_{j = r+1}^{\infty} \frac{S_{\cP}^j}{j!}\right) - \sum_{j=0}^{r} \binom{|\cP|}{j},
+\]
+where $S_{\cP} := \sum_{p \in \cP} 1/p$.
+Using Rosser--Schoenfeld's effective Mertens bounds~\cite{RosserSchoenfeld1962}, $\prod_{p \le R_0}(1 - 1/p) \ge e^{-\gamma}/(2\ln R_0) \ge (4\ln R_0)^{-1}$ and $S_{\cP} \le \ln\ln R_0 + 2$ for large $d$. Setting $r := 2\lceil 6(\ln\ln R_0 + 2)\rceil + 1$ makes the tail satisfy $\sum_{j > r} S_{\cP}^j / j! < (8 \ln R_0)^{-1}$, while $\sum_{j=0}^r \binom{|\cP|}{j} \le (R_0 + 1)^r = \exp(O((\ln R_0)\ln\ln R_0)) = \exp(O(L_2 \ln L_2))$. Taking $T_{\mathrm{scan}} := \lceil 16 (\ln R_0)(R_0 + 1)^r \rceil = \exp(O(L_2 \ln L_2))$ makes the lower bound strictly positive. (Using instead Korb~I's elementary bounds $\prod_{p \le R_0}(1 - 1/p) \ge 1/R_0$ and $S_{\cP} \le 1 + \ln R_0$ with $r = 2\lfloor 50\ln R_0\rfloor - 1$ gives $T_{\mathrm{scan}} = \lceil 4 R_0 (R_0 + 1)^r \rceil = \exp(O(L_2^2))$.)
+
+Crucially, in both calls $(t, M)$ and $(1, t M)$, $q_i = 6 H_i(m) \le 6 Z M$, so
+\[
+q_i T_{\mathrm{scan}} \;\le\; 6 Z M \cdot \exp(O(L_2^2)) \;=\; M^{1 + o(1)} \;\ll\; M^2,
+\]
+ensuring $k_i \in (G_i(m)/N,\, G_i(m)/N + M^2]$. Testing each candidate against all primes $p \le R_0 = d^{1006} = \poly(L)$ sequentially requires $T_{\mathrm{scan}} R_0 \poly(L)$ time and $\poly(L)$ space.
+\end{proof}
+
+\begin{lemma}[Non-Circular Recursive Computation of $\phi(6 P_i(a))$]\label{lem:rec-phi}
+To evaluate Korb~I's arithmetic weights $\delta_{ia} = \phi(6 P_i(a))/(6 P_i(a))$ for $P_1(a) = (m - a)(u a - 1)$ and $P_2(a) = (m - a)a$ across all $a \in [A, 2A]$ in a half-call $(u, m) \in \{(t, M), (1, t M)\}$, every integer to be factored has natural logarithm at most $L_x := \ln(Z M) = (1 + o(1)) L / d = \Theta(L^{2/3} L_2^{1/3})$. Factoring each integer recursively via deterministic primality testing~\cite{AgrawalKayalSaxena2004} together with either our standalone unconditional effective Tier~7 algorithm~\cite{NeonScheit2026Paper4v2} ($L_x[2/3, 11.0064\ldots]$ time, $L_x[1/3, 4.8456\ldots]$ space) or uncontracted base-Korb~I+V~\cite{Korb2026I,Korb2026V} (which exhaustively enumerates $\cB$ without evaluating $W_a$, hence is $100\%$ non-circular) computes all $\delta_{ia}$ across all $\le 2U$ half-calls in deterministic time
+\begin{equation}\label{eq:T-phi}
+T_\phi \;=\; 2 U \cdot (2 A) \cdot \exp\bigl(O(L_x^{2/3} (\ln L_x)^{1/3})\bigr) \;=\; \exp\bigl(\ln A + O(L^{4/9} L_2^{5/9})\bigr) \;=\; \exp\bigl(O(L^{4/9} L_2^{5/9})\bigr)
+\end{equation}
+and peak recursive workspace $\exp(O(L_x^{1/3} (\ln L_x)^{2/3})) = \exp(O(L^{2/9} L_2^{7/9})) \ll L_N[1/3, O(1)]$.
+\end{lemma}
+
+\begin{proof}
+Since $u \le Z$ and $m \le Z M$, $|m - a| \le Z M$, $|u a - 1| \le 2 Z A \ll Z M$, and $a \le 2 A \ll Z M$. For $L_x = \Theta(L^{2/3} L_2^{1/3})$, we have $\ln L_x = (\frac{2}{3} + o(1)) L_2$, whence
+\[
+L_x^{2/3} (\ln L_x)^{1/3} = \Theta(L^{4/9} L_2^{5/9}), \qquad L_x^{1/3} (\ln L_x)^{2/3} = \Theta(L^{2/9} L_2^{7/9}).
+\]
+Each complete factorization uses at most $2 \log_2(Z M) = O(L)$ recursive splits (depth-first, $\poly(L)$ stack). Multiplying by the $2A$ marks per half-call and $\le 2 U = O(\sqrt{L/\ln L})$ half-calls adds $\ln(4 U A) = \Theta(L^{1/3} L_2^{2/3}) = o(L^{4/9} L_2^{5/9})$ to the time exponent (note that under Korb~I's $10^{16}$ constants, $\ln A$ is non-negligible at pre-asymptotic scales such as $L = 10^{30}$ and must be retained explicitly in finite-scale audits, as we do in Section~\ref{sec:assembly}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:streaming-kidx}]
+Combine Lemma~\ref{lem:Z-monotone}, Proposition~\ref{prop:update-bound}, Lemma~\ref{lem:streaming-rec}, Remark~\ref{rem:c2-bypass}, Lemma~\ref{lem:brun-ki}, and Lemma~\ref{lem:rec-phi}. Since $L_2 \ln L_2 \ll L^{4/9} L_2^{5/9} \ll \sqrt{L \ln L}$ and $L^{2/9} L_2^{7/9} \ll L^{1/3} L_2^{2/3}$, every sub-cost outside $\mathcal{O}_{\mathrm{base}}$ fits within $L_N[1/2, O(1)]$ time and $L_N[1/3, O(1)]$ space, unconditionally and effectively.
+\end{proof}
+
+%% ============================================================================
+\section{Complete 4D Box-Masked Penalty and Coefficient-Evaluation Oracle}\label{sec:closures}
+%% ============================================================================
+
+Korb Preprint~V (Draft~1.3)~\cite{Korb2026V} proves an abstract box-masked quadratic potential theorem (Theorem~A.1), a dyadic greedy bit-fixing stability theorem (Proposition~A.3), a pairwise total-variation variance lemma (Lemma~A.4), a residue-class weighted deletion lemma (Lemma~A.5), and an absolute Taylor-block solver for $\psi$ (Theorem~B.2), yet explicitly states that two bridges remain open: (1)~specializing $Q(s)$ to the actual arithmetic system of Korb~I and representing its indicators for a counting oracle~\cite[pp.~10--12]{Korb2026V}, and (2)~controlling the numerical conditioning of the orthonormal basis $v(x)$ and the quadrature error of the composed comparison integrals $c_l$~\cite[\S B.4]{Korb2026V}. We close both bridges completely in this section.
+
+\subsection{Complete 4D arithmetic consistency penalty \texorpdfstring{$Q(s)$}{Q(s)} (Proof of Theorem~\ref{thm:closures}(a))}
+
+Fix a half-call $(u, m)$ in the regime~\eqref{eq:params}--\eqref{eq:Z-decoupled}. Let $\cA^{\mathrm{pre}}(s)$ denote Korb~I's pre-deletion empirical Gram matrix~\cite[\S9]{Korb2026I} using the reference orthonormal basis $v(x) = (v_0(x), \dots, v_{2d}(x))^\top$ on $[1,2]$ and all marks $a \in [A, 2A]$ satisfying $\gcd(m-a, k_1 k_2) = 1$ and $f_1(a; s_1, v_1), f_2(a; s_2, v_2) \in \cS$ (positive squarefree products of primes in $\cJ = (\sqrt{B}, B] \cap \PP$). Write $\cR_{\mathrm{cand}}$ for the universal index set of candidate ordinary finite rows $(i, r, z)$ ($i \in \{1, 2\}$, $r \in \cJ$, $r \nmid c$, $z \in \F_r$ with $z \not\equiv m$ and $H_i(z) \not\equiv 0 \pmod r$). Since $f_i(T; s_i, v_i)$ and $f_i'(T; s_i, v_i)$ are affine in $(s_i, v_i)$, the row-presence indicator
+\[
+\ind_{(i, r, z)}(s) \;:=\; \ind_{f_i(z; s_i, v_i) \equiv 0 \pmod r} \cdot \ind_{f_i'(z; s_i, v_i) \not\equiv 0 \pmod r} \cdot \ind_{f_{3-i}(z; s_{3-i}, v_{3-i}) \not\equiv 0 \pmod r}
+\]
+factorizes across $(s_1, v_1)$ and $(s_2, v_2)$ and uses $3$ affine congruences modulo $r$. Note that $|\cR_{\mathrm{cand}}| \le 2 B^2$.
+
+Define the three nonnegative penalty components on $\cB$ as follows:
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.0em]
+\item \emph{Finite-row mass penalty $Q_{\mathrm{mass}}(s)$:} Put $M_i(s) := \sum_{(i, r, z) \in \cR_{\mathrm{cand}}} \nu_r \ind_{(i, r, z)}(s)$ where $\nu_r := e^{\alpha (\ln r)/b} / r$ and $y := 4040 d$~\cite[\S\S5--6]{Korb2026I}, and let $\mu_i := \sum_{r \in \cJ,\, r \nmid c} \nu_r m_{i, r} \le 2 y + o(y) \le \frac{5}{2} y$ be the uniform-residue model expectation of~\cite[\S6]{Korb2026I}. Set
+\[
+Q_{\mathrm{mass}}(s) \;:=\; \frac{16}{y^2} \sum_{i=1}^2 \bigl(M_i(s) - \mu_i\bigr)^2.
+\]
+By Korb~I~\cite[\S6]{Korb2026I} and Korb~V Lemma~A.4~\cite{Korb2026V}, $\E_{\cB}[Q_{\mathrm{mass}}] = O(d^2 e^{2\alpha} y^{-2}(B^{-1/2} + B^2/M^{98})) = o(1)$. Moreover, $Q_{\mathrm{mass}}(s) < 7/16 < 1/2$ forces $|M_i(s) - \mu_i| < y/(4\sqrt{2}) < y/2$, hence $M_i(s) < 3 y$ for both $i \in \{1, 2\}$. Expanding the squares yields $O(B^4)$ terms, each a product of at most two row-presence indicators ($\le 6$ affine congruences).
+
+\item \emph{Pre-deletion weighted $\ell^2$ Gram discrepancy $Q_{\mathrm{pre}}(s)$:} Let $\Delta^{\mathrm{pre}}(s) := \cA^{\mathrm{pre}}(s) - Z_0(s) \cG$, using the normalized entry weights $\nu_j := 1$ on the $2d+1$ real rows and $\nu_j := \nu_{r_j}$ on finite rows. Set
+\[
+Q_{\mathrm{pre}}(s) \;:=\; d^{100}\!\left(\sum_{j \in \cR_{\mathrm{cand}}} \ind_j(s)\,\frac{|\Delta^{\mathrm{pre}, (0)}_{jj}(s)|^2}{\nu_j} \;+\; \sum_{\substack{j, k \\ r_j \ne r_k}} \ind_j(s)\ind_k(s)\,\frac{|\Delta^{\mathrm{pre}}_{jk}(s)|^2}{\nu_j \nu_k}\right),
+\]
+where $\Delta^{\mathrm{pre}, (0)}_{jj} := r_j^{-1}(Z_{1, (r_j, z_j)} - c_{1, (i_j, r_j)} Z_0)$ omits the $O(Z_0 \nu_j^2)$ secondary diagonal comparison term, and the second sum ranges over real--real, real--finite, and distinct-prime finite--finite pairs. By Korb~I Lemma~5 and Lemma~6~\cite[\S\S7--9]{Korb2026I} (made effective by Korb~V Corollary~4.1), $\E_{\cB}[Q_{\mathrm{pre}}] = O(d^{100} \cdot d^{-590}) = O(d^{-490}) = o(1)$. Expanding every square $(Z_l - c_l Z_0)^2$ over mark pairs $(a, a') \in [A, 2A]^2$ yields $|J_{\mathrm{pre}}| = O(B^4 A^2)$ terms, each the product of at most $2$ row-presence indicators ($\le 6$ affine congruences) and $4$ smoothness indicators ($f_1(a), f_2(a), f_1(a'), f_2(a') \in \cS$).
+
+\item \emph{Deletion-occupancy penalty $Q_{\mathrm{del}}(s)$:} A pre-deletion mark $a \in [A, 2A]$ is deleted by Korb~I's final marking rule~\cite[\S3]{Korb2026I} if and only if some band prime $r \in \cJ$ satisfies either (a)~$r \mid c$ and $r \mid f_1(a) f_2(a)$, (b)~$r \mid f_i(a)$ and $r \mid f_i'(a)$ for some $i \in \{1, 2\}$, or (c)~$r \mid f_1(a)$ and $r \mid f_2(a)$. Hence the deleted mark count $|E_{\mathrm{del}}(s)|$ is bounded pointwise by
+\begin{align*}
+N_{\mathrm{del}}(s) \;:=\; \sum_{\substack{a \in [A, 2A]\\ \gcd(m-a, k_1 k_2)=1}} &\ind_{f_1(a), f_2(a) \in \cS}(s) \sum_{r \in \cJ} \Bigl(\ind_{r \mid c}\bigl(\ind_{r \mid f_1(a)} + \ind_{r \mid f_2(a)}\bigr) \\
+&\quad + \sum_{i=1}^2 \ind_{r \mid f_i(a) \wedge r \mid f_i'(a)} + \ind_{r \mid f_1(a) \wedge r \mid f_2(a)}\Bigr).
+\end{align*}
+With $W_{\max} := \exp(8600 K)$, $q := 2d+1$, $H_0 := C d^{3/2}$, and $k_{\max} := 20000 d$ (the maximum number of band primes dividing $f_1(a) f_2(a)$), Korb~V Lemma~A.5~\cite{Korb2026V} bounds the deleted-matrix weighted discrepancy $D_{\mathrm{del}} := \cA^{\mathrm{pre}} - \cA$ by
+\begin{align*}
+\sum_{j, k} \frac{|(D_{\mathrm{del}})_{jk}|^2}{\omega_{jk}} &\;\le\; M_{\mathrm{A5}} \cdot \frac{|E_{\mathrm{del}}(s)|}{A} \;\le\; M_{\mathrm{A5}} \cdot \frac{N_{\mathrm{del}}(s)}{A}, \\
+M_{\mathrm{A5}} &\;:=\; 2 W_{\max}^2 H_0^2 (q H_0 + k_{\max})^2 \;=\; d^{O(1)} e^{17200 K}.
+\end{align*}
+Setting $Q_{\mathrm{del}}(s) := d^{100} M_{\mathrm{A5}} N_{\mathrm{del}}(s) / A$ gives $O(A B)$ terms (each with $2$ smoothness tests and $\le 2$ affine congruences). By Korb~I~\cite[\S9, line~373]{Korb2026I}, $\E_{\cB}[N_{\mathrm{del}}/A] = O(d/\sqrt{B})$, whence $\E_{\cB}[Q_{\mathrm{del}}] = O(d^{O(1)} \exp(17200 K - b/2)) = o(1)$ since $b = \ln B \ge 10^{13} K$.
+\end{enumerate}
+
+\begin{proposition}[Pointwise Sufficiency and Deterministic Handling of Same-Prime Terms]\label{prop:pointwise-suff}
+Let $Q(s) := Q_{\mathrm{mass}}(s) + Q_{\mathrm{pre}}(s) + Q_{\mathrm{del}}(s)$ and $\widetilde{\Psi}(s) := \ind_{\cB}(s)(Z_0(s) - Z_0(s)^2/16 - 1/2 - 8 Q(s))$. For all effectively large $N$, $\E_\Omega[\widetilde{\Psi}] > 1/80$, and every $s^* \in \Omega$ satisfying $\widetilde{\Psi}(s^*) > 0$ obeys $s^* \in \cB$, $1/2 < Z_0(s^*) < 16$, $M_i(s^*) < 3y$, and both Lemma~6 discrepancy bounds of Korb~I~\cite[\S9]{Korb2026I} ($\sum_{j\text{ fin}} |\Delta_{jj}| \le d^{-15}$ and $\sum'_{j,k} |\Delta_{jk}|^2/(\nu_j \nu_k) \le d^{-16}$), ensuring consistency of $(R, \cL)$ and success of Korb~I Lemma~3 at $s^*$.
+\end{proposition}
+
+\begin{proof}
+Since $\E_{\cB}[Z_0] = 1 + o(1)$, $\E_{\cB}[Z_0^2] \le e + o(1) < 3$ (Korb~V Lemma~A.2 and \S A.3), $\E_{\cB}[Q] = o(1)$, and $\alpha_{\cB} > 1/16$, Korb~V Theorem~A.1 gives $\E_\Omega[\widetilde{\Psi}] > 1/80$ and, whenever $\widetilde{\Psi}(s^*) > 0$, $s^* \in \cB$, $1/2 < Z_0(s^*) < 16$, and $Q(s^*) < 7/16$. Consequently $M_i(s^*) < 3y$, while both the pre-deletion weighted $\ell^2$ error (excluding same-prime pairs and $O(Z_0 \nu_j^2)$ diagonal offsets) and the deletion weighted $\ell^2$ error are $< \frac{7}{16} d^{-100}$.
+
+For the omitted same-prime off-diagonal pairs ($r_j = r_k = r$, $j \ne k$), distinct ordinary rows at $r$ are disjoint, so $\cA^{\mathrm{pre}}_{jk} = 0$ and $|\Delta^{\mathrm{pre}}_{jk}| = Z_0 |\cG_{jk}| = O(Z_0 \nu_j \nu_k)$. Since each prime $r \in \cJ$ supports at most $2d$ rows and $\nu_j \ll d (\ln d)/r$, the bound $Z_0(s^*) < 16$ alone yields deterministically
+\[
+\sum_{r \in \cJ} \sum_{\substack{j \ne k \text{ at } r}} \frac{|\Delta^{\mathrm{pre}}_{jk}|^2}{\nu_j \nu_k}
+\;\ll\; Z_0(s^*)^2 \sum_{r \in \cJ} (2d)^2 \frac{d^2 (\ln d)^2}{r^2}
+\;=\; O\!\left(\frac{d^4 (\ln d)^2}{\sqrt{B}}\right) \;\ll\; d^{-100}.
+\]
+Similarly, the omitted $O(Z_0 \nu_j^2)$ diagonal comparison offset contributes at most
+\[
+\sum_{j \in \cR_{\mathrm{cand}}} O\bigl(Z_0(s^*)^2 \nu_j^3\bigr) \;=\; O\!\left(\frac{d^4 (\ln d)^3}{B}\right) \;\ll\; d^{-100}
+\]
+deterministically. By the triangle inequality in the $\omega_{jk}$-weighted Euclidean norm (Korb~V~\cite[\S A.6]{Korb2026V}), the full post-deletion weighted $\ell^2$ discrepancy satisfies
+\[
+\sum_{j \text{ fin}} \frac{|\Delta_{jj}|^2}{\nu_j} + \sum'_{j, k} \frac{|\Delta_{jk}|^2}{\nu_j \nu_k} \;\le\; 4 d^{-100} \;\ll\; d^{-16}.
+\]
+By Cauchy--Schwarz and $M_1(s^*) + M_2(s^*) < 6y = O(d)$, the finite diagonal $\ell^1$ error satisfies $\sum_{j \text{ fin}} |\Delta_{jj}| \le \sqrt{6y \cdot 4 d^{-100}} \ll d^{-15}$. Replacing the reference basis $v$ by the transformed actual basis adds at most $d^{O(1)} \exp(-70 K)$~\cite[\S9, line~377]{Korb2026I}. Thus all conditions of Korb~I~\cite[\S9]{Korb2026I} hold at $s^*$, so the real system $(R, \cL)$ is consistent and Lemma~3 extracts a verified exponent $E_{u,m}$ in $\exp(O(K))$ time and space.
+\end{proof}
+
+Finally, every indicator $I_j(s)$ in $\widetilde{\Psi}(s) = \sum_{j \in J} c_j I_j(s)$ ($|J| = O(B^4 A^2) = \exp(O(K))$) is a conjunction of conditions on $(s_1, v_1)$ and conditions on $(s_2, v_2)$ (so $I_j(s) = I_j^{(1)}(s_1, v_1) I_j^{(2)}(s_2, v_2)$), involving at most $4$ box-interval constraints, $4$ positive squarefree open-band $(\sqrt{B}, B]$ product conditions on $O(W)$-bit affine forms $f_i(a; s_i, v_i)$ ($W = \Theta(\log_2 M) = \Theta(L^{2/3} L_2^{1/3})$), and $6$ affine congruences modulo band primes $r \le B$ whose coefficients are reduced modulo $r$ before entering the network. Prime membership in $(\sqrt{B}, B]$ is decidable in $\poly(W)$ time and space, and $h = \lceil \log_2 B \rceil = \Theta(L^{1/3} L_2^{2/3}) = o(W^{9/10})$. This proves Theorem~\ref{thm:closures}(a).
+
+\subsection{Uniform Gram conditioning and divided-difference stabilization}
+
+To evaluate the dyadic coefficients $\hat{c}_j$ of $\widetilde{\Psi}(s)$, we first control the conditioning of Korb~I's reference logarithm basis on $[1, 2]$. Let $\rho_1, \dots, \rho_{2d} \in [0, 1/2]$ be the distinct scaled reference roots of $G_1, G_2$: specifically $\rho_{2,0} = 0$, $\rho_{1,0} = (uA)^{-1}$, and $\rho_k = k/(4d + 2)$ for $1 \le k \le 2d - 2$~\cite[\S3]{Korb2026I}.
+
+\begin{proposition}[Markov--Chebyshev Gram Floor and Divided-Difference Stabilization]\label{prop:gram}
+Let $G$ be the $(2d+1) \times (2d+1)$ $L^2([1,2])$ Gram matrix of $\{1, \ln(x - \rho_{2,0}), \ln(x - \rho_{1,0}), \ln(x - \rho_1), \dots, \ln(x - \rho_{2d-2})\}$, and let $\widetilde{G}$ be the Gram matrix obtained after replacing $\ln(x - (uA)^{-1})$ by the divided difference
+\[
+g_1(x) \;:=\; u A \cdot \bigl(\ln(x - (uA)^{-1}) - \ln x\bigr) \;=\; -\frac{1}{x} - \sum_{m=2}^\infty \frac{1}{m (uA)^{m-1} x^m}.
+\]
+Then $\lambda_{\min}(G) \ge \exp(-O(\ln(uA) + d\ln d))$ with sharp $\Theta((uA)^{-2})$ collapse as $uA \to \infty$, whereas
+\[
+\lambda_{\min}(\widetilde{G}) \;\ge\; \exp\!\bigl(-O(d\ln d)\bigr) \;=\; \exp(-O(K))
+\]
+uniformly for all $uA \ge 16 d + 8$. Both $\widetilde{G}$ and its Cholesky orthonormal basis $v(x)$ can be computed to absolute error $\exp(-C_0 K)$ in $\poly(L)$ bit operations and $\poly(L)$ space.
+\end{proposition}
+
+\begin{proof}
+Consider any $F(x) = b_0 + \sum_{j=1}^{2d} b_j \ln(x - \rho_j)$ on $[1, 2]$. Its derivative is $F'(x) = P(x)/D(x)$, where $D(x) = \prod_{j=1}^{2d}(x - \rho_j)$ and $P(x) = \sum_{j=1}^{2d} b_j \prod_{i \ne j}(x - \rho_i)$ has $\deg P \le 2d - 1$. By Korb~I's rational Markov inequalities~\cite[\S6, lines~250--251]{Korb2026I}, $\|F'\|_{L^\infty[1,2]} \ll d^3 \|F\|_{L^\infty[1,2]} \ll d^{9/2} \|F\|_{L^2[1,2]}$. Since $|D(x)| \le 2^{2d}$ on $[1,2]$,
+\[
+\|P\|_{L^\infty[1,2]} \;\ll\; 2^{2d} d^{9/2} \|F\|_{L^2[1,2]}.
+\]
+Mapping $[1, 2] \to [-1, 1]$ via $t = 2x - 3$ sends $[0, 1/2]$ into $[-3, -2]$. By Chebyshev's extremal polynomial inequality for $\deg P \le 2d - 1$,
+\[
+\max_{x \in [0, 1/2]} |P(x)| \;\le\; |T_{2d-1}(3)|\,\|P\|_{L^\infty[1,2]} \;<\; (3 + 2\sqrt{2})^{2d} \|P\|_{L^\infty[1,2]} \;<\; 6^{2d} \|P\|_{L^\infty[1,2]}.
+\]
+Evaluating $P(\rho_k) = b_k \prod_{i \ne k}(\rho_k - \rho_i)$ gives $|b_k| \ll 12^{2d} d^{9/2} \|F\|_{L^2[1,2]} / \prod_{i \ne k}|\rho_k - \rho_i|$. For the $2d - 2$ roots spaced by $(4d+2)^{-1}$, $\prod_{i \ne k}|\rho_k - \rho_i| \ge (20 d)^{-2d} = \exp(-O(d\ln d))$; for the near-colliding pair $\{0, (uA)^{-1}\}$, their mutual distance is $(uA)^{-1}$ while distances to the other $2d - 2$ roots have product $\ge \exp(-O(d))$, giving $\prod_{i \ne k}|\rho_k - \rho_i| \ge (uA)^{-1}\exp(-O(d))$. Together with $|b_0| \le \|F\|_{L^\infty[1,2]} + (\ln 2)\sum_{k=1}^{2d} |b_k|$, normalizing $\|b\|_2 = 1$ yields $\lambda_{\min}(G) = \min_{\|b\|_2=1} \|F\|_{L^2[1,2]}^2 \ge \exp(-O(\ln(uA) + d\ln d))$. Conversely, testing $F(x) = \ln(x - (uA)^{-1}) - \ln x$ shows $\lambda_{\min}(G) \le \frac{1}{2}\|F\|_{L^2[1,2]}^2 \sim \frac{1}{4}(uA)^{-2}$.
+
+Now substitute $\ln(x - (uA)^{-1}) = \ln x + (uA)^{-1} g_1(x)$ and write $F(x) = \tilde{b}_0 + \tilde{b}_1 \ln x + \tilde{b}_2 g_1(x) + \sum_{k=1}^{2d-2} b_k \ln(x - \rho_k)$ with $\tilde{b}_0^2 + \tilde{b}_1^2 + \tilde{b}_2^2 + \sum_k b_k^2 = 1$. Differentiating in the complex plane gives $F'(z) = \widetilde{P}(z)/D(z)$ where $\deg \widetilde{P} \le 2d - 1$, $\|\widetilde{P}\|_{L^\infty[1,2]} \ll 2^{2d} d^{9/2} \|F\|_{L^2[1,2]}$, and
+\[
+F'(z) \;=\; \frac{\tilde{b}_1}{z} \;+\; \frac{\tilde{b}_2}{z\bigl(z - (uA)^{-1}\bigr)} \;+\; \sum_{k=1}^{2d-2} \frac{b_k}{z - \rho_k}.
+\]
+Let $\Gamma := \{z \in \C : |z| = R_0\}$ with $R_0 := (8d + 4)^{-1}$. Because $uA \ge 16 d + 8$ implies $(uA)^{-1} \le R_0/2$, $\Gamma$ encloses \emph{only} the two poles $0$ and $(uA)^{-1}$, while every remaining pole $\rho_k = k/(4d + 2) \ge 2 R_0$ lies outside $\Gamma$. By Cauchy's residue theorem, since the residues of $1/(z(z - (uA)^{-1}))$ at $0$ and $(uA)^{-1}$ sum to zero while $z/(z(z - (uA)^{-1})) = 1/(z - (uA)^{-1})$ has residue $1$ at $(uA)^{-1}$,
+\[
+\tilde{b}_1 \;=\; \frac{1}{2\pi i}\oint_{\Gamma} F'(z)\,dz, \qquad
+\tilde{b}_2 \;=\; \frac{1}{2\pi i}\oint_{\Gamma} z F'(z)\,dz.
+\]
+Under $t = 2z - 3$, the circle $\Gamma$ lies inside $|t| \le 4$, which lies inside the Bernstein ellipse of radius $\rho = 4 + \sqrt{15} < 8$; hence $\max_{z \in \Gamma} |\widetilde{P}(z)| \le 8^{2d-1} \|\widetilde{P}\|_{L^\infty[1,2]} \ll 16^{2d} d^{9/2} \|F\|_{L^2[1,2]}$. Meanwhile, on $\Gamma$ we have $|z| = R_0$, $|z - (uA)^{-1}| \ge R_0/2$, and $|z - \rho_k| \ge \rho_k - R_0 \ge k/(8d + 4)$, so $\min_{z \in \Gamma} |D(z)| \ge \frac{1}{2} R_0^2 (2d-2)! / (8d + 4)^{2d-2} = \exp(-O(d\ln d))$. Thus both Cauchy integrals yield $|\tilde{b}_1|, |\tilde{b}_2| \le \exp(O(d\ln d)) \|F\|_{L^2[1,2]}$ uniformly in $uA \ge 16 d + 8$. For each $1 \le k \le 2d - 2$, evaluating $\widetilde{P}(\rho_k) = b_k \prod_{i \ne k}(\rho_k - \rho_i)$ likewise gives $|b_k| \le \exp(O(d\ln d)) \|F\|_{L^2[1,2]}$ (since $|\rho_k - (uA)^{-1}| \ge R_0$), and on $[1,2]$ we have $|g_1(x)| \le (1 - (uA)^{-1})^{-1} \le 2$, bounding $|\tilde{b}_0| \le \exp(O(d\ln d)) \|F\|_{L^2[1,2]}$. Hence $\lambda_{\min}(\widetilde{G}) \ge \exp(-O(d\ln d)) = \exp(-O(K))$. Because every integrand in $\widetilde{G}_{ij}$ is analytic on the disk $|x - 3/2| < 1$ (singularities in $[0, 1/2]$), $O(K)$-node Gauss--Legendre quadrature at $O(K)$-bit working precision computes $\widetilde{G}$ and its Cholesky factor $L$ ($\widetilde{G} = L L^\top$) to error $\exp(-C_0 K)$ in $\poly(K) = \poly(L)$ bit operations and space.
+\end{proof}
+
+Table~\ref{tab:gram} exhibits exact 80-digit Cholesky eigenvalues at $d = 3$ ($7$ basis functions on $[1,2]$), confirming both the sharp $(uA)^{-2}$ collapse of the raw basis and the complete $uA$-invariance of the divided-difference stabilization.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact 80-digit smallest eigenvalues of Korb~I's $L^2([1,2])$ Gram matrix at $d = 3$ ($2d+1 = 7$ functions), comparing raw $\ln(x - (uA)^{-1})$ vs.\ divided-difference stabilization $g_1(x)$.}\label{tab:gram}
+\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{} r l l l @{}}
+\toprule
+$u A$ & Raw $\lambda_{\min}(G)$ & Ratio vs.\ $uA = 10^6$ & Stabilized $\lambda_{\min}(\widetilde{G})$ \\
+\midrule
+$10^{6}$  & $6.8657 \times 10^{-31}$ & $1.0000$                & $4.4175 \times 10^{-22}$ \\
+$10^{10}$ & $6.8659 \times 10^{-39}$ & $1.0000 \times 10^{-8}$ & $4.4176 \times 10^{-22}$ \\
+$10^{14}$ & $6.8659 \times 10^{-47}$ & $1.0000 \times 10^{-16}$ & $4.4176 \times 10^{-22}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Certified \texorpdfstring{$C^1$}{C\string^1} composite midpoint quadrature via Korb~V Theorem~B.2 (Proof of Theorem~\ref{thm:closures}(b))}
+
+It remains to compute every scalar coefficient $c_j$ in $\widetilde{\Psi}(s) = \sum_{j \in J} c_j I_j(s)$ to absolute error $\eps \le (320 |J|)^{-1} = \exp(-O(K))$ without invoking any unproved complex-domain lower bound on $\psi$. Observe that every $c_j$ is an explicit algebraic combination (sums, products, and divisions by $\rho_i(a/A) \ge \exp(-4300 K)$) of: (i)~the arithmetic weights $\delta_{ia}$ (computed exactly by Lemma~\ref{lem:rec-phi}), (ii)~point evaluations $v_m(a/A)$ (computed to $\exp(-O(K))$ error by Proposition~\ref{prop:gram}), (iii)~point evaluations $\psi(Y_i(a/A))$ ($Y_i(x) = (\ln G_i(Ax))/b \in [3950 d, 4130 d]$), and (iv)~at most $O(B^2 + d B)$ distinct comparison integrals
+\[
+c_l \;=\; \int_1^2 F_l(x)\,dx, \qquad F_l(x) \;:=\; l(x)\, C_1(D_1, x)\, C_2(D_2, x), \qquad C_i(D_i, x) := \frac{\psi(Y_i(x) - (\ln D_i)/b)}{\psi(Y_i(x))},
+\]
+where $l(x) \in \{1, v_m(x)\}$ and $D_i \in \{1, r_1, r_2, r_1 r_2\}$ for band primes $r_1, r_2 \in \cJ$.
+
+\begin{proposition}[Certified Elementary $C^1$ Coefficient-Evaluation Oracle]\label{prop:quad-oracle}
+In the regime~\eqref{eq:params}, all $O(B^2 + d B)$ comparison integrals $c_l$ and all point weights $W_a$ ($a \in [A, 2A]$) can be evaluated to dyadic precision $\eps_0 = \exp(-C_1 K)$ (for any fixed $C_1 > 0$) deterministically in total time $\exp(O(K)) = L_N[1/3, O(1)]$ and workspace $\poly(L)$ (or $L_N[1/3, O(1)]$ if caching the $A$ weights $W_a$).
+\end{proposition}
+
+\begin{proof}
+First run Korb~V Theorem~B.2~\cite{Korb2026V} through block $k_{\max} = \lceil 2 \cdot 4130 d \rceil + 4 = O(d)$ with Taylor truncation order $R = \Theta(K)$ and rounding precision $p = \Theta(K)$. By Korb~V Theorem~B.2,
+\[
+\sup_{|u| \le 1/4} \bigl|\widehat{F}_k(u) - F_k(u)\bigr| \;\le\; C \cdot 4^{k_{\max}} \bigl((3/8)^R + R 2^{-p}\bigr) \;=\; \exp\bigl(O(d) - \Omega(K)\bigr) \;\le\; \exp(-C_2 K)
+\]
+for any prescribed $C_2 > 0$, using bit time and workspace $\poly(k_{\max}, R, p) = \poly(K) = \poly(L)$. Since $\psi(Y) \ge b \exp(-4300 K)$ throughout $[3950 d, 4130 d]$ (Korb~I Lemma~4), choosing $C_2$ sufficiently large yields every point value $\psi(Y_i(x))$, $\rho_i(a/A)$, and $C_i(D_i, x)$ to absolute error $\le \eps_0 / 4$.
+
+Now consider any integral $c_l = \int_1^2 F_l(x)\,dx$. Korb~I~\cite[\S7, lines~290 and~297]{Korb2026I} already establishes uniformly on $[1,2]$ that $|F_l(x)| \le d^{60}$ and $|F_l'(x)| \le d^{60}$ (from $|v_m|, |v_m'| \ll d^{9/2}$ and $|C_i|, |C_i'| \le d^{10}$). For any integer $N_{\mathrm{mid}} \ge 1$, the elementary composite midpoint rule $M_{N_{\mathrm{mid}}}(F_l) := N_{\mathrm{mid}}^{-1} \sum_{j=0}^{N_{\mathrm{mid}}-1} F_l(1 + (j + \frac{1}{2})/N_{\mathrm{mid}})$ has quadrature error bounded strictly by the first-derivative variation:
+\[
+\bigl|M_{N_{\mathrm{mid}}}(F_l) - c_l\bigr|
+\;\le\; \sum_{j=0}^{N_{\mathrm{mid}}-1} \int_{x_j - 1/(2 N_{\mathrm{mid}})}^{x_j + 1/(2 N_{\mathrm{mid}})} |F_l(x) - F_l(x_j)|\,dx
+\;\le\; \frac{\|F_l'\|_{L^\infty[1,2]}}{4 N_{\mathrm{mid}}}
+\;\le\; \frac{d^{60}}{4 N_{\mathrm{mid}}}.
+\]
+Setting $N_{\mathrm{mid}} := \lceil d^{60}/\eps_0 \rceil = \exp(O(K))$ drives the quadrature error below $\eps_0/4$ without any complex-domain continuation of $1/\psi$. Summing the $N_{\mathrm{mid}}$ midpoint evaluations in one running accumulator uses $\poly(L)$ space and $\exp(O(K))$ bit operations per integral; across all $O(B^2 + d B) = \exp(O(K))$ integrals, the total cost is $\exp(O(K)) \cdot \exp(O(K)) = \exp(O(K)) = L_N[1/3, O(1)]$ time and $\poly(L)$ workspace.
+\end{proof}
+
+Combining Propositions~\ref{prop:pointwise-suff}, \ref{prop:gram}, and~\ref{prop:quad-oracle} proves Theorem~\ref{thm:closures}. Because every coefficient magnitude $|c_j|$ is bounded by $d^{O(1)} \exp(20000 K)$ (from $W_{\max}^2$ and $M_{\mathrm{A5}}$), choosing $\eps \le (320 |J|)^{-1} = \exp(-O(K))$ guarantees by Korb~V Proposition~A.3~\cite{Korb2026V} that greedy dyadic bit-fixing produces a leaf $s^* \in \Omega$ with
+\[
+\widetilde{\Psi}(s^*) \;\ge\; \E_\Omega[\widetilde{\Psi}] - 2 |J| \eps \;>\; \frac{1}{80} - \frac{1}{160} \;=\; \frac{1}{160} \;>\; 0,
+\]
+with zero depth-$\ell$ error amplification.
+
+%% ============================================================================
+\section{Assembly of the \texorpdfstring{$\exp(O(L^{2/3} L_2^{1/6}))$}{exp(O(L\string^(2/3) L\_2\string^(1/6)))} Engine, LP Duals, and Onset Audit}\label{sec:assembly}
+%% ============================================================================
+
+\subsection{End-to-end algorithm and complete time--space budget (Proof of Theorem~\ref{thm:main-l216})}
+
+Given an arbitrary integer $N \ge 2$, test primality via Agrawal--Kayal--Saxena~\cite{AgrawalKayalSaxena2004} and detect perfect powers by exact integer roots; recurse depth-first on proper divisors (at most $2 \log_2 N$ nodes, $\poly(L)$ stack). At a composite node with $\gcd(N, 6) = 1$ and at least two distinct prime factors, interleave trial division to handle bounded $N$ below the effective asymptotic threshold, and run the pipeline summarized in Table~\ref{tab:budget}:
+
+\begin{enumerate}[label=\textbf{Step~\arabic*.},leftmargin=3.6em,itemsep=2pt]
+\item \emph{Parameter setup and adaptive base loop (Theorem~\ref{thm:streaming-kidx}):} Compute~\eqref{eq:params}--\eqref{eq:Z-decoupled}, run trial division through $Z$ while tabulating $C_0$, initialize $E \leftarrow (N(N-1))^n$, and scan primes $5 \le t \le Z$. Whenever $t^E \not\equiv 1 \pmod N$ and the small-order scan $1 \le j \le Z$ finds no split, invoke Step~2 on the two half-calls $(u, m) \in \{(t, M), (1, tM)\}$.
+\item \emph{Contracted base-exponent extraction (Theorem~\ref{thm:closures} + (D1)--(D3)):} On each half-call, check the unit gcds of Korb~I~\cite[\S3]{Korb2026I}, find the binary irreducible prescription in $2^{O(d)}\poly(L)$ time, find $k_i$ by Lemma~\ref{lem:brun-ki}, compute all $\delta_{ia}$ by Lemma~\ref{lem:rec-phi}, compute the stabilized Cholesky basis $v(x)$ (Proposition~\ref{prop:gram}) and Taylor blocks $\widehat{F}_k$ (Proposition~\ref{prop:quad-oracle}), and run $\ell$-bit dyadic greedy bit-fixing on $\widetilde{\Psi}(s) = \sum_{j \in J} \hat{c}_j I_j(s)$. At each bit $k = 0, \dots, \ell - 1$, evaluate $S(\pi b) = 2^{k+1-\ell}\sum_{j \in J} \hat{c}_j C_j(\pi b)$ sequentially (computing each $\hat{c}_j$ on the fly in $\poly(L)$ space or from $L_N[1/3]$-space caches, and querying Shunia's Theorem~2.1 under~(D1)--(D2) for $C_j(\pi b)$ in $2^{O(W/(\log W)^{1/6})}$ time and $\poly(W)$ space). At the winning leaf $s^*$, run Korb~I Lemma~3 once in $\exp(O(K))$ time and space to obtain $E_{u,m}$, verify $t^{E_t} \equiv 1 \pmod N$, and update $E \leftarrow E \cdot E_t$.
+\item \emph{Streaming quadratic-field split (Lemma~\ref{lem:streaming-rec}):} Set $D := D(Z) = 2(2 C_0 J)^J$ and execute Korb~I~\cite[\S11]{Korb2026I} using Lemma~\ref{lem:streaming-rec} for every $a^R \bmod N$ and $y^{(R+1)/2} \bmod N$, returning a verified proper divisor of $N$.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete stage-by-stage deterministic time and workspace budget for Theorem~\ref{thm:main-l216} ($L = \ln N$, $L_2 = \ln\ln N$, $K = d \ln d = \Theta(L^{1/3} L_2^{2/3})$).}\label{tab:budget}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.29\textwidth} l l >{\raggedright\arraybackslash}p{0.27\textwidth} @{}}
+\toprule
+Pipeline Stage & Bit Time & Workspace & Dependencies / Proof \\
+\midrule
+Trial div.\ $\le Z$ + $C_0$ tabulation & $\exp(\frac{3}{2}\sqrt{L L_2})$ & $O(L)$ & Unconditional (Prop.~\ref{prop:update-bound}) \\
+Prime scan $5 \le t \le Z$ ($t^E \bmod N$) & $\exp((1+o(1))\sqrt{L L_2})$ & $L_N[1/3]$ & Unconditional (Prop.~\ref{prop:update-bound}) \\
+Brun-sieve $k_i$ selection ($\le 2U$ calls) & $\exp(O(L_2 \ln L_2))$ & $\poly(L)$ & Unconditional (Lem.~\ref{lem:brun-ki}) \\
+Recursive $\phi(6 P_i(a))$ ($2A$ marks) & $\exp(O(L^{4/9} L_2^{5/9}))$ & $\exp(O(L^{2/9} L_2^{7/9}))$ & Unconditional (Lem.~\ref{lem:rec-phi}) \\
+Stabilized Gram $v$ + $C^1$ quad.\ $c_l$ & $\exp(O(K)) = L_N[1/3]$ & $\poly(L)$ & Unconditional (Props.~\ref{prop:gram}--\ref{prop:quad-oracle}) \\
+Dyadic bit-fixing ($4 U \ell |J|$ counts) & $\boldsymbol{\exp(O(L^{2/3} L_2^{1/6}))}$ & $\poly(L) + L_N[1/3]$ & \textbf{(D1)--(D3)} + Thm.~\ref{thm:closures} \\
+Korb~I Lemma~3 ($\le 2U$ calls) & $\exp(O(K)) = L_N[1/3]$ & $L_N[1/3]$ & Korb~I~\cite[\S4]{Korb2026I} \\
+Streaming Brox split (Korb~I \S11) & $\exp(O(\sqrt{L L_2}))$ & $L_N[1/3]$ & Unconditional (Lem.~\ref{lem:streaming-rec}) \\
+\midrule
+\textbf{Combined Worst-Case Total} & $\boldsymbol{\exp(O(L^{2/3} L_2^{1/6}))}$ & $\boldsymbol{L_N[1/3, O(1)]}$ & \textbf{GRH-free, eff., (D1)--(D3)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-l216}]
+Under~(D3), Korb~V Theorems~3.1, 3.3, and Corollary~4.1~\cite{Korb2026V} (relying solely on the effective classical per-character zero-free region~\cite[Ch.~14]{Davenport2000}, Khale's explicit Vinogradov--Korobov region~\cite{Khale2024}, and Harcos's multiplicative large sieve~\cite{Harcos2024}) replace the Siegel-ineffective nonprincipal estimate~(D3) of Korb~I~\cite[\S10]{Korb2026I} with effective phase-preserving weights $e_1^{\mathrm{eff}}(h)$ via the uniform band-phase loss $\Lambda(\alpha) + \RePart Z(\alpha - \delta, \theta) \ge \Lambda(\alpha)/(5\alpha^2)$ (independent of any lower bound on $1 - \beta$ for a Siegel zero $\beta$). By Theorem~\ref{thm:closures} and Korb~V Proposition~A.3, each of the $\le 2 U < \sqrt{L/\ln L}$ half-calls finds a consistent box point $s^* \in \cB$ in $2\ell |J| = O(L^{2/3} L_2^{1/3}) \cdot \exp(O(K))$ calls to Shunia's exact counting algorithm~\cite[Theorem~2.1]{Shunia2026LogSaving}. Under~(D1)--(D2), each counting call costs $2^{O(W/(\log W)^{1/6})} = \exp(O(L^{2/3} L_2^{1/6}))$ bit operations and $\poly(W) = \poly(L)$ bits of space (since OpenAI~\cite[\S D.4.7]{OpenAI2026ETH} traverses the contraction recursion depth-first in $(s+L)^{O(1)}$ space, Shunia~\cite[\S4.1]{Shunia2026LogSaving} evaluates group vertices in $\poly(W)$ workspace, and every prime-band predicate runs in $\poly(W)$ space). Multiplying by $2 U \cdot 2\ell |J| = \exp(O(K))$ leaves the time bound $\exp(O(L^{2/3} L_2^{1/6}))$ unchanged since $K = O(L^{1/3} L_2^{2/3}) = o(L^{2/3} L_2^{1/6})$. Theorem~\ref{thm:streaming-kidx} bounds all remaining stages by $L_N[1/2, O(1)]$ time and $L_N[1/3, O(1)]$ space, proving~\eqref{eq:main-bound}.
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$\Q$}{Q}-rational Farkas duals and structural obstructions}
+
+To make the role of streaming $K_{\mathrm{idx}}$ elimination and fixed-$m$ geometry transparent, we consider the five-variable rational linear program over $L_2$-exponents $x = (r_d, r_\beta, r_\alpha, r_X, r_{\mathrm{run}})$ at the $\theta = 2/3$ macro scale ($d = L^{1/3} L_2^{r_d}$, $\ln B = L^{1/3} L_2^{r_\beta}$, $\ln A = L^{1/3} L_2^{r_\alpha}$, $\ln X = L^{2/3} L_2^{r_X}$, $\ln T = L^{2/3} L_2^{r_{\mathrm{run}}}$):
+\begin{align*}
+\text{(C1)} &\quad r_X - r_d - r_\alpha \ge 0 & (\ln X \ge d \ln A), \\
+\text{(C2)} &\quad r_\alpha - r_X + r_\beta \ge 1 & (\text{Dickman conservation}), \\
+\text{(C3)} &\quad r_\alpha - r_\beta \ge 0 & (A \ge B^{40}), \\
+\text{(C15*)} &\quad r_X + r_d \ge 0 & (\text{large-sieve / BV modulus balance}), \\
+\text{(CN)} &\quad r_{\mathrm{run}} - r_X \ge -\sigma_{\mathrm{CN}} & (\text{BTN contraction saving } \sigma_{\mathrm{CN}}), \\
+\text{(Sp)} &\quad -r_\beta \ge -2/3 & (L_N[1/3] \text{ space: } \ln B \le O(L^{1/3} L_2^{2/3})), \\
+\text{(C16*)} &\quad r_{\mathrm{run}} + r_\beta \ge 1 & (\text{uncontracted Cogentic } K_{\mathrm{idx}}).
+\end{align*}
+
+\begin{proposition}[Exact $\Q$-Rational Primal--Dual Phase Transitions]\label{prop:lp-duals}
+Minimizing $r_{\mathrm{run}}$ subject to the active constraints above yields the exact rational optima and Farkas dual certificates in Table~\ref{tab:lp-duals}. In particular, without eliminating Cogentic's constraint~\textup{(C16*)}, a $\sigma_{\mathrm{CN}} = 1/6$ counting network is locked at $r_{\mathrm{run}}^* = 1/3$ in $L_N[1/3]$ space and at $r_{\mathrm{run}}^* = 2/9$ even with unbounded space; removing~\textup{(C16*)} via Theorem~\ref{thm:streaming-kidx} (where streaming $K_{\mathrm{idx}}$ sits at macro exponent $1/2 < 2/3$) unlocks $r_{\mathrm{run}}^* = 1/6$ in $L_N[1/3]$ space.
+\end{proposition}
+
+\begin{proof}
+Direct rational verification of $A x \ge b$, $y \ge 0$, $A^\top y = (0,0,0,0,1)^\top$, and $y^\top b = r_{\mathrm{run}}^*$ for each row of Table~\ref{tab:lp-duals} proves exact strong duality.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact $\Q$-rational primal--dual LP certificates across contraction and $K_{\mathrm{idx}}$ regimes.}\label{tab:lp-duals}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.27\textwidth} c l l l @{}}
+\toprule
+Regime & $\sigma_{\mathrm{CN}}$ & Active & Primal $(r_d, r_\beta, r_\alpha, r_X, r_{\mathrm{run}})$ & Farkas Dual $y$ ($r_{\mathrm{run}}^*$) \\
+\midrule
+1. Uncontracted Tier~7 / Korb~I & $0$ & All & $(-1/3, 2/3, 2/3, 1/3, \mathbf{1/3})$ & $(\frac{2}{3}, \frac{1}{3}, \frac{1}{3}, \frac{2}{3}, 1, 0, 0)$ ($\mathbf{1/3}$) \\
+2. Shunia + Cog.\ $K_{\mathrm{idx}}$ + $L_N[1/3]$ sp. & $1/6$ & All & $(-1/3, 2/3, 2/3, 1/3, \mathbf{1/3})$ & $(0, 0, 0, 0, 0, 1, 1)$ ($\mathbf{1/3}$) \\
+3. Shunia + Cog.\ $K_{\mathrm{idx}}$ + free sp. & $1/6$ & No Sp & $(-7/18, 7/9, 7/9, 7/18, \mathbf{2/9})$ & $(\frac{1}{3}, 0, \frac{1}{3}, \frac{1}{3}, \frac{2}{3}, 0, \frac{1}{3})$ ($\mathbf{2/9}$) \\
+\textbf{4. Shunia + Stream $K_{\mathrm{idx}}$ + $L_N[1/3]$ sp.} & $\mathbf{1/6}$ & \textbf{No C16*} & $(-1/3, 2/3, 2/3, 1/3, \mathbf{1/6})$ & $(\frac{2}{3}, \frac{1}{3}, \frac{1}{3}, \frac{2}{3}, 1, 0, 0)$ ($\mathbf{1/6}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Varying-$m$ Wire Obstruction and Model Scope of the $\kappa = 1$ Wall]\label{prop:obstructions}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.0em]
+\item \emph{Varying-$m$ wire-count obstruction:} Wrapping a varying-$m$ sieve (such as Tier~7 of~\cite{NeonScheit2026Paper4v2}, where $m$ varies over $[Q, Q(1+1/d)]$) directly inside Shunia's BTN requires encoding the base-$m$ expansion $N = \sum_{j=0}^d c_j m^j$ with $d$ free $(L/d)$-bit digits inside the network, forcing $W_{\mathrm{var}} = \Theta(d \cdot L/d) = \Theta(L)$ wires and contracted time $\exp(\Theta(L/L_2^{1/6})) \gg L_N[2/3, O(1)]$. Fixed-$m$ affine families (Korb~I) avoid this blowup by keeping $W = O(L/d) = \Theta(L^{2/3} L_2^{1/3})$.
+\item \emph{Scope of Korb~V Propositions~D.2--D.3:} In any padded binary-tree multiplication network with wire overhead $M = W r^\kappa$ ($\kappa = 1$ for balanced binary trees of depth $r$), Korb~V Proposition~D.3 proves $8 c_1 \lambda F_1^6 \ge 729$, locking $\sigma_{\mathrm{CN}} = 1/(2(2\kappa + 1)) = 1/6$ and blocking $L_2^0$ (which would require $\kappa \le 1/4$). As Korb explicitly remarks~\cite[lines~645, 671]{Korb2026V}, this is a sharp barrier within additive padded-tree contraction models rather than an unconditional lower bound for all factoring algorithms.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Post-galactic onset audit under Korb~I's actual \texorpdfstring{$10^{16}$}{10\string^16} constants}
+
+Shunia's contraction parameters~\cite[eq.~(2.2)]{Shunia2026LogSaving} set $\lambda := \lceil \log_2 W \rceil$, $r := \lfloor \lambda^{1/3} \rfloor$, and $u := \lfloor \lambda / (100 r) \rfloor$. Positivity $u \ge 1$ holds first at $\lambda = 900$ ($r = 9$, $100 r = 900$, $W \ge 2^{900} \approx 10^{271}$ bits, $\ln N \gtrsim 10^{406}$). Evaluating Shunia's asymptotic formula $W / \lambda^{1/6}$ at sub-galactic scales $\ln N \le 10^{300}$ (where $\lambda \le 676 < 900$) yields $u = 0$, where the second contraction is inactive. Moreover, strict second-network wire reduction $M/\sqrt{u} < M$ requires $u \ge 2$ ($\lambda \ge 2600$, $\ln N \gtrsim 10^{1160}$), and asymptotically
+\[
+\frac{r}{\sqrt{u}} \;=\; \frac{\lfloor \lambda^{1/3} \rfloor}{\sqrt{\lfloor \lambda / (100 \lfloor \lambda^{1/3} \rfloor)\rfloor}} \;\longrightarrow\; \sqrt{100} \;=\; 10,
+\]
+explaining Shunia's exact linear-wire cancellation $\sum_e l_e = O(M/\sqrt{u}) = O(W r/\sqrt{u}) = O(W)$~\cite[eq.~(4.1)]{Shunia2026LogSaving}.
+
+Table~\ref{tab:post-galactic} audits the complete hierarchy of Theorem~\ref{thm:main-l216} at genuinely active post-galactic scales ($\log_{10} L \in \{450, 600, 1000, 2000, 500{,}000\}$) using Korb~I's exact $10^{16} d^3 \lceil \log_2 d \rceil \le n$ schedule (including the $2A$ mark-loop factor in $T_\phi$). At every scale, $u \ge 1$, $h \ll W^{0.9}$, and the strict hierarchy $T_{k_i} \ll |J| \ll T_\phi \ll T_{\mathrm{idx}} \ll T_{\mathrm{BTN}}$ holds with wide margins.
+
+\begin{table}[htbp]
+\centering
+\caption{Post-galactic multi-scale verification under Korb~I's actual $10^{16}$ constants ($L = \ln N$, $\lambda = \lceil \log_2 W \rceil$, $T_\phi$ inclusive of $2A$ marks).}\label{tab:post-galactic}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{} r r r r r r r r c @{}}
+\toprule
+$\log_{10} L$ & $\lambda$ & $r$ & $u$ & $\log_{10}(\ln T_{\mathrm{BTN}})$ & $\log_{10}(\ln T_{\mathrm{idx}})$ & $\log_{10}(\ln T_\phi)$ & $\log_{10}(\ln |J|)$ & $h < W^{0.9}$ \\
+\midrule
+$450$     & $1{,}027$     & $10$  & $1$   & $308.28$     & $226.51$     & $206.11$     & $162.68$     & Pass \\
+$600$     & $1{,}359$     & $11$  & $1$   & $408.30$     & $301.57$     & $272.85$     & $212.76$     & Pass \\
+$1{,}000$ & $2{,}245$     & $13$  & $1$   & $675.01$     & $501.68$     & $450.75$     & $346.25$     & Pass \\
+$2{,}000$ & $4{,}460$     & $16$  & $2$   & $1{,}341.72$ & $1{,}001.83$ & $895.36$     & $679.78$     & Pass \\
+$500{,}000$ & $1{,}107{,}343$ & $103$ & $107$ & $333{,}342.12$ & $250{,}003.03$ & $222{,}230.02$ & $166{,}681.38$ & Pass \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Pre-Asymptotic Dominance of $\ln A$ in $T_\phi$]\label{rem:lnA-crossover}
+Under Korb~I's $10^{16}$ constant, the mark-loop exponent $\ln A \approx 10^{16} K$ exceeds the single-integer Tier~7 exponent $11.01 (\ln M)^{2/3}(\ln\ln M)^{1/3}$ at $L = 10^{30}$ ($\log_{10}(\ln A) = 21.57 > 18.82$), before crossing over well below $L = 10^{100}$ ($\log_{10}(\ln A) = 45.26 < 50.20$). Throughout all post-galactic scales in Table~\ref{tab:post-galactic}, $L^{4/9} L_2^{5/9}$ strictly dominates $\ln A$, while the recursive workspace $\exp(O(L^{2/9} L_2^{7/9}))$ remains exponentially smaller than $A = L_N[1/3]$ at every scale.
+\end{remark}
+
+%% ============================================================================
+\section{Independent Computational Verification Summary}\label{sec:verification}
+%% ============================================================================
+
+Every quantitative claim, counterexample, and repair in Sections~\ref{sec:streaming}--\ref{sec:assembly} was independently audited using a self-contained pure-Python standard-library verification suite executed under strict warning-as-error mode (\texttt{python3 -W error}, exit status~$0$, total runtime $1.03\,\mathrm{s}$). Table~\ref{tab:verif} summarizes the seven verification modules.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of independent pure-Python standard-library verification checks (all passed with exit status~$0$ and zero warnings in $1.03\,\mathrm{s}$).}\label{tab:verif}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.58\textwidth} c @{}}
+\toprule
+Audit Module & Exact Mathematical Claims \& Counterexamples Verified & Result \\
+\midrule
+1. Quotient units \& $C_0$, $B$ guard & $v(t,M)/v(1,tM) \equiv t \pmod N$ for $t \in \{101, 1009, 65537\} > B = 97$; mod-$2$/mod-$3$ compatibility; exact dyadic $C_0(2^{18}) = 12 \le 2\ln(2^{18})$; counterexample $B = 121 = 11^2$ \& $B \leftarrow B-1$ repair & Pass \\ \addlinespace[2pt]
+2. Streaming $(R+1)/2$ \& live splits & Bit-for-bit match of~\eqref{eq:streaming-rec} vs.\ exact big-int up to $D = 400$ ($2{,}887$-bit $D!$) on semiprime, prime-power $1009^2 \cdot 1013$, and $3$-prime moduli; Example~\ref{ex:bad-init} ($N = 341$); guarded $\gcd(y, N)$ split; live repaired splits incl.\ Brox-forced $4003 \cdot 5227$ & Pass \\ \addlinespace[2pt]
+3. Prop.~C.2 vs.\ symbolic streaming & Verified $(\ln U)(\ln D) > L\ln L$ across $199$ cutoffs; unique streaming minimum at $\ln U / \sqrt{L\ln L} = 1.00$ with $\max(\ln U, \ln D)/\sqrt{L\ln L} = 1.0050$ & Pass \\ \addlinespace[2pt]
+4. Brun $k_i$ \& recursive $\phi(6 P_i(a))$ & Bonferroni $\exp(O(L_2^2))$ and Mertens $\exp(O(L_2\ln L_2))$ tail checks at $\log_{10} L \in \{30, 100, 500\}$ with $6 H_i(m) T_{\mathrm{scan}} \ll M^2$; live sieve over reduced progressions; Remark~\ref{rem:lnA-crossover} $\ln A$ crossover & Pass \\ \addlinespace[2pt]
+5. 4D box-masked $\widetilde{\Psi}$ \& App.~B.4 repair & Live 4D non-power-of-$2$ box ($5^4 \subset 2^{12}$, $\alpha_{\cB} = 0.1526$) with $78$ simple/disjoint root rows on $(\sqrt{3001}, 3001]$, $E_{\cB}[Z^2] = 2.229 < 4$, true $E_{\mathrm{masked}} = +0.0502$ vs.\ $E_{\mathrm{unmasked}} = -0.3736$; 80-digit Table~\ref{tab:gram}; live Thm.~B.2 solver ($2.10 \times 10^{-23}$ analytic err, $1.21 \times 10^{-23}$ delay err) \& $C^1$ midpoint convergence ($5.00 \times 10^{-8}$ at $N = 2000$) & Pass \\ \addlinespace[2pt]
+6. Alias-free Lemma~2.1 \& L4.1 & Composite Gauss--Legendre up to $\theta = 5000$: tight min ratio $26.9367 \ge 1.0$ at $(\alpha=50, \delta=0, \theta=3.20)$; Lemma~2.2 tilts $25.63 d, 151.21 d > 25 d$; Shunia Lemma~4.1 exact Hardy--Ramanujan const.\ $\pi\sqrt{2/3}/\ln 2 = 3.7007 < 2\sqrt{2}/\ln 2 = 4.0806 < 5$ & Pass \\ \addlinespace[2pt]
+7. Post-galactic \& $\Q$-LP duals & Confirmed $u = 0$ for all $\ln N \le 10^{300}$; verified Table~\ref{tab:post-galactic} up to $\log_{10} L = 500{,}000$ ($r/\sqrt{u} = 103/\sqrt{107} = 9.96 \to 10$) and exact Table~\ref{tab:lp-duals} Farkas duals & Pass \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+%% ============================================================================
+\begingroup
+\small
+\begin{thebibliography}{99}
+
+\bibitem{AgrawalKayalSaxena2004}
+M.~Agrawal, N.~Kayal, and N.~Saxena,
+\emph{PRIMES is in P},
+Ann.\ of Math.\ (2) \textbf{160} (2004), no.~2, 781--793.
+
+\bibitem{Alpoge2026}
+L.~Alp\"oge (with Claude / Anthropic),
+\emph{Formal Lean~4 proof of the Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet $L$-functions},
+Lean~4 archive (\url{https://alpo.ge}), November~20, 2026 (independently kernel-checked; traditional peer review ongoing).
+
+\begingroup\raggedright
+\bibitem{Brox2026}
+J.~Brox,
+\emph{Factoring after Google: supplied-order splitting manuscript},
+Online research project, December 2026;
+\url{https://github.com/JoseBrox/Factoring_after_Google}.\par
+\endgroup
+
+\begingroup\raggedright
+\bibitem{Cogentic2026DetL34}
+Cogentic (Google Research / Google DeepMind, Gemini~4),
+\emph{Unconditional deterministic subexponential integer factoring and quadratic nonresidue construction},
+Preprint and Lean~4 formalization, November 2026;\newline
+\url{https://github.com/google-research/google-research/tree/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/deterministic_factoring_l34}.\par
+\endgroup
+
+\bibitem{Davenport2000}
+H.~Davenport,
+\emph{Multiplicative Number Theory},
+3rd ed.\ (revised by H.~L.~Montgomery), Graduate Texts in Mathematics, vol.~74, Springer, New York, 2000.
+
+\bibitem{Harcos2024}
+G.~Harcos,
+\emph{The additive and multiplicative large sieve inequality},
+Lecture note, R\'enyi Institute; \url{https://users.renyi.hu/~gharcos/large_sieve.pdf}.
+
+\bibitem{Khale2024}
+T.~Khale,
+\emph{An explicit Vinogradov--Korobov zero-free region for Dirichlet $L$-functions},
+Q.\ J.\ Math.\ \textbf{75} (2024), no.~1, 299--332; doi:10.1093/qmath/haae010.
+
+\bibitem{KonyaginPomerance1997}
+S.~Konyagin and C.~Pomerance,
+\emph{On primes recognizable in deterministic polynomial time},
+in \emph{The Mathematics of Paul Erd\H{o}s, I}, Algorithms Combin., vol.~13, Springer, Berlin, 1997, pp.~176--198.
+
+\begingroup\raggedright
+\bibitem{Korb2026I}
+A.~Korb (project curator),
+\emph{Deterministic integer factorization in two-thirds time and one-third space},
+Hexagon preprint \texttt{2612.04828v1} (Preprint~I), December~16, 2026;
+\url{https://arturkorb3.github.io/faktorisierung-1/01-time-space/}.\par
+\endgroup
+
+\begingroup\raggedright
+\bibitem{Korb2026V}
+A.~Korb (project curator),
+\emph{Effective band-phase suppression in deterministic integer factorization},
+Preprint~V, Working Draft~1.3, December~20, 2026;
+\url{https://arturkorb3.github.io/faktorisierung-1/05-log-saving/}.\par
+\endgroup
+
+\bibitem{LiuZhangRen2026}
+S.~Liu, B.~Zhang, and K.~Ren,
+\emph{A deterministic subexponential-time algorithm for the discrete logarithm problem},
+Cryptology ePrint Archive, Report \texttt{2026/3020}, November 2026.
+
+\bibitem{NeonScheit2026Paper4v2}
+Gemini~4~Neon and S.~Scheit,
+\emph{Unconditional effective deterministic $L_p[1/2, 1/\sqrt{2}]$ quadratic nonresidues and $L_N[2/3, (4000/3)^{1/3}]$ worst-case integer factorization in $L_N[1/3]$ space},
+Companion preprint (v2) and Lean~4 formalization, December 2026.
+
+\begingroup\raggedright
+\bibitem{OpenAI2026ETH}
+OpenAI,
+\emph{The exponential time hypothesis is false},
+Preprint, October~25, 2026;\newline
+\url{https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026}.\par
+\endgroup
+
+\bibitem{RosserSchoenfeld1962}
+J.~B.~Rosser and L.~Schoenfeld,
+\emph{Approximate formulas for some functions of prime numbers},
+Illinois J.\ Math.\ \textbf{6} (1962), 64--94.
+
+\begingroup\raggedright
+\bibitem{RudichRousseau2026}
+I.~Rudich and L.-M.~Rousseau,
+\emph{Deterministic factoring in time $N^{o(1)}$},
+Hexagon preprint \texttt{2610.00600v1}, Polytechnique Montr\'eal, October 2026;\newline
+\url{https://github.com/IsaacRudich/SubexponentialDeterministicFactoring}.\par
+\endgroup
+
+\bibitem{Shunia2026LogSaving}
+J.~M.~Shunia,
+\emph{A logarithmic saving in deterministic integer factorization},
+Hexagon preprint \texttt{2612.03218v1}, December~16, 2026.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
