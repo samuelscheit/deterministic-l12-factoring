@@ -614,7 +614,7 @@ theorem witness_kuroda_immunity_mod73 :
 #print axioms Paper4Det.tier4A_BHM_saddle_opt
 #print axioms Paper4Det.alpha_half_conservation_opt
 
--- Pillar 5: Exact Rational LP Feasibility, 4-Constraint Dual Sharpness & Tier 5A/5B Constants
+-- Pillar 5: Exact Rational LP Feasibility, 4-Constraint Dual Sharpness, Tier 5A/5B/7 & Macro/Contraction Duals
 #print axioms Paper4Det.tier5_primal_feasible
 #print axioms Paper4Det.tier5_dual_identity
 #print axioms Paper4Det.tier5_dual_optimality
@@ -622,6 +622,14 @@ theorem witness_kuroda_immunity_mod73 :
 #print axioms Paper4Det.tier5B_conservative_feasible
 #print axioms Paper4Det.tier5B_sharpK5_feasible
 #print axioms Paper4Det.tier5A_verbatim_LP_feasible
+#print axioms Paper4Det.tier7_repaired_Q_certificate
+#print axioms Paper4Det.tier7_optimal_4000_over_3
+#print axioms Paper4Det.tier7_optimal_attained
+#print axioms Paper4Det.macro_theta_bv_dual_identities
+#print axioms Paper4Det.macro_theta_two_thirds_dual_bv
+#print axioms Paper4Det.macro_theta_two_thirds_dual_grh
+#print axioms Paper4Det.contracted_search_dual_kidx
+#print axioms Paper4Det.contracted_search_kidx_sharp
 
 -- Pillar 6: Concrete Kernel-Checked Non-Vacuity Witnesses
 #print axioms Paper4Det.prime_of_lucas_witness
