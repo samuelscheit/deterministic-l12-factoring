@@ -1,17 +1,17 @@
 /-
   PrimeRoot/Main.lean
   ====================================================================
-  Module 5 (Master Bundle & Axiom Audit) of Paper #5 (`PrimeRoot.*`):
-  Unified re-export of all 4 pillars (`Lattice`, `BeurlingViro`,
-  `Radical26`, `ShiftSpectral`) into `paper5_master_bundle`, plus
-  `#print axioms` audit on every single headline theorem (all 23 Table 6
-  theorems + bonus theorems), certifying zero `sorry`, zero custom
-  axioms, and zero `native_decide`.
+  Module 6 (Master Bundle & Axiom Audit) of Paper #5 v2 (`PrimeRoot.*`):
+  Unified re-export of all 5 pillars (`Lattice`, `BeurlingViro`,
+  `PhiWindowClosure`, `Radical26`, `ShiftSpectral`) into `paper5_master_bundle`,
+  plus `#print axioms` audit on every single headline theorem (all 42 audited
+  theorems), certifying zero `sorry`, zero custom axioms, and zero `native_decide`.
 -/
 module
 
 public import PrimeRoot.Lattice
 public import PrimeRoot.BeurlingViro
+public import PrimeRoot.PhiWindowClosure
 public import PrimeRoot.Radical26
 public import PrimeRoot.ShiftSpectral
 
@@ -75,7 +75,15 @@ theorem paper5_master_bundle :
       (∀ i, 0 < a i) → (∀ j, 0 < b j) → StrictMono a → StrictMono b →
       Matrix.det (Matrix.of fun i j : Fin k => (a i * b j + 1)⁻¹) ≠ 0) ∧
     (∀ m : ℕ, 2 ≤ m →
-      rad (lteSeq m * (lteSeq m + 1)) < lteSeq m + 1 ∧ 1 < kappaPlus (lteSeq m)) := by
+      rad (lteSeq m * (lteSeq m + 1)) < lteSeq m + 1 ∧ 1 < kappaPlus (lteSeq m)) ∧
+    -- Pillar 5: Phi-Window Closure & Structural Rigidity on (1, φ)
+    (∀ x₀ x₄ : ℝ, 0 < x₀ → 0 < x₄ →
+      let x₁ := (1 + x₀) / x₄
+      let x₂ := (1 + x₀ + x₄) / (x₀ * x₄)
+      let x₃ := (1 + x₄) / x₀
+      1 + x₀ = x₄ * x₁ ∧ 1 + x₁ = x₀ * x₂ ∧ 1 + x₂ = x₁ * x₃ ∧
+      1 + x₃ = x₂ * x₄ ∧ 1 + x₄ = x₃ * x₀ ∧
+      ∀ k : ℕ, 1 + ((k + 1 : ℕ) : ℝ) * x₀ + x₄ = x₀ * (((k + 1 : ℕ) : ℝ) + x₃)) := by
   have h26 := sporadic_26_classification
   have hshift := shift_unitary_equivalence
   have hstorm := stormer_adjacency_spectral_radius
@@ -84,16 +92,16 @@ theorem paper5_master_bundle :
   exact ⟨orthogonality_succ, tropical_orthogonal_factorization, viro_open_assoc_nat,
     prime_omission_4_vs_3, real_radical_plus1_empty,
     ⟨h26.1, h26.2.1, h26.2.2.1, h26.2.2.2.1⟩,
-    hshift.2.2, hstorm.2.2.2.2.2.2.2.2, hcauchy.1, hlte.2⟩
+    hshift.2.2, hstorm.2.2.2.2.2.2.2.2, hcauchy.1, hlte.2, a2_pentagon_identities.1⟩
 
-/-! ### 2. Complete `#print axioms` Audit Across All 5 Modules (23 Table 6 + 2 Bonus Theorems) -/
+/-! ### 2. Complete `#print axioms` Audit Across All 6 Modules (42 Audited Theorems) -/
 
 -- Module 1: PrimeRoot.Lattice (3 headline theorems)
 #print axioms PrimeRoot.orthogonality_succ
 #print axioms PrimeRoot.tropical_orthogonal_factorization
 #print axioms PrimeRoot.d_rad_metric_axioms
 
--- Module 2: PrimeRoot.BeurlingViro (7 headline theorems + 1 bonus)
+-- Module 2: PrimeRoot.BeurlingViro (8 headline theorems)
 #print axioms PrimeRoot.characteristic_trichotomy
 #print axioms PrimeRoot.viro_open_assoc_nat
 #print axioms PrimeRoot.viro_closed_assoc_add_submonoid
@@ -103,7 +111,26 @@ theorem paper5_master_bundle :
 #print axioms PrimeRoot.monoid_distributivity_obstruction
 #print axioms PrimeRoot.horner_semiring_lemma
 
--- Module 3: PrimeRoot.Radical26 (6 headline theorems)
+-- Module 3: PrimeRoot.PhiWindowClosure (17 Track A6 headline theorems)
+#print axioms PrimeRoot.bivariate_poincare_meissner
+#print axioms PrimeRoot.universal_common_atom
+#print axioms PrimeRoot.phi_not_mem_of_gap
+#print axioms PrimeRoot.x0_ne_phi
+#print axioms PrimeRoot.x0_lt_phi
+#print axioms PrimeRoot.two_atom_implies_no_nonint_rational
+#print axioms PrimeRoot.no_nonint_rational_above_sqrt2
+#print axioms PrimeRoot.z_inv_p_impossibility
+#print axioms PrimeRoot.cone_43_32_impossible
+#print axioms PrimeRoot.sqrt2_atom_case_impossible
+#print axioms PrimeRoot.pure_radical_numerator_rigidity
+#print axioms PrimeRoot.zero_shifted_atoms
+#print axioms PrimeRoot.square_factorization_law
+#print axioms PrimeRoot.infinitely_many_nonint_atoms
+#print axioms PrimeRoot.card_F_ge_five_on_32_phi
+#print axioms PrimeRoot.a2_pentagon_identities
+#print axioms PrimeRoot.fractional_part_arc_exclusion
+
+-- Module 4: PrimeRoot.Radical26 (6 headline theorems)
 #print axioms PrimeRoot.circle_intersection_card_le_two
 #print axioms PrimeRoot.real_radical_plus1_empty
 #print axioms PrimeRoot.totient_le_two_iff
@@ -111,7 +138,7 @@ theorem paper5_master_bundle :
 #print axioms PrimeRoot.sporadic_26_classification
 #print axioms PrimeRoot.sporadic_26_prime_support
 
--- Module 4: PrimeRoot.ShiftSpectral (6 headline theorems + 1 bonus)
+-- Module 5: PrimeRoot.ShiftSpectral (7 headline theorems)
 #print axioms PrimeRoot.shift_unitary_equivalence
 #print axioms PrimeRoot.smooth_compression_nilpotent
 #print axioms PrimeRoot.smooth_singular_values
@@ -120,7 +147,7 @@ theorem paper5_master_bundle :
 #print axioms PrimeRoot.lte_curvature_gt_one
 #print axioms PrimeRoot.jacobi_tent_variational_pos
 
--- Module 5: PrimeRoot.Main (1 master bundle)
+-- Module 6: PrimeRoot.Main (1 master bundle)
 #print axioms PrimeRoot.paper5_master_bundle
 
 end PrimeRoot

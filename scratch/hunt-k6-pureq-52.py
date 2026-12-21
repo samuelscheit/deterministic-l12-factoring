@@ -30,14 +30,17 @@ OUTCOME — EXACT ARITHMETIC OBSTRUCTION THEOREM + EXHAUSTIVE MULTI-M HUNT (100%
        is a MINIMAL SURFACE OF GENERAL TYPE with:
          kappa = 2,  K = pi^* O(2) (big & nef),  p_g = 4,  q = 0,  K^2 = 6,  P_2 = 11,  chi = 5.
      - On concrete multi-Pythagorean H_13 (M = 5*13*17*29*37 = 1,185,665), V(H_13) has 0 singular
-       points over F_149 (all 22,079 points checked), and every smooth constant-s_7 slice C_{s7}
-       (linearly equivalent to C_inf, g = 3) has squarefree pairwise-coprime branch resultants
-       deg(A) = 6, deg(q_2) = 15, deg(q_1 - a*q_2) = 15, deg(Delta = B^2 - 4AC) = 36, with exact
-       Puiseux valuations at BOTH branches at infinity proving BOTH covers are UNRAMIFIED at infty:
+       points over F_149 (all 22,079 points checked), and every GENERIC smooth constant-s_7 slice
+       C_{s7} satisfying A_{-1}(s_7; H_13) != 0 (linearly equivalent to C_inf, g = 3) has squarefree
+       pairwise-coprime branch resultants deg(A) = 6, deg(q_2) = 15, deg(q_1 - a*q_2) = 15,
+       deg(Delta = B^2 - 4AC) = 36, with exact Puiseux valuations at BOTH branches at infinity
+       (evaluated explicitly on the leading model H_13 = h^13 at s_7 = 1 and verified structurally
+       via A_{-1}(s_7; h_12, h_11, h_10) != 0) proving BOTH covers are UNRAMIFIED at infinity:
          S_tilde_{s7} --(2:1, ram 36)--> D_{s7} --(2:1, ram 36)--> C_{s7} --(3:1, ram 10)--> P^1
          g = 63  ----------------------> g = 23 -----------------> g = 3  -----------------> g = 0.
-       By Faltings (1983), EVERY smooth constant-s_7 fiber has at most finitely many Q-points; by
-       Bombieri-Lang, rational points on the full surface S(H_13) cannot be Zariski-dense.
+       (When A_{-1} = 0, e.g. smooth genus-3 slice H = h^13 - (91/64)h^10 - h^4 at s_7 = 1, finite
+       branch degrees drop to (5, 15, 14, 34).) By Faltings (1983), EVERY generic smooth slice has
+       at most finitely many Q-points; by Bombieri-Lang, Q-points on S(H_13) cannot be Zariski-dense.
   3. Exhaustive Multi-M Factored-Locus (Q_8*B_8) & Small-Height Rational-Point Hunt:
      - Checked ALL 3,366,363 (8,5) and (7,6) factored Q_8*B_8 partitions across the three smallest
        multi-Pythagorean M's with >= 13 split fibers (M = 1105^2 = 1,221,025 [13 reps]; 801,125 [16];
@@ -45,9 +48,10 @@ OUTCOME — EXACT ARITHMETIC OBSTRUCTION THEOREM + EXHAUSTIVE MULTI-M HUNT (100%
      - Checked 20,172 small-height rational (s_7, s_6) grid points across all three M's on V(E_7[7])
        and S(H_13) + the rational-u_4 curves A = 0 and C = 0: 0 exact Q-points!
   4. Alternative Degree-64 Pure-Q Strata Sealed:
-     - Dihedral octic g_8(X) = (h_4(X) + D)^2: exact genus g = 17 (Pythagorean quotient g = 5) for
-       all K = 8D/M^2 in (0, 2) \ {1}; exact sqrt(2)-impossibility at K = 1; 0 collisions across
-       372 rational unit-circle fibers and multi-Pythagorean M up to 256 representations.
+     - Dihedral octic g_8(X) = (h_4(X) + D)^2: exact genus g = 25 (4 independent proofs accounting
+       for e = 2 ramification at both points at infinity on s_1^2 + s_2^2 = K; Pythagorean quotient
+       g = 5) for all K = 8D/M^2 in (0, 2) \ {1}; exact sqrt(2)-impossibility at K = 1; 0 collisions
+       across 372 rational unit-circle fibers and multi-Pythagorean M up to 256 representations.
      - General F_8(Q_4(X^2)): Galois-closure genus >= 4 for S_4-quartic Q_4(Y) and >= 2 for any
        fixed deg-8 inner polynomial (Faltings-Niven), plus 554 primitive Choudhry size-8 PTEs audit
        (0 3-chains, 0 equal S_4/S_2^2 collisions, 0 extra >= 6-root fibers).
@@ -586,7 +590,7 @@ def run_section_1() -> None:
     print("            9*L_9 = s7*d7 + 2*s6*d6 + 3*s5*d5 forbids affine singularities => generic V_tilde(H_13) is a MINIMAL")
     print("            SURFACE OF GENERAL TYPE (kappa = 2, K = pi^* O(2), p_g = 4, q = 0, K^2 = 6, P_2 = 11, chi = 5)!")
 
-    # 1C: Exact Puiseux valuations at BOTH points at infinity on C_{s7} => unramified at infinity!
+    # 1C: Exact Puiseux valuations on the leading model H_13 = h^13 at s_7 = 1, plus generic cubic A_{-1}(s_7; H_13) != 0!
     s5_b1: Series = {-1: Fraction(3, 4)}
     for k_exp in range(0, 5):
         rem = eval_zero_series({0: Fraction(1)}, {-1: Fraction(1)}, s5_b1, max_e=4)[0].get(k_exp - 3, Fraction(0))
@@ -595,8 +599,10 @@ def run_section_1() -> None:
     assert s_val(e7_1) >= 2
     vals_b1 = (s_val(A1), s_val(B1), s_val(C1), s_val(D1), s_val(q2_1), s_val(q1_1))
     assert vals_b1 == (-1, -5, -9, -10, -5, -4)
-    # Check leading coeff of disc on Branch 1 is (273/640)^2 and neither branch cancels B +- sqrt(disc)
-    assert D1[-10] == Fraction(273, 640) ** 2 and abs(B1[-5]) != Fraction(273, 640)
+    # Leading model H_13 = h^13, s_7 = 1: A_{-1} = -91/640, B_{-5} = A_{-1}/2, C_{-9} = -(35/16)A_{-1}, D_{-10} = 9*A_{-1}^2 = (273/640)^2
+    assert A1[-1] == Fraction(-91, 640) and B1[-5] == Fraction(1, 2) * A1[-1]
+    assert C1[-9] == Fraction(-35, 16) * A1[-1] and D1[-10] == 9 * A1[-1] ** 2 == Fraction(273, 640) ** 2
+    assert abs(B1[-5]) != Fraction(273, 640)
 
     s5_b2: Series = {-3: Fraction(25)}
     for k_exp in range(-2, 4):
@@ -608,10 +614,30 @@ def run_section_1() -> None:
     assert vals_b2 == (-5, -13, -21, -26, -10, -11)
     assert 4 * A2[-5] * C2[-21] != 0  # ensures B2 +- sqrt(D2) != 0 on BOTH sheets
 
+    # Generic smooth-slice non-vanishing cubic A_{-1}(s_7; h_12, h_11, h_10):
+    def A_minus_1_cubic(s7: Fraction, h12: Fraction, h11: Fraction, h10: Fraction) -> Fraction:
+        return (
+            Fraction(-91, 640) * (s7 ** 3)
+            + Fraction(21, 80) * h12 * (s7 ** 2)
+            - (Fraction(3, 20) * (h12 ** 2) + Fraction(1, 40) * h11) * s7
+            + Fraction(1, 10) * (h12 * h11 - h10)
+        )
+
+    assert A_minus_1_cubic(Fraction(1), Fraction(0), Fraction(0), Fraction(0)) == Fraction(-91, 640)
+    assert A_minus_1_cubic(Fraction(1), Fraction(0), Fraction(0), Fraction(-91, 64)) == 0  # drop locus H = h^13 - (91/64)h^10 - h^4!
+
     # 1D: Concrete multi-Pythagorean H_13 (M = 5*13*17*29*37 = 1,185,665): exact resultants & affine smoothness mod 149
     M0 = 5 * 13 * 17 * 29 * 37
     cs13 = [-a * a * b * b for a, b in sum2sq_reps(M0)[:13]]
     H13_p1 = poly_from_roots_p(cs13, P1)
+    # Confirm A_{-1}(17; H_13) != 0 mod P1 on concrete M0!
+    A_m1_M0 = (
+        (-91 * pow(640, P1 - 2, P1) * (17 ** 3))
+        + (21 * pow(80, P1 - 2, P1) * H13_p1[12] * (17 ** 2))
+        - ((3 * pow(20, P1 - 2, P1) * (H13_p1[12] ** 2) + pow(40, P1 - 2, P1) * H13_p1[11]) * 17)
+        + (pow(10, P1 - 2, P1) * (H13_p1[12] * H13_p1[11] - H13_p1[10]))
+    ) % P1
+    assert A_m1_M0 != 0
     vals_res: Dict[str, List[int]] = {nm: [] for nm in ("disc_E7", "A", "q2", "q1_aq2", "disc_u4")}
     for s6 in range(42):
         pts = [eval_invs_from_S_p(H13_p1, 17, s6, s5) for s5 in range(10)]
@@ -697,11 +723,11 @@ def run_section_1() -> None:
                         n_sing_sm += 1
     assert n_pts_sm == 22079 and n_sing_sm == 0
 
-    print(f"\n[1C] Concrete Multi-Pythagorean H_13 (M = {M0}) Exact Genus Tower & Smoothness:")
-    print(f"     Puiseux valuations (P_inf^(1) [A_1], P_inf^(2)): A={(-1,-5)}, B={(-5,-13)}, C={(-9,-21)}, Delta={(-10,-26)}")
-    print("     Squarefree pairwise-coprime finite branch degrees on C_{s7=17}: A=6, q2=15, q1-aq2=15, Delta=36 (sum+poles=0!).")
+    print(f"\n[1C] Concrete Multi-Pythagorean H_13 (M = {M0}) Exact Genus Tower & Smoothness (generic A_{{-1}} != 0):")
+    print(f"     Model (H_13=h^13, s_7=1) & generic (A_{{-1}}!=0) Puiseux vals (P_inf^(1) [A_1], P_inf^(2)): A={(-1,-5)}, B={(-5,-13)}, C={(-9,-21)}, Delta={(-10,-26)}")
+    print("     Squarefree pairwise-coprime finite branch degrees on C_{s7=17} (A_{-1}!=0): A=6, q2=15, q1-aq2=15, Delta=36 (sum+poles=0!).")
     print("     BOTH covers unramified at infinity (val(Delta) = -10, -26 even; val(u_4) = -4, -8 even)!")
-    print(f"     EXACT RIEMANN-HURWITZ GENUS TOWER: g(C_s7) = {g_C} -> g(D_s7) = {g_D} -> g(S_tilde_s7) = {g_S}!")
+    print(f"     EXACT RIEMANN-HURWITZ GENUS TOWER (generic smooth slice A_{{-1}}!=0): g(C_s7) = {g_C} -> g(D_s7) = {g_D} -> g(S_tilde_s7) = {g_S}!")
     print(f"     Full F_{p_sm} affine smoothness audit of V(E_7[7]): {n_pts_sm:,} points checked, {n_sing_sm} singular points.")
 
 
@@ -971,13 +997,24 @@ def run_section_3() -> None:
     assert upper6 == [64]
     print("\n[3A] Exact k = 6 Upper-Window Degree Gap: ONLY reachable degree in [49..64] is 64 (chain 1,2,4,8,16,32,64)!")
 
-    # 3B: Dihedral octic g_8(X) = (h_4(X) + D)^2 — exact genus-17 / genus-5 / K=1 sqrt(2) obstruction + live audit
+    # 3B: Dihedral octic g_8(X) = (h_4(X) + D)^2 — exact genus-25 / genus-5 / K=1 sqrt(2) obstruction + live audit
     # Paired fibers c_+ + c_- = -2D <=> s_1^2 + s_2^2 = K := 8D/M^2 with s_i = 2 x_i y_i, x_i^2 + y_i^2 = 1.
-    # For K in (0, 2) \ {1}, the (Z/2)^2-cover (1 - s_1^2 = c_1^2, 1 - s_2^2 = c_2^2) of P^1_{s1^2+s2^2=K} has 8 distinct
-    # simple branch points => 2g_quot - 2 = 4(-2) + 8*2 = 8 => g_quot = 5; full (Z/2)^4-cover (1 +- s_i = sq) has
-    # 2g_full - 2 = 16(-2) + 8*8 = 32 => g_full = 17! At K = 1: 1+u^2 = sq and 2(1+u^2) = sq => sqrt(2) in Q, impossible!
+    # For K in (0, 2) \ {1}, the (Z/2)^2 Pythagorean quotient (1 - s_1^2 = c_1^2, 1 - s_2^2 = c_2^2) is unramified
+    # at the 2 points at infinity P_inf^+- on C_0: s_1^2 + s_2^2 = K (even val -2) and branches only at the 8 finite
+    # points s_1 = +-1, s_2 = +-1 => 2g_quot - 2 = 4(-2) + 8*2 = 8 => g_quot = 5.
+    # On the full (Z/2)^4-cover C_full (1 +- s_i = sq), BOTH points at infinity P_inf^+- ALSO ramify with e = 2
+    # (odd val -1 in 1 +- s_i!), giving FOUR independent proofs of g(C_full) = 25:
+    #   (1) Riemann-Hurwitz: 2g - 2 = 16(-2) + (8 + 2)*8 = 48 => g = 25;
+    #   (2) Kani-Rosen over all 15 quadratic subfields: 4*1 + 6*1 + 4*3 + 1*3 = 25;
+    #   (3) Bidegree (8, 8) on P^1 x P^1 with 4 ordinary 4-fold points at (+-i, +-i): 7*7 - 4*C(4,2) = 25;
+    #   (4) Degree-8 Abhyankar cover C_full -> P^1_{t_1}: (8*(-2) + 8*4 + 8*4)//2 + 1 = 25.
+    # At K = 1: 1+u^2 = sq and 2(1+u^2) = sq => sqrt(2) in Q, impossible!
     assert (4 * (-2) + 8 * 2) // 2 + 1 == 5
-    assert (16 * (-2) + 8 * 8) // 2 + 1 == 17
+    g_full_rh = (16 * (-2) + (8 + 2) * 8) // 2 + 1
+    g_full_kr = 4 * 1 + 6 * 1 + 4 * 3 + 1 * 3
+    g_full_bideg = 7 * 7 - 4 * math.comb(4, 2)
+    g_full_deg8 = (8 * (-2) + 8 * 4 + 8 * 4) // 2 + 1
+    assert g_full_rh == g_full_kr == g_full_bideg == g_full_deg8 == 25
     ts = []
     seen_s2 = set()
     for q in range(2, 55):
@@ -1008,7 +1045,7 @@ def run_section_3() -> None:
             p256[vi + vals256[j]] += 1
     assert max(p256.values()) == 1
     print("[3B] Dihedral Octic g_8(X) = (h_4(X) + D)^2 Sealed:")
-    print("     Exact Riemann-Hurwitz genera for K = 8D/M^2 in (0,2)\\{1}: g(C_full) = 17, g(C_Pyth_quot) = 5.")
+    print("     Exact Riemann-Hurwitz genera for K = 8D/M^2 in (0,2)\\{1}: g(C_full) = 25 (4 proofs!), g(C_Pyth_quot) = 5.")
     print("     Exact K = 1 (D = M^2/8) obstruction: 1+u^2 = sq & 2(1+u^2) = sq forces sqrt(2) in Q (impossible!).")
     print(f"     Live exact collision audits: 372 unit-circle rational fibers -> max pairs = 1; M (256 reps) -> max pairs = 1 (need >= 5!).")
 
