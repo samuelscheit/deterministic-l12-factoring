@@ -336,7 +336,7 @@ instance : Fact (Nat.Prime 13) := ⟨prime_13⟩
 
 /-- **`μ_4 = ⟨i⟩` Witness at `p = 13`:**
     `-1` is a QR mod `13` (`5² ≡ -1 mod 13`), yet `i ≡ 5 (mod 13)` is a QNR (`(5/13) = -1`),
-    certifying `[MAJOR-2]` why checking `μ_4 = ⟨i⟩` on `d_ℓ = -1` is essential! -/
+    certifying why checking `μ_4 = ⟨i⟩` on `d_ℓ = -1` is essential. -/
 theorem witness_13_mu4 :
     legendreSym 13 (-1) = 1 ∧ ((5 : ZMod 13) * 5 = -1) ∧ legendreSym 13 5 = -1 := by
   refine ⟨?_, by decide, ?_⟩
