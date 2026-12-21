@@ -1,10 +1,11 @@
 /-
   PrimeRoot/Main.lean
   ====================================================================
-  Module 6 (Master Bundle & Axiom Audit) of Paper #5 v2 (`PrimeRoot.*`):
-  Unified re-export of all 5 pillars (`Lattice`, `BeurlingViro`,
-  `PhiWindowClosure`, `Radical26`, `ShiftSpectral`) into `paper5_master_bundle`,
-  plus `#print axioms` audit on every single headline theorem (all 42 audited
+  Module 9 (Master Bundle & Axiom Audit) of Paper #5 (`PrimeRoot.*`):
+  Unified re-export of all 8 pillars (`Lattice`, `BeurlingViro`,
+  `PhiWindowClosure`, `PentagonWindow`, `UnitsAndSqrt2`, `UnimodularCones`,
+  `Radical26`, `ShiftSpectral`) into `paper5_master_bundle`,
+  plus `#print axioms` audit on every single headline theorem (all 72 audited
   theorems), certifying zero `sorry`, zero custom axioms, and zero `native_decide`.
 -/
 module
@@ -12,6 +13,9 @@ module
 public import PrimeRoot.Lattice
 public import PrimeRoot.BeurlingViro
 public import PrimeRoot.PhiWindowClosure
+public import PrimeRoot.PentagonWindow
+public import PrimeRoot.UnitsAndSqrt2
+public import PrimeRoot.UnimodularCones
 public import PrimeRoot.Radical26
 public import PrimeRoot.ShiftSpectral
 
@@ -83,7 +87,20 @@ theorem paper5_master_bundle :
       let x₃ := (1 + x₄) / x₀
       1 + x₀ = x₄ * x₁ ∧ 1 + x₁ = x₀ * x₂ ∧ 1 + x₂ = x₁ * x₃ ∧
       1 + x₃ = x₂ * x₄ ∧ 1 + x₄ = x₃ * x₀ ∧
-      ∀ k : ℕ, 1 + ((k + 1 : ℕ) : ℝ) * x₀ + x₄ = x₀ * (((k + 1 : ℕ) : ℝ) + x₃)) := by
+      ∀ k : ℕ, 1 + ((k + 1 : ℕ) : ℝ) * x₀ + x₄ = x₀ * (((k + 1 : ℕ) : ℝ) + x₃)) ∧
+    -- Pillar 6: A_2 Pentagon / Lyness Cycle Impossibility & Window |F| >= 6 Rigidity
+    (∀ (m : ℕ), 3 ≤ m → ¬ 4 ∣ m →
+      ∀ (π : ZMod m → ZMod m),
+        (∀ k, π k = k - 1 ∨ π k = k + 1) →
+        (∀ k, π k = k - 1 → π (k - 2) = k - 1) →
+        (∀ k, π k = k + 1 → π (k + 2) = k + 1) → False) ∧
+    -- Pillar 7: Primitive Trinomial Perron Rigidity & x_0 = √2 B3a Zero-Discreteness Kill
+    (∀ (d k : ℕ), 1 ≤ k → k < d → Nat.Coprime d k →
+      ∀ (r : ℝ), 1 < r → r ^ d = r ^ k + 1 →
+      ∀ (z : ℂ), z ^ d = z ^ k + 1 → z ≠ (r : ℂ) → ‖z‖ < r) ∧
+    -- Pillar 8: Frobenius Coin Representation (Root of Universal p_min-Barrier)
+    (∀ (A B n : ℕ), Nat.Coprime A B → 2 ≤ B → A * B < n →
+      ∃ c d : ℕ, 1 ≤ c ∧ 1 ≤ d ∧ d ≤ B ∧ c * B + d * A = n) := by
   have h26 := sporadic_26_classification
   have hshift := shift_unitary_equivalence
   have hstorm := stormer_adjacency_spectral_radius
@@ -92,9 +109,13 @@ theorem paper5_master_bundle :
   exact ⟨orthogonality_succ, tropical_orthogonal_factorization, viro_open_assoc_nat,
     prime_omission_4_vs_3, real_radical_plus1_empty,
     ⟨h26.1, h26.2.1, h26.2.2.1, h26.2.2.2.1⟩,
-    hshift.2.2, hstorm.2.2.2.2.2.2.2.2, hcauchy.1, hlte.2, a2_pentagon_identities.1⟩
+    hshift.2.2, hstorm.2.2.2.2.2.2.2.2, hcauchy.1, hlte.2, a2_pentagon_identities.1,
+    fun _ hm3 h4 π h1 h2 h3 => cycle_involution_parity_obstruction hm3 h4 π h1 h2 h3,
+    fun _ _ hk hdk hcop _ hr1 hreq _ hz hne =>
+      trinomial_perron_property hk hdk hcop hr1 hreq hz hne,
+    fun _ _ _ hcop hB hgt => frobenius_coin_representation hcop hB hgt⟩
 
-/-! ### 2. Complete `#print axioms` Audit Across All 6 Modules (42 Audited Theorems) -/
+/-! ### 2. Complete `#print axioms` Audit Across All 9 Modules (72 Audited Theorems) -/
 
 -- Module 1: PrimeRoot.Lattice (3 headline theorems)
 #print axioms PrimeRoot.orthogonality_succ
@@ -111,7 +132,7 @@ theorem paper5_master_bundle :
 #print axioms PrimeRoot.monoid_distributivity_obstruction
 #print axioms PrimeRoot.horner_semiring_lemma
 
--- Module 3: PrimeRoot.PhiWindowClosure (17 Track A6 headline theorems)
+-- Module 3: PrimeRoot.PhiWindowClosure (17 headline theorems: Theorems A–E)
 #print axioms PrimeRoot.bivariate_poincare_meissner
 #print axioms PrimeRoot.universal_common_atom
 #print axioms PrimeRoot.phi_not_mem_of_gap
@@ -130,7 +151,43 @@ theorem paper5_master_bundle :
 #print axioms PrimeRoot.a2_pentagon_identities
 #print axioms PrimeRoot.fractional_part_arc_exclusion
 
--- Module 4: PrimeRoot.Radical26 (6 headline theorems)
+-- Module 4: PrimeRoot.PentagonWindow (13 headline theorems: Theorems F–G)
+#print axioms PrimeRoot.supergoldenPsi_bracket
+#print axioms PrimeRoot.exists_supergoldenPsi
+#print axioms PrimeRoot.mutual_divisibility_transfer
+#print axioms PrimeRoot.mutual_divisibility_involution
+#print axioms PrimeRoot.window_closure_on_psi_phi
+#print axioms PrimeRoot.cycle_involution_parity_obstruction
+#print axioms PrimeRoot.a2_pentagon_impossible
+#print axioms PrimeRoot.lyness_cycle_impossible
+#print axioms PrimeRoot.window_ratio_law
+#print axioms PrimeRoot.log_slope_bounds_on_psi_phi
+#print axioms PrimeRoot.farkas_dual_certificate_sound
+#print axioms PrimeRoot.all_F4_F5_symbolic_survivors_impossible
+#print axioms PrimeRoot.canonical_F6_curve_impossible
+
+-- Module 5: PrimeRoot.UnitsAndSqrt2 (13 headline theorems: Theorems H–I)
+#print axioms PrimeRoot.supergolden_psi_impossible
+#print axioms PrimeRoot.x0_ne_psi
+#print axioms PrimeRoot.plastic_rho_bracket
+#print axioms PrimeRoot.x0_ne_rho
+#print axioms PrimeRoot.perron_dirichlet_unit_cert_impossible
+#print axioms PrimeRoot.primitive_trinomial_deg4_to_7_impossible
+#print axioms PrimeRoot.trinomial_perron_property
+#print axioms PrimeRoot.trinomial_cyclotomic_classification
+#print axioms PrimeRoot.sqrt2_subcase_B1_impossible
+#print axioms PrimeRoot.sqrt2_subcase_B2_impossible
+#print axioms PrimeRoot.sqrt2_subcase_B3a_impossible
+#print axioms PrimeRoot.sqrt2_subcase_B3b_norm_cone_obstruction
+#print axioms PrimeRoot.x0_eq_sqrt2_isolates_B3b
+
+-- Module 6: PrimeRoot.UnimodularCones (4 headline theorems: Theorem J)
+#print axioms PrimeRoot.frobenius_coin_representation
+#print axioms PrimeRoot.frobenius_denom_divides_all_large
+#print axioms PrimeRoot.frobenius_pmin_barrier
+#print axioms PrimeRoot.unimodular_cones_18_impossible
+
+-- Module 7: PrimeRoot.Radical26 (6 headline theorems)
 #print axioms PrimeRoot.circle_intersection_card_le_two
 #print axioms PrimeRoot.real_radical_plus1_empty
 #print axioms PrimeRoot.totient_le_two_iff
@@ -138,7 +195,7 @@ theorem paper5_master_bundle :
 #print axioms PrimeRoot.sporadic_26_classification
 #print axioms PrimeRoot.sporadic_26_prime_support
 
--- Module 5: PrimeRoot.ShiftSpectral (7 headline theorems)
+-- Module 8: PrimeRoot.ShiftSpectral (7 headline theorems)
 #print axioms PrimeRoot.shift_unitary_equivalence
 #print axioms PrimeRoot.smooth_compression_nilpotent
 #print axioms PrimeRoot.smooth_singular_values
@@ -147,7 +204,7 @@ theorem paper5_master_bundle :
 #print axioms PrimeRoot.lte_curvature_gt_one
 #print axioms PrimeRoot.jacobi_tent_variational_pos
 
--- Module 6: PrimeRoot.Main (1 master bundle)
+-- Module 9: PrimeRoot.Main (1 master bundle)
 #print axioms PrimeRoot.paper5_master_bundle
 
 end PrimeRoot

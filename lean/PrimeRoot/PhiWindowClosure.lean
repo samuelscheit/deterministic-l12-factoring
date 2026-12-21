@@ -75,7 +75,7 @@ noncomputable def goldenPhi : ℝ := (1 + Real.sqrt 5) / 2
 private theorem sqrt5_sq : Real.sqrt 5 ^ 2 = 5 :=
   Real.sq_sqrt (by norm_num)
 
-private theorem goldenPhi_sq : goldenPhi ^ 2 = goldenPhi + 1 := by
+theorem goldenPhi_sq : goldenPhi ^ 2 = goldenPhi + 1 := by
   unfold goldenPhi
   have h5 : Real.sqrt 5 ^ 2 = 5 := sqrt5_sq
   nlinarith
@@ -98,10 +98,10 @@ private theorem three_sqrt5_lt_seven : 3 * Real.sqrt 5 < 7 := by
 private theorem three_half_lt_goldenPhi : (3 : ℝ) / 2 < goldenPhi := by
   unfold goldenPhi; linarith [sqrt5_gt_two]
 
-private theorem one_lt_goldenPhi : 1 < goldenPhi := by
+theorem one_lt_goldenPhi : 1 < goldenPhi := by
   linarith [three_half_lt_goldenPhi]
 
-private theorem goldenPhi_lt_two : goldenPhi < 2 := by
+theorem goldenPhi_lt_two : goldenPhi < 2 := by
   unfold goldenPhi; linarith [sqrt5_lt_three]
 
 private theorem goldenPhi_pos : 0 < goldenPhi := by
@@ -139,12 +139,12 @@ private theorem sqrt5_div_phi_eq : Real.sqrt 5 / goldenPhi = 3 - goldenPhi := by
   have hs5 : Real.sqrt 5 = 2 * goldenPhi - 1 := sqrt5_eq_two_phi_sub_one
   nlinarith
 
-private theorem phi_poly_factor (x : ℝ) :
+theorem phi_poly_factor (x : ℝ) :
     x ^ 2 - x - 1 = (x - goldenPhi) * (x + (goldenPhi - 1)) := by
   have hsq : goldenPhi ^ 2 = goldenPhi + 1 := goldenPhi_sq
   nlinarith
 
-private theorem mem_nat_of_plus1 {N : Set ℝ}
+theorem mem_nat_of_plus1 {N : Set ℝ}
     (h1 : (1 : ℝ) ∈ N) (hplus1 : ∀ x ∈ N, x + 1 ∈ N) :
     ∀ n : ℕ, 0 < n → (n : ℝ) ∈ N := by
   intro n hn
@@ -155,7 +155,7 @@ private theorem mem_nat_of_plus1 {N : Set ℝ}
     · subst hk; simpa using h1
     · simpa [Nat.cast_succ] using hplus1 (k : ℝ) (ih (Nat.pos_of_ne_zero hk))
 
-private theorem add_nat_mem {N : Set ℝ}
+theorem add_nat_mem {N : Set ℝ}
     (hplus1 : ∀ x ∈ N, x + 1 ∈ N) {x : ℝ} (hx : x ∈ N) :
     ∀ k : ℕ, x + (k : ℝ) ∈ N := by
   intro k
@@ -165,7 +165,7 @@ private theorem add_nat_mem {N : Set ℝ}
     convert hplus1 _ ih using 1
     push_cast; ring
 
-private theorem lin_comb_mem {N : Set ℝ}
+theorem lin_comb_mem {N : Set ℝ}
     (h1 : (1 : ℝ) ∈ N) (hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N)
     (hplus1 : ∀ x ∈ N, x + 1 ∈ N)
     {a b : ℕ} (_ha : 0 < a) (hb : 0 < b) {x : ℝ} (hx : x ∈ N) :
@@ -174,7 +174,7 @@ private theorem lin_comb_mem {N : Set ℝ}
   have := add_nat_mem hplus1 hbx a
   convert this using 1; ring
 
-private theorem not_mem_nat_of_btwn {x : ℝ} {n : ℕ}
+theorem not_mem_nat_of_btwn {x : ℝ} {n : ℕ}
     (hlo : (n : ℝ) < x) (hhi : x < (n + 1 : ℕ)) :
     ∀ k : ℕ, (k : ℝ) ≠ x := by
   intro k hk
@@ -184,26 +184,26 @@ private theorem not_mem_nat_of_btwn {x : ℝ} {n : ℕ}
   omega
 
 /-- Coordinate valuation `v_i(x)` on a free commutative submonoid. -/
-private def freeVal {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
+def freeVal {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     {hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N} {I : Type*}
     (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
     (i : I) (x : realSubmonoid N h1 hmul) : ℕ :=
   (Multiplicative.toAdd (e x)) i
 
-private theorem freeVal_mul {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
+theorem freeVal_mul {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     {hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N} {I : Type*}
     (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
     (i : I) (x y : realSubmonoid N h1 hmul) :
     freeVal e i (x * y) = freeVal e i x + freeVal e i y := by
   simp [freeVal, map_mul, toAdd_mul]
 
-private theorem freeVal_one {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
+theorem freeVal_one {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     {hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N} {I : Type*}
     (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
     (i : I) : freeVal e i 1 = 0 := by
   simp [freeVal]
 
-private theorem freeVal_pow {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
+theorem freeVal_pow {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     {hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N} {I : Type*}
     (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
     (i : I) (x : realSubmonoid N h1 hmul) (k : ℕ) :
@@ -213,25 +213,25 @@ private theorem freeVal_pow {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
   | succ k ih => rw [pow_succ, freeVal_mul, ih, Nat.succ_mul]
 
 /-- The canonical basis atom at index `i : I`. -/
-private noncomputable def freeAtom {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
+noncomputable def freeAtom {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     {hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N} {I : Type*}
     (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
     (i : I) : realSubmonoid N h1 hmul :=
   e.symm (Multiplicative.ofAdd (Finsupp.single i 1))
 
-private theorem freeVal_freeAtom_self {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
+theorem freeVal_freeAtom_self {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     {hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N} {I : Type*}
     (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
     (i : I) : freeVal e i (freeAtom e i) = 1 := by
   simp [freeVal, freeAtom]
 
-private theorem freeVal_freeAtom_ne {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
+theorem freeVal_freeAtom_ne {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     {hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N} {I : Type*}
     (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
     {i j : I} (hij : i ≠ j) : freeVal e j (freeAtom e i) = 0 := by
   simp [freeVal, freeAtom, Finsupp.single_eq_of_ne hij.symm]
 
-private theorem freeAtom_isAtom {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
+theorem freeAtom_isAtom {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     {hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N} {I : Type*}
     (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
     (i : I) : IsAtomIn N (freeAtom e i).val := by
@@ -272,7 +272,7 @@ private theorem freeAtom_isAtom {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
         exact Equiv.injective Multiplicative.toAdd (by simpa using hto0))
       exact congr_arg Subtype.val hmv1
 
-private theorem exists_idx_of_isAtom {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
+theorem exists_idx_of_isAtom {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     {hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N} {I : Type*}
     (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
     {π : ℝ} (hπ : IsAtomIn N π) :
@@ -311,7 +311,7 @@ private theorem exists_idx_of_isAtom {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     rw [hv1, mul_one] at huv
     exact huv
 
-private theorem div_mem_of_freeVal_le {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
+theorem div_mem_of_freeVal_le {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     (hge1 : ∀ x ∈ N, 1 ≤ x)
     {hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N} {I : Type*}
     (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
@@ -335,7 +335,7 @@ private theorem div_mem_of_freeVal_le {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
   rw [hdiv]
   exact q.property
 
-private theorem div_atom_pow_mem_of_le {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
+theorem div_atom_pow_mem_of_le {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     (hge1 : ∀ x ∈ N, 1 ≤ x)
     {hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N} {I : Type*}
     (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
@@ -350,7 +350,7 @@ private theorem div_atom_pow_mem_of_le {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     · rw [freeVal_freeAtom_ne e hij, mul_zero]; exact Nat.zero_le _
   simpa using div_mem_of_freeVal_le hge1 e hle
 
-private theorem dvd_atom_of_freeVal_pos {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
+theorem dvd_atom_of_freeVal_pos {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     (hge1 : ∀ x ∈ N, 1 ≤ x)
     {hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N} {I : Type*}
     (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
@@ -363,7 +363,7 @@ private theorem dvd_atom_of_freeVal_pos {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     lt_of_lt_of_le zero_lt_one (hge1 _ (freeAtom e i).property)
   exact ⟨y.val / (freeAtom e i).val, hmem, mul_div_cancel₀ _ hpos_a.ne'⟩
 
-private theorem eq_idx_of_freeVal_pos_atom {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
+theorem eq_idx_of_freeVal_pos_atom {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     {hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N} {I : Type*}
     (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
     {i j : I} (hpos : 1 ≤ freeVal e j (freeAtom e i)) :
@@ -372,7 +372,7 @@ private theorem eq_idx_of_freeVal_pos_atom {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
   rw [freeVal_freeAtom_ne e (Ne.symm hne)] at hpos
   omega
 
-private theorem freeAtom_gt_one {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
+theorem freeAtom_gt_one {N : Set ℝ} {h1 : (1 : ℝ) ∈ N}
     (hge1 : ∀ x ∈ N, 1 ≤ x)
     {hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N} {I : Type*}
     (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
@@ -1021,7 +1021,7 @@ theorem bivariate_poincare_meissner (p q r a b : ℕ)
               _ = _ := by rw [hx2]
 
 /-- Core indexed form of Theorem A. -/
-private theorem universal_common_atom_idx (N : Set ℝ)
+theorem universal_common_atom_idx (N : Set ℝ)
     (h1 : (1 : ℝ) ∈ N) (hge1 : ∀ x ∈ N, 1 ≤ x)
     (hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N)
     (hplus1 : ∀ x ∈ N, x + 1 ∈ N)

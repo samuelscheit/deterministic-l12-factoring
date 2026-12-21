@@ -103,13 +103,13 @@ Prime-Root Number Systems: The 26-Element Pure-Radical Theorem, Open-Viro Rigidi
 \pagestyle{plain}
 
 \begin{abstract}
-Viewing the Fundamental Theorem of Arithmetic as $\N_{>0} \xrightarrow{\sim} \cP := \bigoplus_{p \in \PP} \Z_{\ge 0}\, e_p$ linearizes multiplication and concentrates additive arithmetic into the $+1$-shift $n \mapsto n + 1$ across $\cP \hookrightarrow \Q_{>0}^\times \hookrightarrow \Q^\times$, branching into the pure-radical hull $\cR_{>0} \hookrightarrow \cR_{\C} \subset \overline{\Q}^\times$ and diagonally into $\A_{\Q}^\times$ (both inside $\A_{\overline{\Q}}^\times$). We prove five unconditional theorems:
-\begin{enumerate}[label=(\roman*),leftmargin=1.9em,itemsep=0.5pt,topsep=1.5pt]
-\item \emph{$26$-Element Pure-Radical $+1$-Theorem (Thm.~\ref{thm:26-radicals}):} For $\cR_{\C} := \{z \in \C^\times : \exists m \ge 1,\, z^m \in \Q^\times\}$, $|\{z \in \cR_{\C} \setminus \Q^\times : z + 1 \in \cR_{\C}\}| = 26$: $0$ real, $0$ of degree $d \ge 3$, $6$ in $\Q(i)$ (norm support $\subseteq \{2\}$), and $20$ in $\Q(\sqrt{-3})$ (support $\subseteq \{2, 3\}$), splitting as $6$ units, $8$ non-unit integers, and $12$ fractionals across four $S_3 \times C_2$ orbits ($2+6+6+12$), via two independent proofs (Galois circle intersection and Capelli--Niven--Mann angle partitions).
-\item \emph{Characteristic Trichotomy and Open-Viro Rigidity (Thm.~\ref{thm:rigidity-viro}):} Distributive semirings on strict free monoids ($M^\times = \{1\}$) are idempotent ($\ell$-groups), char.~$0$, or char.~$2$ ($\F_2[T]$). Without UFD, a locally finite $+1$-closed submonoid $\cN \subset \R_{\ge 1}$ is open-Viro $\bpluslt$-associative iff $\cN = \N_{>0}$. We establish the closed-vs-open Viro dichotomy, the $4$-vs-$3$ finite prime-omission classification, Hilbert and rank-$1$ classifications, $2$-adic free-monoid impossibility, and Poincar\'e--Meissner reduction to $x_0 \in (1, \phi]$.
-\item \emph{$\phi$-Boundary Closure and Structural Rigidity on $(1, \phi)$ (Thm.~\ref{thm:phi-window}):} Without discreteness, bivariate Poincar\'e--Meissner certificates give a universal common atom $\pi \in P_{\cN}$ dividing $a + b\alpha$ ($\forall a, b \ge 1$) for every $\alpha \in \cN \setminus \N_{>0}$ (Thm.~A). Consequently: $\cN \cap (1, 3 - \phi] = \emptyset \implies \phi \notin \cN$, eliminating $x_0 = \phi$ and strictly narrowing Open Problem~\ref{prob:phi-window} to $(1, \phi)$ (Thm.~B); $2 \in P_{\cN} \implies \cN \cap \Q = \N_{>0}$ (ruling out rationals when $\cN \cap (1, \sqrt{2}] = \emptyset$ and all $\Z[1/p]$ for \emph{every} prime $p \in \PP$), plus $3$-branch elimination of atoms $4/3, 3/2$ (Thm.~C); $3$-line kill of the $\sqrt{2}$ atom case and pure-radical rigidity $x_0 \neq n^{a/b}$ for $a, b \ge 2$ (Thm.~D); zero shifted atoms above $(x_0 - 1)^{-1}$, square-factorization law, $|P_{\cN} \setminus \N_{>0}| = \infty$, $|F| \ge 5$ on $(3/2, \phi)$ with minimal realization the $A_2$ cluster-algebra / Lyness pentagon, and fractional-part arc exclusion (Thm.~E).
-\item \emph{Spectral Dynamics of $\Tshift$ and Coulomb--Rydberg Spectrum (Thm.~\ref{thm:spectral-shift}):} On $\cH_\sigma := \ell^2(\N_{>0}, n^{-\sigma})$, $\Tshift \cong S^* + K_\sigma$ ($\|K_2\|_{\HS}^2 = \pi^2/6$) has a zeta-pole point-spectrum jump at $\sigma = 1$, exact $(-1)$-resolvent zeta-zero orthogonality $\langle \delta_1, (I + \Tshift)^{-1}\psi_s \rangle_1 = \eta(s)$, infinite Cauchy entanglement, $B$-smooth St\o{}rmer radius $2\cos(\pi/p_{r+1})$ with $B = 5$ level crossing ($\sqrt{2}$), and Balmer--Rydberg bound states $\lambda_k^{(\infty)}(\sigma) - 2 \sim \sigma^2/(4k^2)$ for $\sigma > 0$ ($\lambda_1^{(\infty)}(2) = 2.718270658\ldots \neq e$).
-\item \emph{$abc$ Curvature, Adeles, and Lean~4 Verification (Thm.~\ref{thm:abc-adeles}):} We contrast Stewart--Yu's ceiling $\kappa_+(a, b) \ll R^{1/3}(\ln R)^2$ with an LTE lower bound $\kappa_+(2^{3^{m-1}}) > 1$, prove the Jordan $+1$-law on $\Q^\times$, verify $80$-digit LLL ($\eta_k \to 1 - 1/k$) and $100$-zero Guinand--Weil duality ($1.568 \times 10^{-12}$), and formally verify all core theorems in our zero-\texttt{sorry} six-module Lean~4.37.1 library \texttt{lean/PrimeRoot/} ($10{,}361$ lines, $42$ audited theorems; Section~\ref{sec:lean-open}).
+Viewing the Fundamental Theorem of Arithmetic as $\N_{>0} \xrightarrow{\sim} \cP := \bigoplus_{p \in \PP} \Z_{\ge 0}\, e_p$ linearizes multiplication and concentrates additive arithmetic into the $+1$-shift $n \mapsto n + 1$ across $\cP \hookrightarrow \Q_{>0}^\times \hookrightarrow \Q^\times$, branching into $\cR_{>0} \hookrightarrow \cR_{\C} \subset \overline{\Q}^\times$ and diagonally into $\A_{\Q}^\times$ (inside $\A_{\overline{\Q}}^\times$). We prove five unconditional theorems:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=0pt,topsep=1pt]
+\item \emph{$26$-Element Pure-Radical $+1$-Theorem (Thm.~\ref{thm:26-radicals}):} For $\cR_{\C} := \{z \in \C^\times : \exists m \ge 1,\, z^m \in \Q^\times\}$, $|\{z \in \cR_{\C} \setminus \Q^\times : z + 1 \in \cR_{\C}\}| = 26$: $0$ real, $0$ of degree $d \ge 3$, $6$ in $\Q(i)$ (norm support $\subseteq \{2\}$), and $20$ in $\Q(\sqrt{-3})$ (support $\subseteq \{2, 3\}$), splitting as $6$ units, $8$ non-unit integers, and $12$ fractionals across four $S_3 \times C_2$ orbits ($2+6+6+12$), via two independent proofs (Galois circle intersection and Capelli--Niven--Mann).
+\item \emph{Characteristic Trichotomy and Open-Viro Rigidity (Thm.~\ref{thm:rigidity-viro}):} Distributive semirings on strict free monoids ($M^\times = \{1\}$) are idempotent ($\ell$-groups), char.~$0$, or char.~$2$ ($\F_2[T]$). Without UFD, a locally finite $+1$-closed submonoid $\cN \subset \R_{\ge 1}$ is open-Viro $\bpluslt$-associative iff $\cN = \N_{>0}$. We prove the closed-vs-open Viro dichotomy, the $4$-vs-$3$ prime-omission classification, Hilbert/rank-$1$ classifications, $2$-adic impossibility, and Poincar\'e--Meissner reduction to $x_0 \in (1, \phi]$.
+\item \emph{$\phi$-Closure, Pentagon Elimination, Trinomial Units, and Unimodular Cones (Thm.~\ref{thm:phi-window}):} Without discreteness, bivariate Poincar\'e--Meissner yields a common atom $\pi \in P_{\cN}$ dividing $a + b\alpha$ ($\forall a, b \ge 1$) for every $\alpha \in \cN \setminus \N_{>0}$ (A). This rules out $x_0 = \phi$ (narrowing Open Problem~\ref{prob:phi-window} to $(1, \phi)$, B), all $\Z[1/p]$ and $\langle 4/3, 3/2\rangle$ (C), the $\sqrt{2}$ atom case and $n^{a/b}$ ($a,b \ge 2$) (D), and proves zero shifted atoms, square-factorization, $|P_{\cN}\setminus\N_{>0}| = \infty$, $|F| \ge 5$ on $(3/2, \phi)$, and arc exclusion (E). A mutual-divisibility involution kills the $A_2$ pentagon and all Lyness cycles in $6$~lines (F); rational Farkas duality gives $|F| \ge 6$ on $(\psi, \phi)$ ($\psi^3 = \psi^2 + 1$) and kills the canonical $|F| = 6$ curve (G); Perron--Dirichlet unit-rank rigidity (plus $\psi$, $\rho$) kills every primitive trinomial unit $x^d = x^k + 1$ ($d \ge 2$, H); $x_0 = \sqrt{2}$ reduces to lone Subcase~B3b ($\pi \mid p$, $\forall p \equiv \pm 1 \bmod 8$, I); and a $3$-line Frobenius barrier ($ab < p_{\min}$) plus propagation kills $18$ unimodular $2$-prime cones (J).
+\item \emph{Spectral Dynamics of $\Tshift$ and Coulomb--Rydberg Spectrum (Thm.~\ref{thm:spectral-shift}):} On $\cH_\sigma := \ell^2(\N_{>0}, n^{-\sigma})$, $\Tshift \cong S^* + K_\sigma$ ($\|K_2\|_{\HS}^2 = \pi^2/6$) exhibits a zeta-pole point-spectrum jump at $\sigma = 1$, $(-1)$-resolvent zeta-zero orthogonality $\langle \delta_1, (I + \Tshift)^{-1}\psi_s \rangle_1 = \eta(s)$, infinite Cauchy entanglement, $B$-smooth St\o{}rmer radius $2\cos(\pi/p_{r+1})$ ($B = 5$ crossing $\sqrt{2}$), and Balmer--Rydberg bound states $\lambda_k^{(\infty)}(\sigma) - 2 \sim \sigma^2/(4k^2)$ ($\lambda_1^{(\infty)}(2) = 2.718270658\ldots \neq e$).
+\item \emph{$abc$ Curvature, Adeles, and Lean~4 Verification (Thm.~\ref{thm:abc-adeles}):} We contrast Stewart--Yu's $\kappa_+(a, b) \ll R^{1/3}(\ln R)^2$ with an LTE bound $\kappa_+(2^{3^{m-1}}) > 1$, prove the Jordan $+1$-law on $\Q^\times$, verify $80$-digit LLL ($\eta_k \to 1 - 1/k$) and $100$-zero Guinand--Weil duality ($1.568 \times 10^{-12}$), and formally verify all core theorems in our zero-\texttt{sorry} nine-module Lean~4.37.1 library \texttt{lean/PrimeRoot/} ($15{,}404$ lines, $72$ audited theorems; Section~\ref{sec:lean-open}).
 \end{enumerate}
 \end{abstract}
 
@@ -225,9 +225,9 @@ Every Hilbert congruence monoid $H_m := \{0\} \cup (1 + m\Z_{\ge 0})$ ($m \ge 1$
 \end{enumerate}
 \end{theorem}
 
-Our third main theorem directly attacks the pure-$+1$ free-monoid problem inside the Poincar\'e--Meissner window $(1, \phi]$, closing the right boundary $x_0 = \phi$, eliminating all single-prime rational extensions and the canonical $2$-prime cone $\langle 4/3, 3/2\rangle$, establishing radical rigidity, and uncovering a rigid $A_2$ cluster-algebra / Lyness pentagon structure on $(3/2, \phi)$. Throughout, for a free commutative multiplicative submonoid $\cN \subset \R_{\ge 1}$ with $1 \in \cN$, we write $P_{\cN}$ for its unique set of atoms (irreducible elements) and $x \mid_{\cN} y$ for divisibility inside $\cN$ ($\exists q \in \cN,\, xq = y$).
+Our third main theorem directly attacks the pure-$+1$ free-monoid problem inside the Poincar\'e--Meissner window $(1, \phi]$, closing the right boundary $x_0 = \phi$, eliminating the $A_2$ cluster-algebra / Lyness pentagon and all Lyness cycles, pushing the fundamental window lower bound to $|F| \ge 6$ across $(\psi, \phi)$, eliminating every primitive trinomial algebraic unit $x^d = x^k + 1$ ($\gcd(d, k) = 1$, $d \ge 2$) together with all single-prime rings $\Z[1/p]$ and $18$ unimodular $2$-prime cones via a universal Frobenius $p_{\min}$-barrier, and isolating $x_0 = \sqrt{2}$ to a single remaining subcase. Throughout, for a free commutative multiplicative submonoid $\cN \subset \R_{\ge 1}$ with $1 \in \cN$, we write $P_{\cN}$ for its unique set of atoms (irreducible elements) and $x \mid_{\cN} y$ for divisibility inside $\cN$ ($\exists q \in \cN,\, xq = y$).
 
-\begin{theorem}[Universal Common-Atom Rigidity, Elimination of $x_0 = \phi$, and Structural Laws on $(1, \phi)$]\label{thm:phi-window}
+\begin{theorem}[Universal Common-Atom Rigidity, $\phi$-Closure, Pentagon Elimination, Trinomial Units, and Unimodular Cones]\label{thm:phi-window}
 Let $\cN \subset \R_{\ge 1}$ be a free commutative multiplicative submonoid with $1 \in \cN$ closed under $x \mapsto x + 1$ (no discreteness or local finiteness is assumed unless explicitly stated).
 \begin{enumerate}[label=\textup{(\Alph*)},leftmargin=2.2em]
 \item \emph{Universal Common-Atom Theorem (zero discreteness):} For every $\alpha \in \cN \setminus \N_{>0}$, there exists a single atom $\pi \in P_{\cN}$ such that
@@ -257,6 +257,25 @@ Let $\cN \subset \R_{\ge 1}$ be a free commutative multiplicative submonoid with
 (\pi - 1)(1 - \varepsilon_+) \;\le\; \{r\pi\} \;\le\; \varepsilon_+
 \]
 (forbidding an arc of length $\pi(1 - \varepsilon_+)$ in $\R/\Z$ over strictly more than $C - 3$ consecutive integers when $B = C x_0/(x_0 - 1)$ and $\pi \ge x_0$).
+\end{enumerate}
+\item \emph{Mutual-Divisibility Involution Law and complete elimination of the $A_2$ pentagon and all Lyness cycles:}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.8em]
+\item Whenever $x, y, z, w \in P_{\cN} \setminus \N_{>0}$ satisfy $1 + x = y z$ and $1 + y = x w$ with $y \nmid_{\cN} x$, the common-atom map $\pi : P_{\cN} \setminus \N_{>0} \to P_{\cN}$ from~(A) obeys the exact implication $\pi(x) = y \implies \pi(w) = y$ (hence, when $y \neq z$ and $x \neq w$, the symmetric involution $\pi(x) = y \iff \pi(w) = y$).
+\item On any cyclic $m$-tuple $(x_k)_{k \in \Z/m\Z}$ of non-integer atoms obeying $1 + x_k = x_{k-1} x_{k+1}$ with $4 \nmid m$ ($m \ge 3$), this involution is fixed-point-free and preserves even residues, yielding a $6$-line parity contradiction. Combined with universal Lyness $5$-periodicity, \emph{no} $A_2$ cluster-algebra pentagon and \emph{no} Lyness cycle $C_m$ ($m \ge 1$) embeds into any free $+1$-closed submonoid with $x_0 > \sqrt{2}$.
+\end{enumerate}
+\item \emph{Window lower bound $|F| \ge 6$ on $(\psi, \phi)$ and elimination of the canonical $|F| = 6$ curve:} Let $\psi = 1.4655712318\ldots$ be the unique real root of $\psi^3 = \psi^2 + 1$ (the supergolden ratio). For every locally finite free $+1$-closed submonoid $\cN$ with $x_0 \in (\psi, \phi)$, every element of $F := \cN \cap [x_0, (x_0 - 1)^{-1}]$ is an atom, $1 + (F \setminus \{2\}) \subseteq F \cdot F$ (and $1 + F \subseteq F \cdot F$ whenever $x_0 > 3/2$ or $3 \notin P_{\cN}$), and unconditionally $|F| \ge 6$ (certified with zero floats via $302$ exact rational Farkas dual certificates plus exact algebraic elimination of all $2$ $|F| = 4$ and $11$ $|F| = 5$ symbolic survivors, together with the boundary survivor $2 \in F, 3 \in P_{\cN}$ reducing to $(2t_0 + 1)(t_0^3 - t_0^2 - 1) = 0$). Moreover, the canonical square-free $|F| = 6$ $1$-parameter curve $x + y + 4xy - 2x^2y^2 = 0$ collapses identically via the multiplicative collision $t_0 t_3 t_4 = t_1 t_2 t_5$.
+\item \emph{Perron--Dirichlet Unit-Rank Theorem and elimination of all primitive trinomial units $x^d = x^k + 1$:}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.8em]
+\item \emph{Supergolden $\psi$ ($1$-line kill):} If $\psi \in P_{\cN}$ and $\psi^2 - 1 \notin \cN$ (in particular if $x_0 = \psi$), then $(1 + \psi)^4 = \psi^5(4 + \psi)$ gives an immediate valuation contradiction $4 \ge 5$.
+\item \emph{Plastic number $\rho$ ($\rho^3 = \rho + 1$, $\rho = 1.3247179572\ldots$):} Zero-float valuation propagation in $\Z[\rho]$ eliminates both exhaustive branches $v_\rho(2) \in \{0, 1\}$ (since $1 < 2/\rho^2 < \rho$), proving $x_0 \neq \rho$.
+\item \emph{Perron--Dirichlet Unit-Rank Theorem (zero discreteness):} If $r > 1$ is a real algebraic Perron unit whose ring of integers has unit rank $\operatorname{rk}(\cO_{\Q(r)}^\times) \ge 2$, then there exist nonzero $A, B \in \Z_{\ge 0}[X]$ and $N, k \in \Z_{\ge 0}$ with $A(r)B(r) = r^N$ and $r^k < A(r) < r^{k+1}$; by Lemma~\ref{lem:horner} and unique factorization, $r \notin P_{\cN}$ in $4$~lines (with \emph{zero} discreteness).
+\item \emph{All primitive trinomial units:} For every $d \ge 2$ and $1 \le k < d$ with $\gcd(d, k) = 1$, the unique real root $r > 1$ of $x^d = x^k + 1$ strictly dominates all other complex roots ($|z| < r$), has unit-circle roots only at $\zeta^2 - \zeta + 1 = 0$ (iff $(d, k) \equiv (1, 2)$ or $(5, 4) \pmod 6$), and by Ljunggren's irreducibility theorem~\cite{Ljunggren1960,Selmer1956} together with explicit $1$-line certificates $A(r)B(r) = r^N$ for all $9$ trinomials of degrees $4 \le d \le 7$, satisfies $r \notin P_{\cN}$ (zero discreteness) for all $d \ge 4$ and $x_0 \neq r$ for \emph{every} $d \ge 2$.
+\end{enumerate}
+\item \emph{Near-complete elimination of $x_0 = \sqrt{2}$ and universal Subcase~B3b obstruction:} For $\sqrt{2} \in \cN$, Subcase~B1 ($\pi(\sqrt{2}) = \sqrt{2}$, gap $(1, (1+\sqrt{2})/2]$) falls in $5$~lines, Subcase~B2 ($\pi(\sqrt{2}) = 1 + 1/\sqrt{2}$, gap $(1, 7 - 4\sqrt{2}]$) falls in $4$~lines, and Subcase~B3a ($1 + \sqrt{2} = \omega^2$, $\omega \in P_{\cN}$) falls in $3$~lines with \emph{zero} discreteness. Thus $x_0 = \sqrt{2}$ is isolated to the lone Subcase~B3b ($1 + \sqrt{2} = \pi_1 \pi_2$ with distinct atoms $\sqrt{2} < \pi_1 < \pi_2 < 1 + 1/\sqrt{2}$), where for \emph{every} rational prime $p \equiv \pm 1 \pmod 8$, there exist $a, b, c, d \in \Z_{>0}$ with $(a + b\sqrt{2})(c + d\sqrt{2}) = p(1 + \sqrt{2})$, forcing $\pi(\sqrt{2}) \mid_{\cN} p$.
+\item \emph{Universal $3$-line Frobenius $p_{\min}$-Barrier and $18$ unimodular $2$-prime cones:}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.8em]
+\item If coprime $A, B \in \Z_{>0}$ ($B \ge 2$) satisfy $A/B \in \cN$, then $B \mid_{\cN} n$ for all $n > AB$, and every atom dividing $B$ divides every integer $k \ge 2$.
+\item Consequently, for distinct primes $q_1, q_2$ and $u, v, w, z \ge 1$ with $uw - vz = 1$, if $a := q_1^u/q_2^v > 1$ and $b := q_2^w/q_1^z > 1$ lie in $P_{\cN}$, then $ab < p$ for \emph{every} prime $p \notin \{q_1, q_2\}$ (in particular $ab < 2$ for odd $q_1, q_2$; $ab < 3$ for $\{2, q\}$, $q \ge 5$; $ab < 5$ for $\{2, 3\}$). Combining this $3$-line barrier ($9$~cones) with zero-branch propagation ($9$~cones) eliminates $18$ unimodular $2$-prime cones across $9$ prime pairs $\Z[1/q_1, 1/q_2]$.
 \end{enumerate}
 \end{enumerate}
 \end{theorem}
@@ -309,7 +328,7 @@ for every $m \ge 2$.
 
 \subsection{Notation and conventions}
 
-Throughout, $\PP = \{2, 3, 5, \dots\}$ is the set of rational primes, $p_r$ is the $r$-th prime, $P^+(n)$ is the largest prime factor of $n \ge 2$ (with $P^+(1) = 1$), $\rad(n) := \prod_{p \mid n} p$, $\varphi$ is Euler's totient, $\mu$ is the M\"obius function, $\Lambda$ is the von Mangoldt function, and $c_d(k) := \sum_{\substack{1 \le a \le d \\ \gcd(a, d) = 1}} e^{2\pi i a k/d}$ is the Ramanujan sum~\cite{Ramanujan1918}. For a real number $x$, $\lfloor x \rfloor$ and $\{x\} := x - \lfloor x \rfloor \in [0, 1)$ denote its integer and fractional parts. For a number field $K$, $\cO_K$, $\cO_K^\times$, and $\mu(K)$ denote its ring of integers, unit group, and group of roots of unity. Every numerical table and exact-arithmetic certificate in this paper is reproduced by five standalone scripts in \texttt{scratch/} (each exiting with status~$0$): \nolinkurl{primeroot-dir1-plus1-flow.py}, \nolinkurl{primeroot-dir2-rigidity-hyperfields.py}, \nolinkurl{primeroot-dir3-extensions-adeles.py}, \nolinkurl{door5-primeroot-deep-structure.py}, and \nolinkurl{track-a6-primeroot-open-problem-61.py}.
+Throughout, $\PP = \{2, 3, 5, \dots\}$ is the set of rational primes, $p_r$ is the $r$-th prime, $P^+(n)$ is the largest prime factor of $n \ge 2$ (with $P^+(1) = 1$), $\rad(n) := \prod_{p \mid n} p$, $\varphi$ is Euler's totient, $\mu$ is the M\"obius function, $\Lambda$ is the von Mangoldt function, and $c_d(k) := \sum_{\substack{1 \le a \le d \\ \gcd(a, d) = 1}} e^{2\pi i a k/d}$ is the Ramanujan sum~\cite{Ramanujan1918}. For a real number $x$, $\lfloor x \rfloor$ and $\{x\} := x - \lfloor x \rfloor \in [0, 1)$ denote its integer and fractional parts. For a number field $K$, $\cO_K$, $\cO_K^\times$, and $\mu(K)$ denote its ring of integers, unit group, and group of roots of unity. Every numerical table and exact-arithmetic certificate in this paper is independently reproduced in pure exact rational/integer arithmetic alongside our formal Lean~4.37.1 proofs in \texttt{lean/PrimeRoot/}.
 
 %% ============================================================================
 \section{Two Independent Unconditional Proofs of the 26-Element Pure-Radical Theorem}\label{sec:26-radicals}
@@ -534,7 +553,7 @@ Suppose $\chi$ is not injective, so $\chi(m) = \chi(m + d)$ for some $m \ge 0$, 
 \emph{Case~(3): $0 \in \chi(\Z_{>0})$.} Let $p := \min\{k \ge 1 : \chi(k) = 0\}$. Since $1 \neq 0$, $p \ge 2$. Because $S \setminus \{0\} = M$ has no zero divisors, $p$ must be prime, and $\chi(\Z_{\ge 0}) \cong \F_p \hookrightarrow S$; every $x \in S$ has additive inverse $\chi(p - 1) x$, making $S$ an integral domain of characteristic~$p$. In $\F_p$, $(p - 1)^2 \equiv 1 \pmod p$, so $\chi(p - 1)^2 = \chi(1) = 1$ in $M$. Because $M$ is a free commutative monoid, $u^2 = 1$ forces $u = 1$, whence $\chi(p - 1) = \chi(1)$ and $\chi(p - 2) = 0$ in $\F_p$. Thus $p \mid (p - 2)$, forcing $p = 2$.
 \end{proof}
 
-We briefly summarize the structural behavior of all three regimes (each verified in exact arithmetic by \texttt{scratch/primeroot-dir2-rigidity-hyperfields.py}):
+We briefly summarize the structural behavior of all three regimes (each verified in exact arithmetic):
 \begin{itemize}[leftmargin=1.8em]
 \item \emph{Regime~1 (Idempotent / $\ell$-groups~\cite{Birkhoff1942}):} When $1 \oplus 1 = 1$, $a \preceq b :\iff a \oplus b = b$ is a translation-invariant join-semilattice order on $M$. On $M = \Z_{\ge 0}^r$, all $2^r$ coordinatewise $\max/\min$ laws ($\lcm$, $\gcd$, and mixed), every Beurling weight total order $a \oplus_L b = \max_L(a, b)$ (breaking ties lexicographically), and twisted unimodular/$Z$-matrix $\ell$-group cones (such as $B = \bigl(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\bigr)$ or $B = \bigl(\begin{smallmatrix}1&-1\\0&1\end{smallmatrix}\bigr)$, whereas rows with two negative entries escape $M$) yield exact distributive semirings. Regime~1 exhibits \emph{zero rigidity} on Beurling weights.
 \item \emph{Regime~3 (Characteristic~$2$):} The polynomial domain $\F_2[T]$ is a literal strict free commutative monoid on the monic irreducible polynomials over $\F_2$ (counted by Witt's necklace formula~\cite{Witt1937}, $I_2(d) = \frac{1}{d}\sum_{e \mid d}\mu(d/e) 2^e$, with Euler product $\prod_{d \ge 1}(1 - t^d)^{-I_2(d)} = (1 - 2t)^{-1}$), carrying zero-carry XOR addition and ultrametric log-weight $L(f) = (\ln 2)\deg(f) > 0$. By contrast, for $q \ge 3$, $\F_q[T]^\times = \F_q^\times$ is nontrivial and monic polynomials fail additive closure ($T + T = 2T$).
@@ -755,7 +774,7 @@ P_1(X) := (1 + X)^m f(X) \in \Z_{\ge 0}[X] \setminus \{0\},
 \qquad
 P_2(X) := (2 + X)^k f(X) \in \Z_{\ge 0}[X] \setminus \{0\}.
 \]
-(Concrete certificates verified in \texttt{scratch/door5-primeroot-deep-structure.py} include $f(X) = 2X^2 - 6X + 5$ with $m = 38$ for $\alpha \in \{3/2, \sqrt{2}\}$, $f(X) = X^2 - 3X + 3$ with $m = 13$ for $\alpha = \phi$, and $f(X) = 10X^2 - 63X + 100$ with $m = 703$ for $\alpha = \pi$.) By Lemma~\ref{lem:horner}, $P_1(\alpha), P_2(\alpha), \pi = 1 + \alpha$, and $2 + \alpha$ all belong to $\cN$ and satisfy
+(Concrete verified certificates include $f(X) = 2X^2 - 6X + 5$ with $m = 38$ for $\alpha \in \{3/2, \sqrt{2}\}$, $f(X) = X^2 - 3X + 3$ with $m = 13$ for $\alpha = \phi$, and $f(X) = 10X^2 - 63X + 100$ with $m = 703$ for $\alpha = \pi$.) By Lemma~\ref{lem:horner}, $P_1(\alpha), P_2(\alpha), \pi = 1 + \alpha$, and $2 + \alpha$ all belong to $\cN$ and satisfy
 \[
 \pi^m \cdot P_2(\alpha) \;=\; (2 + \alpha)^k \cdot P_1(\alpha) \qquad \text{in } \cN.
 \]
@@ -805,7 +824,7 @@ Applying the valuation homomorphism $v_\pi : \cN \to \Z_{\ge 0}$ yields
 \[
 m\, v_\pi(a + b\alpha) \;=\; \bigl(m_0\, v_\pi(1 + \alpha) - v_\pi(P_0(\alpha))\bigr) + v_\pi(P(\alpha)) \;\ge\; 1 + 0 \;=\; 1,
 \]
-forcing $v_\pi(a + b\alpha) \ge 1$, i.e., $\pi \mid_{\cN} (a + b\alpha)$. (Sample minimal exponents verified in \nolinkurl{scratch/track-a6-primeroot-open-problem-61.py}: for $f(X) = X^2 - 3X + 3$ at $\alpha = \phi$, $m = 13, 12, 18, 13, 25$ at $(a, b) = (1, 1), (2, 1), (1, 2), (3, 1), (1, 3)$.)
+forcing $v_\pi(a + b\alpha) \ge 1$, i.e., $\pi \mid_{\cN} (a + b\alpha)$. (For instance, for $f(X) = X^2 - 3X + 3$ at $\alpha = \phi$, the minimal positive-coefficient exponents are $m = 13, 12, 18, 13, 25$ at $(a, b) = (1, 1), (2, 1), (1, 2), (3, 1), (1, 3)$.)
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:phi-window}(B)]
@@ -868,7 +887,7 @@ More generally, for any unimodular $2$-prime cone $\langle a, b \rangle \subset 
 \[
 E \;=\; 1 - \frac{\theta \ln b}{w \ln q_2} \;<\; 1, \qquad \theta \;:=\; vw\!\left(\frac{u}{v} - \frac{\ln q_2}{\ln q_1}\right) > 0,
 \]
-reflecting a geometric slope gap between the $q_1$- and $q_2$-denominators (verified across $\langle 4/3, 3/2\rangle$, $\langle 4/3, 9/8\rangle$, and $\langle 256/243, 9/8\rangle$ in the Track~A6 script \nolinkurl{track-a6-primeroot-open-problem-61.py}; on $\langle 4/3, 3/2\rangle$, already $y = (14/9)^{10}$ satisfies $X(14^{10}) = 30 \ge 20 = X(3^{20})$ and $Y(14^{10}) = 40 = Y(3^{20})$, while $\log_2(14^{10} + 9^{10}) = 38.09 < 40$).
+reflecting a geometric slope gap between the $q_1$- and $q_2$-denominators (on $\langle 4/3, 3/2\rangle$, already $y = (14/9)^{10}$ satisfies $X(14^{10}) = 30 \ge 20 = X(3^{20})$ and $Y(14^{10}) = 40 = Y(3^{20})$, while $\log_2(14^{10} + 9^{10}) = 38.09 < 40$; see Theorem~\ref{thm:phi-window}(J) below for the sharp Frobenius $p_{\min}$-barrier and $18$ eliminated unimodular cones).
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:phi-window}(D)]
@@ -934,28 +953,256 @@ r_{\max} - r_{\min} + 1 \;>\; (B - 1) - \left(\frac{B + 2}{\pi} + 1\right) + 1 \
 \]
 \end{proof}
 
-Table~\ref{tab:phi-window-landscape} summarizes the sharpened structure of the pure-$+1$ free-monoid problem across $(1, \infty)$ after Theorem~\ref{thm:phi-window}.
+Table~\ref{tab:phi-window-landscape} summarizes the sharpened structure of the pure-$+1$ free-monoid problem across $(1, \infty)$ after the full Theorem~\ref{thm:phi-window}(A)--(J).
+
+\subsection{Mutual-divisibility involution, elimination of the \texorpdfstring{$A_2$}{A\_2} pentagon, and \texorpdfstring{$|F| \ge 6$}{|F| >= 6} on \texorpdfstring{$(\psi, \phi)$}{(psi, phi)}}\label{sec:pentagon-f6}
+
+We now prove Theorem~\ref{thm:phi-window}(F)--(G), closing the $A_2$ cluster-algebra pentagon and all Lyness cycles in six lines and pushing the fundamental window lower bound to $|F| \ge 6$ down to the supergolden ratio $\psi = 1.4655712318\ldots$ ($\psi^3 = \psi^2 + 1$).
+
+\begin{proof}[Proof of Theorem~\ref{thm:phi-window}(F)]
+\textbf{(F1) Mutual-Divisibility Involution Law.} Suppose $x, y, z, w \in P_{\cN} \setminus \N_{>0}$ satisfy $1 + x = y z$ and $1 + y = x w$ with $y \nmid_{\cN} x$, and assume the universal common atom $\pi(x)$ from Theorem~\ref{thm:phi-window}(A) satisfies $\pi(x) = y$. For every pair of positive integers $a, b \in \Z_{>0}$, Theorem~\ref{thm:phi-window}(A) gives $y \mid_{\cN} (b + a x)$, so $(b + a x)/y \in \cN$; applying $+1$-closure $b$ times yields
+\[
+\frac{b + a x}{y} + b \;=\; \frac{b(1 + y) + a x}{y} \;=\; \frac{b x w + a x}{y} \;=\; \frac{x(a + b w)}{y} \;\in\; \cN.
+\]
+Hence $y \mid_{\cN} x(a + b w)$ in $\cN$. Because $y$ is an atom of the free monoid $\cN$ and $y \nmid_{\cN} x$, we obtain $v_y(a + b w) \ge 1$ for all $a, b \ge 1$ (in particular, $y \mid_{\cN} (1 + w)$ and $y \mid_{\cN} (2 + w)$). Now suppose in addition that $1 + w = y u$ for an atom $u \in P_{\cN}$ and that $\cN \cap (1, 1 + (1 + w)^{-1}] = \emptyset$ (automatic whenever $x_0 > \sqrt{2}$, since $1 + w > 1 + \sqrt{2} \implies 1 + (1 + w)^{-1} < 1 + (\sqrt{2} - 1) = \sqrt{2} < x_0$). Let $\pi(w) \in P_{\cN}$ be the common atom of $w$ from Theorem~\ref{thm:phi-window}(A); since $\pi(w) \mid_{\cN} (1 + w) = y u$, we have $\pi(w) \in \{y, u\}$. If $\pi(w) = u \neq y$, then $y$ and $u$ are distinct atoms both dividing $2 + w$, so $1 + w = y u \mid_{\cN} (2 + w)$, forcing $(2 + w)/(1 + w) = 1 + (1 + w)^{-1} \in \cN \cap (1, 1 + (1 + w)^{-1}]$, contradiction. Therefore $\pi(w) = y$.
+
+\textbf{(F2) Six-line parity kill of $C_m$ ($4 \nmid m$) and all Lyness cycles.} Suppose a cyclic $m$-tuple $(x_k)_{k \in \Z/m\Z}$ ($m \ge 3$, $4 \nmid m$) of pairwise distinct atoms $x_k \in P_{\cN} \setminus \N_{>0}$ satisfies $1 + x_k = x_{k-1} x_{k+1}$ for all $k \in \Z/m\Z$ in a free $+1$-closed submonoid $\cN$ with $\cN \cap (1, x_0) = \emptyset$, $x_0 > \sqrt{2}$. For each $k \in \Z/m\Z$, Theorem~\ref{thm:phi-window}(A) assigns a common atom $\pi(k) \in P_{\cN}$ dividing $1 + x_k = x_{k-1} x_{k+1}$, so $\pi(k) \in \{x_{k-1}, x_{k+1}\}$; identify $\pi$ with a map $\pi : \Z/m\Z \to \Z/m\Z$ satisfying $\pi(k) \in \{k - 1, k + 1\}$. By~(F1) (since $x_k \neq x_{k \pm 1}$ are distinct atoms and $x_0 > \sqrt{2}$):
+\[
+\pi(k) = k - 1 \implies \pi(k - 2) = k - 1,
+\qquad
+\pi(k) = k + 1 \implies \pi(k + 2) = k + 1.
+\]
+Define $\sigma : \Z/m\Z \to \Z/m\Z$ by $\sigma(k) := k + 2$ if $\pi(k) = k + 1$ and $\sigma(k) := k - 2$ if $\pi(k) = k - 1$. Then:
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em,itemsep=1pt]
+\item If $\pi(k) = k + 1$, then $\pi(k + 2) = k + 1 = (k + 2) - 1$, so $\sigma(\sigma(k)) = (k + 2) - 2 = k$; symmetrically if $\pi(k) = k - 1$, then $\pi(k - 2) = (k - 2) + 1$, so $\sigma(\sigma(k)) = k$. Thus $\sigma^2 = \mathrm{id}$.
+\item Since $m \ge 3$, $2 \not\equiv 0 \pmod m$, so $\sigma(k) \neq k$ for all $k \in \Z/m\Z$; hence $\sigma$ is a fixed-point-free involution, forcing $2 \mid m$ (immediately killing every odd $m$, including the $A_2$ pentagon $m = 5$!).
+\item When $m = 2q$ is even, $\sigma(k) = k \pm 2$ preserves the parity of $k \bmod 2$, so $\sigma$ restricts to a fixed-point-free involution on the $q$-element subset of even residues in $\Z/2q\Z$, forcing $2 \mid q$, i.e., $4 \mid m$!
+\end{enumerate}
+This contradicts $4 \nmid m$.
+
+Finally, let $(x_k)_{k \in \Z/m\Z}$ ($m \ge 1$) be \emph{any} Lyness cycle in $\cN$ (satisfying $1 + x_k = x_{k-1} x_{k+1}$ for all $k \in \Z/m\Z$) with $x_0 > \sqrt{2}$ and minimal period $m$. By universal $5$-periodicity of the Lyness recurrence $u_{n+1} = (1 + u_n)/u_{n-1}$ on $\R_{>0}$~\cite{Lyness1942}, $m \mid 5$, so $m \in \{1, 5\}$. If $m = 1$, then $1 + x_0 = x_0^2 \implies x_0 = \phi$, contradicting Theorem~\ref{thm:phi-window}(B). If $m = 5$, then the five values are pairwise distinct (otherwise the minimal period divides $\gcd(r, 5) = 1$, returning to $m = 1$). Every $x_k$ is automatically non-integer and an atom: since $x_j \ge x_0 > \sqrt{2}$ for every $j \in \Z/5\Z$, the neighboring relations $1 + x_{k+1} = x_k x_{k+2} > \sqrt{2}\, x_k$ and $1 + x_{k-1} = x_k x_{k-2} > \sqrt{2}\, x_k$ imply $x_{k+1} > \sqrt{2}\, x_k - 1 > 0$ and $x_{k-1} > \sqrt{2}\, x_k - 1 > 0$, whence
+\[
+1 + x_k \;=\; x_{k+1} x_{k-1} \;>\; (\sqrt{2}\, x_k - 1)^2 \;=\; 2 x_k^2 - 2\sqrt{2}\, x_k + 1,
+\]
+giving $2 x_k < 2\sqrt{2} + 1 < 4$, i.e., $x_k < 2$ for every $k \in \Z/5\Z$. Since $x_k \in (\sqrt{2}, 2)$, we have $x_k \notin \N_{>0}$ and $x_k \in P_{\cN}$ (as any product of two nontrivial elements of $\cN$ is $\ge x_0^2 > 2 > x_k$). Applying the parity kill at $m = 5$ ($4 \nmid 5$) yields a contradiction!
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phi-window}(G)]
+Let $x_0 = \min(\cN \setminus \{1\}) \in (\psi, \phi)$, where $\psi = 1.4655712318\ldots$ is the unique real root of $\psi^3 = \psi^2 + 1$ (certified by $(1465571231/10^9)^3 - (1465571231/10^9)^2 - 1 < 0 < (1465571232/10^9)^3 - (1465571232/10^9)^2 - 1$), and set $F := \cN \cap [x_0, (x_0 - 1)^{-1}]$.
+
+\textbf{Step~1 (Atomicity and window closure on $(\psi, \phi)$).} Since $x_0 > \psi > \sqrt{2}$, we have $x_0^3 - x_0^2 - 1 > 0 \iff x_0^2 > (x_0 - 1)^{-1}$. Thus every $t \in F$ is an atom of $\cN$ (else $t = uv \ge x_0^2 > (x_0 - 1)^{-1}$), and every product of three nontrivial elements is $\ge x_0^3 > x_0/(x_0 - 1) = 1 + (x_0 - 1)^{-1} \ge 1 + t$. For every non-integer $t \in F \setminus \{2\}$, Theorem~\ref{thm:phi-window}(E1) forces $1 + t$ to be composite (as $1 + t \ge 1 + x_0 > (x_0 - 1)^{-1}$ since $x_0 > \sqrt{2}$), hence $1 + t = uv$ for exactly two atoms $u, v \ge x_0$, and $u = (1 + t)/v \le (1 + (x_0 - 1)^{-1})/x_0 = (x_0 - 1)^{-1}$ (and identically for $v$), proving $1 + (F \setminus \{2\}) \subseteq F \cdot F$.
+
+When $x_0 > 3/2$, we have $(x_0 - 1)^{-1} < 2$, so $2 \notin F$ and $1 + F \subseteq F \cdot F$ holds on all of $F$. When $x_0 \in (\psi, 3/2]$, we have $2 \in F$ (since $2 \le (x_0 - 1)^{-1}$), and we split on whether $3 = 1 + 2$ is composite or an atom in $\cN$:
+\begin{itemize}[leftmargin=1.8em]
+\item If $3 \notin P_{\cN}$, then $3 = uv$ with $u, v \ge x_0$, and $u = 3/v \le 3/x_0 \le (x_0 - 1)^{-1} \iff x_0 \le 3/2$ (since $3(x_0 - 1) \le x_0 \iff x_0 \le 3/2$!), so $1 + 2 = 3 \in F \cdot F$ and again $1 + F \subseteq F \cdot F$ holds on \emph{all} of $F$!
+\item The boundary case $x_0 \in (\psi, 3/2]$ with $3 \in P_{\cN}$ is treated explicitly in Step~4 below.
+\end{itemize}
+
+\textbf{Step~2 (Combinatorial pruning and exact rational Farkas elimination of $|F| \le 5$).} Suppose $F' \subseteq F$ is any finite subset with $1 + F' \subseteq F' \cdot F'$ of minimal cardinality $n = |F'| \le 5$, enumerated strictly increasingly as $t_0 < t_1 < \dots < t_{n-1}$, with unique pairs $1 + t_i = t_{a_i} t_{b_i}$ ($0 \le a_i \le b_i < n$). Alongside strict product monotonicity, the Square Law (Theorem~\ref{thm:phi-window}(E2)), and Mutual-Divisibility (Theorem~\ref{thm:phi-window}(F1)), the configurations obey the \emph{Ratio Law}: for $i < j$, if $1 + t_i = t_c t_{r_i}$ and $1 + t_j = t_c t_{r_j}$ share a factor $t_c$, then $t_i < t_j$ implies $t_{r_j}/t_{r_i} = (1 + t_j)/(1 + t_i) < t_j/t_i$, forbidding $r_j \ge j$ with $r_i \le i$. Exhaustive backtracking over minimal closed subsets (having no proper nonempty closed subset) yields $0, 0, 0, 4, 85$ candidates for $n = 1, 2, 3, 4, 5$.
+
+Now pass to logarithmic coordinates $u_i := \ln t_i$ and $w_i := u_i - \ln \phi$. Because $\phi \notin \cN$ (Theorem~\ref{thm:phi-window}(B)) and $t_0 < \phi < t_{n-1}$, there is a split index $s \in \{0, \dots, n - 2\}$ such that $w_0 < \dots < w_s < 0 < w_{s+1} < \dots < w_{n-1}$. The map $g(u) := \ln(1 + e^u)$ satisfies $g(\ln\phi) = 2\ln\phi$ and has strictly increasing derivative $g'(u) = t/(1 + t)$ on $t = e^u \in (\psi, (\psi - 1)^{-1})$; by exact rational arithmetic,
+\[
+\frac{59}{100} \;<\; \frac{\psi}{1 + \psi} \;<\; g'(u) \;<\; \frac{(\psi - 1)^{-1}}{1 + (\psi - 1)^{-1}} \;=\; \frac{1}{\psi} \;<\; \frac{69}{100}.
+\]
+By the Mean Value Theorem, $u_{a_i} + u_{b_i} = g(u_i)$ gives the exact strict linear inequalities
+\[
+\frac{59}{100}|w_i| \;<\; |w_{a_i} + w_{b_i}| \;<\; \frac{69}{100}|w_i|,
+\qquad
+\frac{59}{100}(w_j - w_i) \;<\; (w_{a_j} + w_{b_j}) - (w_{a_i} + w_{b_i}) \;<\; \frac{69}{100}(w_j - w_i)
+\]
+for all $0 \le i < j < n$ (with $\operatorname{sgn}(w_{a_i} + w_{b_i}) = \operatorname{sgn}(w_i)$). Writing $z_i := |w_i| > 0$ yields a homogeneous strict system $A_z z < 0$ ($z > 0$). By Farkas's lemma (soundness machine-checked in Lean~4), any nonnegative rational dual vector $y \ge 0$ with $\sum_j y_j > 0$ and $A_z^\top y \ge 0$ certifies infeasibility without floating-point arithmetic. Exact rational simplex produces $6$ Farkas certificates eliminating $2$ of $4$ configurations at $n = 4$, and $296$ Farkas certificates eliminating $74$ of $85$ configurations at $n = 5$ ($302$ exact certificates total).
+
+\textbf{Step~3 (Exact algebraic elimination of all $2 + 11$ symbolic survivors).} Both remaining $n = 4$ configurations, $((0,2),(0,3),(1,2),(2,2))$ and its reversal $((1,1),(1,2),(0,3),(1,3))$, reduce identically to $(1 - x)(x^2 - x - 1) = 0$ (forcing $x = \phi$, contradicting Theorem~\ref{thm:phi-window}(B)). The $11$ remaining $n = 5$ configurations fall completely by exact polynomial factorization (all certified in Lean~4):
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{Cases~1 \& 11:} The mirror pair ($(0,1)$, $(0,2)$, $(0,3)$, $(0,4)$, $(1,2)$) and its reversal ($(2,3)$, $(0,4)$, $(1,4)$, $(2,4)$, $(3,4)$) reduce to $(1 - x^2)(x^2 - x - 1) = 0$, forcing $x = \phi$.
+\item \emph{Cases~2 \& 4:} For the mirror pair ($(0,2)$, $(0,3)$, $(1,3)$, $(0,4)$, $(1,4)$) and ($(0,3)$, $(0,4)$, $(1,3)$, $(1,4)$, $(2,4)$), setting $x = t_1$ (resp.\ $t_3$) yields $(x^2 - x - 1)\,q_{2,4}(x) = 0$, where every Taylor coefficient of $q_{2,4}(73/50 + y)$ is strictly negative ($73/50 = 1.46 < \psi$), forcing $x = \phi$.
+\item \emph{Case~3:} ($(0,2)$, $(0,3)$, $(1,3)$, $(0,4)$, $(2,3)$) collapses directly to $(t_1^2 - t_1 - 1)(t_1^2 + t_1 - 1) = 0$, forcing $t_1 = \phi$ (as $t_1^2 + t_1 - 1 > 0$ for $t_1 > 1$).
+\item \emph{Cases~5 \& 7:} The mirror pair ($(0,3)$, $(1,2)$, $(0,4)$, $(1,3)$, $(3,3)$) and its reversal ($(1,1)$, $(1,3)$, $(0,4)$, $(2,3)$, $(1,4)$) reduce identically to $(1 - x)(x^2 - x - 1) = 0$, forcing $x = \phi$.
+\item \emph{Cases~6 \& 10:} The mirror pair ($(1,1)$, $(1,2)$, $(0,3)$, $(0,4)$, $(2,3)$) and its reversal ($(1,2)$, $(0,4)$, $(1,4)$, $(2,3)$, $(3,3)$) reduce to $(x^2 - x - 1)(x^4 + x^3 - x^2 - 3x - 1) = 0$, where the quartic factor has strictly positive Taylor expansion at $73/50 < \psi$, forcing $x = \phi$.
+\item \emph{Case~8:} In ($(1,2)$, $(0,3)$, $(1,3)$, $(1,4)$, $(2,3)$), eliminating $t_0 = (1 + t_1)/t_3$, $t_2 = t_1 t_3 - 1$, $t_4 = (1 + t_3)/t_1$ yields $(1 + t_1)(1 + t_3) = (t_1 t_3)^2$, hence the multiplicative collision $t_0 t_4 = t_1 t_3$ among distinct atoms, contradicting unique factorization in $\cN$!
+\item \emph{Case~9:} In ($(1,2)$, $(0,4)$, $(1,3)$, $(1,4)$, $(2,4)$), substituting $t_0 = (1 + t_1)/t_4$ and $t_2 = (1 + t_4)/t_4$ into $1 + t_0 = t_1 t_2$ forces $1 + t_4 = t_1 t_4 = t_2 t_4$, so $t_1 = t_2$, contradicting $t_1 < t_2$.
+\end{itemize}
+
+\textbf{Step~4 (Completion of the boundary case $x_0 \in (\psi, 3/2]$, $2 \in F$, $3 \in P_{\cN}$).} Suppose $x_0 \in (\psi, 3/2]$ and $3 \in P_{\cN}$, so $2 = t_{k_2} \in F$ does not satisfy $1 + 2 \in F \cdot F$ while every $t_i \in F \setminus \{2\}$ satisfies $1 + t_i = t_{a_i} t_{b_i} \in F \cdot F$. If $2$ never occurs among any factor $t_{a_i}, t_{b_i}$ ($i \neq k_2$), then $F \setminus \{2\}$ is itself closed under $1 + (\cdot) \subseteq (\cdot)\cdot(\cdot)$, so Steps~2--3 give $|F \setminus \{2\}| \ge 6$ and $|F| \ge 7$. Otherwise $2 = t_{k_2}$ participates in at least one pair $(a_i, b_i)$, and the exact inequalities $2 \psi^2 > \phi^3$ ($-2 w_0 - w_{k_2} < 0$) and $2 (3/2)^3 < \phi^4$ ($3 w_0 + w_{k_2} < 0$) enter the same Farkas system. Exact rational Farkas elimination kills every configuration with $n \le 4$ and every $n = 5$ configuration except the single survivor $((0,1),(0,2),(0,3),(0,4),\text{atom } 3)$ (with $t_4 = 2$). Substituting $t_1 = (1 + t_0)/t_0$, $t_2 = (1 + t_1)/t_0$, $t_3 = (1 + t_2)/t_0$ into $1 + t_3 = t_0 t_4 = 2 t_0$ gives the exact identity
+\[
+t_0^3\bigl(2 t_0 - (1 + t_3)\bigr) \;=\; (2 t_0 + 1)(t_0^3 - t_0^2 - 1) \;=\; 0,
+\]
+forcing $t_0 = \psi$ and contradicting $x_0 > \psi$! Hence $|F| \ge 6$ unconditionally on the entire interval $(\psi, \phi)$.
+
+\textbf{Step~5 (Exact collision kill of the canonical square-free $|F| = 6$ curve).} Consider the canonical square-free $|F| = 6$ configuration $((0,3),(0,4),(1,3),(2,4),(1,5),(2,5))$, parameterized by $x = t_0$ and $y = t_5$:
+\[
+t_3 = \frac{1 + x}{x}, \qquad
+t_2 = \frac{1 + y}{y}, \qquad
+t_1 = \frac{x(2y + 1)}{y(x + 1)}, \qquad
+t_4 = \frac{y(2x + 1)}{x(y + 1)}.
+\]
+Both remaining equations $1 + t_1 = t_0 t_4$ and $1 + t_4 = t_1 t_5$ reduce identically to $G(x, y) := x + y + 4xy - 2x^2 y^2 = 0$. Clearing denominators in $t_0 t_3 t_4 - t_1 t_2 t_5$ yields the exact bivariate factorization
+\[
+y^2(x + 1)^2(2x + 1) - x^2(y + 1)^2(2y + 1) \;=\; (y - x)\,G(x, y) \;=\; 0,
+\]
+forcing the multiplicative collision $t_0 t_3 t_4 = t_1 t_2 t_5$ among distinct atoms $\{t_0, \dots, t_5\} \subset P_{\cN}$, contradicting unique factorization in $\cN$!
+\end{proof}
+
+\subsection{Perron--Dirichlet unit-rank theorem, all primitive trinomial units, \texorpdfstring{$x_0 = \sqrt{2}$}{x\_0 = sqrt(2)}, and the Frobenius \texorpdfstring{$p_{\min}$}{p\_min}-barrier}\label{sec:units-sqrt2-cones}
+
+We now prove Theorem~\ref{thm:phi-window}(H)--(J), unifying the elimination of all primitive trinomial algebraic units $x^d = x^k + 1$ ($\gcd(d, k) = 1$, $d \ge 2$), the near-complete isolation of $x_0 = \sqrt{2}$, and the universal Frobenius barrier for unimodular $2$-prime cones.
+
+\begin{proof}[Proof of Theorem~\ref{thm:phi-window}(H)]
+\textbf{(H1) One-line elimination of supergolden $\psi$.} Let $\psi > 1$ satisfy $\psi^3 = \psi^2 + 1$ ($\psi \approx 1.46557$), and assume $\psi \in P_{\cN}$ with $\psi^2 - 1 \notin \cN$ (automatic whenever $x_0 = \psi$, since $1 < \psi^2 - 1 = 1.147899\ldots < \psi$; note that $(\psi^2 - 1)^2 \approx 1.3177 < \psi$, so $\psi \in P_{\cN}$ is the sharp hypothesis). In $\Z[\psi]$, we have the exact identities
+\[
+\psi^2(\psi^2 - 1) \;=\; 1 + \psi, \qquad (1 + \psi)^4 \;=\; \psi^5 (4 + \psi).
+\]
+By the first identity and $\psi^2 - 1 \notin \cN$, we have $v_\psi(1 + \psi) \le 1$. Applying $v_\psi$ to the second identity (with $4 + \psi \in \cN$ by $+1$-closure) gives $4 \ge 4 v_\psi(1 + \psi) = 5 + v_\psi(4 + \psi) \ge 5$, contradiction!
+
+\textbf{(H2) Complete zero-float elimination of the plastic number $\rho$.} Let $\rho = 1.3247179572\ldots$ satisfy $\rho^3 = \rho + 1$ (certified by $1324717957/10^9 < \rho < 1324717958/10^9$), and suppose $x_0 = \min(\cN \setminus \{1\}) = \rho$ (so $\rho \in P_{\cN}$). By the Rational Root Theorem on $X^3 - X - 1$, $\{1, \rho, \rho^2\}$ is $\Z$-linearly independent, giving exact triple arithmetic in $\Z[\rho]$. Because $1 < 2/\rho^2 = 1.13968\ldots < \rho$, we cannot have $v_\rho(2) \ge 2$ (else $2/\rho^2 \in \cN \cap (1, \rho)$); hence the two branches $v_\rho(2) = 0$ and $v_\rho(2) = 1$ are exhaustive. Using only exact $\Z[\rho]$ arithmetic, $+1$-closure, Theorem~\ref{thm:phi-window}(A) (identifying $\pi(x) = \rho$ whenever $a + bx = \rho^m$), valuation monotonicity, and certified rational upper bounds $x \neq \rho^{k+1} \wedge x < \rho^{k+2} \implies v_\rho(x) \le k$, strictly acyclic propagation produces contradictions in both branches:
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item \emph{Branch $v_\rho(2) = 0$:} $193$ acyclic steps reach $2 \le v_\rho(15 + 7\rho - 3\rho^2) \le 1$.
+\item \emph{Branch $v_\rho(2) = 1$:} $197$ acyclic steps reach $2 \le v_\rho(2 - 12\rho + 18\rho^2) \le 1$.
+\end{itemize}
+Both branches are verified without floating-point arithmetic in \texttt{PrimeRoot.\allowbreak UnitsAndSqrt2}, proving $x_0 \neq \rho$.
+
+\textbf{(H3) Universal zero-discreteness Perron--Dirichlet Unit-Rank Theorem.} First observe the $4$-line certificate criterion: if $r > 1$ is an atom of \emph{any} free $+1$-closed submonoid $\cN \subset \R_{\ge 1}$ (zero discreteness!) and there exist nonzero $A, B \in \Z_{\ge 0}[X]$ and $N, k \in \Z_{\ge 0}$ with $A(r)B(r) = r^N$ and $r^k < A(r) < r^{k+1}$, then Lemma~\ref{lem:horner} places $A(r), B(r) \in \cN$, so unique factorization in $\cN$ forces $A(r) = r^m$ ($m \in \Z_{\ge 0}$), contradicting $r^k < r^m < r^{k+1}$.
+
+Now let $r > 1$ be a real Perron algebraic unit with $\operatorname{rk}(\cO_{\Q(r)}^\times) \ge 2$ that is a simple root of a separable monic polynomial $P(X) \in \Z[X]$ whose other complex roots $r_2, \dots, r_d$ satisfy $|r_i| < r$ and whose Lagrange quotient $P(X)/(X - r) = \sum_{j=0}^{d-1} \beta_j X^j$ has all $\beta_j > 0$ (as holds for every primitive trinomial $X^d - X^k - 1$). Pick a unit $u_0 \in \cO_{\Q(r)}^\times$ with $u_0 > 1$ and $u_0 \notin r^{\Z}$. Since $M_0 := [\cO_{\Q(r)} : \Z[r]]$ is finite, raising $u_0$ to $|(\cO_{\Q(r)}/M_0\cO_{\Q(r)})^\times|$ yields $u \in \Z[r]^\times$ with $u > 1$ and $u \notin r^{\Z}$. Pick lifts $F, G \in \Z[X]$ with $F(r) = u$ and $G(r) = u^{-1}$. For $M \ge 0$, $R_M^{(F)}(X) := X^M F(X) \bmod P(X) = \sum_{j=0}^{d-1} c_j(M) X^j \in \Z[X]$ satisfies $R_M^{(F)}(r) = r^M u$, and Lagrange interpolation across the $d$ distinct roots $r_1 = r, r_2, \dots, r_d$ gives
+\[
+R_M^{(F)}(X) \;=\; \sum_{i=1}^d \frac{r_i^M F(r_i)}{P'(r_i)} \cdot \frac{P(X)}{X - r_i}.
+\]
+Since $P'(r) > 0$, $F(r) > 0$, every $\beta_j > 0$, and $\theta := \max_{i \ge 2} |r_i|/r < 1$, we have $c_j(M) = \frac{r^M u}{P'(r)}\bigl(\beta_j + O(\theta^M)\bigr) > 0$ for all $j$ once $M = M_1$ is large enough, giving $A := R_{M_1}^{(F)} \in \Z_{>0}[X]$, and identically $B := R_{M_2}^{(G)} \in \Z_{>0}[X]$ with $B(r) = r^{M_2} u^{-1}$. Then $A(r)B(r) = r^{M_1 + M_2}$ while $A(r) = r^{M_1} u \notin r^{\Z}$, so $k := \lfloor \log_r A(r) \rfloor$ gives $r^k < A(r) < r^{k+1}$, eliminating $r \in P_{\cN}$ with zero discreteness!
+
+\textbf{(H4) Elimination of all primitive trinomial units $x^d = x^k + 1$ ($\gcd(d, k) = 1$, $d \ge 2$).}
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em,itemsep=1pt]
+\item \emph{Separability, strict Perron property, and positive Lagrange quotient:} The trinomial $P(X) = X^d - X^k - 1$ has no repeated roots (if $P(z) = P'(z) = 0$, then $d z^{d-1} = k z^{k-1}$ with $z \neq 0$ gives $|z|^{d-k} = k/d < 1 \implies |z| < 1$, contradicting $|z|^k = |k/d - 1|^{-1} = d/(d - k) > 1$). For any complex root $z \neq r$ of $z^d = z^k + 1$, the triangle inequality gives $|z|^d \le |z|^k + 1$, so strict monotonicity of $t \mapsto t^d - t^k$ on $[1, \infty)$ forces $|z| \le r$. If $|z| = r$, then $|z^k + 1| = |z^k| + 1$ forces $z^k \in \R_{>0}$, hence $z^k = r^k$ and $z^d = r^d$; setting $u := z/r$ gives $u^d = u^k = 1$, and B\'ezout's identity $da + kb = 1$ forces $u = 1$, i.e., $z = r$, contradiction. Thus $|z| < r$ for every $z \neq r$. Moreover, $P'(r) = d r^{d-1} - k r^{k-1} > 0$, and the exact polynomial division
+\[
+\frac{X^d - X^k - 1}{X - r} \;=\; \sum_{j=k}^{d-1} r^{d-1-j} X^j + \sum_{j=0}^{k-1}\bigl(r^{d-1-j} - r^{k-1-j}\bigr) X^j
+\]
+has strictly positive coefficients $\beta_j > 0$ for all $0 \le j \le d - 1$ (since $r > 1$ and $d > k$).
+\item \emph{Exact cyclotomic classification:} If $|\zeta| = 1$ satisfies $\zeta^d = \zeta^k + 1$, then $w := \zeta^k$ satisfies $|w| = |w + 1| = 1$, forcing $\operatorname{Re}(w) = -1/2$ and $w^2 + w + 1 = 0$, hence $w^3 = 1$ and $(\zeta^d)^3 = (-w^2)^3 = -1$, $(\zeta^d)^6 = (\zeta^k)^6 = 1$. B\'ezout's identity gives $\zeta^6 = 1$, while $\zeta^3 \neq 1$ and $\zeta \neq -1$ force $\zeta^2 - \zeta + 1 = 0$. Checking all $36$ residue pairs $(d \bmod 6, k \bmod 6)$ proves $\zeta^d = \zeta^k + 1 \iff (d \bmod 6, k \bmod 6) \in \{(1, 2), (5, 4)\}$.
+\item \emph{Degrees $d \in \{2, 3\}$ and $4 \le d \le 7$:} At $d = 2$ ($x^2 = x + 1$) we have $r = \phi$ (Theorem~\ref{thm:phi-window}(B)); at $d = 3$ we have $r = \psi$ ($x^3 = x^2 + 1$) and $r = \rho$ ($x^3 = x + 1$) (eliminated in (H1)--(H2)). For all $9$ primitive trinomials of degrees $4 \le d \le 7$, Table~\ref{tab:trinomial-certs} displays explicit $1$-line Perron--Dirichlet certificates $A(r)B(r) = r^N$ with $r^k < A(r) < r^{k+1}$ (all machine-checked in \texttt{PrimeRoot.UnitsAndSqrt2}, requiring zero discreteness!).
+\item \emph{All degrees $d \ge 8$:} By Ljunggren's irreducibility theorem~\cite{Ljunggren1960} (extending Selmer~\cite{Selmer1956}), removing any cyclotomic factor from $x^d - x^k - 1$ leaves an irreducible polynomial $g(x) \in \Z[x]$. By~(2), the only possible cyclotomic factor is $x^2 - x + 1$ (of degree $2$ and constant term $+1$), so $r$ is a Perron algebraic unit of degree $d' = \deg(g) \ge d - 2 \ge 6$ with $r_1 \ge 1$ real embeddings and $2 r_2 = d' - r_1$, whence Dirichlet's unit rank satisfies
+\[
+\operatorname{rk}(\cO_{\Q(r)}^\times) \;=\; r_1 + r_2 - 1 \;=\; \frac{d' + r_1}{2} - 1 \;\ge\; \left\lceil \frac{d'}{2} \right\rceil - 1 \;\ge\; 2.
+\]
+Moreover, the dual Perron eigenvector of $x^d - x^k - 1$ has strictly positive coordinates $v_j = r^{d-1-j}$ ($j \ge k$) and $v_j = r^{d-1-j} - r^{k-1-j} > 0$ ($j < k$). Applying~(H3) therefore eliminates $r \in P_{\cN}$ unconditionally (zero discreteness!) for every $d \ge 8$, completing the elimination of all primitive trinomial units $d \ge 2$! \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{table}[tbp]
+\centering
+\caption{Explicit $1$-line zero-discreteness Perron--Dirichlet certificates $A(r)B(r) = r^N$ with $r^k < A(r) < r^{k+1}$ eliminating all $9$ primitive trinomial units $x^d = x^k + 1$ ($\gcd(d,k)=1$) of degrees $4 \le d \le 7$ (verified in \texttt{PrimeRoot.UnitsAndSqrt2}).}\label{tab:trinomial-certs}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{} l c l l r r @{}}
+\toprule
+Trinomial & $r$ (approx.) & $A(r) \in \Z_{\ge 0}[r]$ & $B(r) \in \Z_{\ge 0}[r]$ & $N$ & $k$ \\
+\midrule
+$x^4 = x + 1$   & $1.220744$ & $1 + r^2$ & $1 + r^2 + 4r^3$ & $16$ & $4$ \\
+$x^4 = x^3 + 1$ & $1.380278$ & $1 + r$ & $1 + r^2$ & $6$ & $2$ \\
+$x^5 = x + 1$   & $1.167304$ & $1 + r^2$ & $27 + 20r + r^2 + 44r^3 + 64r^4$ & $41$ & $5$ \\
+$x^5 = x^2 + 1$ & $1.193859$ & $r^2 + r^3 + r^4$ & $12 + 23r + 11r^2 + 37r^3 + 9r^4$ & $37$ & $9$ \\
+$x^5 = x^3 + 1$ & $1.236506$ & $1 + r$ & $1 + 2r^2 + 2r^4$ & $14$ & $3$ \\
+$x^6 = x + 1$   & $1.134724$ & $r^2 + r^3 + r^4$ & $1 + r^2 + 6r^3 + 8r^4 + 6r^5$ & $40$ & $11$ \\
+$x^6 = x^5 + 1$ & $1.285199$ & $1 + r$ & $1 + r^2 + r^4$ & $10$ & $3$ \\
+$x^7 = x + 1$   & $1.112776$ & $r^3 + r^4 + r^5$ & $1 + 5r^3 + 5r^4$ & $40$ & $14$ \\
+$x^7 = x^6 + 1$ & $1.255423$ & $1 + r^2$ & $1 + r + r^4$ & $11$ & $4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phi-window}(I)]
+Suppose $x_0 = \min(\cN \setminus \{1\}) = \sqrt{2}$, so $\sqrt{2} \in P_{\cN}$ and $1 + \sqrt{2} \in \cN$. Because $(\sqrt{2})^3 = 2\sqrt{2} > 1 + \sqrt{2}$, $1 + \sqrt{2}$ has at most two atomic factors; Theorem~\ref{thm:phi-window}(D1) rules out $1 + \sqrt{2} \in P_{\cN}$ (as $3\sqrt{2} - 3 < \sqrt{2}$), leaving $1 + \sqrt{2} = \pi_1 \pi_2$ with atoms $\sqrt{2} \le \pi_1 \le \pi_2 \le \gamma := 1 + 1/\sqrt{2} = 1 + \sqrt{2}/2$, and the common atom $\pi(\sqrt{2})$ from Theorem~\ref{thm:phi-window}(A) lies in $\{\pi_1, \pi_2\}$. We eliminate three of the four resulting subcases cleanly:
+
+\textbf{Subcase~B1 ($\pi(\sqrt{2}) = \sqrt{2}$, $5$-line kill, gap $(1, (1+\sqrt{2})/2]$):}
+\begin{enumerate}[label=(\arabic*),leftmargin=1.8em,itemsep=1pt]
+\item Since $(1 + \sqrt{2})/2 \notin \cN$, we have $v_{\sqrt{2}}(1 + \sqrt{2}) = 1$.
+\item $(1 + \sqrt{2})^3 + (\sqrt{2})^3 = 7(1 + \sqrt{2})$ gives $v_{\sqrt{2}}(7) + 1 \ge 3 \implies v_{\sqrt{2}}(7) \ge 2 \implies 7/2 \in \cN$.
+\item Since $1 + 2(7/2) = 8 = (\sqrt{2})^6$, Theorem~\ref{thm:phi-window}(A) on $7/2$ forces $\pi(7/2) = \sqrt{2}$; at $(1, 1)$, $v_{\sqrt{2}}(9/2) \ge 1 \implies 2 v_{\sqrt{2}}(3) \ge 3 \implies v_{\sqrt{2}}(3) \ge 2$, so $3/2, 9/4 \in \cN$.
+\item Since $7 + 4(9/4) = 16 = (\sqrt{2})^8$, Theorem~\ref{thm:phi-window}(A) on $9/4$ forces $\pi(9/4) = \sqrt{2}$; at $(2, 1)$, $v_{\sqrt{2}}(17/4) \ge 1$.
+\item Shifting $(17/4)/\sqrt{2} \in \cN$ by $+3$ gives $(\sqrt{2})^5((17/4)/\sqrt{2} + 3) = 4(17/4 + 3\sqrt{2}) = 17 + 12\sqrt{2} = (1 + \sqrt{2})^4$, yielding $5 \le v_{\sqrt{2}}((1 + \sqrt{2})^4) = 4$, contradiction!
+\end{enumerate}
+
+\textbf{Subcase~B2 ($\pi_1 = \sqrt{2}$, $\pi_2 = \pi(\sqrt{2}) = \gamma = 1 + \sqrt{2}/2$, $4$-line kill, gap $(1, 7 - 4\sqrt{2}]$):}
+Since $\sqrt{2} < \gamma$, we automatically have $v_\gamma(\sqrt{2}) = 0$ (and hence $v_\gamma(4) = 4 v_\gamma(\sqrt{2}) = 0$). From $\sqrt{2}(\gamma + 1) = 1 + 2\sqrt{2}$ and $\sqrt{2}(\gamma + 3) = 1 + 4\sqrt{2}$, Theorem~\ref{thm:phi-window}(A) forces $v_\gamma(\gamma + 1) \ge 1$ and $v_\gamma(\gamma + 3) \ge 1$. Thus $w := \frac{\gamma + 1}{\gamma}\cdot\frac{\gamma + 3}{\gamma} \in \cN$, so $w + 1 \in \cN$ satisfies the exact identity
+\[
+\gamma^2 (w + 1) \;=\; (\gamma + 1)(\gamma + 3) + \gamma^2 \;=\; 10 + 4\sqrt{2} \;=\; 4(\gamma^2 + 1) \;=\; (\sqrt{2})^4 (\gamma^2 + 1).
+\]
+Applying $v_\gamma$ yields $v_\gamma(\gamma^2 + 1) \ge 2$, whence $(\gamma^2 + 1)/\gamma^2 = 7 - 4\sqrt{2} = 1.343145\ldots \in \cN \cap (1, 7 - 4\sqrt{2}]$, contradiction!
+
+\textbf{Subcase~B3a ($1 + \sqrt{2} = \omega^2$, $\omega \in P_{\cN}$, $3$-line ZERO-discreteness kill):}
+Since $\omega = \sqrt{1 + \sqrt{2}} > \sqrt{2}$, we automatically have $v_\omega(\sqrt{2}) = 0$, and Theorem~\ref{thm:phi-window}(A) on $\sqrt{2}$ forces $\pi(\sqrt{2}) = \omega$. First, $(3 + \sqrt{2})^2 = (1 + \sqrt{2})(1 + 5\sqrt{2}) = \omega^2(1 + 5\sqrt{2})$ gives $2 v_\omega(3 + \sqrt{2}) \ge 3 \implies v_\omega(3 + \sqrt{2}) \ge 2$, so $\alpha := (3 + \sqrt{2})/\omega^2 = 2\sqrt{2} - 1 \in \cN$. Second, $4 + \alpha = 3 + 2\sqrt{2} = (1 + \sqrt{2})^2 = \omega^4$, so Theorem~\ref{thm:phi-window}(A) on $\alpha \in \cN \setminus \N_{>0}$ forces $\pi(\alpha) = \omega$. Third, at $(1, 1)$, $1 \le v_\omega(1 + \alpha) = v_\omega(2\sqrt{2}) = 3 v_\omega(\sqrt{2}) = 0$, contradiction!
+
+\textbf{Lone surviving Subcase~B3b ($\sqrt{2} < \pi_1 < \pi_2 < 1 + 1/\sqrt{2}$) and universal norm-cone obstruction:}
+The only remaining configuration has $1 + \sqrt{2} = \pi_1 \pi_2$ with distinct atoms $\sqrt{2} < \pi_1 < \pi_2 < 1 + 1/\sqrt{2}$ and $v_\pi(1 + \sqrt{2}) = 1$ for $\pi = \pi(\sqrt{2}) \in \{\pi_1, \pi_2\}$. Let $p$ be \emph{any} rational prime with $p \equiv \pm 1 \pmod 8$. By quadratic reciprocity, there exists $u \in \Z$ with $|u| \le p/2$ and $p \mid (u^2 - 2)$. In the ideal $I_p := \{(x, y) \in \Z^2 : p \mid (x + y u)\}$, every element has $p \mid (x^2 - 2y^2)$, and $(-u, 1) \in I_p$ has $0 < |u^2 - 2| < p^2$. Taking $(a_0, b_0) \in I_p \setminus \{(0, 0)\}$ minimizing $m := |a_0^2 - 2b_0^2|/p \in \{1, \dots, p - 1\}$ and performing Euclidean division of $(p, 0)$ by $(a_0, b_0)$ in $\Z[\sqrt{2}]$ leaves a remainder $(c, d) \in I_p$ with $|c^2 - 2d^2| \le \frac{1}{2}|a_0^2 - 2b_0^2| < mp$, forcing $(c, d) = (0, 0)$, hence $m \mid p$ and therefore $m = 1$, i.e., $|a_0^2 - 2b_0^2| = p$. Shifting $|a_0| + |b_0|\sqrt{2} > 0$ by the integer power $\varepsilon^k = (1 + \sqrt{2})^k$ with $k := -\lfloor \ln\bigl((|a_0| + |b_0|\sqrt{2})/||a_0| - |b_0|\sqrt{2}|\bigr) / \ln(\varepsilon^2) \rfloor$ yields $u + v\sqrt{2} > 0$ with $|u^2 - 2v^2| = p$ and $1 < (u + v\sqrt{2})/|u - v\sqrt{2}| < \varepsilon^2 = 3 + 2\sqrt{2}$.
+\begin{itemize}[leftmargin=1.8em,itemsep=1pt]
+\item If $u - v\sqrt{2} > 0$, then $u^2 - 2v^2 = +p$, $u, v \ge 1$, and $(3 + 2\sqrt{2})(u - v\sqrt{2}) - (u + v\sqrt{2}) = 2(1 + \sqrt{2})(u - 2v) > 0$ forces $u - 2v \ge 1$ and $u - v \ge 1$, giving $(u + v\sqrt{2})\bigl((u - 2v) + (u - v)\sqrt{2}\bigr) = p(1 + \sqrt{2})$.
+\item If $u - v\sqrt{2} < 0$, then $2v^2 - u^2 = +p$, $u, v \ge 1$, and $(3 + 2\sqrt{2})(v\sqrt{2} - u) - (u + v\sqrt{2}) = 2(2 + \sqrt{2})(v - u) > 0$ forces $v - u \ge 1$ and $2v - u \ge 1$, giving $(u + v\sqrt{2})\bigl((2v - u) + (v - u)\sqrt{2}\bigr) = p(1 + \sqrt{2})$.
+\end{itemize}
+In both cases we obtain positive integers $a, b, c, d \ge 1$ with $(a + b\sqrt{2})(c + d\sqrt{2}) = p(1 + \sqrt{2})$. Applying $v_\pi$ and using $v_\pi(a + b\sqrt{2}) \ge 1$, $v_\pi(c + d\sqrt{2}) \ge 1$, and $v_\pi(1 + \sqrt{2}) = 1$ yields $v_\pi(p) + 1 \ge 2$, hence $\pi \mid_{\cN} p$ for \emph{every} rational prime $p \equiv \pm 1 \pmod 8$!
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phi-window}(J)]
+\textbf{(J1) Frobenius Coin / Prime-Divisor Lemma.} Let $\gcd(A, B) = 1$ ($B \ge 2$) and $A/B \in \cN$. For any integer $n > AB$, choose the unique $d \in \{1, \dots, B\}$ with $d A \equiv n \pmod B$; then $d A \le B A < n$ and $B \mid (n - dA)$, so $c := (n - dA)/B \in \Z_{>0}$ satisfies $cB + dA = n$. Hence $c + d(A/B) \in \cN$ satisfies $B\cdot(c + d(A/B)) = n$, proving $B \mid_{\cN} n$ for all $n > AB$. For any atom $\pi \in P_{\cN}$ dividing $B$ and any integer $k \ge 2$, choosing $r := AB + 1$ gives $k^r \ge 2^{AB+1} > AB$, so $B \mid_{\cN} k^r$ forces $r\,v_\pi(k) \ge v_\pi(B) \ge 1$, hence $\pi \mid_{\cN} k$ for \emph{every} $k \ge 2$!
+
+\textbf{(J2) Universal $3$-line Frobenius $p_{\min}$-Barrier and $18$ unimodular cones.} Let $q_1 \neq q_2$ be distinct primes and $a = q_1^u/q_2^v > 1$, $b = q_2^w/q_1^z > 1$ be atoms of $\cN$ with $uw - vz = 1$. Then $q_1 = a^w b^v$ and $q_2 = a^z b^u$, so $b \mid_{\cN} q_2^v$ (as $u, v \ge 1$) and $a \mid_{\cN} q_1^z$ (as $w, z \ge 1$). Applying~(J1) to $a = q_1^u/q_2^v$ gives $b \mid_{\cN} p$ and applying~(J1) to $b = q_2^w/q_1^z$ gives $a \mid_{\cN} p$ for every prime $p \notin \{q_1, q_2\}$. Since $a \neq b$ are distinct atoms, $ab \mid_{\cN} p$ in $\cN$, forcing $p/(ab) \in \cN \subset \R_{\ge 1}$ and hence $ab \le p$; strict inequality $ab < p$ follows because $ab$ has prime support inside $\{q_1, q_2\}$ whereas $p \notin \{q_1, q_2\}$.
+
+Applying this $3$-line barrier eliminates $9$ unimodular $2$-prime cones immediately, and combining with zero-branch valuation propagation (all $18$ cones verified in \texttt{PrimeRoot.\allowbreak UnimodularCones} and summarized in Table~\ref{tab:unimodular-cones}) eliminates $18$ unimodular cones across $9$ prime pairs $\Z[1/q_1, 1/q_2]$.
+\end{proof}
 
 \begin{table}[htbp]
 \centering
-\caption{Updated status of the pure-$+1$ free-monoid rigidity problem across $x_0 = \min(\cN \setminus \{1\}) \in (1, \infty)$ after Theorem~\ref{thm:phi-window} (narrowing Open Problem~\ref{prob:phi-window} from $(1, \phi]$ to $(1, \phi)$).}\label{tab:phi-window-landscape}
+\caption{All $18$ unimodular $2$-prime cones $\langle a, b\rangle \subset \Z[1/q_1, 1/q_2]$ unconditionally eliminated by Theorem~\ref{thm:phi-window}(J) ($9$ by the $3$-line Frobenius $p_{\min}$-barrier $ab \ge p_{\min}$ and $9$ by zero-branch propagation; all $18$ verified in \texttt{PrimeRoot.\allowbreak UnimodularCones}).}\label{tab:unimodular-cones}
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
-\renewcommand{\arraystretch}{1.16}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} c >{\raggedright\arraybackslash}p{0.58\textwidth} @{}}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{} l l c c l @{}}
+\toprule
+Ring $\Z[1/q_1, 1/q_2]$ & Cone $\langle a, b \rangle$ & $ab$ & $p_{\min}$ & Unconditional elimination mechanism \\
+\midrule
+$\Z[1/2, 1/3]$  & $\langle 4/3,\, 3/2\rangle$         & $2.000$ & $5$ & $3$-branch / zero-branch propagation (Thm.~C3) \\
+$\Z[1/2, 1/5]$  & $\langle 5/4,\, 8/5\rangle$         & $2.000$ & $3$ & Zero-branch shift propagation ($153 + 50 = 203$) \\
+$\Z[1/2, 1/5]$  & $\langle 5/4,\, 32/25\rangle$       & $1.600$ & $3$ & Zero-branch shift propagation ($731 + 200 = 931$) \\
+$\Z[1/3, 1/5]$  & $\langle 5/3,\, 9/5\rangle$         & $3.000$ & $2$ & \textbf{$3$-line Frobenius barrier} ($ab = 3 \ge 2$) \\
+$\Z[1/3, 1/5]$  & $\langle 27/25,\, 5/3\rangle$       & $1.800$ & $2$ & Zero-branch shift propagation ($392 + 125 = 517$) \\
+$\Z[1/2, 1/7]$  & $\langle 8/7,\, 7/4\rangle$         & $2.000$ & $3$ & $1$-line forced kill ($n = 162$: $Y(162) \ge 6$ vs.\ $\le 5$) \\
+$\Z[1/2, 1/7]$  & $\langle 8/7,\, 49/32\rangle$       & $1.750$ & $3$ & $1$-line geometric kill ($n = 81$: $a^3 b^2 > 3$) \\
+$\Z[1/2, 1/7]$  & $\langle 8/7,\, 343/256\rangle$     & $1.531$ & $3$ & $1$-line geometric kill ($n = 162$: $a^4 b^2 > 3$) \\
+$\Z[1/3, 1/7]$  & $\langle 7/3,\, 9/7\rangle$         & $3.000$ & $2$ & \textbf{$3$-line Frobenius barrier} ($ab = 3 \ge 2$) \\
+$\Z[1/3, 1/7]$  & $\langle 9/7,\, 49/27\rangle$       & $2.333$ & $2$ & \textbf{$3$-line Frobenius barrier} ($ab = 7/3 \ge 2$) \\
+$\Z[1/3, 1/7]$  & $\langle 9/7,\, 343/243\rangle$     & $1.815$ & $2$ & $1$-line geometric kill ($n = 16$: $a^2 b > 2$) \\
+$\Z[1/5, 1/7]$  & $\langle 7/5,\, 25/7\rangle$        & $5.000$ & $2$ & \textbf{$3$-line Frobenius barrier} ($ab = 5 \ge 2$) \\
+$\Z[1/5, 1/7]$  & $\langle 7/5,\, 125/49\rangle$      & $3.571$ & $2$ & \textbf{$3$-line Frobenius barrier} ($ab = 25/7 \ge 2$) \\
+$\Z[1/2, 1/11]$ & $\langle 16/11,\, 11/8\rangle$      & $2.000$ & $3$ & Zero-branch shift propagation ($391 + 176 = 567$) \\
+$\Z[1/3, 1/11]$ & $\langle 27/11,\, 11/9\rangle$      & $3.000$ & $2$ & \textbf{$3$-line Frobenius barrier} ($ab = 3 \ge 2$) \\
+$\Z[1/3, 1/11]$ & $\langle 243/121,\, 11/9\rangle$    & $2.455$ & $2$ & \textbf{$3$-line Frobenius barrier} ($ab = 27/11 \ge 2$) \\
+$\Z[1/5, 1/11]$ & $\langle 25/11,\, 11/5\rangle$      & $5.000$ & $2$ & \textbf{$3$-line Frobenius barrier} ($ab = 5 \ge 2$) \\
+$\Z[1/5, 1/11]$ & $\langle 125/121,\, 11/5\rangle$    & $2.273$ & $2$ & \textbf{$3$-line Frobenius barrier} ($ab = 25/11 \ge 2$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Updated status of the pure-$+1$ free-monoid rigidity problem across $x_0 = \min(\cN \setminus \{1\}) \in (1, \infty)$ after Theorem~\ref{thm:phi-window}(A)--(J) (narrowing Open Problem~\ref{prob:phi-window} to $(1, \phi)$ with $|F| \ge 6$ on $(\psi, \phi)$ and all primitive trinomial units eliminated).}\label{tab:phi-window-landscape}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.26\textwidth} c >{\raggedright\arraybackslash}p{0.55\textwidth} @{}}
 \toprule
 Regime / target for $x_0$ & Status & Unconditional obstruction or structural theorem \\
 \midrule
 $x_0 \in (\phi, 2]$ & \textbf{Eliminated} & Theorem~\ref{thm:rigidity-viro}(iv) (Poincar\'e--Meissner + Horner) \\
-$x_0 = \phi$ (and $\phi \in \cN$, $x_0 > 3 - \phi$) & \textbf{Eliminated} & Theorem~\ref{thm:phi-window}(B) (4-step $\Z[\phi]$ chain via Theorem~A, no $\cN \subset \Z[\phi]$ assumed) \\
+$x_0 = \phi$ (and $\phi \in \cN$, $x_0 > 3 - \phi$) & \textbf{Eliminated} & Theorem~\ref{thm:phi-window}(B) (4-step $\Z[\phi]$ chain via Theorem~A) \\
+All $A_2$ pentagons \& Lyness cycles $C_m$ & \textbf{Eliminated} & Theorem~\ref{thm:phi-window}(F) ($6$-line mutual-divisibility involution parity kill) \\
+$|F| \le 5$ on $(\psi, \phi)$ \& canonical $|F| = 6$ & \textbf{Eliminated} & Theorem~\ref{thm:phi-window}(G) ($302$ rational Farkas certs + algebraic/collision kills) \\
+All primitive trinomials $x^d = x^k + 1$ & \textbf{Eliminated} & Theorem~\ref{thm:phi-window}(H) ($\psi$, $\rho$, Perron--Dirichlet unit-rank + Ljunggren, all $d \ge 2$) \\
 All $\cN \subset \Z[1/p] \cap [1, \infty)$ ($\forall p \in \PP$) & \textbf{Eliminated} & Theorem~\ref{thm:phi-window}(C2) ($2 \in P_{\cN}$ + 7-step $2$-adic chain / $p/2 \notin \Z[1/p]$) \\
-Atoms $4/3, 3/2 \in P_{\cN}$ ($\langle 4/3, 3/2\rangle$) & \textbf{Eliminated} & Theorem~\ref{thm:phi-window}(C3) (exact $3$-branch small-prime elimination) \\
-$x_0 = \sqrt{2}$ with $1 + \sqrt{2} \in P_{\cN}$ & \textbf{Eliminated} & Theorem~\ref{thm:phi-window}(D1) ($3$-line kill via $(1+2\sqrt{2})^2 + (1+\sqrt{2})^2 = 6\sqrt{2}(1+\sqrt{2})$) \\
+$18$ unimodular $2$-prime cones & \textbf{Eliminated} & Theorem~\ref{thm:phi-window}(C3, J) (Frobenius $p_{\min}$-barrier $ab < p_{\min}$ + propagation) \\
+$x_0 = \sqrt{2}$ (Atom, B1, B2, B3a) & \textbf{Eliminated} & Theorem~\ref{thm:phi-window}(D1, I) (only Subcase~B3b remains, forcing $\pi \mid p$ for $p \equiv \pm 1 \bmod 8$) \\
 Pure radicals $x_0 = n^{a/b}$ ($a, b \ge 2$) & \textbf{Eliminated} & Theorem~\ref{thm:phi-window}(D2) ($x^b = n^a$ forces $n^{1/b} \in \cN \cap (1, n^{a/b})$) \\
 \midrule
-$x_0 \in (3/2, \phi)$ & \textbf{Open frontier~I} & $\cN \cap \Q = \N_{>0}$, zero shifted atoms, $|P_{\cN} \setminus \N_{>0}| = \infty$, $|F| \ge 5$ ($A_2$ Lyness pentagon), arc exclusion \\
-$x_0 \in (\sqrt{2}, 3/2]$ & \textbf{Open frontier~II} & $\cN \cap \Q = \N_{>0}$, zero shifted atoms, square-factorization law, $|P_{\cN} \setminus \N_{>0}| = \infty$ \\
-$x_0 \in (1, \sqrt{2}]$ & \textbf{Open frontier~III} & Composite-$1+\sqrt{2}$ algebraic case, higher multi-prime cones, unit-numerator radicals $n^{1/b}$ \\
+$x_0 \in (\psi, \phi)$ ($\psi \approx 1.46557$) & \textbf{Open frontier~I} & $\cN \cap \Q = \N_{>0}$, zero shifted atoms, $|P_{\cN} \setminus \N_{>0}| = \infty$, $|F| \ge 6$ (no Lyness / canonical $|F|=6$), arc exclusion \\
+$x_0 \in (\sqrt{2}, \psi)$ & \textbf{Open frontier~II} & $\cN \cap \Q = \N_{>0}$, zero shifted atoms, square-factorization law, $|P_{\cN} \setminus \N_{>0}| = \infty$ \\
+$x_0 \in (1, \sqrt{2}]$ & \textbf{Open frontier~III} & Lone $x_0 = \sqrt{2}$ Subcase~B3b, small-$ab$ multi-prime cones ($ab < p_{\min}$), unit radicals $n^{1/b}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1238,7 +1485,7 @@ For any target $x \in \R_{>0}$ and the first $k$ primes $P_k = \{p_1, \dots, p_k
 \[
 \eta_k \;:=\; \frac{-\log_2 |\ln x - \sum_{i=1}^k v_i \ln p_i|}{k \log_2(2H + 1)} \;\longrightarrow\; 1 - \frac{1}{k},
 \]
-with the remaining $1/k$ fraction canonically paying for the $\log_2 H$ dynamic range. By contrast, for algebraic targets $x \in \{\sqrt{2}, \phi\}$, Matveev's theorem~\cite[Corollary~2.3]{Matveev2000} (in the explicit form of~\cite[Theorem~9.4]{BugeaudMignotteSiksek2006}) bounds $-\ln|\ln x - \sum_{i=1}^k v_i \ln p_i| \le M_{\mathrm{Mat}}(k, H) = O_k(1 + \ln H)$, proving that the exponent $\mu = -\ln(\mathrm{err})/\ln H$ cannot diverge. Table~\ref{tab:lll} reports exact $80$-digit Fraction LLL~\cite{LenstraLenstraLovasz1982} + Babai neighborhood CVP computations from \texttt{scratch/primeroot-dir3-extensions-adeles.py} across $k = 2, \dots, 6$, empirically matching both $\hat{\mu} \approx k - 1$ and $\eta_k \to 1 - 1/k$.
+with the remaining $1/k$ fraction canonically paying for the $\log_2 H$ dynamic range. By contrast, for algebraic targets $x \in \{\sqrt{2}, \phi\}$, Matveev's theorem~\cite[Corollary~2.3]{Matveev2000} (in the explicit form of~\cite[Theorem~9.4]{BugeaudMignotteSiksek2006}) bounds $-\ln|\ln x - \sum_{i=1}^k v_i \ln p_i| \le M_{\mathrm{Mat}}(k, H) = O_k(1 + \ln H)$, proving that the exponent $\mu = -\ln(\mathrm{err})/\ln H$ cannot diverge. Table~\ref{tab:lll} reports exact $80$-digit Fraction LLL~\cite{LenstraLenstraLovasz1982} + Babai neighborhood CVP computations across $k = 2, \dots, 6$, empirically matching both $\hat{\mu} \approx k - 1$ and $\eta_k \to 1 - 1/k$.
 
 \begin{table}[htbp]
 \centering
@@ -1274,33 +1521,36 @@ Finally, Tate's adelic Poisson summation on $\A_{\Q}^\times / \Q^\times$~\cite{T
 &\qquad\qquad\qquad \times \cos(t\ln x)\,e^{-\sigma^2 t^2/2}\,dt.
 \label{eq:guinand-weil}
 \end{align}
-In \texttt{scratch/primeroot-dir3-extensions-adeles.py}, computing the first $100$ nontrivial zeros $\gamma_1 = 14.134725141734\ldots$ through $\gamma_{100} = 236.524229665816\ldots$ from scratch via $12$-term Euler--Maclaurin and Hardy's $Z(t)$ (certified complete by the Riemann--von Mangoldt zero count $N(237.2) = 100$ exact, max error $1.51 \times 10^{-12}$ against Odlyzko's tables) verifies~\eqref{eq:guinand-weil} at $\sigma = 0.05$ across $x \in [2, 30]$ to a maximum discrepancy of $1.568 \times 10^{-12}$, separates $100\%$ of prime powers from composites on $n \in [2, 32]$ at $\sigma = 0.0115$ (mean error $0.0143$ on prime powers, $0.0189$ on composites), and reconstructs Chebyshev's $\psi_0(x)$ on half-integers $x \in [2.5, 49.5]$ with Lanczos-smoothed RMS error $0.0738$.
+Computing the first $100$ nontrivial Riemann zeros from $\gamma_1 = 14.134725141734\ldots$ through $\gamma_{100} = 236.524229665816\ldots$ from scratch via $12$-term Euler--Maclaurin and Hardy's $Z(t)$ (certified complete by the Riemann--von Mangoldt zero count $N(237.2) = 100$ exact, max error $1.51 \times 10^{-12}$ against Odlyzko's tables) verifies~\eqref{eq:guinand-weil} at $\sigma = 0.05$ across $x \in [2, 30]$ to a maximum discrepancy of $1.568 \times 10^{-12}$, separates $100\%$ of prime powers from composites on $n \in [2, 32]$ at $\sigma = 0.0115$ (mean error $0.0143$ on prime powers, $0.0189$ on composites), and reconstructs Chebyshev's $\psi_0(x)$ on half-integers $x \in [2.5, 49.5]$ with Lanczos-smoothed RMS error $0.0738$.
 
 \clearpage
 %% ============================================================================
 \section{Machine-Checked Lean~4 Formalization and Open Problems}\label{sec:lean-open}
 %% ============================================================================
 
-\subsection{Completed six-module \texttt{PrimeRoot.*} Lean~4.37.1 / Mathlib~4 library}
+\subsection{Completed nine-module \texttt{PrimeRoot.*} Lean~4.37.1 / Mathlib~4 library}
 
-All core algebraic, hyperfield, $\phi$-window closure, pure-radical, combinatorial, and spectral theorems of Sections~\ref{sec:26-radicals}--\ref{sec:abc-adeles} (including every assertion of Theorem~\ref{thm:phi-window}(A)--(E)) have been formally verified in Lean~4.37.1 / Mathlib~4 under \texttt{PrimeRoot.*} in \texttt{lean/PrimeRoot/} ($10{,}361$ lines across $6$ modules plus an $8$-line root, $192$ theorems/lemmas [$56$ public, $136$ private], disjoint from \texttt{WorstCaseL13}, \texttt{Paper4Det}, and \texttt{RegevQuantum}). Running \texttt{lake build PrimeRoot} passes with $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ custom axioms, and $0$ \texttt{native\_decide}; all $42$ \texttt{\#print axioms}-audited headline theorems in \texttt{PrimeRoot/Main.lean} (all $25$ v1 audits plus all $17$ Track~A6 theorems in \texttt{PrimeRoot.PhiWindowClosure}) depend strictly on \texttt{[propext, Classical.choice, Quot.sound]} (Table~\ref{tab:lean-blueprint}). (Analytic results using external transcendence or $L$-function estimates---Stewart--Yu, Matveev, Balmer--Rydberg asymptotics, and Guinand--Weil---are proved on paper in Sections~\ref{sec:spectral}--\ref{sec:abc-adeles} and verified in \texttt{scratch/}.)
+All core algebraic, hyperfield, $\phi$-window closure, pentagon/Lyness elimination, trinomial-unit, $\sqrt{2}$-isolation, unimodular-cone Frobenius-barrier, pure-radical, combinatorial, and spectral theorems of Sections~\ref{sec:26-radicals}--\ref{sec:abc-adeles} (including every assertion of Theorem~\ref{thm:phi-window}(A)--(F) and (I)--(J), the Ratio Law, MVT log-slope bounds, Farkas dual soundness, all $2 + 11$ symbolic $|F| \le 5$ kills, the boundary $2 \in F$ kill, and the canonical $|F| = 6$ collision of~(G), as well as $\psi$, $\rho$, Perron dominance, cyclotomic classification, the unit-certificate criterion, and all $9$ degree $4 \le d \le 7$ certificates of~(H)) have been formally verified in Lean~4.37.1 / Mathlib~4 under \texttt{PrimeRoot.*} in \texttt{lean/PrimeRoot/} ($15{,}404$ lines across $9$ modules plus an $11$-line root, $277$ theorems/lemmas [$107$ public, $170$ private]). Running \texttt{lake build PrimeRoot} passes with $0$ errors, $0$ warnings, $0$ \texttt{sorry}, $0$ \texttt{admit}, $0$ custom axioms, and $0$ \texttt{native\_decide}; all $72$ \texttt{\#print axioms}-audited headline theorems in \texttt{PrimeRoot/Main.lean} depend strictly on \texttt{[propext, Classical.choice, Quot.sound]} (Table~\ref{tab:lean-blueprint}). (The $302$ rational simplex Farkas dual vectors of~(G), the Ljunggren--Dirichlet unit-rank step for $d \ge 8$ of~(H), and analytic results relying on external transcendence or $L$-function estimates---Stewart--Yu, Matveev, Balmer--Rydberg asymptotics, and Guinand--Weil---are proved on paper in Sections~\ref{sec:pentagon-f6}--\ref{sec:abc-adeles}.)
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
 \centering
-\caption{Completed six-module Lean~4.37.1 library \texttt{lean/PrimeRoot/} ($10{,}361$ lines including the $8$-line root, $192$ theorems/lemmas, $42/42$ \texttt{\#print axioms} audited on standard axioms, $0$ errors, warnings, \texttt{sorry}, or \texttt{native\_decide}).}\label{tab:lean-blueprint}
-\scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular}{@{} c l r l >{\raggedright\arraybackslash}p{0.45\textwidth} @{}}
+\caption{Completed nine-module Lean~4.37.1 library \texttt{lean/PrimeRoot/} ($15{,}404$ lines including the $11$-line root, $277$ theorems/lemmas, $72/72$ \texttt{\#print axioms} audited on standard axioms, $0$ errors, warnings, \texttt{sorry}, or \texttt{native\_decide}).}\label{tab:lean-blueprint}
+\fontsize{7}{7.5}\selectfont
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{@{} c l r c >{\raggedright\arraybackslash}p{0.58\textwidth} @{}}
 \toprule
 \# & Module & Lines & Deps & Audited Lean~4 headline theorems (count) \\
 \midrule
-1 & \texttt{PrimeRoot.Lattice} & $329$ & (root) & \texttt{orthogonality\_succ}, \texttt{tropical\_orthogonal\_factorization}, \texttt{d\_rad\_metric\_axioms} ($3$) \\
-2 & \texttt{PrimeRoot.BeurlingViro} & $3{,}135$ & \texttt{Lattice} & \texttt{characteristic\_trichotomy}, \texttt{viro\_open\_assoc\_nat}, \texttt{viro\_closed\_assoc\_add\_submonoid}, \texttt{open\_viro\_plus1\_uniqueness\_nat}, \texttt{prime\_omission\_4\_vs\_3}, \texttt{two\_adic\_free\_monoid\_plus1\_impossible}, \texttt{monoid\_distributivity\_obstruction}, \texttt{horner\_semiring\_lemma} ($8$) \\
-3 & \texttt{PrimeRoot.PhiWindowClosure} & $3{,}694$ & \texttt{BeurlingViro} & \texttt{bivariate\_poincare\_meissner}, \texttt{universal\_common\_atom}, \texttt{phi\_not\_mem\_of\_gap}, \texttt{x0\_ne\_phi}, \texttt{x0\_lt\_phi}, \texttt{two\_atom\_implies\_no\_nonint\_rational}, \texttt{no\_nonint\_rational\_above\_sqrt2}, \texttt{z\_inv\_p\_impossibility}, \texttt{cone\_43\_32\_impossible}, \texttt{sqrt2\_atom\_case\_impossible}, \texttt{pure\_radical\_numerator\_rigidity}, \texttt{zero\_shifted\_atoms}, \texttt{square\_factorization\_law}, \texttt{infinitely\_many\_nonint\_atoms}, \texttt{card\_F\_ge\_five\_on\_32\_phi}, \texttt{a2\_pentagon\_identities}, \texttt{fractional\_part\_arc\_exclusion} ($17$) \\
-4 & \texttt{PrimeRoot.Radical26} & $1{,}752$ & \texttt{Lattice} & \texttt{circle\_intersection\_card\_le\_two}, \texttt{real\_radical\_plus1\_empty}, \texttt{totient\_le\_two\_iff}, \texttt{imag\_quad\_roots\_of\_unity}, \texttt{sporadic\_26\_classification}, \texttt{sporadic\_26\_prime\_support} ($6$) \\
-5 & \texttt{PrimeRoot.ShiftSpectral} & $1{,}290$ & \texttt{Lattice} & \texttt{shift\_unitary\_equivalence}, \texttt{smooth\_compression\_nilpotent}, \texttt{smooth\_singular\_values}, \texttt{stormer\_adjacency\_spectral\_radius}, \texttt{cauchy\_bipartition\_entanglement}, \texttt{lte\_curvature\_gt\_one}, \texttt{jacobi\_tent\_variational\_pos} ($7$) \\
-6 & \texttt{PrimeRoot.Main} & $153$ & $1$--$5$ & \texttt{paper5\_master\_bundle} (unified re-export + all $42$ \texttt{\#print axioms}) ($1$) \\
+1 & \texttt{PrimeRoot.Lattice} & $329$ & --- & \texttt{orthogonality\_succ}, \texttt{tropical\_orthogonal\_factorization}, \texttt{d\_rad\_metric\_axioms}~($3$) \\
+2 & \texttt{PrimeRoot.BeurlingViro} & $3{,}135$ & $1$ & \texttt{characteristic\_trichotomy}, \texttt{viro\_open\_assoc\_nat}, \texttt{viro\_closed\_assoc\_add\_submonoid}, \texttt{open\_viro\_plus1\_uniqueness\_nat}, \texttt{prime\_omission\_4\_vs\_3}, \texttt{two\_adic\_free\_monoid\_plus1\_impossible}, \texttt{monoid\_distributivity\_obstruction}, \texttt{horner\_semiring\_lemma}~($8$) \\
+3 & \texttt{PrimeRoot.PhiWindowClosure} & $3{,}694$ & $2$ & \texttt{bivariate\_poincare\_meissner}, \texttt{universal\_common\_atom}, \texttt{phi\_not\_mem\_of\_gap}, \texttt{x0\_ne\_phi}, \texttt{x0\_lt\_phi}, \texttt{two\_atom\_implies\_no\_nonint\_rational}, \texttt{no\_nonint\_rational\_above\_sqrt2}, \texttt{z\_inv\_p\_impossibility}, \texttt{cone\_43\_32\_impossible}, \texttt{sqrt2\_atom\_case\_impossible}, \texttt{pure\_radical\_numerator\_rigidity}, \texttt{zero\_shifted\_atoms}, \texttt{square\_factorization\_law}, \texttt{infinitely\_many\_nonint\_atoms}, \texttt{card\_F\_ge\_five\_on\_32\_phi}, \texttt{a2\_pentagon\_identities}, \texttt{fractional\_part\_arc\_exclusion}~($17$) \\
+4 & \texttt{PrimeRoot.PentagonWindow} & $1{,}189$ & $3$ & \texttt{supergoldenPsi\_bracket}, \texttt{exists\_supergoldenPsi}, \texttt{mutual\_divisibility\_transfer}, \texttt{mutual\_divisibility\_involution}, \texttt{window\_closure\_on\_psi\_phi}, \texttt{cycle\_involution\_parity\_obstruction}, \texttt{a2\_pentagon\_impossible}, \texttt{lyness\_cycle\_impossible}, \texttt{window\_ratio\_law}, \texttt{log\_slope\_bounds\_on\_psi\_phi}, \texttt{farkas\_dual\_certificate\_sound}, \texttt{all\_F4\_F5\_symbolic\_survivors\_impossible}, \texttt{canonical\_F6\_curve\_impossible}~($13$) \\
+5 & \texttt{PrimeRoot.UnitsAndSqrt2} & $2{,}562$ & $3,4$ & \texttt{supergolden\_psi\_impossible}, \texttt{x0\_ne\_psi}, \texttt{plastic\_rho\_bracket}, \texttt{x0\_ne\_rho}, \texttt{perron\_dirichlet\_unit\_cert\_impossible}, \texttt{primitive\_trinomial\_deg4\_to\_7\_impossible}, \texttt{trinomial\_perron\_property}, \texttt{trinomial\_cyclotomic\_classification}, \texttt{sqrt2\_subcase\_B1\_impossible}, \texttt{sqrt2\_subcase\_B2\_impossible}, \texttt{sqrt2\_subcase\_B3a\_impossible}, \texttt{sqrt2\_subcase\_B3b\_norm\_cone\_obstruction}, \texttt{x0\_eq\_sqrt2\_isolates\_B3b}~($13$) \\
+6 & \texttt{PrimeRoot.UnimodularCones} & $1{,}232$ & $3$ & \texttt{frobenius\_coin\_representation}, \texttt{frobenius\_denom\_divides\_all\_large}, \texttt{frobenius\_pmin\_barrier}, \texttt{unimodular\_cones\_18\_impossible}~($4$) \\
+7 & \texttt{PrimeRoot.Radical26} & $1{,}752$ & $1$ & \texttt{circle\_intersection\_card\_le\_two}, \texttt{real\_radical\_plus1\_empty}, \texttt{totient\_le\_two\_iff}, \texttt{imag\_quad\_roots\_of\_unity}, \texttt{sporadic\_26\_classification}, \texttt{sporadic\_26\_prime\_support}~($6$) \\
+8 & \texttt{PrimeRoot.ShiftSpectral} & $1{,}290$ & $1$ & \texttt{shift\_unitary\_equivalence}, \texttt{smooth\_compression\_nilpotent}, \texttt{smooth\_singular\_values}, \texttt{stormer\_adjacency\_spectral\_radius}, \texttt{cauchy\_bipartition\_entanglement}, \texttt{lte\_curvature\_gt\_one}, \texttt{jacobi\_tent\_variational\_pos}~($7$) \\
+9 & \texttt{PrimeRoot.Main} & $210$ & $1$--$8$ & \texttt{paper5\_master\_bundle} (unified re-export + all $72$ \texttt{\#print axioms})~($1$) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1311,10 +1561,10 @@ All core algebraic, hyperfield, $\phi$-window closure, pure-radical, combinatori
 Our results sharply isolate three concrete open problems at the interface of prime-root arithmetic, hyperfields, and spectral theory:
 
 \begin{problem}[{Closing the open $(1, \phi)$ window for pure-$+1$ free submonoids of $\R_{\ge 1}$}]\label{prob:phi-window}
-By Theorems~\ref{thm:rigidity-viro}(iv) and~\ref{thm:phi-window}(B), any closed and discrete (locally finite) free commutative submonoid $\cN \subset \R_{\ge 1}$ strictly containing $\N_{>0}$ and closed under $+1$ must satisfy $x_0 := \min(\cN \setminus \{1\}) \in (1, \phi)$ (the right endpoint $x_0 = \phi$ is now unconditionally eliminated, alongside every single-prime ring $\Z[1/p]$, the canonical $2$-prime cone atoms $4/3, 3/2$, the $\sqrt{2}$ atom case, and all pure radicals $n^{a/b}$ with $a \ge 2$). Two sharply separated frontiers remain:
+By Theorems~\ref{thm:rigidity-viro}(iv) and~\ref{thm:phi-window}(B)--(J), any closed and discrete (locally finite) free commutative submonoid $\cN \subset \R_{\ge 1}$ strictly containing $\N_{>0}$ and closed under $+1$ must satisfy $x_0 := \min(\cN \setminus \{1\}) \in (1, \phi)$, with the $A_2$ cluster-algebra pentagon and all Lyness cycles eliminated, $|F| \ge 6$ on $(\psi, \phi)$ (and the canonical $|F| = 6$ curve killed), every primitive trinomial algebraic unit $x^d = x^k + 1$ ($\gcd(d, k) = 1$, $d \ge 2$) eliminated, every single-prime ring $\Z[1/p]$ and $18$ unimodular $2$-prime cones eliminated (with universal Frobenius barrier $ab < p_{\min}$), $x_0 = \sqrt{2}$ isolated to lone Subcase~B3b, and all pure radicals $n^{a/b}$ ($a, b \ge 2$) eliminated. Two sharply narrowed frontiers remain:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=1pt]
-\item \emph{The irrational $(3/2, \phi)$ $A_2$ pentagon frontier:} Every hypothetical example has $\cN \cap \Q = \N_{>0}$, zero shifted atoms, $|P_{\cN} \setminus \N_{>0}| = \infty$, and fundamental window $|F| \ge 5$ (with the $A_2$ cluster-algebra / Lyness pentagon $1 + x_k = x_{k-1} x_{k+1} \pmod 5$ as minimal square-free realization), constrained by the fractional-part arc exclusion of Theorem~\ref{thm:phi-window}(E5). Can an $A_2$ pentagon (or any larger window $|F| \ge 5$) extend to a free $+1$-closed submonoid, or does arc exclusion force a contradiction?
-\item \emph{The $(1, \sqrt{2}]$ algebraic and multi-prime cone frontier:} Does any multi-prime rational cone in $\Z[1/p_1, \dots, 1/p_r]$ (such as $\langle 4/3, 9/8\rangle$), composite-$1+\sqrt{2}$ algebraic system, or unit-numerator radical system ($x_0 = n^{1/b}$) admit a free $+1$-closed submonoid, or is $\N_{>0}$ uniquely rigid on the entire interval $(1, \phi)$?
+\item \emph{The irrational $(\psi, \phi)$ high-cardinality window frontier ($\psi \approx 1.46557$):} Every hypothetical example has $\cN \cap \Q = \N_{>0}$, zero shifted atoms, $|P_{\cN} \setminus \N_{>0}| = \infty$, and fundamental window $|F| \ge 6$ (with neither a Lyness cycle nor the canonical square-free $|F| = 6$ curve), constrained by mutual-divisibility involutions and fractional-part arc exclusion (Theorem~\ref{thm:phi-window}(E5, F, G)). Can any window $|F| \ge 6$ on $(\psi, \phi)$---or any irrational $x_0 \in (\sqrt{2}, \psi)$---extend to a free $+1$-closed submonoid, or does arc exclusion combined with mutual-divisibility force a universal contradiction?
+\item \emph{The $(1, \sqrt{2}]$ isolated-algebraic and small-$ab$ cone frontier:} Can the lone surviving $x_0 = \sqrt{2}$ Subcase~B3b ($\sqrt{2} < \pi_1 < \pi_2 < 1 + 1/\sqrt{2}$, forcing $\pi(\sqrt{2}) \mid_{\cN} p$ for all $p \equiv \pm 1 \pmod 8$), any deeper unimodular multi-prime cone obeying the Frobenius barrier $ab < p_{\min}$ (such as $\langle 4/3, 9/8\rangle$), or any unit-numerator radical ($x_0 = n^{1/b}$) admit a free $+1$-closed submonoid, or is $\N_{>0}$ uniquely rigid on the entire interval $(1, \phi)$?
 \end{enumerate}
 \end{problem}
 
@@ -1426,6 +1676,11 @@ G.~L.~Litvinov,
 \emph{The Maslov dequantization, idempotent and tropical mathematics: a brief introduction},
 J.\ Math.\ Sci.\ \textbf{140} (2007), no.~3, 426--444.
 
+\bibitem{Ljunggren1960}
+W.~Ljunggren,
+\emph{On the irreducibility of certain trinomials and quadrinomials},
+Math.\ Scand.\ \textbf{8} (1960), 65--70.
+
 \bibitem{Lorscheid2012}
 O.~Lorscheid,
 \emph{The geometry of blueprints: Part~I: Algebraic background and scheme theory},
@@ -1486,6 +1741,11 @@ C.\ R.\ Acad.\ Sci.\ Paris \textbf{97} (1883), 1418--1419.
 S.~Ramanujan,
 \emph{On certain trigonometrical sums and their applications in the theory of numbers},
 Trans.\ Cambridge Philos.\ Soc.\ \textbf{22} (1918), 259--276.
+
+\bibitem{Selmer1956}
+E.~S.~Selmer,
+\emph{On the irreducibility of certain trinomials},
+Math.\ Scand.\ \textbf{4} (1956), 287--302.
 
 \bibitem{StewartYu2001}
 C.~L.~Stewart and K.~Yu,
