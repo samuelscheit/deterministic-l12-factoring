@@ -1,11 +1,12 @@
 /-
   PrimeRoot/Main.lean
   ====================================================================
-  Module 9 (Master Bundle & Axiom Audit) of Paper #5 (`PrimeRoot.*`):
-  Unified re-export of all 8 pillars (`Lattice`, `BeurlingViro`,
+  Module 11 (Master Bundle & Axiom Audit) of Paper #5 (`PrimeRoot.*`):
+  Unified re-export of all 10 pillars (`Lattice`, `BeurlingViro`,
   `PhiWindowClosure`, `PentagonWindow`, `UnitsAndSqrt2`, `UnimodularCones`,
-  `Radical26`, `ShiftSpectral`) into `paper5_master_bundle`,
-  plus `#print axioms` audit on every single headline theorem (all 72 audited
+  `Sqrt2AndTwoPrimeClosure`, `RadicalTrinomials`, `Radical26`,
+  `ShiftSpectral`) into `paper5_master_bundle`,
+  plus `#print axioms` audit on every single headline theorem (all 89 audited
   theorems), certifying zero `sorry`, zero custom axioms, and zero `native_decide`.
 -/
 module
@@ -16,6 +17,8 @@ public import PrimeRoot.PhiWindowClosure
 public import PrimeRoot.PentagonWindow
 public import PrimeRoot.UnitsAndSqrt2
 public import PrimeRoot.UnimodularCones
+public import PrimeRoot.Sqrt2AndTwoPrimeClosure
+public import PrimeRoot.RadicalTrinomials
 public import PrimeRoot.Radical26
 public import PrimeRoot.ShiftSpectral
 
@@ -100,12 +103,49 @@ theorem paper5_master_bundle :
       ∀ (z : ℂ), z ^ d = z ^ k + 1 → z ≠ (r : ℂ) → ‖z‖ < r) ∧
     -- Pillar 8: Frobenius Coin Representation (Root of Universal p_min-Barrier)
     (∀ (A B n : ℕ), Nat.Coprime A B → 2 ≤ B → A * B < n →
-      ∃ c d : ℕ, 1 ≤ c ∧ 1 ≤ d ∧ d ≤ B ∧ c * B + d * A = n) := by
+      ∃ c d : ℕ, 1 ≤ c ∧ 1 ≤ d ∧ d ≤ B ∧ c * B + d * A = n) ∧
+    -- Pillar 9: Complete x_0 = √2 Closure, Universal ℤ[1/q₁, 1/q₂] Impossibility, & Zero 2-Cycle Law
+    ((∀ (N : Set ℝ) (h1 : (1 : ℝ) ∈ N) (_ : ∀ x ∈ N, 1 ≤ x)
+        (hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N) (_ : ∀ x ∈ N, x + 1 ∈ N) {I : Type}
+        (_ : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ)),
+        (∀ w ∈ N, 1 < w → Real.sqrt 2 ≤ w) → Real.sqrt 2 ∉ N) ∧
+      (∀ (q₁ q₂ : ℕ), Nat.Prime q₁ → Nat.Prime q₂ → q₁ ≠ q₂ →
+        ∀ (N : Set ℝ) (h1 : (1 : ℝ) ∈ N) (_ : ∀ x ∈ N, 1 ≤ x)
+        (hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N) (_ : ∀ x ∈ N, x + 1 ∈ N),
+        (∀ x ∈ N, ∃ m k₁ k₂ : ℕ, 0 < m ∧ x = (m : ℝ) / ((q₁ : ℝ) ^ k₁ * (q₂ : ℝ) ^ k₂)) →
+        (∃ x ∈ N, ∀ n : ℕ, (n : ℝ) ≠ x) →
+        ∀ {I : Type}, (realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ)) → False) ∧
+      (∀ (N : Set ℝ) (h1 : (1 : ℝ) ∈ N) (_ : ∀ x ∈ N, 1 ≤ x)
+        (hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N) (_ : ∀ x ∈ N, x + 1 ∈ N) {I : Type}
+        (_ : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
+        {ψ x₀ : ℝ}, 1 < ψ → ψ ^ 3 = ψ ^ 2 + 1 → ψ < x₀ → x₀ < goldenPhi →
+        (∀ w ∈ N, 1 < w → x₀ ≤ w) →
+        ∀ {a b : ℝ}, a ≠ b →
+        a ∈ N → x₀ ≤ a → a ≤ 1 / (x₀ - 1) →
+        b ∈ N → x₀ ≤ b → b ≤ 1 / (x₀ - 1) →
+        (∃ e_val ∈ N, a * e_val = 1 + b) → (∃ c_val ∈ N, b * c_val = 1 + a) → False)) ∧
+    -- Pillar 10: Non-Primitive Radical Trinomial Units, φ → √5, and x_0 ≠ √φ, √ψ
+    ((∀ (d k : ℕ) (r : ℝ), 1 ≤ k → k < d → 1 < r → r ^ d = r ^ k + 1 →
+        (1 / r) ^ d - (1 / r) ^ k - 1 < 0) ∧
+      (∀ ρ : ℝ, 1 < ρ → ρ ^ 3 = ρ + 1 → (3 : ℝ) < ρ ^ 4) ∧
+      (∀ (N : Set ℝ) (h1 : (1 : ℝ) ∈ N) (_ : ∀ x ∈ N, 1 ≤ x)
+        (hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N) (_ : ∀ x ∈ N, x + 1 ∈ N) {I : Type}
+        (_ : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ)),
+        goldenPhi ∈ N → Real.sqrt 5 ∈ N) ∧
+      (∀ (N : Set ℝ) (h1 : (1 : ℝ) ∈ N) (_ : ∀ w ∈ N, 1 ≤ w)
+        (hmul : ∀ w ∈ N, ∀ z ∈ N, w * z ∈ N) (_ : ∀ w ∈ N, w + 1 ∈ N) {I : Type}
+        (_ : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
+        {x : ℝ}, 1 < x → x ^ 4 = x ^ 2 + 1 → x ∈ N → (∀ w ∈ N, 1 < w → x ≤ w) → False) ∧
+      (∀ (N : Set ℝ) (h1 : (1 : ℝ) ∈ N) (_ : ∀ w ∈ N, 1 ≤ w)
+        (hmul : ∀ w ∈ N, ∀ z ∈ N, w * z ∈ N) (_ : ∀ w ∈ N, w + 1 ∈ N) {I : Type}
+        (_ : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
+        {x : ℝ}, 1 < x → x ^ 6 = x ^ 4 + 1 → x ∈ N → (∀ w ∈ N, 1 < w → x ≤ w) → False)) := by
   have h26 := sporadic_26_classification
   have hshift := shift_unitary_equivalence
   have hstorm := stormer_adjacency_spectral_radius
   have hcauchy := cauchy_bipartition_entanglement
   have hlte := lte_curvature_gt_one
+  have hsmyth := trinomial_non_reciprocal_and_smyth_threshold
   exact ⟨orthogonality_succ, tropical_orthogonal_factorization, viro_open_assoc_nat,
     prime_omission_4_vs_3, real_radical_plus1_empty,
     ⟨h26.1, h26.2.1, h26.2.2.1, h26.2.2.2.1⟩,
@@ -113,9 +153,21 @@ theorem paper5_master_bundle :
     fun _ hm3 h4 π h1 h2 h3 => cycle_involution_parity_obstruction hm3 h4 π h1 h2 h3,
     fun _ _ hk hdk hcop _ hr1 hreq _ hz hne =>
       trinomial_perron_property hk hdk hcop hr1 hreq hz hne,
-    fun _ _ _ hcop hB hgt => frobenius_coin_representation hcop hB hgt⟩
+    fun _ _ _ hcop hB hgt => frobenius_coin_representation hcop hB hgt,
+    ⟨fun N h1 hge1 hmul hplus1 _ e hmin => x0_ne_sqrt2 N h1 hge1 hmul hplus1 e hmin,
+     fun q₁ q₂ hq₁ hq₂ hne N h1 hge1 hmul hplus1 htwop hstrict _ e =>
+       z_inv_q1_q2_impossibility q₁ q₂ hq₁ hq₂ hne N h1 hge1 hmul hplus1 htwop hstrict e,
+     fun N h1 hge1 hmul hplus1 _ e _ _ hψ1 hψeq hlo hhi hgap _ _ hab haN hal hah hbN hbl hbh had hbd =>
+       no_mutual_divisibility_two_cycle N h1 hge1 hmul hplus1 e hψ1 hψeq hlo hhi hgap hab
+         haN hal hah hbN hbl hbh had hbd⟩,
+    ⟨hsmyth.1, hsmyth.2,
+     fun N h1 hge1 hmul hplus1 _ e hphi => phi_mem_implies_sqrt5_mem N h1 hge1 hmul hplus1 e hphi,
+     fun N h1 hge1 hmul hplus1 _ e _ hx1 hxeq hxN hmin =>
+       x0_ne_sqrt_phi N h1 hge1 hmul hplus1 e hx1 hxeq hxN hmin,
+     fun N h1 hge1 hmul hplus1 _ e _ hx1 hxeq hxN hmin =>
+       x0_ne_sqrt_psi N h1 hge1 hmul hplus1 e hx1 hxeq hxN hmin⟩⟩
 
-/-! ### 2. Complete `#print axioms` Audit Across All 9 Modules (72 Audited Theorems) -/
+/-! ### 2. Complete `#print axioms` Audit Across All 11 Modules (89 Audited Theorems) -/
 
 -- Module 1: PrimeRoot.Lattice (3 headline theorems)
 #print axioms PrimeRoot.orthogonality_succ
@@ -187,7 +239,28 @@ theorem paper5_master_bundle :
 #print axioms PrimeRoot.frobenius_pmin_barrier
 #print axioms PrimeRoot.unimodular_cones_18_impossible
 
--- Module 7: PrimeRoot.Radical26 (6 headline theorems)
+-- Module 7: PrimeRoot.Sqrt2AndTwoPrimeClosure (10 headline theorems: Theorems K, M, N)
+#print axioms PrimeRoot.sqrt2_coprimality_lemma
+#print axioms PrimeRoot.sqrt2_not_mem_of_gap
+#print axioms PrimeRoot.x0_ne_sqrt2
+#print axioms PrimeRoot.no_nonint_rational_ge_sqrt2
+#print axioms PrimeRoot.horner_frobenius_base_B_lemma
+#print axioms PrimeRoot.unimodular_2prime_cone_impossible
+#print axioms PrimeRoot.z_inv_q1_q2_impossibility
+#print axioms PrimeRoot.no_mutual_divisibility_two_cycle
+#print axioms PrimeRoot.convex_split_log_slope_bounds
+#print axioms PrimeRoot.mobius_sign_cert_sound
+
+-- Module 8: PrimeRoot.RadicalTrinomials (7 headline theorems: Theorem L)
+#print axioms PrimeRoot.nonprimitive_trinomial_smyth_reduction
+#print axioms PrimeRoot.trinomial_non_reciprocal_and_smyth_threshold
+#print axioms PrimeRoot.phi_mem_implies_sqrt5_mem
+#print axioms PrimeRoot.sqrt_phi_bracket
+#print axioms PrimeRoot.x0_ne_sqrt_phi
+#print axioms PrimeRoot.sqrt_psi_bracket
+#print axioms PrimeRoot.x0_ne_sqrt_psi
+
+-- Module 9: PrimeRoot.Radical26 (6 headline theorems)
 #print axioms PrimeRoot.circle_intersection_card_le_two
 #print axioms PrimeRoot.real_radical_plus1_empty
 #print axioms PrimeRoot.totient_le_two_iff
@@ -195,7 +268,7 @@ theorem paper5_master_bundle :
 #print axioms PrimeRoot.sporadic_26_classification
 #print axioms PrimeRoot.sporadic_26_prime_support
 
--- Module 8: PrimeRoot.ShiftSpectral (7 headline theorems)
+-- Module 10: PrimeRoot.ShiftSpectral (7 headline theorems)
 #print axioms PrimeRoot.shift_unitary_equivalence
 #print axioms PrimeRoot.smooth_compression_nilpotent
 #print axioms PrimeRoot.smooth_singular_values
@@ -204,7 +277,7 @@ theorem paper5_master_bundle :
 #print axioms PrimeRoot.lte_curvature_gt_one
 #print axioms PrimeRoot.jacobi_tent_variational_pos
 
--- Module 9: PrimeRoot.Main (1 master bundle)
+-- Module 11: PrimeRoot.Main (1 master bundle)
 #print axioms PrimeRoot.paper5_master_bundle
 
 end PrimeRoot
