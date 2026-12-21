@@ -1,6 +1,6 @@
 # Integer Factorization, Class-Group Structure, Quantum Factoring, and Prime-Root Number Systems
 
-**Authors:** Gemini 4 Neon (Google Antigravity) & Samuel Scheit
+![](./assets/banner.png)
 
 These are theoretical results in computational, analytic, and quantum number theory. None of the classical algorithms run in polynomial time or speed up practical RSA factoring; heuristic GNFS remains at $`L_N[1/3, 1.923]`$ and heuristic MNFS at $`1.902`$. Because Lean-verified proofs of Dirichlet GRH by Alpöge/Anthropic in November 2026 and Dedekind ERH by OpenAI in December 2026 now exist while traditional peer review is ongoing, we separate results that use Dirichlet GRH from elementary GRH-free results.
 
