@@ -106,8 +106,17 @@ and Beating Classical GNFS Under ERH}
   \endtrivlist
   \endgroup
 }
+\def\@setabstracta{%
+  \ifvoid\abstractbox
+  \else
+    \skip@20\p@ \advance\skip@-\lastskip
+    \advance\skip@-\baselineskip \vskip\skip@
+    \unvbox\abstractbox
+    \prevdepth\z@
+  \fi
+}
 \makeatother
-\date{December 2026}
+\date{December 21, 2026}
 
 \subjclass[2020]{Primary 11Y05; Secondary 11N25, 11N36, 11R29, 11R27, 11M26, 11H06, 11L40, 68Q25}
 \keywords{Integer factorization, Number Field Sieve, worst-case Las Vegas complexity, Ray class groups, Dirichlet log-embedding, smooth-modulus Bombieri--Vinogradov, quadratic large sieve, Chebyshev iterative refinement, matrix Chernoff bounds, rectangular fast matrix multiplication, Lean 4 formalization}

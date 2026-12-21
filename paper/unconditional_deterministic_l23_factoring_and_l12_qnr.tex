@@ -86,8 +86,17 @@ Unconditional Effective Deterministic $L_p[1/2, 1/\sqrt{2}]$ Quadratic Nonresidu
   \endtrivlist
   \endgroup
 }
+\def\@setabstracta{%
+  \ifvoid\abstractbox
+  \else
+    \skip@20\p@ \advance\skip@-\lastskip
+    \advance\skip@-\baselineskip \vskip\skip@
+    \unvbox\abstractbox
+    \prevdepth\z@
+  \fi
+}
 \makeatother
-\date{December 2026}
+\date{December 21, 2026}
 
 \subjclass[2020]{Primary 11Y05, 11Y16; Secondary 11A15, 11L40, 11N25, 11R16, 11R29, 11M26, 11F67, 68Q25}
 \keywords{Deterministic integer factorization, quadratic nonresidues, order splitting, Walsh--Hadamard transform, biquadratic number fields, Burgess character sum bound, level-aspect subconvexity, Rankin--Parseval method, linear programming duality, Lean 4 formalization}
