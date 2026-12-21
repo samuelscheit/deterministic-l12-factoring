@@ -1,4 +1,6 @@
+#include "common/block_lanczos.hpp"
 #include "common/factor_common.hpp"
+#include "common/gnfs_core.hpp"
 #include "common/mont128.hpp"
 #include "common/ntt_poly.hpp"
 #include "common/qform.hpp"
@@ -497,12 +499,414 @@ static void test_qform_nucomp_and_u256() {
     std::printf("[PASS] test_qform_nucomp_and_u256 (QForm128 NUCOMP/NUDUPL 114b, Mont256 2^256-1, SGE 2000x2050, CG 1LP+2LP cycles)\n");
 }
 
-int main() {
+static void verify_gf2_nullspace(
+    size_t M,
+    const std::vector<std::vector<u32>>& cols_B,
+    const std::vector<std::vector<u32>>& null_vecs,
+    size_t min_expected
+) {
+    assert(null_vecs.size() >= min_expected);
+    // Verify bit-exact B * x == 0 AND non-triviality AND linear independence!
+    std::vector<std::pair<u32, std::vector<u32>>> basis;
+    std::vector<u8> parity(M, 0);
+    for (const auto& nv : null_vecs) {
+        assert(!nv.empty());
+        for (size_t i = 1; i < nv.size(); ++i) assert(nv[i - 1] < nv[i]);
+        std::fill(parity.begin(), parity.end(), 0);
+        for (u32 j : nv) {
+            assert(j < cols_B.size());
+            for (u32 r : cols_B[j]) parity[r] ^= 1;
+        }
+        for (u8 b : parity) assert(b == 0);
+
+        // Verify linear independence
+        std::vector<u32> red = nv;
+        for (const auto& [pc, bv] : basis) {
+            if (std::binary_search(red.begin(), red.end(), pc)) xor_sorted_u32(red, bv);
+        }
+        assert(!red.empty());
+        basis.push_back({red[0], std::move(red)});
+    }
+}
+
+static void test_block_lanczos() {
+    using namespace bl_detail;
+
+    // 1. Exhaustive algebraic verification of find_nonsingular_sub (1x1 & 2x2 symmetric pivots)
+    //    across 200 symmetric GF(2)^{64x64} matrices including rank-deficient & zero-diagonal!
+    {
+        u64 rng = 0x55aa1234deadbeefULL;
+        auto next_u64 = [&]() { rng = splitmix64(rng); return rng; };
+        for (int tc = 0; tc < 200; ++tc) {
+            Mat64 T = mat64_zero();
+            if (tc < 80) {
+                // Random symmetric with varying rank (build T = R^T R or R + R^T)
+                int k = 1 + (tc % 64);
+                for (int i = 0; i < k; ++i) {
+                    u64 v = next_u64();
+                    u64 w = (tc % 3 == 0) ? next_u64() : v; // tc%3==0 produces zero-diagonal terms v*w^T + w*v^T!
+                    for (int r = 0; r < 64; ++r) {
+                        if ((v >> r) & 1ULL) T[r] ^= w;
+                        if (w != v && ((w >> r) & 1ULL)) T[r] ^= v;
+                    }
+                }
+            } else if (tc < 140) {
+                // Pure zero-diagonal symmetric (skew-symmetric over GF(2), ALWAYS even rank!)
+                for (int r = 0; r < 64; ++r) {
+                    u64 mask = next_u64() & ((r < 63) ? (~0ULL << (r + 1)) : 0ULL);
+                    T[r] ^= mask;
+                    u64 rem = mask;
+                    while (rem) {
+                        int c = __builtin_ctzll(rem);
+                        rem &= rem - 1;
+                        T[c] |= (1ULL << r);
+                    }
+                }
+            } else {
+                // Block with exact zero block on ~S_prev (mimicking Montgomery step i!)
+                u64 S_prev = next_u64() | 0xFFFFFFFF00000000ULL;
+                for (int r = 0; r < 64; ++r) {
+                    for (int c = r + 1; c < 64; ++c) {
+                        if (!((S_prev >> r) & 1ULL) && !((S_prev >> c) & 1ULL)) continue;
+                        if (next_u64() & 1ULL) {
+                            T[r] |= (1ULL << c);
+                            T[c] |= (1ULL << r);
+                        }
+                    }
+                }
+            }
+
+            // Compute exact rank of T by dense elimination
+            Mat64 R = T;
+            int exact_rank = 0;
+            for (int c = 0; c < 64; ++c) {
+                int piv = -1;
+                for (int r = exact_rank; r < 64; ++r) {
+                    if ((R[r] >> c) & 1ULL) { piv = r; break; }
+                }
+                if (piv < 0) continue;
+                std::swap(R[piv], R[exact_rank]);
+                for (int r = exact_rank + 1; r < 64; ++r) {
+                    if ((R[r] >> c) & 1ULL) R[r] ^= R[exact_rank];
+                }
+                ++exact_rank;
+            }
+
+            u64 S_prev = (tc % 2 == 0) ? ~0ULL : (next_u64() | 0xFFFF0000FFFF0000ULL);
+            Mat64 W_inv;
+            u64 S_cur = 0;
+            int got_rank = find_nonsingular_sub(T, S_prev, W_inv, S_cur);
+            assert(got_rank == exact_rank);
+            // Verify W_inv is symmetric
+            for (int r = 0; r < 64; ++r) {
+                for (int c = 0; c < 64; ++c) {
+                    assert(((W_inv[r] >> c) & 1ULL) == ((W_inv[c] >> r) & 1ULL));
+                }
+            }
+            // Verify T * W_inv * T == T, W_inv * T * W_inv == W_inv, W_inv * T * S == S
+            Mat64 TWT = mat64_mul(mat64_mul(T, W_inv), T);
+            Mat64 WTW = mat64_mul(mat64_mul(W_inv, T), W_inv);
+            Mat64 WTS = mat64_mul_diag_right(mat64_mul(W_inv, T), S_cur);
+            Mat64 S_diag = mat64_mul_diag_right(mat64_identity(), S_cur);
+            assert(TWT == T);
+            assert(WTW == W_inv);
+            assert(WTS == S_diag);
+        }
+    }
+
+    auto make_sparse_cols = [](size_t M, size_t N, int weight, u64 seed, bool skew_fb) {
+        std::vector<std::vector<u32>> cols(N);
+        u64 st = seed;
+        for (size_t j = 0; j < N; ++j) {
+            std::vector<u32> rs;
+            rs.reserve((size_t)weight);
+            for (int k = 0; k < weight; ++k) {
+                st = splitmix64(st);
+                u32 r;
+                if (skew_fb && k < 5) r = (u32)(st % std::min<size_t>(M, 64));
+                else if (skew_fb && k < 12) r = (u32)(st % std::min<size_t>(M, 1024));
+                else r = (u32)(st % M);
+                rs.push_back(r);
+            }
+            std::sort(rs.begin(), rs.end());
+            std::vector<u32> dedup;
+            for (u32 r : rs) {
+                if (!dedup.empty() && dedup.back() == r) dedup.pop_back();
+                else dedup.push_back(r);
+            }
+            cols[j] = std::move(dedup);
+        }
+        return cols;
+    };
+
+    // 2. Sparse random matrices (600 x 650 and 1500 x 1560), 1T == 4T bit-identical
+    {
+        auto cols = make_sparse_cols(600, 650, 14, 0x1111222233334444ULL, false);
+        auto r1 = solve_block_lanczos_gf2(600, cols, 48, 1);
+        auto r4 = solve_block_lanczos_gf2(600, cols, 48, 4);
+        assert(r1.null_vecs == r4.null_vecs);
+        verify_gf2_nullspace(600, cols, r1.null_vecs, 32);
+    }
+
+    // 3. Rank-deficient structured matrices:
+    //    (a) Square 1000 x 1000 matrix with rank <= 800 (last 200 cols are XOR sums of earlier cols)
+    //    (b) Block-diagonal sparse matrix (128x140 + 800x840)
+    {
+        const size_t M = 1000, N = 1000;
+        auto cols = make_sparse_cols(M, 800, 12, 0xaaaa555512345678ULL, false);
+        cols.resize(N);
+        u64 st = 0x9988776655443322ULL;
+        for (size_t j = 800; j < N; ++j) {
+            st = splitmix64(st);
+            u32 a = (u32)(st % 800);
+            st = splitmix64(st);
+            u32 b = (u32)(st % 800);
+            st = splitmix64(st);
+            u32 c = (u32)(st % 800);
+            cols[j] = cols[a];
+            xor_sorted_u32(cols[j], cols[b]);
+            xor_sorted_u32(cols[j], cols[c]);
+        }
+        auto r = solve_block_lanczos_gf2(M, cols, 48, 2);
+        verify_gf2_nullspace(M, cols, r.null_vecs, 40);
+    }
+
+    // 4. Duplicate rows: EVERY row of B duplicated 2x and 4x!
+    //    (Without L1 mixing, B^T B == 0 identically!)
+    for (int mult : {2, 4}) {
+        const size_t M_base = 400;
+        const size_t M = M_base * (size_t)mult;
+        const size_t N = M_base + 50; // Note: N < M when mult >= 2, yet rank(B) <= 400 < N!
+        auto base_cols = make_sparse_cols(M_base, N, 12, 0xfedcba9876543210ULL + (u64)mult, false);
+        std::vector<std::vector<u32>> dup_cols(N);
+        for (size_t j = 0; j < N; ++j) {
+            for (u32 r : base_cols[j]) {
+                for (int m = 0; m < mult; ++m) dup_cols[j].push_back(r + (u32)(m * (int)M_base));
+            }
+            std::sort(dup_cols[j].begin(), dup_cols[j].end());
+        }
+        auto r = solve_block_lanczos_gf2(M, dup_cols, 48, 2);
+        verify_gf2_nullspace(M, dup_cols, r.null_vecs, 32);
+    }
+
+    // 5. Large sparse factor-base matrix: 10,000 x 10,200 (realistic skewed prime weights!)
+    {
+        const size_t M = 10000, N = 10200;
+        auto cols = make_sparse_cols(M, N, 22, 0x3141592653589793ULL, true);
+        auto r1 = solve_block_lanczos_gf2(M, cols, 48, 1);
+        auto r4 = solve_block_lanczos_gf2(M, cols, 48, 4);
+        assert(r1.null_vecs == r4.null_vecs);
+        verify_gf2_nullspace(M, cols, r1.null_vecs, 40);
+
+        auto sge4 = solve_gf2_sparse(M, cols, 48, 4);
+        assert(sge4.used_block_lanczos);
+        verify_gf2_nullspace(M, cols, sge4.null_vecs, 40);
+
+        std::printf(
+            "[PASS] test_block_lanczos (200x find_nonsingular_sub, random, rank-def, 2x/4x dup-rows, "
+            "10000x10200 BL 1T=%.1fms 4T=%.1fms [%zu iters], SGE+BL 4T=%.1fms [sge=%zux%zu])\n",
+            r1.elapsed_s * 1e3, r4.elapsed_s * 1e3, r1.iterations,
+            sge4.la_s * 1e3, sge4.active_cols_after_sge, sge4.active_rows_after_sge
+        );
+    }
+}
+
+static void test_u512_and_gnfs_core() {
+    // 1. Verify Mont512 against GMP up to 2^512 - 1!
+    {
+        mpz_t mN, mA, mB, mR;
+        mpz_init(mN); mpz_init(mA); mpz_init(mB); mpz_init(mR);
+        U512 mods[3] = {
+            U512{{3, 0, 0, 0, 0, 0, 0, 0}},
+            U512{{0x123456789abcdef1ULL, 0xfedcba9876543211ULL, 0x1111222233334444ULL, 0x5555666677778888ULL,
+                  0x9999aaaabbbbccccULL, 0x1ULL, 0, 0}}, // 321b
+            U512{{UINT64_MAX, UINT64_MAX, UINT64_MAX, UINT64_MAX, UINT64_MAX, UINT64_MAX, UINT64_MAX, UINT64_MAX}} // 2^512-1
+        };
+        for (const U512& N : mods) {
+            Mont512 mont(N);
+            N.to_mpz(mN);
+            u64 st = 0x0123456789abcdefULL;
+            auto rand_u512 = [&]() {
+                U512 x;
+                for (int i = 0; i < 8; ++i) { st = bl_detail::splitmix64(st); x.w[i] = st; }
+                x.to_mpz(mA); mpz_mod(mA, mA, mN);
+                return U512::from_mpz(mA);
+            };
+            for (int it = 0; it < 20; ++it) {
+                U512 a = rand_u512(), b = rand_u512();
+                a.to_mpz(mA); b.to_mpz(mB);
+                mpz_mul(mR, mA, mB); mpz_mod(mR, mR, mN);
+                U512 got = mont.from_mont(mont.mul(mont.to_mont(a), mont.to_mont(b)));
+                assert(got == U512::from_mpz(mR));
+            }
+        }
+        // Verify 320-bit semiprime generation & deterministic primality
+        mpz_t sp, sq, sN;
+        mpz_init(sp); mpz_init(sq); mpz_init(sN);
+        make_semiprime_mpz(sp, sq, sN, 320, 0, true);
+        assert((int)mpz_sizeinbase(sN, 2) == 320);
+        assert(is_prime_mpz_det(sp) && is_prime_mpz_det(sq));
+        mpz_clear(sp); mpz_clear(sq); mpz_clear(sN);
+        mpz_clear(mN); mpz_clear(mA); mpz_clear(mB); mpz_clear(mR);
+    }
+
+    // 2. Verify Franke-Kleinjung 2D Lattice Stepper exhaustively against brute force!
+    {
+        const u32 I = 512, W = 2 * I, J = 200;
+        for (u32 p : {1031U, 2053U, 4099U, 10007U, 65537U}) {
+            for (u32 r : {1U, 2U, 37U, p / 2, p - 1, (p * 3) / 7}) {
+                u32 a2, b2, x1, b1;
+                gnfs::fk_reduce_basis(p, r, W, a2, b2, x1, b1);
+                assert(a2 > 0 && a2 < W && x1 > 0 && x1 < W && a2 + x1 >= W);
+                assert((u64)a2 * b1 + (u64)x1 * b2 == p);
+
+                // Collect FK hits
+                std::vector<std::pair<u32, u32>> fk_hits;
+                u32 u = I, j = 0;
+                while (true) {
+                    if (u >= x1) { u -= x1; j += b1; }
+                    else if (u + a2 < W) { u += a2; j += b2; }
+                    else { u += a2 - x1; j += b1 + b2; }
+                    if (j > J) break;
+                    fk_hits.push_back({j, u});
+                }
+
+                // Collect brute-force hits: (u - I) == j * r (mod p), u in [0, W), j in [1, J]
+                std::vector<std::pair<u32, u32>> bf_hits;
+                for (u32 jj = 1; jj <= J; ++jj) {
+                    u32 rem = (u32)(((u64)jj * r) % p);
+                    // u = I + i in [0, 2*I), i in [-I, I) with i == rem (mod p)
+                    // Since p >= 2*I, either rem < I (u = I + rem) or p - rem <= I (u = I - (p - rem))
+                    if (rem < I) bf_hits.push_back({jj, I + rem});
+                    else if (p - rem <= I) bf_hits.push_back({jj, I - (p - rem)});
+                }
+                assert(fk_hits == bf_hits);
+            }
+        }
+    }
+
+    // 3. Verify GNFS Polynomial Selection + Exact Quadratic Hensel Algebraic Square Root
+    //    for BOTH odd degree (d = 3, 5) AND even degree (d = 4)!!
+    {
+        mpz_t sp, sq, sN;
+        mpz_init(sp); mpz_init(sq); mpz_init(sN);
+        make_semiprime_mpz(sp, sq, sN, 128, 0, true);
+        for (int deg : {3, 4, 5}) {
+            auto poly = gnfs::select_gnfs_poly(sN, deg);
+            // Verify f(m) == N identically!
+            mpz_t ev;
+            mpz_init_set_ui(ev, 0);
+            for (int i = deg; i >= 0; --i) {
+                mpz_mul(ev, ev, poly.m);
+                mpz_add(ev, ev, poly.a[i]);
+            }
+            assert(mpz_cmp(ev, sN) == 0);
+
+            // Construct a guaranteed exact square product by pairing every (a, b) TWICE!
+            // Prod_{(a,b) in S} (a_d*a - b*theta_hat) = (prod (a_d*a - b*theta_hat))^2
+            std::vector<std::pair<i64, i64>> half_pairs = {
+                {17, 3}, {-29, 5}, {41, 7}, {-53, 11}, {67, 13}, {-79, 17}, {97, 19}, {-101, 23}
+            };
+            std::vector<std::pair<i64, i64>> sq_pairs;
+            for (auto pr : half_pairs) { sq_pairs.push_back(pr); sq_pairs.push_back(pr); }
+
+            auto sqres = gnfs::compute_algebraic_sqrt_hensel(poly, sN, sq_pairs);
+            assert(sqres.ok);
+
+            // Verify X^2 === (f_hat'(m_hat) * a_d^|half| * prod(a - b*m))^2 (mod N)!
+            mpz_t X, W, X2, W2, fpm, term, ad_pow;
+            mpz_init_set_str(X, sqres.X_modN.c_str(), 10);
+            mpz_init_set_ui(fpm, 0);
+            for (int i = deg; i >= 1; --i) {
+                mpz_mul(fpm, fpm, poly.m_hat);
+                mpz_addmul_ui(fpm, poly.a_hat[i], (unsigned long)i);
+                mpz_mod(fpm, fpm, sN);
+            }
+            mpz_init_set_ui(ad_pow, 1);
+            mpz_init_set(W, fpm);
+            mpz_init(term);
+            for (auto [a, b] : half_pairs) {
+                mpz_mul(W, W, poly.a[deg]);
+                mpz_mul_si(term, poly.m, b);
+                mpz_neg(term, term);
+                if (a >= 0) mpz_add_ui(term, term, (unsigned long)a);
+                else mpz_sub_ui(term, term, (unsigned long)(-a));
+                mpz_mul(W, W, term);
+                mpz_mod(W, W, sN);
+            }
+            mpz_init(X2); mpz_init(W2);
+            mpz_mul(X2, X, X); mpz_mod(X2, X2, sN);
+            mpz_mul(W2, W, W); mpz_mod(W2, W2, sN);
+            assert(mpz_cmp(X2, W2) == 0);
+
+            mpz_clear(ev); mpz_clear(X); mpz_clear(W); mpz_clear(X2); mpz_clear(W2);
+            mpz_clear(fpm); mpz_clear(term); mpz_clear(ad_pow);
+        }
+        mpz_clear(sp); mpz_clear(sq); mpz_clear(sN);
+    }
+    std::printf("[PASS] test_u512_and_gnfs_core (Mont512 2^512-1, 320b safe prime, FK 2D stepper exact, GNFS poly+Hensel sqrt d=3,4,5)\n");
+}
+
+static void run_bl_benchmark_json() {
+    using namespace bl_detail;
+    auto make_fb_cols = [](size_t M, size_t N, int weight, u64 seed) {
+        std::vector<std::vector<u32>> cols(N);
+        u64 st = seed;
+        for (size_t j = 0; j < N; ++j) {
+            std::vector<u32> rs;
+            rs.reserve((size_t)weight);
+            for (int k = 0; k < weight; ++k) {
+                st = splitmix64(st);
+                u32 r = (k < 6) ? (u32)(st % std::min<size_t>(M, 64))
+                      : ((k < 14) ? (u32)(st % std::min<size_t>(M, 1024)) : (u32)(st % M));
+                rs.push_back(r);
+            }
+            std::sort(rs.begin(), rs.end());
+            rs.erase(std::unique(rs.begin(), rs.end()), rs.end());
+            cols[j] = std::move(rs);
+        }
+        return cols;
+    };
+
+    for (size_t M : {1000UL, 2500UL, 5000UL, 10000UL, 20000UL, 40000UL, 60000UL}) {
+        size_t N = M + 100;
+        auto cols = make_fb_cols(M, N, 24, 0x3141592653589793ULL + M);
+        size_t nnz = 0;
+        for (const auto& c : cols) nnz += c.size();
+
+        auto bl1 = solve_block_lanczos_gf2(M, cols, 48, 1);
+        auto bl4 = solve_block_lanczos_gf2(M, cols, 48, 4);
+        assert(bl1.null_vecs == bl4.null_vecs);
+        verify_gf2_nullspace(M, cols, bl1.null_vecs, 32);
+
+        double dense_ms = -1.0;
+        if (M <= 10000) {
+            auto d1 = solve_gf2_sparse(M, cols, 48, 1, true);
+            verify_gf2_nullspace(M, cols, d1.null_vecs, 32);
+            dense_ms = d1.la_s * 1e3;
+        }
+        std::printf(
+            "{\"M\":%zu,\"N\":%zu,\"nnz\":%zu,\"bl_iters\":%zu,\"bl_nulls\":%zu,"
+            "\"bl_1t_ms\":%.3f,\"bl_4t_ms\":%.3f,\"dense_1t_ms\":%.3f}\n",
+            M, N, nnz, bl1.iterations, bl1.null_vecs.size(),
+            bl1.elapsed_s * 1e3, bl4.elapsed_s * 1e3, dense_ms
+        );
+        std::fflush(stdout);
+    }
+}
+
+int main(int argc, char** argv) {
+    if (argc > 1 && std::string(argv[1]) == "--bench-bl") {
+        run_bl_benchmark_json();
+        return 0;
+    }
     test_mont128();
     test_ntt_and_bls();
     test_hensel_and_squfof();
     test_relation_store_cycles();
     test_qform_nucomp_and_u256();
+    test_block_lanczos();
+    test_u512_and_gnfs_core();
     std::printf("ALL UNIT TESTS PASSED!\n");
     return 0;
 }

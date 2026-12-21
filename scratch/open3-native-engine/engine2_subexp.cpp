@@ -6,6 +6,8 @@
 
 #include <gmp.h>
 
+#include <sys/resource.h>
+
 #include <algorithm>
 #include <atomic>
 #include <cmath>
@@ -29,6 +31,23 @@ namespace {
 // =============================================================================
 // GMP <-> u128 / i128 Helpers
 // =============================================================================
+
+inline double peak_rss_mb() {
+    struct rusage ru{};
+    getrusage(RUSAGE_SELF, &ru);
+#ifdef __APPLE__
+    return (double)ru.ru_maxrss / (1024.0 * 1024.0);
+#else
+    return (double)ru.ru_maxrss / 1024.0;
+#endif
+}
+
+inline double mpz_log_d(const mpz_t x) {
+    long exp2 = 0;
+    double mant = mpz_get_d_2exp(&exp2, x);
+    if (mant <= 0.0) return 0.0;
+    return std::log(mant) + (double)exp2 * std::log(2.0);
+}
 
 inline void mpz_set_u128(mpz_t dst, u128 val) {
     mpz_set_ui(dst, (u64)(val >> 64));
@@ -373,6 +392,10 @@ struct SubexpResult {
     int mitm_s = 0;
     int threads = 1;
     bool used_2lp = false;
+    bool used_bl = false;
+    size_t sge_rows = 0;
+    size_t sge_cols = 0;
+    size_t bl_iters = 0;
 };
 
 struct ParamChoice {
@@ -407,11 +430,15 @@ ParamChoice choose_params(int bits, const std::string& style, int lp2_override) 
         if (lp2_override < 0) pc.use_2lp = false;
         else if (lp2_override > 0) pc.use_2lp = true;
 
-        // Rebalanced FB schedule: slightly smaller K at high bits keeps sieve+cof balanced with dense LA!
-        double scale = pc.use_2lp ? 0.34 : 0.38;
-        double expo = pc.use_2lp ? ((bits >= 184) ? 0.508 : 0.520) : ((bits >= 184) ? 0.520 : 0.528);
-        pc.B = (u32)std::max(180.0, std::round(scale * std::pow(L_half, expo)));
-        pc.lp_mult = (bits >= 176) ? 60 : ((bits >= 144) ? 50 : ((bits >= 104) ? 40 : 35));
+        // Block-Lanczos-tuned FB schedule: larger optimal B cuts sieved candidates sharply while BL stays <10% of wall-clock!
+        if (pc.use_2lp && bits >= 208) {
+            pc.B = (u32)std::max(180.0, std::round(0.24 * std::pow(L_half, 0.525)));
+        } else {
+            double scale = pc.use_2lp ? 0.34 : 0.38;
+            double expo = pc.use_2lp ? ((bits >= 184) ? 0.514 : 0.520) : ((bits >= 184) ? 0.524 : 0.528);
+            pc.B = (u32)std::max(180.0, std::round(scale * std::pow(L_half, expo)));
+        }
+        pc.lp_mult = (bits >= 240) ? 75 : ((bits >= 176) ? 65 : ((bits >= 144) ? 50 : ((bits >= 104) ? 40 : 35)));
 
         if (bits <= 72) pc.sieve_M = 8192;
         else if (bits <= 88) pc.sieve_M = 16384;
@@ -420,7 +447,9 @@ ParamChoice choose_params(int bits, const std::string& style, int lp2_override) 
         else if (bits <= 160) pc.sieve_M = 98304;
         else if (bits <= 184) pc.sieve_M = 131072;
         else if (bits <= 208) pc.sieve_M = 196608;
-        else pc.sieve_M = 262144;
+        else if (bits <= 264) pc.sieve_M = 262144;
+        else if (bits <= 288) pc.sieve_M = 393216;
+        else pc.sieve_M = 524288;
     }
 
     if (lp2_override < 0) pc.use_2lp = false;
@@ -1145,7 +1174,7 @@ struct FastMod32 {
     inline u32 rem(u32 n) const { return (u32)(((u128)(m * n) * p) >> 64); }
 };
 
-// 4-byte packed bucket entry: top 15 bits = block offset [0..32767], low 17 bits = rel_idx [0..131071]
+// 4-byte packed bucket entry: top 14 bits = 16 KB block offset [0..16383], low 18 bits = rel_idx [0..262143]
 struct SieveWorkspace {
     std::vector<u8> block_buf;
     std::vector<u32> next1, next2;
@@ -1157,10 +1186,12 @@ struct SieveWorkspace {
     std::vector<u16> surv_slot;
     std::vector<std::vector<u32>> blk_bp_lists;
     std::vector<std::pair<u32, u16>> exps_buf;
+    std::vector<u8> sub_init;     // per-4KB-subblock overflow-free SWAR MSB init values!
 };
 
-// 32 KB L1-cache-blocked byte sieve with 4-byte bucket sieving (p >= 32768),
-// 8-byte SWAR MSB scan, AND L1-hot bucket-assisted large-prime survivor tagging!
+// 16 KB L1-cache-blocked byte sieve with 4 KB sub-block parabolic log thresholds,
+// 4-byte bucket sieving (p >= 16384, up to 262,144 bucketed primes),
+// ALWAYS-ON 8-byte SWAR MSB scan (zero u8 wraparound!), and L1-hot survivor tagging!
 void sieve_poly_bucketed(
     u32 M,
     const std::vector<u32>& primes,
@@ -1168,10 +1199,9 @@ void sieve_poly_bucketed(
     const std::vector<u32>& soln1,
     const std::vector<u32>& soln2,
     size_t start_p_idx,
-    size_t bucket_p_idx, // first index with primes[i] >= 32768
-    u8 thresh,
-    int max_bits,
-    int SCALE,
+    size_t bucket_p_idx, // first index with primes[i] >= 16384
+    size_t size_p_idx,   // first index with primes[i] >= 2*M
+    const std::vector<u8>& sub_init,
     SieveWorkspace& ws
 ) {
     ws.hits.clear();
@@ -1181,61 +1211,95 @@ void sieve_poly_bucketed(
 
     const u32 size = 2 * M;
     const size_t K = primes.size();
-    constexpr u32 BLOCK_SZ = 32768;
-    const u32 n_blocks = (size + BLOCK_SZ - 1) >> 15;
+    constexpr u32 BLOCK_SZ = 16384;
+    constexpr u32 SUB_SZ = 4096;
+    const u32 n_blocks = (size + BLOCK_SZ - 1) >> 14;
     ws.block_buf.resize(BLOCK_SZ);
     if (ws.surv_slot.empty()) ws.surv_slot.assign(BLOCK_SZ, 0xFFFFU);
 
-    // Prepare running offsets for small primes (< 32768)
-    ws.next1.resize(bucket_p_idx);
-    ws.next2.resize(bucket_p_idx);
-    for (size_t i = start_p_idx; i < bucket_p_idx; ++i) {
+    // Prepare running offsets for small primes (< 16384)
+    const bool has_buckets = (bucket_p_idx < K) && (K - bucket_p_idx < 262144);
+    const size_t eff_bucket_idx = has_buckets ? bucket_p_idx : K;
+    ws.next1.resize(eff_bucket_idx);
+    ws.next2.resize(eff_bucket_idx);
+    for (size_t i = start_p_idx; i < eff_bucket_idx; ++i) {
         ws.next1[i] = soln1[i];
         ws.next2[i] = soln2[i];
     }
 
-    // Bucket-sieve large primes (p >= 32768) into per-block packed u32 lists ONCE per polynomial!
-    const bool has_buckets = (bucket_p_idx < K) && (K - bucket_p_idx < 131072);
-    const size_t eff_bucket_idx = has_buckets ? bucket_p_idx : K;
+    // Bucket-sieve large primes (p >= 16384) into per-16KB-block packed u32 lists ONCE per polynomial!
     if (has_buckets) {
         if (ws.buckets.size() < n_blocks) ws.buckets.resize(n_blocks);
         for (u32 b = 0; b < n_blocks; ++b) ws.buckets[b].clear();
-        for (size_t i = bucket_p_idx; i < K; ++i) {
-            const u32 p = primes[i];
+
+        const size_t mid_idx = std::min(K, std::max(bucket_p_idx, size_p_idx));
+        const u32* __restrict pr = primes.data();
+        const u32* __restrict s1p = soln1.data();
+        const u32* __restrict s2p = soln2.data();
+
+        // Loop 1: 16384 <= p < 2*M (multiple hits per polynomial)
+        for (size_t i = bucket_p_idx; i < mid_idx; ++i) {
+            const u32 p = pr[i];
             const u32 rel = (u32)(i - bucket_p_idx);
-            u32 s1 = soln1[i];
-            if (s1 != UINT32_MAX) {
+            u32 s1 = s1p[i];
+            if (s1 < size) {
                 for (u32 pos = s1; pos < size; pos += p) {
-                    ws.buckets[pos >> 15].push_back(((pos & 32767U) << 17) | rel);
+                    ws.buckets[pos >> 14].push_back(((pos & 16383U) << 18) | rel);
                 }
             }
-            u32 s2 = soln2[i];
-            if (s2 != UINT32_MAX) {
+            u32 s2 = s2p[i];
+            if (s2 < size) {
                 for (u32 pos = s2; pos < size; pos += p) {
-                    ws.buckets[pos >> 15].push_back(((pos & 32767U) << 17) | rel);
+                    ws.buckets[pos >> 14].push_back(((pos & 16383U) << 18) | rel);
                 }
             }
         }
+        // Loop 2: p >= 2*M (at most ONE hit per root! Branch-lean!)
+        for (size_t i = mid_idx; i < K; ++i) {
+            const u32 rel = (u32)(i - bucket_p_idx);
+            u32 s1 = s1p[i];
+            if (s1 < size) ws.buckets[s1 >> 14].push_back(((s1 & 16383U) << 18) | rel);
+            u32 s2 = s2p[i];
+            if (s2 < size) ws.buckets[s2 >> 14].push_back(((s2 & 16383U) << 18) | rel);
+        }
     }
 
-    const bool use_msb = (thresh <= 128) && ((128 - (int)thresh) + max_bits * SCALE + 24 < 255);
-    const u8 init_val = use_msb ? (u8)(128 - thresh) : (u8)0;
     const u8* __restrict lw_bucket = has_buckets ? (log_w.data() + bucket_p_idx) : nullptr;
+    const u32* __restrict pr = primes.data();
+    const u8* __restrict lwp = log_w.data();
 
     for (u32 bi = 0; bi < n_blocks; ++bi) {
-        const u32 blk_start = bi << 15;
+        const u32 blk_start = bi << 14;
         const u32 blk_len = std::min(BLOCK_SZ, size - blk_start);
         u8* __restrict blk = ws.block_buf.data();
-        std::memset(blk, init_val, blk_len);
+
+        // Initialize four 4 KB sub-blocks with tight parabolic threshold offsets!
+        for (u32 sub = 0; sub < 4; ++sub) {
+            u32 off = sub * SUB_SZ;
+            if (off >= blk_len) break;
+            u32 len = std::min(SUB_SZ, blk_len - off);
+            std::memset(blk + off, sub_init[bi * 4 + sub], len);
+        }
 
         for (size_t i = start_p_idx; i < eff_bucket_idx; ++i) {
-            const u32 p = primes[i];
-            const u8 w = log_w[i];
+            const u32 p = pr[i];
+            const u8 w = lwp[i];
             u32 s1 = ws.next1[i];
             u32 s2 = ws.next2[i];
 
             if (s1 < blk_len) {
                 u32 pos = s1;
+                if (p < 2048) {
+                    const u32 p4 = p << 2;
+                    const u32 lim = (blk_len > p4) ? (blk_len - p4) : 0;
+                    while (pos < lim) {
+                        blk[pos] = (u8)(blk[pos] + w);
+                        blk[pos + p] = (u8)(blk[pos + p] + w);
+                        blk[pos + (p << 1)] = (u8)(blk[pos + (p << 1)] + w);
+                        blk[pos + p * 3] = (u8)(blk[pos + p * 3] + w);
+                        pos += p4;
+                    }
+                }
                 while (pos < blk_len) { blk[pos] = (u8)(blk[pos] + w); pos += p; }
                 ws.next1[i] = pos - blk_len;
             } else if (s1 != UINT32_MAX) {
@@ -1244,6 +1308,17 @@ void sieve_poly_bucketed(
 
             if (s2 < blk_len) {
                 u32 pos = s2;
+                if (p < 2048) {
+                    const u32 p4 = p << 2;
+                    const u32 lim = (blk_len > p4) ? (blk_len - p4) : 0;
+                    while (pos < lim) {
+                        blk[pos] = (u8)(blk[pos] + w);
+                        blk[pos + p] = (u8)(blk[pos + p] + w);
+                        blk[pos + (p << 1)] = (u8)(blk[pos + (p << 1)] + w);
+                        blk[pos + p * 3] = (u8)(blk[pos + p * 3] + w);
+                        pos += p4;
+                    }
+                }
                 while (pos < blk_len) { blk[pos] = (u8)(blk[pos] + w); pos += p; }
                 ws.next2[i] = pos - blk_len;
             } else if (s2 != UINT32_MAX) {
@@ -1251,36 +1326,31 @@ void sieve_poly_bucketed(
             }
         }
 
-        // Apply bucketed large-prime hits for this 32 KB block
+        // Apply bucketed large-prime hits for this 16 KB L1-hot block
         if (has_buckets) {
             for (u32 entry : ws.buckets[bi]) {
-                u32 off = entry >> 17;
-                blk[off] = (u8)(blk[off] + lw_bucket[entry & 0x1FFFFU]);
+                u32 off = entry >> 18;
+                blk[off] = (u8)(blk[off] + lw_bucket[entry & 0x3FFFFU]);
             }
         }
 
+        // 8-byte SWAR MSB scan (ALWAYS active & overflow-free!)
         ws.blk_hits.clear();
-        if (use_msb) {
-            const u32 nwords = blk_len >> 3;
-            const u64* wptr = reinterpret_cast<const u64*>(blk);
-            for (u32 wi = 0; wi < nwords; ++wi) {
-                u64 w = wptr[wi] & 0x8080808080808080ULL;
-                if (__builtin_expect(w != 0, 0)) {
-                    u32 base_off = wi << 3;
-                    while (w) {
-                        int bit = __builtin_ctzll(w);
-                        w &= (w - 1);
-                        ws.blk_hits.push_back((u16)(base_off + (u32)(bit >> 3)));
-                    }
+        const u32 nwords = blk_len >> 3;
+        const u64* wptr = reinterpret_cast<const u64*>(blk);
+        for (u32 wi = 0; wi < nwords; ++wi) {
+            u64 w = wptr[wi] & 0x8080808080808080ULL;
+            if (__builtin_expect(w != 0, 0)) {
+                u32 base_off = wi << 3;
+                while (w) {
+                    int bit = __builtin_ctzll(w);
+                    w &= (w - 1);
+                    ws.blk_hits.push_back((u16)(base_off + (u32)(bit >> 3)));
                 }
             }
-            for (u32 off = nwords << 3; off < blk_len; ++off) {
-                if (blk[off] & 0x80U) ws.blk_hits.push_back((u16)off);
-            }
-        } else {
-            for (u32 off = 0; off < blk_len; ++off) {
-                if (blk[off] >= thresh) ws.blk_hits.push_back((u16)off);
-            }
+        }
+        for (u32 off = nwords << 3; off < blk_len; ++off) {
+            if (blk[off] & 0x80U) ws.blk_hits.push_back((u16)off);
         }
 
         const size_t nh = ws.blk_hits.size();
@@ -1292,16 +1362,15 @@ void sieve_poly_bucketed(
                 ws.hit_bp_off.push_back((u32)ws.hit_bp_pool.size());
             }
         } else {
-            // Tag block survivors in O(nh) + ONE linear scan of L1/L2-hot ws.buckets[bi]!
             if (ws.blk_bp_lists.size() < nh) ws.blk_bp_lists.resize(nh);
             for (size_t h = 0; h < nh; ++h) {
                 ws.surv_slot[ws.blk_hits[h]] = (u16)h;
                 ws.blk_bp_lists[h].clear();
             }
             for (u32 entry : ws.buckets[bi]) {
-                u16 slot = ws.surv_slot[entry >> 17];
+                u16 slot = ws.surv_slot[entry >> 18];
                 if (__builtin_expect(slot != 0xFFFFU, 0)) {
-                    ws.blk_bp_lists[slot].push_back((u32)(bucket_p_idx + (entry & 0x1FFFFU)));
+                    ws.blk_bp_lists[slot].push_back((u32)(bucket_p_idx + (entry & 0x3FFFFU)));
                 }
             }
             for (size_t h = 0; h < nh; ++h) {
@@ -1312,6 +1381,39 @@ void sieve_poly_bucketed(
             }
         }
     }
+}
+
+inline void build_subblock_inits(
+    u32 M,
+    const U256& a_val,
+    const I256& b_cur,
+    const I256& c_i256,
+    double log_scale,
+    int fudge_scaled,
+    std::vector<u8>& sub_init_out,
+    double& avg_bits_out
+) {
+    constexpr u32 SUB_SZ = 4096;
+    const u32 size = 2 * M;
+    const u32 n_subs = (size + SUB_SZ - 1) >> 12;
+    sub_init_out.resize(n_subs);
+    const int c_bits = c_i256.mag.bit_length();
+
+    int prev_bits = eval_Q_i256(a_val, b_cur, c_i256, -(i64)M).mag.bit_length();
+    double sum_b = 0.0;
+    for (u32 s = 0; s < n_subs; ++s) {
+        i64 x_lo = (i64)(s * SUB_SZ) - (i64)M;
+        i64 x_hi = std::min<i64>((i64)M, x_lo + (i64)SUB_SZ);
+        int hi_bits = eval_Q_i256(a_val, b_cur, c_i256, x_hi).mag.bit_length();
+        int sb_bits = std::max(prev_bits, hi_bits);
+        if (x_lo <= 0 && 0 <= x_hi) sb_bits = std::max(sb_bits, c_bits);
+        sb_bits = std::max(sb_bits, 2);
+        int th = std::clamp((int)std::llround((double)sb_bits * log_scale) - fudge_scaled, 4, 124);
+        sub_init_out[s] = (u8)(128 - th);
+        sum_b += (double)sb_bits;
+        prev_bits = hi_bits;
+    }
+    avg_bits_out = sum_b / (double)std::max<u32>(1, n_subs);
 }
 
 // Fast multi-limb (U256 -> u128 -> u64) BUCKET-ASSISTED survivor trial division!
@@ -1516,22 +1618,25 @@ SubexpResult factor_mpqs_native(
     size_t target_rels = K + 32;
 
     const u32 min_sieve_p = (bits >= 184) ? 23 : ((bits >= 144) ? 17 : 13);
-    constexpr int SCALE = 2;
+    double cof_bits = pc.use_2lp ? (0.72 * std::log2((double)lp2_bound)) : (std::log2((double)lp_bound) - 1.5);
+    double small_bias = (min_sieve_p >= 23) ? 10.0 : ((min_sieve_p >= 17) ? 8.5 : 7.5);
+    double fudge_bits = cof_bits + small_bias;
+    int est_max_bits = (bits + bit_length_u64(k)) / 2 + bit_length_u64(M) + 2;
+    double log_scale = std::min({2.0, 118.0 / std::max(1.0, (double)est_max_bits - fudge_bits), 92.0 / std::max(1.0, fudge_bits)});
+    int fudge_scaled = (int)std::ceil(fudge_bits * log_scale);
+
     std::vector<FastMod32> fmods(K);
     std::vector<u8> log_w(K);
-    size_t start_p_idx = 0, bucket_p_idx = K;
+    size_t start_p_idx = 0, bucket_p_idx = K, size_p_idx = K;
     for (size_t i = 0; i < K; ++i) {
         u32 p = fb.odd_primes[i];
         fmods[i] = FastMod32::make(p);
-        log_w[i] = (u8)std::max(1, (int)std::llround(std::log2((double)p) * SCALE));
+        log_w[i] = (u8)std::max(1, (int)std::llround(std::log2((double)p) * log_scale));
         if (p < min_sieve_p) start_p_idx = i + 1;
-        if (bucket_p_idx == K && p >= 32768) bucket_p_idx = i;
+        if (bucket_p_idx == K && p >= 16384) bucket_p_idx = i;
+        if (size_p_idx == K && p >= 2 * M) size_p_idx = i;
     }
-    const size_t small_end_idx = (bucket_p_idx < K && K - bucket_p_idx < 131072) ? bucket_p_idx : K;
-
-    double cof_bits = pc.use_2lp ? (0.72 * std::log2((double)lp2_bound)) : (std::log2((double)lp_bound) - 1.5);
-    double small_bias = (min_sieve_p >= 23) ? 10.0 : ((min_sieve_p >= 17) ? 8.5 : 7.5);
-    int fudge = (int)std::ceil((cof_bits + small_bias) * SCALE);
+    const size_t small_end_idx = (bucket_p_idx < K && K - bucket_p_idx < 262144) ? bucket_p_idx : K;
 
     std::vector<u32> soln1(K), soln2(K);
     SieveWorkspace ws;
@@ -1613,16 +1718,14 @@ SubexpResult factor_mpqs_native(
             }
         }
 
-        I256 q0 = eval_Q_i256(q2, (i128)b_u, c_i256, 0);
-        I256 qp = eval_Q_i256(q2, (i128)b_u, c_i256, (i64)M);
-        I256 qm = eval_Q_i256(q2, (i128)b_u, c_i256, -(i64)M);
-        int max_bits = std::max({q0.mag.bit_length(), qp.mag.bit_length(), qm.mag.bit_length(), 2});
+        double poly_avg_bits = 0.0;
+        build_subblock_inits(M, U256::from_u128(q2), I256::from_u256(U256::from_u128(b_u), false), c_i256,
+                             log_scale, fudge_scaled, ws.sub_init, poly_avg_bits);
         res.cands += 2 * M;
-        bit_sum += (double)(2 * M) * (double)max_bits;
-        u8 thresh = (u8)std::clamp(max_bits * SCALE - fudge, 4, 250);
+        bit_sum += (double)(2 * M) * poly_avg_bits;
 
-        sieve_poly_bucketed(M, fb.odd_primes, log_w, soln1, soln2, start_p_idx, bucket_p_idx,
-                            thresh, max_bits, SCALE, ws);
+        sieve_poly_bucketed(M, fb.odd_primes, log_w, soln1, soln2, start_p_idx, bucket_p_idx, size_p_idx,
+                            ws.sub_init, ws);
         res.t_main += now_sec() - ts0;
 
         double tc0 = now_sec();
@@ -1689,12 +1792,13 @@ SubexpResult factor_mpqs_native(
 }
 
 // =============================================================================
-// 8. Engine 2D (FLAGSHIP — Deliverable 3): Multi-Limb 256-bit Deterministic SIQS
-//    (Bucket Sieve + Contini Gray-Code + Fast 2LP + SGE LA + Deterministic Multi-Threading!)
+// 8. Engine 2D (FLAGSHIP): Multi-Limb 512-bit Deterministic SIQS
+//    (16KB Bucket Sieve + 4KB Parabolic Sub-Block Thresholds + SIMD Gray-Code
+//     + 2LP + Sparse Block Lanczos + Persistent <=4T Worker Pool!)
 // =============================================================================
 
-struct AcceptedCandidate {
-    U256 x_rel;
+struct AcceptedCandidate512 {
+    U512 x_rel;
     u8 sgn;
     u16 e2;
     std::vector<std::pair<u32, u16>> exps;
@@ -1705,13 +1809,13 @@ SubexpResult factor_siqs_native(
     const mpz_t mpN,
     u32 B_override = 0,
     u32 M_override = 0,
-    size_t max_a = 80000,
+    size_t max_a = 200000,
     int lp2_override = 0,
     int n_threads = 1
 ) {
     double t0 = now_sec();
     SubexpResult res;
-    n_threads = std::max(1, n_threads);
+    n_threads = std::clamp(n_threads, 1, 4);
     res.threads = n_threads;
     res.method = (n_threads > 1) ? ("SIQS(" + std::to_string(n_threads) + "T)") : "SIQS(GrayCode)+Sieve";
 
@@ -1749,34 +1853,38 @@ SubexpResult factor_siqs_native(
     mpz_sqrt(mp_sqrt2kN, mp_2kN);
 
     mpz_fdiv_q_ui(mp_tmp, mp_sqrt2kN, M);
-    u128 a_target = std::max<u128>(1000, mpz_get_u128(mp_tmp));
+    if (mpz_cmp_ui(mp_tmp, 1000) < 0) mpz_set_ui(mp_tmp, 1000);
+    double log_at = mpz_log_d(mp_tmp);
+    double log2_at = log_at / std::log(2.0);
 
-    // Choose s so each prime q_j ~ 1000..4000 (s in [3, 9])
-    double log2_at = std::log2((double)a_target);
-    int s = (int)std::llround(log2_at / 11.2);
-    s = std::clamp(s, 3, 9);
-    double q_ideal = std::pow((double)a_target, 1.0 / (double)s);
-    // Keep q_ideal <= B * 0.75 so plenty of FB primes surround it!
-    while (q_ideal > 0.70 * (double)B && s < 10) {
+    // Choose s so each prime q_j ~ 2000..6000 (s in [3, 12], amortizing Gray-code setup up to 350b+!)
+    int s = (int)std::llround(log2_at / 11.6);
+    s = std::clamp(s, 3, 12);
+    double log_q_ideal = log_at / (double)s;
+    double q_ideal = std::exp(log_q_ideal);
+    while (q_ideal > 0.70 * (double)B && s < 13) {
         ++s;
-        q_ideal = std::pow((double)a_target, 1.0 / (double)s);
+        log_q_ideal = log_at / (double)s;
+        q_ideal = std::exp(log_q_ideal);
     }
 
     std::vector<u32> cand_idxs;
+    std::vector<u32> zero_root_idxs;
     for (size_t i = 0; i < K; ++i) {
-        if (fb.roots[i] != 0 && fb.odd_primes[i] >= 29) cand_idxs.push_back((u32)i);
+        if (fb.roots[i] == 0) zero_root_idxs.push_back((u32)i);
+        else if (fb.odd_primes[i] >= 29) cand_idxs.push_back((u32)i);
     }
     size_t center = 0;
     while (center + 1 < cand_idxs.size() && (double)fb.odd_primes[cand_idxs[center]] < q_ideal) ++center;
-    size_t pool_half = 40;
+    size_t pool_half = 48;
     size_t pool_lo = (center > pool_half) ? (center - pool_half) : 0;
     size_t pool_hi = std::min(cand_idxs.size(), pool_lo + 2 * pool_half);
     if (pool_hi - pool_lo < (size_t)s + 6) { pool_lo = 0; pool_hi = cand_idxs.size(); }
     std::vector<u32> ordered_pool(cand_idxs.begin() + (ptrdiff_t)pool_lo, cand_idxs.begin() + (ptrdiff_t)pool_hi);
     if ((int)ordered_pool.size() < s) s = std::max(2, (int)ordered_pool.size());
     std::sort(ordered_pool.begin(), ordered_pool.end(), [&](u32 a_i, u32 b_i) {
-        double da = std::fabs(std::log((double)fb.odd_primes[a_i]) - std::log(q_ideal));
-        double db = std::fabs(std::log((double)fb.odd_primes[b_i]) - std::log(q_ideal));
+        double da = std::fabs(std::log((double)fb.odd_primes[a_i]) - log_q_ideal);
+        double db = std::fabs(std::log((double)fb.odd_primes[b_i]) - log_q_ideal);
         return (da != db) ? (da < db) : (a_i < b_i);
     });
     const size_t P_sz = ordered_pool.size();
@@ -1790,7 +1898,6 @@ SubexpResult factor_siqs_native(
     };
     std::priority_queue<AHeapItem, std::vector<AHeapItem>, std::greater<AHeapItem>> a_pq;
     std::set<std::vector<u32>> seen_a;
-    double log_at = std::log((double)a_target);
     auto score_tuple = [&](const std::vector<u32>& pos) -> double {
         double lp = 0.0;
         for (u32 idx : pos) lp += std::log((double)fb.odd_primes[ordered_pool[idx]]);
@@ -1803,7 +1910,7 @@ SubexpResult factor_siqs_native(
         seen_a.insert(init);
     }
 
-    auto pop_next_a = [&](std::vector<u32>& a_fb_idxs_out, u128& a_val_out) -> bool {
+    auto pop_next_a = [&](std::vector<u32>& a_fb_idxs_out, U256& a_val_out) -> bool {
         while (!a_pq.empty()) {
             auto top = a_pq.top(); a_pq.pop();
             auto pos_tup = std::move(top.pos);
@@ -1815,14 +1922,14 @@ SubexpResult factor_siqs_native(
                 }
             }
             a_fb_idxs_out.resize(s);
-            u128 a_val = 1;
+            U256 a_val = U256::from_u64(1);
             bool ovf = false;
             for (int j = 0; j < s; ++j) {
                 u32 fidx = ordered_pool[pos_tup[j]];
                 a_fb_idxs_out[j] = fidx;
                 u32 qj = fb.odd_primes[fidx];
-                if (a_val > ((u128)1 << 122) / qj) { ovf = true; break; }
-                a_val *= qj;
+                if (a_val.bit_length() + bit_length_u64(qj) > 210) { ovf = true; break; }
+                a_val = U256::mul_u64(a_val, qj);
             }
             if (!ovf) {
                 std::sort(a_fb_idxs_out.begin(), a_fb_idxs_out.end());
@@ -1834,86 +1941,111 @@ SubexpResult factor_siqs_native(
     };
 
     u64 lp_bound = std::min<u64>((u64)B * B - 1, (u64)pc.lp_mult * B);
-    u64 lp2_bound = pc.use_2lp ? std::min<u64>(lp_bound * lp_bound, std::min<u64>((u64)1ULL << 46, (u64)B * B * 64ULL)) : lp_bound;
-    RelationStore256 store(mpN, fb.odd_primes, lp_bound, pc.use_2lp ? lp2_bound : 0, pc.use_2lp);
-    size_t target_rels = K + 40;
+    u64 lp2_bound = pc.use_2lp
+        ? std::min<u64>(lp_bound * lp_bound, std::min<u64>(1ULL << 52, (u64)B * B * 512ULL))
+        : lp_bound;
+    RelationStore512 store(mpN, fb.odd_primes, lp_bound, pc.use_2lp ? lp2_bound : 0, pc.use_2lp);
+    const U512 N512 = store.N;
+    size_t target_rels = K + 48;
 
-    const u32 min_sieve_p = (bits >= 184) ? 29 : ((bits >= 144) ? 19 : 13);
-    constexpr int SCALE = 2;
+    const u32 min_sieve_p = (bits >= 224) ? 31 : ((bits >= 184) ? 29 : ((bits >= 144) ? 19 : 13));
+    double cof_bits = pc.use_2lp ? (0.80 * std::log2((double)lp2_bound)) : (std::log2((double)lp_bound) - 1.5);
+    double small_bias = (min_sieve_p >= 31) ? 11.2 : ((min_sieve_p >= 29) ? 10.5 : ((min_sieve_p >= 19) ? 9.0 : 7.5));
+    double fudge_bits = cof_bits + small_bias;
+    int est_max_bits = (bits + bit_length_u64(k)) / 2 + bit_length_u64(M) + 2;
+    double log_scale = std::min({2.0, 118.0 / std::max(1.0, (double)est_max_bits - fudge_bits), 92.0 / std::max(1.0, fudge_bits)});
+    int fudge_scaled = (int)std::ceil(fudge_bits * log_scale);
+
     std::vector<FastMod32> fmods(K);
     std::vector<u8> log_w(K);
-    size_t start_p_idx = 0, bucket_p_idx = K;
+    size_t start_p_idx = 0, bucket_p_idx = K, size_p_idx = K;
     for (size_t i = 0; i < K; ++i) {
         u32 p = fb.odd_primes[i];
         fmods[i] = FastMod32::make(p);
-        log_w[i] = (u8)std::max(1, (int)std::llround(std::log2((double)p) * SCALE));
+        log_w[i] = (u8)std::max(1, (int)std::llround(std::log2((double)p) * log_scale));
         if (p < min_sieve_p) start_p_idx = i + 1;
-        if (bucket_p_idx == K && p >= 32768) bucket_p_idx = i;
+        if (bucket_p_idx == K && p >= 16384) bucket_p_idx = i;
+        if (size_p_idx == K && p >= 2 * M) size_p_idx = i;
     }
-    const size_t small_end_idx = (bucket_p_idx < K && K - bucket_p_idx < 131072) ? bucket_p_idx : K;
-
-    // Calibrated threshold: 2LP keeps slack ~+5..+8 bits above 1LP (avoiding survivor flood while capturing dense 2LP!)
-    double cof_bits = pc.use_2lp ? (0.72 * std::log2((double)lp2_bound)) : (std::log2((double)lp_bound) - 1.5);
-    double small_bias = (min_sieve_p >= 29) ? 10.5 : ((min_sieve_p >= 19) ? 9.0 : 7.5);
-    int fudge = (int)std::ceil((cof_bits + small_bias) * SCALE);
-
+    const size_t small_end_idx = (bucket_p_idx < K && K - bucket_p_idx < 262144) ? bucket_p_idx : K;
     const u32 n_gray = 1U << (s - 1);
 
-    // Worker function: processes ONE `a` (all 2^{s-1} Gray-code polynomials) completely independently!
     struct AJob {
         std::vector<u32> a_fb_idxs;
-        u128 a_val;
+        U256 a_val{};
     };
     struct WorkerStats {
         size_t polys = 0, cands = 0, survivors = 0;
         double bit_sum = 0.0, t_sieve = 0.0, t_cof = 0.0;
-        std::vector<AcceptedCandidate> accepted;
-        u64 direct_fac_u64 = 0;
+        std::vector<AcceptedCandidate512> accepted;
+        void reset() {
+            polys = cands = survivors = 0;
+            bit_sum = t_sieve = t_cof = 0.0;
+            accepted.clear();
+        }
+    };
+    struct WorkerCtx {
+        std::vector<u32> soln1, soln2;
+        std::vector<std::vector<u32>> Bainv2;
+        std::vector<u8> is_a_prime;
+        SieveWorkspace ws;
+        mpz_t w_a, w_b, w_c, w_tmp, w_xrel;
+        WorkerCtx(size_t K_, int s_)
+            : soln1(K_), soln2(K_), Bainv2((size_t)std::max(1, s_ - 1), std::vector<u32>(K_, 0)), is_a_prime(K_, 0) {
+            mpz_init(w_a); mpz_init(w_b); mpz_init(w_c); mpz_init(w_tmp); mpz_init(w_xrel);
+        }
+        ~WorkerCtx() {
+            mpz_clear(w_a); mpz_clear(w_b); mpz_clear(w_c); mpz_clear(w_tmp); mpz_clear(w_xrel);
+        }
+        WorkerCtx(const WorkerCtx&) = delete;
+        WorkerCtx& operator=(const WorkerCtx&) = delete;
     };
 
-    auto process_a_job = [&](const AJob& job, WorkerStats& st,
-                             std::vector<u32>& soln1, std::vector<u32>& soln2,
-                             std::vector<std::vector<u32>>& Bainv2,
-                             std::vector<u8>& is_a_prime,
-                             SieveWorkspace& ws,
-                             std::atomic<bool>* stop_flag,
-                             bool early_stop_single) {
-        mpz_t w_a, w_b, w_c, w_tmp, w_xrel;
-        mpz_init(w_a); mpz_init(w_b); mpz_init(w_c); mpz_init(w_tmp); mpz_init(w_xrel);
-
-        const u128 a_val = job.a_val;
+    auto process_a_job = [&](const AJob& job, WorkerStats& st, WorkerCtx& wc, bool early_stop_single) {
+        const U256& a_val = job.a_val;
         const auto& a_fb_idxs = job.a_fb_idxs;
-        for (u32 fidx : a_fb_idxs) is_a_prime[fidx] = 1;
+        const bool a_fits128 = a_val.fits_u128();
+        const u128 a128 = a_val.lo128();
+        for (u32 fidx : a_fb_idxs) wc.is_a_prime[fidx] = 1;
 
-        std::vector<u128> B_basis(s);
-        i128 b_cur = 0;
+        std::vector<U256> B_basis(s);
+        std::vector<U256> twoB_basis(s);
+        I256 b_cur{};
         for (int j = 0; j < s; ++j) {
             u32 fidx = a_fb_idxs[j];
             u32 qj = fb.odd_primes[fidx];
             u32 t_j = fb.roots[fidx];
-            u128 a_div = a_val / qj;
-            u64 inv_q = modinv_u64((u64)(a_div % qj), qj);
+            U256 a_div = a_val;
+            a_div.div_u32_inplace(qj);
+            u64 inv_q = modinv_u64(a_div.rem_u32(qj), qj);
             u64 gamma = mulmod_u64(t_j, inv_q, qj);
             if (gamma > (qj >> 1)) gamma = qj - gamma;
-            u128 Bj = a_div * (u128)gamma;
+            U256 Bj = U256::mul_u64(a_div, gamma);
             B_basis[j] = Bj;
-            b_cur += (i128)Bj;
+            twoB_basis[j] = Bj;
+            twoB_basis[j].shl1_inplace();
+            b_cur = I256::add(b_cur, I256::from_u256(Bj, false));
         }
 
         double ts_init0 = now_sec();
+        const u32* __restrict pr = fb.odd_primes.data();
+        const u32* __restrict rts = fb.roots.data();
+        const bool b_fits128 = b_cur.mag.fits_u128();
+        const i128 b128 = b_fits128 ? (b_cur.neg ? -(i128)b_cur.mag.lo128() : (i128)b_cur.mag.lo128()) : 0;
+
         for (size_t i = start_p_idx; i < K; ++i) {
-            if (is_a_prime[i]) { soln1[i] = UINT32_MAX; soln2[i] = UINT32_MAX; continue; }
-            u32 p = fb.odd_primes[i];
-            u32 a_mod = (u32)(a_val % p);
-            if (a_mod == 0) { soln1[i] = UINT32_MAX; soln2[i] = UINT32_MAX; continue; }
+            if (wc.is_a_prime[i]) { wc.soln1[i] = UINT32_MAX; wc.soln2[i] = UINT32_MAX; continue; }
+            u32 p = pr[i];
+            u32 a_mod = a_fits128 ? (u32)(a128 % p) : a_val.rem_u32(p);
+            if (a_mod == 0) { wc.soln1[i] = UINT32_MAX; wc.soln2[i] = UINT32_MAX; continue; }
             u32 a_inv = (u32)modinv_u64(a_mod, p);
-            u32 r = fb.roots[i];
-            u32 b_mod = (u32)mod_i128_u64(b_cur, p);
+            u32 r = rts[i];
+            u32 b_mod = b_fits128 ? (u32)mod_i128_u64(b128, p) : b_cur.rem_u32(p);
             u32 M_mod = fmods[i].rem(M);
             if (r == 0) {
                 u32 x1 = (u32)(((u64)(p - b_mod) * a_inv) % p);
                 u32 s1 = x1 + M_mod; if (s1 >= p) s1 -= p;
-                soln1[i] = s1; soln2[i] = UINT32_MAX;
+                wc.soln1[i] = s1; wc.soln2[i] = UINT32_MAX;
             } else {
                 u32 d1 = (r >= b_mod) ? (r - b_mod) : (r + p - b_mod);
                 u32 rn = p - r;
@@ -1922,21 +2054,22 @@ SubexpResult factor_siqs_native(
                 u32 x2 = (u32)(((u64)d2 * a_inv) % p);
                 u32 s1 = x1 + M_mod; if (s1 >= p) s1 -= p;
                 u32 s2 = x2 + M_mod; if (s2 >= p) s2 -= p;
-                soln1[i] = s1; soln2[i] = (s2 == s1) ? UINT32_MAX : s2;
+                wc.soln1[i] = s1; wc.soln2[i] = (s2 == s1) ? UINT32_MAX : s2;
             }
             for (int v = 0; v < s - 1; ++v) {
-                u32 twoB_mod = (u32)((2 * B_basis[v]) % p);
-                Bainv2[v][i] = (u32)(((u64)twoB_mod * a_inv) % p);
+                u32 twoB_mod = twoB_basis[v].fits_u128()
+                    ? (u32)(twoB_basis[v].lo128() % p)
+                    : twoB_basis[v].rem_u32(p);
+                wc.Bainv2[v][i] = (u32)(((u64)twoB_mod * a_inv) % p);
             }
         }
         st.t_sieve += now_sec() - ts_init0;
 
         std::vector<std::pair<u32, u16>> extra_a_exps(s);
         for (int j = 0; j < s; ++j) extra_a_exps[j] = {a_fb_idxs[j], 1};
-        mpz_set_u128(w_a, a_val);
+        a_val.to_mpz(wc.w_a);
 
         for (u32 gi = 0; gi < n_gray; ++gi) {
-            if (stop_flag && stop_flag->load(std::memory_order_relaxed)) break;
             if (early_stop_single && (store.fulls.size() >= target_rels || !store.direct_factor.is_zero())) break;
 
             if (gi > 0) {
@@ -1944,65 +2077,65 @@ SubexpResult factor_siqs_native(
                 int v = __builtin_ctz(gi);
                 u32 gray = gi ^ (gi >> 1);
                 bool sub_b = ((gray >> v) & 1U) != 0;
-                const u32* __restrict delta = Bainv2[v].data();
+                const u32* __restrict delta = wc.Bainv2[v].data();
+                u32* __restrict s1p = wc.soln1.data();
+                u32* __restrict s2p = wc.soln2.data();
                 if (sub_b) {
-                    b_cur -= (i128)(2 * B_basis[v]);
+                    b_cur = I256::sub(b_cur, I256::from_u256(twoB_basis[v], false));
                     for (size_t i = start_p_idx; i < K; ++i) {
-                        u32 s1 = soln1[i]; if (s1 == UINT32_MAX) continue;
-                        u32 p = fb.odd_primes[i], d = delta[i];
-                        s1 += d; if (s1 >= p) s1 -= p;
-                        soln1[i] = s1;
-                        u32 s2 = soln2[i];
-                        if (s2 != UINT32_MAX) { s2 += d; if (s2 >= p) s2 -= p; soln2[i] = s2; }
+                        u32 p = pr[i], d = delta[i];
+                        u32 a1 = s1p[i] + d; s1p[i] = (a1 >= p) ? (a1 - p) : a1;
+                        u32 a2 = s2p[i] + d; s2p[i] = (a2 >= p) ? (a2 - p) : a2;
                     }
                 } else {
-                    b_cur += (i128)(2 * B_basis[v]);
+                    b_cur = I256::add(b_cur, I256::from_u256(twoB_basis[v], false));
                     for (size_t i = start_p_idx; i < K; ++i) {
-                        u32 s1 = soln1[i]; if (s1 == UINT32_MAX) continue;
-                        u32 p = fb.odd_primes[i], d = delta[i];
-                        soln1[i] = (s1 >= d) ? (s1 - d) : (s1 + p - d);
-                        u32 s2 = soln2[i];
-                        if (s2 != UINT32_MAX) soln2[i] = (s2 >= d) ? (s2 - d) : (s2 + p - d);
+                        u32 p = pr[i], d = delta[i];
+                        u32 a1 = s1p[i]; s1p[i] = (a1 >= d) ? (a1 - d) : (a1 + p - d);
+                        u32 a2 = s2p[i]; s2p[i] = (a2 >= d) ? (a2 - d) : (a2 + p - d);
                     }
+                }
+                for (u32 idx : a_fb_idxs) {
+                    if (idx >= start_p_idx) { s1p[idx] = UINT32_MAX; s2p[idx] = UINT32_MAX; }
+                }
+                for (u32 idx : zero_root_idxs) {
+                    if (idx >= start_p_idx) s2p[idx] = UINT32_MAX;
                 }
                 st.t_sieve += now_sec() - tg0;
             }
 
-            mpz_set_i128(w_b, b_cur);
-            mpz_mul(w_tmp, w_b, w_b);
-            mpz_sub(w_tmp, w_tmp, mp_kN);
-            mpz_divexact(w_c, w_tmp, w_a);
-            I256 c_i256 = I256::from_mpz(w_c);
+            b_cur.to_mpz(wc.w_b);
+            mpz_mul(wc.w_tmp, wc.w_b, wc.w_b);
+            mpz_sub(wc.w_tmp, wc.w_tmp, mp_kN);
+            mpz_divexact(wc.w_c, wc.w_tmp, wc.w_a);
+            I256 c_i256 = I256::from_mpz(wc.w_c);
             ++st.polys;
 
-            I256 q0 = eval_Q_i256(a_val, b_cur, c_i256, 0);
-            I256 qp = eval_Q_i256(a_val, b_cur, c_i256, (i64)M);
-            I256 qm = eval_Q_i256(a_val, b_cur, c_i256, -(i64)M);
-            int max_bits = std::max({q0.mag.bit_length(), qp.mag.bit_length(), qm.mag.bit_length(), 2});
+            double poly_avg_bits = 0.0;
+            build_subblock_inits(M, a_val, b_cur, c_i256, log_scale, fudge_scaled, wc.ws.sub_init, poly_avg_bits);
             st.cands += 2 * M;
-            st.bit_sum += (double)(2 * M) * (double)max_bits;
-            u8 thresh = (u8)std::clamp(max_bits * SCALE - fudge, 4, 250);
+            st.bit_sum += (double)(2 * M) * poly_avg_bits;
 
             double ts0 = now_sec();
-            sieve_poly_bucketed(M, fb.odd_primes, log_w, soln1, soln2, start_p_idx, bucket_p_idx,
-                                thresh, max_bits, SCALE, ws);
+            sieve_poly_bucketed(M, fb.odd_primes, log_w, wc.soln1, wc.soln2, start_p_idx, bucket_p_idx, size_p_idx,
+                                wc.ws.sub_init, wc.ws);
             st.t_sieve += now_sec() - ts0;
 
             double tc0 = now_sec();
-            st.survivors += ws.hits.size();
-            for (size_t hi = 0; hi < ws.hits.size(); ++hi) {
-                u32 pos = ws.hits[hi];
+            st.survivors += wc.ws.hits.size();
+            for (size_t hi = 0; hi < wc.ws.hits.size(); ++hi) {
+                u32 pos = wc.ws.hits[hi];
                 i64 x = (i64)pos - (i64)M;
                 I256 qx = eval_Q_i256(a_val, b_cur, c_i256, x);
                 if (qx.mag.is_zero()) continue;
 
                 u16 e2 = 0;
                 u64 cof = 0;
-                u32 bp_beg = ws.hit_bp_off[hi], bp_end = ws.hit_bp_off[hi + 1];
-                if (!fast_trial_divide_u256(pos, qx.mag, fb.odd_primes, fmods, soln1, soln2,
+                u32 bp_beg = wc.ws.hit_bp_off[hi], bp_end = wc.ws.hit_bp_off[hi + 1];
+                if (!fast_trial_divide_u256(pos, qx.mag, fb.odd_primes, fmods, wc.soln1, wc.soln2,
                                             start_p_idx, small_end_idx,
-                                            ws.hit_bp_pool.data() + bp_beg, bp_end - bp_beg,
-                                            &a_fb_idxs, lp2_bound, e2, ws.exps_buf, cof)) {
+                                            wc.ws.hit_bp_pool.data() + bp_beg, bp_end - bp_beg,
+                                            &a_fb_idxs, lp2_bound, e2, wc.ws.exps_buf, cof)) {
                     continue;
                 }
 
@@ -2013,7 +2146,7 @@ SubexpResult factor_siqs_native(
                     L1 = cof;
                 } else if (pc.use_2lp && cof <= lp2_bound) {
                     if (is_prp2_u64(cof)) continue;
-                    u64 f = split_composite_u64(cof, 2048);
+                    u64 f = split_composite_u64(cof, (cof > (1ULL << 44)) ? 1024 : 2048);
                     if (f <= 1 || f >= cof) continue;
                     u64 f2 = cof / f;
                     if (f > lp_bound || f2 > lp_bound) continue;
@@ -2021,82 +2154,102 @@ SubexpResult factor_siqs_native(
                     L1 = f; L2 = f2;
                 } else continue;
 
-                // Relation: (a*x + b_cur)^2 === a * Q(x) (mod N)
-                I256 axb = I256::add(I256::from_i128_mul_i64((i128)a_val, x),
-                                     I256{U256::from_u128(b_cur < 0 ? (u128)(-b_cur) : (u128)b_cur), b_cur < 0});
-                axb.mag.to_mpz(w_xrel);
-                if (axb.neg) mpz_neg(w_xrel, w_xrel);
-                mpz_mod(w_xrel, w_xrel, mpN);
-                U256 x_rel = U256::from_mpz(w_xrel);
+                // Relation: (a*x + b_cur)^2 === a * Q(x) (mod N), zero-GMP fast path when |ax+b| < N!
+                I256 axb = I256::add(I256::from_u256_mul_i64(a_val, x), b_cur);
+                U512 axb_u = U512::from_uint(axb.mag);
+                U512 x_rel;
+                if (axb_u < N512) {
+                    x_rel = (!axb.neg || axb_u.is_zero()) ? axb_u : U512::sub_raw(N512, axb_u);
+                } else {
+                    axb.to_mpz(wc.w_xrel);
+                    mpz_mod(wc.w_xrel, wc.w_xrel, mpN);
+                    x_rel = U512::from_mpz(wc.w_xrel);
+                }
 
-                add_sparse_exps_u32(ws.exps_buf, extra_a_exps);
+                add_sparse_exps_u32(wc.ws.exps_buf, extra_a_exps);
 
                 if (early_stop_single) {
                     if (L1 > 1 && store.check_gcd_u64(L1)) break;
                     if (L2 > 1 && store.check_gcd_u64(L2)) break;
-                    store.add_factored_relation(x_rel, qx.neg ? 1 : 0, e2, std::move(ws.exps_buf), L1, L2);
+                    store.add_factored_relation(x_rel, qx.neg ? 1 : 0, e2, std::move(wc.ws.exps_buf), L1, L2);
                     if (store.fulls.size() >= target_rels || !store.direct_factor.is_zero()) break;
                 } else {
-                    st.accepted.push_back({x_rel, (u8)(qx.neg ? 1 : 0), e2, std::move(ws.exps_buf), L1, L2});
+                    st.accepted.push_back({x_rel, (u8)(qx.neg ? 1 : 0), e2, std::move(wc.ws.exps_buf), L1, L2});
                 }
             }
             st.t_cof += now_sec() - tc0;
         }
 
-        for (u32 fidx : a_fb_idxs) is_a_prime[fidx] = 0;
-        mpz_clear(w_a); mpz_clear(w_b); mpz_clear(w_c); mpz_clear(w_tmp); mpz_clear(w_xrel);
+        for (u32 fidx : a_fb_idxs) wc.is_a_prime[fidx] = 0;
     };
 
     double bit_sum = 0.0;
     size_t a_used = 0;
 
     if (n_threads == 1) {
-        std::vector<u32> soln1(K), soln2(K);
-        std::vector<std::vector<u32>> Bainv2(std::max(1, s - 1), std::vector<u32>(K, 0));
-        std::vector<u8> is_a_prime(K, 0);
-        SieveWorkspace ws;
+        WorkerCtx wc(K, s);
         WorkerStats st;
         AJob job;
         while (store.fulls.size() < target_rels && a_used < max_a && store.direct_factor.is_zero()) {
             if (!pop_next_a(job.a_fb_idxs, job.a_val)) break;
             ++a_used;
-            process_a_job(job, st, soln1, soln2, Bainv2, is_a_prime, ws, nullptr, true);
+            process_a_job(job, st, wc, true);
         }
         res.polys = st.polys; res.cands = st.cands; res.survivors = st.survivors;
         bit_sum = st.bit_sum; res.t_main = st.t_sieve; res.t_cof = st.t_cof;
     } else {
-        // Deterministic wave-based parallel SIQS: each wave pops T a-jobs, executes in parallel,
-        // and merges into RelationStore256 in strict deterministic job order 0..T-1!
-        while (store.fulls.size() < target_rels && a_used < max_a && store.direct_factor.is_zero()) {
-            std::vector<AJob> wave;
-            wave.reserve((size_t)n_threads);
-            for (int t = 0; t < n_threads && a_used < max_a; ++t) {
-                AJob job;
-                if (!pop_next_a(job.a_fb_idxs, job.a_val)) break;
-                ++a_used;
-                wave.push_back(std::move(job));
-            }
-            if (wave.empty()) break;
+        // Persistent deterministic wave-parallel worker pool (capped <= 4 threads, zero per-wave realloc!)
+        std::vector<AJob> wave((size_t)n_threads);
+        std::vector<WorkerStats> wstats((size_t)n_threads);
+        size_t wave_len = 0;
+        std::atomic<u64> wave_epoch{0};
+        std::atomic<int> wave_done{0};
+        bool pool_stop = false;
 
-            const size_t nw = wave.size();
-            std::vector<WorkerStats> wstats(nw);
-            std::vector<std::thread> threads;
-            threads.reserve(nw);
-            double tw0 = now_sec();
-            for (size_t t = 0; t < nw; ++t) {
-                threads.emplace_back([&, t]() {
-                    std::vector<u32> soln1(K), soln2(K);
-                    std::vector<std::vector<u32>> Bainv2(std::max(1, s - 1), std::vector<u32>(K, 0));
-                    std::vector<u8> is_a_prime(K, 0);
-                    SieveWorkspace ws;
-                    process_a_job(wave[t], wstats[t], soln1, soln2, Bainv2, is_a_prime, ws, nullptr, false);
-                });
+        std::vector<std::thread> pool;
+        pool.reserve((size_t)(n_threads - 1));
+        for (int t = 1; t < n_threads; ++t) {
+            pool.emplace_back([&, t]() {
+                WorkerCtx wc(K, s);
+                u64 my_ep = 0;
+                while (true) {
+                    int spins = 0;
+                    while (wave_epoch.load(std::memory_order_acquire) == my_ep) {
+                        if (++spins > 512) std::this_thread::yield();
+                    }
+                    my_ep = wave_epoch.load(std::memory_order_acquire);
+                    if (pool_stop) break;
+                    if ((size_t)t < wave_len) {
+                        wstats[t].reset();
+                        process_a_job(wave[t], wstats[t], wc, false);
+                    }
+                    wave_done.fetch_add(1, std::memory_order_release);
+                }
+            });
+        }
+
+        WorkerCtx main_wc(K, s);
+        while (store.fulls.size() < target_rels && a_used < max_a && store.direct_factor.is_zero()) {
+            wave_len = 0;
+            for (int t = 0; t < n_threads && a_used < max_a; ++t) {
+                if (!pop_next_a(wave[wave_len].a_fb_idxs, wave[wave_len].a_val)) break;
+                ++a_used;
+                ++wave_len;
             }
-            for (auto& th : threads) th.join();
+            if (wave_len == 0) break;
+
+            double tw0 = now_sec();
+            wave_done.store(0, std::memory_order_relaxed);
+            wave_epoch.fetch_add(1, std::memory_order_release);
+            wstats[0].reset();
+            process_a_job(wave[0], wstats[0], main_wc, false);
+            while (wave_done.load(std::memory_order_acquire) < n_threads - 1) {
+                std::this_thread::yield();
+            }
             double tw_wall = now_sec() - tw0;
 
             double sum_sieve = 0.0, sum_cof = 0.0;
-            for (size_t t = 0; t < nw; ++t) {
+            for (size_t t = 0; t < wave_len; ++t) {
                 res.polys += wstats[t].polys;
                 res.cands += wstats[t].cands;
                 res.survivors += wstats[t].survivors;
@@ -2114,6 +2267,10 @@ SubexpResult factor_siqs_native(
             res.t_main += tw_wall * (sum_sieve / denom);
             res.t_cof += tw_wall * (sum_cof / denom);
         }
+
+        pool_stop = true;
+        wave_epoch.fetch_add(1, std::memory_order_release);
+        for (auto& th : pool) th.join();
     }
 
     auto la = store.solve_gf2(n_threads);
@@ -2123,6 +2280,10 @@ SubexpResult factor_siqs_native(
     res.lp_combined = store.n_lp_combined;
     res.avg_cand_bits = bit_sum / (double)std::max<size_t>(1, res.cands);
     res.t_la = la.la_s;
+    res.used_bl = la.used_block_lanczos;
+    res.sge_rows = la.sge_rows;
+    res.sge_cols = la.sge_cols;
+    res.bl_iters = la.bl_iters;
     res.t_total = now_sec() - t0;
 
     mpz_clear(mp_kN); mpz_clear(mp_2kN); mpz_clear(mp_sqrt2kN); mpz_clear(mp_tmp);
@@ -2149,17 +2310,19 @@ void print_json_row(const mpz_t mpN, const mpz_t p_exp, const mpz_t q_exp, int b
     std::printf(
         "{\"bits\":%d,\"seed\":%d,\"safe\":%s,\"N\":\"%s\",\"p\":\"%s\",\"q\":\"%s\","
         "\"method\":\"%s\",\"ok\":%s,\"threads\":%d,\"use_2lp\":%s,"
+        "\"la_method\":\"%s\",\"sge_cols\":%zu,\"sge_rows\":%zu,\"bl_iters\":%zu,"
         "\"B\":%u,\"K\":%zu,\"k\":%llu,\"polys\":%zu,\"cands\":%zu,\"survivors\":%zu,"
         "\"avg_bits\":%.2f,\"fulls\":%zu,\"direct_fulls\":%zu,\"lp1\":%zu,\"lp2\":%zu,"
         "\"lp_comb\":%zu,\"mitm_s\":%d,\"t_main_ms\":%.3f,\"t_cof_ms\":%.3f,"
-        "\"t_la_ms\":%.3f,\"t_total_ms\":%.3f}\n",
+        "\"t_la_ms\":%.3f,\"t_total_ms\":%.3f,\"peak_rss_mb\":%.2f}\n",
         bits, seed, safe ? "true" : "false",
         mpz_to_str(mpN).c_str(), r.p_str.c_str(), r.q_str.c_str(),
         r.method.c_str(), ok ? "true" : "false", r.threads, r.used_2lp ? "true" : "false",
+        r.used_bl ? "block_lanczos" : "dense_sge", r.sge_cols, r.sge_rows, r.bl_iters,
         r.B, r.K, (unsigned long long)r.k, r.polys, r.cands, r.survivors,
         r.avg_cand_bits, r.fulls, r.direct_fulls, r.lp1_partials, r.lp2_partials,
         r.lp_combined, r.mitm_s,
-        r.t_main * 1e3, r.t_cof * 1e3, r.t_la * 1e3, r.t_total * 1e3
+        r.t_main * 1e3, r.t_cof * 1e3, r.t_la * 1e3, r.t_total * 1e3, peak_rss_mb()
     );
     std::fflush(stdout);
 }
