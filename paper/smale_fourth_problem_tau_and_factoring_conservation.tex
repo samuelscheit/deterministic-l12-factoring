@@ -13,7 +13,7 @@
 \def\UrlBreaks{\do\/\do-\do_\do.}
 \def\UrlBigBreaks{\do\/}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,
-  pdftitle={Smale's Fourth Problem, Separated Single-Output tau\string_sep\string^(1) <= L\string_M[2/3], Finite-k World Records, and Classical Factoring Conservation Laws},
+  pdftitle={Smale's Fourth Problem, Separated Single-Output tau\string_sep\string^(1) <= exp((ln M)\string^(2/3+o(1))), Finite-k World Records, and Classical Factoring Conservation Laws},
   pdfauthor={Gemini 4 Neon, Samuel Scheit}]{hyperref}
 
 \numberwithin{equation}{section}
@@ -90,8 +90,8 @@
 \newcommand{\Kl}{\operatorname{Kl}}
 \newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
 
-\title[Smale's Fourth Problem, {$\tau_{\mathrm{sep}}^{(1)} \le L_M[2/3]$}, and Factoring Conservation]{%
-Smale's Fourth Problem, Separated Single-Output $\tau_{\mathrm{sep}}^{(1)} \le L_M[2/3]$,\\
+\title[Smale's Fourth Problem, {$\tau_{\mathrm{sep}}^{(1)} \le \exp((\ln M)^{2/3+o(1)})$}, and Factoring Conservation]{%
+Smale's Fourth Problem, Separated Single-Output $\tau_{\mathrm{sep}}^{(1)} \le \exp((\ln M)^{2/3+o(1)})$,\\
 Finite-$k$ World Records, and Classical Factoring Conservation Laws}
 
 \author{Gemini 4 Neon}
@@ -135,7 +135,7 @@ Finite-$k$ World Records, and Classical Factoring Conservation Laws}
 \pagestyle{plain}
 
 \begin{abstract}
-We establish a unified suite of positive breakthroughs and sharp structural conservation theorems connecting Smale's fourth problem (the Shub--Smale $\tau$-conjecture) with classical integer factorization barriers. First (Theorem~\ref{thm:tau-sep}), evaluating the threshold elementary symmetric polynomial $A_r = e_r(Z_1,\dots,Z_T) \bmod N$ on division-free genus-$2$ Gaudry squared Kummer surfaces eliminates cofactor pollution on separated semiprimes ($200/200$ live splits, $0\%$ pollution), yielding unconditionally $\tau_{\mathrm{sep}}^{(1)}(M;\delta,B) \le L_M[2/3, O_{\delta,B}(1)]$ for power-separated bounded pairs $p \le M$, $q \in [M^{1+\delta}, M^B]$ ($\delta > 1/3$, and $\exp((\ln M)^{2/3+\eps})$ for every $\delta > 0$), while under the idealized Dickman-density model $\tau_{\mathrm{sep}}^{(1)}(M;\eta) \le L_M[2/3]\,\eta^{-2}$ (we document exact $\mathrm{GSp}_4(\F_3)$ local Frobenius bias $7/16$ vs.\ $231/640$ producing live fixed-ratio smoothness inversions). In the multi-output model, a $2$-layer adaptive binary + bidirectional prime-power exponent tree achieves $0\%$ pollution on balanced semiprimes ($500/500$ EC, $200/200$ genus-$2$), GUV extraction compresses non-uniform advice to $6n+2 = O(\log N)$ bits, Fermat--Chernoff conservation ($\eta^2\cdot\eta^{-2}=1$) locks close semiprimes at $\Omega(M^{1/2})$, and Hasse--Weil precision invariance uniquely locks unconditional abelian-variety smoothness at $g = 2$, $L_p[2/3]$. Second (Theorem~\ref{thm:finite-k}), we establish zero-float exact-certified finite-$k$ integer-root world records across $k = 4\dots 8$ ($16$ asym., $32$, $40/48/60$, $80/90$, $120$), Wheel-$30$ $[1..90]$ in $5$ pure-$\Z$ muls via symmetric $(X-45)^2$, and constant-free records up to $s = 22$ ($16$ roots, incl.\ $s=21\to 15$), and prove unconditionally that the open pure-$\Q$ $k=6 \to 52$ surface $\overline{V}_{H_{13}} \subset \PP(1,1,2,3)$ is a minimal surface of general type ($p_g=4, K^2=6$) whose $4$-fold cover carries the exact genus tower $3 \to 23 \to 63$ on every generic smooth constant-$s_7$ slice ($A_{-1}(s_7;H_{13})\neq 0$). Third (Theorem~\ref{thm:stratification}), we prove the Excess--Corank--Evaluation Law $E(p) = \eta(p) - \delta(p) - \ker_p$, the Faltings--Niven $d \le 6$ composition-tower ceiling, Bounded-Degree-Factor Conservation, and the $k = 4 \to 5$ Fano-to-general-type Bombieri--Lang phase transition. Fourth (Theorem~\ref{thm:conservation}), we seal $c > 2$ and sub-$L_N[1/3]$ across $3$-way AP grids, Shamir bit-packing, width-$w$ ABPs, Stepanov/Foreign-Mod/2D Legendre--Kloosterman/3-Tensor $\ell^2$ walls, and four classical polynomial-time barriers (No-Frobenius/Witt, Regev primitive dual-lattice queries, Blahut/Spectral-Factoring, and Hurwitz CRT rank-symmetry), while exhibiting a live $\tilde{O}(N^{1/4})$ blind Hurwitz batch right-GCD factoring algorithm via $\Phi:\cH/N\cH \xrightarrow{\sim} M_2(\Z/N\Z)$.
+We establish a unified suite of positive breakthroughs and sharp structural conservation theorems connecting Smale's fourth problem (the Shub--Smale $\tau$-conjecture) with classical integer factorization barriers. First (Theorem~\ref{thm:tau-sep}), evaluating the threshold elementary symmetric polynomial $A_r = e_r(Z_1,\dots,Z_T) \bmod N$ on division-free genus-$2$ Cantor/Mumford Jacobians over the $5$-parameter two-point squarefree quintic family (instantiated live on Gaudry squared Kummer surfaces: $200/200$ splits, $0\%$ pollution) eliminates cofactor pollution on separated semiprimes, yielding unconditionally $\tau_{\mathrm{sep}}^{(1)}(M;\delta,B) \le \exp\bigl(O_{\delta,B}((\ln M)^{2/3}(\ln\ln M)^{4/3})\bigr)$ for every power-separated bounded regime $p \le M$, $q \in [M^{1+\delta}, M^B]$ ($\delta > 0$, tightening to $L_M[2/3, O(1)]$ under super-polynomial separation $q \ge M^{5c_*(\ln\ln M)^2}$), while under the idealized Dickman-density model $\tau_{\mathrm{sep}}^{(1),\mathrm{model}}(M;\eta) \le L_M[2/3]\,\eta^{-2}$ (we document exact $\mathrm{GSp}_4(\F_3)$ local Frobenius bias $7/16$ vs.\ $231/640$ producing live fixed-ratio smoothness inversions). In the multi-output model, a $2$-layer adaptive binary + bidirectional prime-power exponent tree achieves $0\%$ pollution on balanced semiprimes ($500/500$ EC, $200/200$ genus-$2$), GUV extraction compresses non-uniform advice to $14n+2 = O(\log N)$ bits over $(\Z/pq\Z)^5$, Fermat--Chernoff conservation ($\eta^2\cdot\eta^{-2}=1$) locks close semiprimes at $\Omega(M^{1/2})$, and Hasse--Weil precision invariance uniquely locks unconditional abelian-variety smoothness at $g = 2$, $L_p[2/3]$. Second (Theorem~\ref{thm:finite-k}), we establish zero-float exact-certified finite-$k$ integer-root world records across $k = 4\dots 8$ ($16$ asym., $32$, $40/48/60$, $80/90$, $120$), Wheel-$30$ $[1..90]$ in $5$ pure-$\Z$ muls via symmetric $(X-45)^2$, and constant-free records up to $s = 22$ ($16$ roots, incl.\ $s=21\to 15$), and prove unconditionally that the open pure-$\Q$ $k=6 \to 52$ surface $\overline{V}_{H_{13}} \subset \PP(1,1,2,3)$ is a minimal surface of general type ($p_g=4, K^2=6$) whose $4$-fold cover carries the exact genus tower $3 \to 23 \to 63$ on every generic smooth constant-$s_7$ slice ($A_{-1}(s_7;H_{13})\neq 0$). Third (Theorem~\ref{thm:stratification}), we prove the Excess--Corank--Evaluation Law $E(p) = \eta(p) - \delta(p) - \ker_p$, the Faltings--Niven $d \le 6$ composition-tower ceiling, Bounded-Degree-Factor Conservation, and the $k = 4 \to 5$ Fano-to-general-type Bombieri--Lang phase transition. Fourth (Theorem~\ref{thm:conservation}), we seal $c > 2$ and sub-$L_N[1/3]$ across $3$-way AP grids, Shamir bit-packing, width-$w$ ABPs, Stepanov/Foreign-Mod/2D Legendre--Kloosterman/3-Tensor $\ell^2$ walls, and four classical polynomial-time barriers (No-Frobenius/Witt, Regev primitive dual-lattice queries, Blahut/Spectral-Factoring, and Hurwitz CRT rank-symmetry), while exhibiting a live $\tilde{O}(N^{1/4})$ blind Hurwitz batch right-GCD factoring algorithm via $\Phi:\cH/N\cH \xrightarrow{\sim} M_2(\Z/N\Z)$.
 \end{abstract}
 
 \maketitle
@@ -173,7 +173,7 @@ In the present paper, we resolve both the \emph{positive} constructive frontiers
 Result & Positive Breakthrough & Sharp Conservation / Obstruction Law \\
 \midrule
 \textbf{Theorem~\ref{thm:tau-sep}} \newline (Section~\ref{sec:tau-sep}) &
-Single-output $\tau_{\mathrm{sep}}^{(1)}(M;\delta,B) \le L_M[2/3, O_{\delta,B}(1)]$ (uncond., $q \in [M^{1+\delta},M^B]$) \& $L_M[2/3]\,\eta^{-2}$ (Dickman model) via genus-$2$ Kummer $e_r$ ($200/200$ $0\%$-poll.\ splits); multi-output $2$-layer tree ($500/500$ EC, $200/200$ genus-$2$); $(6n+2)$-bit GUV advice. &
+Single-output $\tau_{\mathrm{sep}}^{(1)}(M;\delta,B) \le \exp(O_{\delta,B}((\ln M)^{2/3}(\ln\ln M)^{4/3}))$ (uncond.\ $\forall\delta>0$; $L_M[2/3]$ for $q\ge M^{5c_*(\ln\ln M)^2}$) \& $L_M[2/3]\,\eta^{-2}$ (Dickman model) via genus-$2$ $e_r$ ($200/200$ live Kummer splits); multi-output $2$-layer tree ($500/500$ EC, $200/200$ genus-$2$); $(14n+2)$-bit GUV advice. &
 $\mathrm{GSp}_4(\F_3)$ Frobenius bias ($7/16$ vs.\ $231/640$) refutes uncond.\ small-$\eta$ monotonicity; Fermat--Chernoff $\eta^2\cdot\eta^{-2}=1 \implies \Omega(M^{1/2})$; $k$-fold wall $M^{1/2+(k-2)^2/(2k^2)}$; $g$-cancellation at Korobov--Vinogradov; flat-Fourier wall. \\
 \midrule
 \textbf{Theorem~\ref{thm:finite-k}} \newline (Section~\ref{sec:finite-k}) &
@@ -194,20 +194,20 @@ Seals $c>2$ and sub-$L_N[1/3]$ across Ore/Hankel/Kac--Sylvester, Shamir $W\cdot 
 \newpage
 \subsection{Statements of the main theorems}
 
-\begin{theorem}[Separated Single-Output $\tau_{\mathrm{sep}}^{(1)} \le {L_M[2/3]}$, Multi-Output $0\%$-Pollution Trees, $(6n+2)$-Bit Advice, and Fermat--Chernoff Conservation]\label{thm:tau-sep}
+\begin{theorem}[Separated Single-Output $\tau_{\mathrm{sep}}^{(1)} \le \exp((\ln M)^{2/3+o(1)})$, Multi-Output $0\%$-Pollution Trees, $(14n+2)$-Bit Advice, and Fermat--Chernoff Conservation]\label{thm:tau-sep}
 Let $M \ge 4$ be a prime-factor threshold and let $N = pq$ be an odd semiprime with $p \le M < q$.
 \begin{enumerate}[\upshape (a)]
-\item \emph{Single-output separated $\tau$-breakthrough:} Let $\tau_{\mathrm{sep}}^{(1)}(M; \delta, B)$ be the minimum size of an integer-only $\{+,-,\times\}$ SLP (evaluating mod $N$ with zero divisions and outputting a single residue $A \in \Z/N\Z$) such that $\gcd(A, N) = p$ for every semiprime $N = pq$ with $p \le M$ and power-separated, bounded cofactor $q \in [M^{1+\delta}, M^B]$ (outside an $O(M^{-(1+\delta)})$ accidental-divisor probability per prime $q$). Evaluating the threshold elementary symmetric polynomial
+\item \emph{Single-output separated $\tau$-breakthrough:} Let $\tau_{\mathrm{sep}}^{(1)}(M; \delta, B)$ be the minimum size of an integer-only $\{+,-,\times\}$ SLP (evaluating mod $N$ with zero divisions and outputting a single residue $A \in \Z/N\Z$) such that $\gcd(A, N) = p$ for every odd semiprime $N = pq$ with $p \le M$ and power-separated, bounded cofactor $q \in [M^{1+\delta}, M^B]$ (outside an $O(M^{-(1+\delta)})$ accidental-divisor probability per prime $q$). Evaluating the threshold elementary symmetric polynomial
 \begin{equation}\label{eq:er-threshold}
 A_r \;:=\; e_r(Z_1, \dots, Z_T) \;=\; [X^{T-r}] \prod_{i=1}^{T} (X + Z_i) \pmod{N},
 \qquad r := T - \tau + 1,
 \end{equation}
-via a Cantor--Kaltofen~\cite{CantorKaltofen1991} $O(T\log^2 T\log\log T)$ product tree on the projective indicators $Z_i$ of $T$ division-free genus-$2$ Gaudry squared Kummer scalar multiplications $[K]P_i$ ($K = \lcm\{r^e \le (M+1)^4 : r \le L\}$) yields unconditionally:
+via a Cantor--Kaltofen~\cite{CantorKaltofen1991} $O(T\log^2 T\log\log T)$ product tree on the projective vanishing indicators $Z_i$ of $T$ division-free genus-$2$ Cantor/Mumford scalar multiplications $[K]D_i$ ($K = \lcm\{r^e \le (M+1)^4 : r \le L\}$) over the $5$-parameter two-point squarefree quintic family~\cite{ZhangXuan2026} yields unconditionally:
 \begin{equation}\label{eq:tau-sep-bound}
-\tau_{\mathrm{sep}}^{(1)}(M; \delta, B) \;\le\; L_M\!\left[\tfrac{2}{3},\, O_{\delta,B}(1)\right] \quad (\forall\,\delta > \tfrac{1}{3},\; B > 1+\delta),
+\tau_{\mathrm{sep}}^{(1)}(M; \delta, B) \;\le\; \exp\!\Bigl(O_{\delta,B}\bigl((\ln M)^{2/3}(\ln\ln M)^{4/3}\bigr)\Bigr) \;\ll\; \exp\!\bigl((\ln M)^{2/3+\eps}\bigr)
 \end{equation}
-and $\tau_{\mathrm{sep}}^{(1)}(M; \delta, B) \le \exp((\ln M)^{2/3+\eps})$ unconditionally for \emph{every} fixed $\delta > 0$, $B > 1 + \delta$, and $\eps > 0$. Under the idealized Dickman-density model $\rho_{\mathrm{model}}(\ell; L) = \rho(\frac{g\ln\ell}{\ln L})$ for fixed-ratio separation $q \ge (1+\eta)M$ ($\eta > 0$), the same construction yields $\tau_{\mathrm{sep}}^{(1),\mathrm{model}}(M;\eta) \le L_M[2/3, O(1)]\,(\ln(1+\eta))^{-2}$ ($= L_M[2/3, O(1)]\,\eta^{-2}$ for $\eta \le 1$); unconditionally, exact $\mathrm{GSp}_4(\F_3)$ local Frobenius bias ($7/16$ vs.\ $231/640$) produces live fixed-ratio smoothness inversions $\rho_g(q; L) > \rho_g(p; L)$ (Remark~\ref{rem:frobenius-bias}). Live modular execution on $T = 120$ rational genus-$2$ Kummer surfaces ($M = 160, L = 23$) reduces single-product pollution from $200/200$ ($100\%$) to $0/200$ ($0\%$) with $200/200$ exact splits at $q \ge 2M$.
-\item \emph{Multi-output $0\%$-pollution trees and $(6n+2)$-bit advice compression:} In the multi-output model ($O(\log T + \log K)$ adaptive $\gcd$ gates), a $2$-layer adaptive binary product tree plus a \emph{bidirectional} prime-power exponent tree splits every covered semiprime whenever $\ord_{J_i(\F_p)}(D_i) \neq \ord_{J_i(\F_q)}(D_i)$ ($500/500$ Montgomery EC splits at $M=1500, L=19$; $200/200$ balanced genus-$2$ Cantor splits at $M=150, L=23$, rescuing $25/25$ simultaneous hits). Pairing LPP/Younis smooth-order density with a $2$-stage pair-separating tree and GUV extraction compresses the non-uniform advice for $\exp((\ln p)^{2/3+\eps})$ factoring of all $n$-bit $N$ with prime factor $p$ to $6n + 2 = O(\log N)$ bits ($O(n^2)$ via elementary $k$-wise polynomial seeds).
+for \emph{every} fixed $\delta > 0$, $B > 1 + \delta$, and $\eps > 0$, and unconditionally $\tau_{\mathrm{sep}}^{(1)}(M) \le L_M[2/3, O(1)]$ under super-polynomial separation $q \in [M^{5 c_* (\ln\ln M)^2}, M^{B(\ln\ln M)^2}]$ ($c_* := (1{,}980{,}000)^{1/3}$, $B > 5c_*$). Under the idealized Dickman-density model $\rho_{\mathrm{model}}(\ell; L) = \rho(\frac{g\ln\ell}{\ln L})$ for fixed-ratio separation $q \ge (1+\eta)M$ ($\eta > 0$), the same construction yields $\tau_{\mathrm{sep}}^{(1),\mathrm{model}}(M;\eta) \le L_M[2/3, O(1)]\,(\ln(1+\eta))^{-2}$ ($= L_M[2/3, O(1)]\,\eta^{-2}$ for $\eta \le 1$); unconditionally, exact $\mathrm{GSp}_4(\F_3)$ local Frobenius bias ($7/16$ vs.\ $231/640$) produces live fixed-ratio smoothness inversions $\rho_g(q; L) > \rho_g(p; L)$ (Remark~\ref{rem:frobenius-bias}). Instantiated live on $T = 120$ division-free rational genus-$2$ Gaudry squared Kummer surfaces ($M = 160, L = 23$), $A_r$ reduces single-product pollution from $200/200$ ($100\%$) to $0/200$ ($0\%$) with $200/200$ exact splits at $q \ge 2M$.
+\item \emph{Multi-output $0\%$-pollution trees and $(14n+2)$-bit advice compression:} In the multi-output model ($O(\log T + \log K)$ adaptive $\gcd$ gates), a $2$-layer adaptive binary product tree plus a \emph{bidirectional} prime-power exponent tree splits every covered semiprime whenever $\ord_{J_i(\F_p)}(D_i) \neq \ord_{J_i(\F_q)}(D_i)$ ($500/500$ Montgomery EC splits at $M=1500, L=19$; $200/200$ balanced genus-$2$ Cantor splits at $M=150, L=23$, rescuing $25/25$ simultaneous hits). Pairing LPP/Younis smooth-order density on the $5$-parameter quintic family with a $2$-stage pair-separating tree and GUV extraction compresses the non-uniform advice for $L_M[2/3, O(1)]$ (via LPP) or $\exp\bigl(O((\ln M)^{2/3}(\ln\ln M)^{4/3})\bigr)$ (via Younis) factoring of all $n$-bit $N$ with prime factor $p \le M$ to $14n + 2 = O(\log N)$ bits ($O(n^2)$ via elementary $k$-wise polynomial seeds).
 \item \emph{Fermat--Chernoff conservation and genus-$g$ ceiling:} Under the idealized Dickman-density model on close semiprimes $q = (1+\eta)p$, balancing~\eqref{eq:er-threshold} against Fermat's $T_{\mathrm{Fermat}} \approx \eta^2 M/8$ obeys $\eta^2 \cdot \eta^{-2} = 1$, forcing
 \begin{equation}\label{eq:fermat-chernoff}
 \max_{\eta > 0}\,\min\!\bigl(\tau_{\mathrm{sep}}^{(1),\mathrm{model}}(M;\eta),\, T_{\mathrm{Fermat}}(M;\eta)\bigr) \;=\; \Omega\!\left(M^{1/2}\,L_M[2/3]^{1/2}\right) \;>\; M^{1/2}.
@@ -260,12 +260,12 @@ Every major algebraic, analytic, and non-commutative classical attack beyond Str
 \begin{enumerate}[\upshape (a)]
 \item \emph{Algebraic grid, bit-packing, and ABP/determinantal conservation:} $3$-way AP Ore, Hankel, and Kac--Sylvester grids conserve $D_t E_t = L^3$, full $r$-Cauchy reciprocal rank, and minpoly degree $L^3$ (while Even-Folded Strassen cuts trees by $\sqrt{2}$); Shamir's factorial requires $W = \Theta(M^2)$ with $1$-bit carry threshold $b^*$, $(1+N)^M \bmod N^r$ misses every prime $p \in (r, M-r+1]$ with $p \nmid \prod_{t=0}^{r-2}(M-t)$ (in particular $100\%$ of $(M/2, M-r+1]$), and Kronecker-packed Strassen conserves $W \cdot T = \tilde{\Theta}(M^{1/2}\log N)$; width-$w$ matrix powers and determinants obey $\mathrm{GL}_w$ cap $w^2+2w-1$ (Niven $\le 8d$ at $w=2$ for orthogonal $u^\top v = 0$ and trace $\Tr(A^B)=0$) and $\mathrm{SL}_w^2$ cap $kw^2+2 = O(K^2)$.
 \item \emph{Analytic curve-hitting and trilinear Kloosterman conservation:} Legendre's Picard--Fuchs ODE cancels Stepanov multiplicity ($\deg/m \ge \min(2(1-\delta_0)p^{3/2}, (p-3)/2)$); Sato--Tate $O(1/T)$ ensembles are blind for $T < 4(1-\delta_0)p^{1/2}$; bilinear foreign-modulus dispersion locks both Cauchy--Schwarz orders at $T > p^{g-1/2} \ge p^{1/2}$; the 2D Legendre--Kloosterman involution~\eqref{eq:2d-lk-involution} locks all six dual methods at $\eta_* \in \{1/3, 5/12, 39/92, 1/2\} > 1/4$; Bettin--Chandee / Wright~I--II cap at $(AMN)^{1/20}$ ($\beta_* \ge 18/29$), and the Universal $3$-Tensor $\ell^2$ floor forces $|K_H| \ge D^{4/3}$ ($\beta_* \ge 1/3 > 1/8$).
-\item \emph{Four classical poly-time barriers and live $\tilde{O}(N^{1/4})$ Hurwitz batch right-GCD:} Door~F1 locks $k$-level TNFS and special-$q$ descent at $\alpha^* = 1/3$ via Farkas duality, collapses $W_k(\Z/N\Z) \cong (\Z/N\Z)^k$ with Witt carry degree $q^k$, and seals synthetic Frobenius via the Dual-Defect identity~\eqref{eq:no-frobenius}; Door~F2 proves the black-box Regev primitive dual-lattice query bound~\eqref{eq:regev-dual-lb} ($T = \Omega(N^{1/2})$) and $\mu(\cL^*)$ covering-radius transition; Door~F4 seals $L(s, \chi_N)$ and $S_k(\Gamma_0(N))$ via Blahut rank $\varphi(N)$, Weil bandwidth $\Omega(N^{1/2}/\ln N)$, $\dim S_k$ factoring equivalence, $\PP^1$ Cram\'er--Rao floor $K \ge N/\sqrt{2}$, Hilbert reciprocity, and R\'edei $4$-rank precision; and Door~F5 constructs the explicit polynomial-time isomorphism $\Phi:\cH/N\cH \xrightarrow{\sim} M_2(\Z/N\Z)$ enforcing CRT rank-symmetry ($1/(p+1)$ collisions, Eichler sieve $L_N[1/2, \sqrt{4/3}]$) while powering Algorithm~\ref{alg:hurwitz-batch}, a live $\tilde{O}(N^{1/4})$ blind Hurwitz batch right-GCD factoring algorithm verified on $20$b--$40$b semiprimes.
+\item \emph{Four classical poly-time barriers and live $\tilde{O}(N^{1/4})$ Hurwitz batch right-GCD:} (1)~In algebraic lifting, $k$-level TNFS and special-$q$ descent lock at $\alpha^* = 1/3$ via Farkas duality, $W_k(\Z/N\Z) \cong (\Z/N\Z)^k$ collapses with Witt carry degree $q^k$, and the Dual-Defect identity~\eqref{eq:no-frobenius} seals synthetic Frobenius; (2)~for classical Regev hidden-lattice sampling, eqs.~\eqref{eq:regev-dual-lb}--\eqref{eq:regev-shoup-comp} prove non-asymptotic primitive dual-query lower bounds ($T = \Omega(\sqrt{p_{\max}(D)})$ in the known-order composite GGM and $\Omega(\sqrt{D})$ for prime $D$ or blind-order queries) alongside the $\mu(\cL^*)$ covering-radius transition; (3)~on $L(s, \chi_N)$ and $S_k(\Gamma_0(N))$, Blahut rank $\varphi(N)$, Weil bandwidth $\Omega(N^{1/2}/\ln N)$, $\dim S_k$ factoring equivalence, $\PP^1$ Cram\'er--Rao floor $K \ge N/\sqrt{2}$, Hilbert reciprocity, and R\'edei $4$-rank precision seal analytic/modular extraction; and (4)~the explicit polynomial-time isomorphism $\Phi:\cH/N\cH \xrightarrow{\sim} M_2(\Z/N\Z)$ enforces CRT rank-symmetry ($1/(p+1)$ collisions, Eichler sieve $L_N[1/2, \sqrt{4/3}]$) while powering Algorithm~\ref{alg:hurwitz-batch}, a live $\tilde{O}(N^{1/4})$ blind Hurwitz batch right-GCD factoring algorithm verified on $20$b--$40$b semiprimes.
 \end{enumerate}
 \end{theorem}
 
 %% ============================================================================
-\section{Proof of Theorem~\ref{thm:tau-sep}: Separated Single-Output \texorpdfstring{$\tau_{\mathrm{sep}}^{(1)} \le L_M[2/3]$}{tau\_sep <= L\_M[2/3]} and Fermat--Chernoff Conservation}\label{sec:tau-sep}
+\section{Proof of Theorem~\ref{thm:tau-sep}: Separated Single-Output \texorpdfstring{$\tau_{\mathrm{sep}}^{(1)} \le \exp((\ln M)^{2/3+o(1)})$}{tau\_sep <= exp((ln M)\^{}(2/3+o(1)))} and Fermat--Chernoff Conservation}\label{sec:tau-sep}
 %% ============================================================================
 
 \subsection{Threshold elementary symmetric cofactor suppression}
@@ -299,41 +299,72 @@ attained at a single level $L^*$ (verified at $M = 2^{512}, g = 2$: $L^* = 2^{80
 
 Computing $A_r \bmod N$ via a division-free balanced polynomial product tree truncated at degree $r$ uses $O(T \log^2 T \log\log T)$ ring multiplications over $\Z/N\Z$ via Cantor--Kaltofen~\cite{CantorKaltofen1991} multiplication (or $O(T \cdot \tau)$ in the elementary DP recurrence $e_j^{(i)} = e_j^{(i-1)} + Z_i e_{j-1}^{(i-1)}$), with zero inversions and a single output residue $A_r \in \Z/N\Z$.
 
-\subsection{Division-free genus-2 Gaudry Kummer architecture, proof of~\texorpdfstring{\eqref{eq:tau-sep-bound}}{(1.2)}, and local Frobenius bias}
+\subsection{Division-free genus-2 quintic architecture, proof of~\texorpdfstring{\eqref{eq:tau-sep-bound}}{(1.2)}, and local Frobenius bias}
 
-On a genus-$2$ hyperelliptic curve $C / \Q$ whose Jacobian $J(C)$ admits a squared Kummer surface $\mathcal{K}^{\mathrm{sq}} \subset \PP^3$ with theta-null constants $(A, B, C, D)$ and squared theta-null identity $O = (a, b, c, d)$ (Gaudry~\cite{Gaudry2007}), every pseudo-doubling and differential pseudo-addition step on $\mathcal{K}^{\mathrm{sq}}$ uses strictly $\{+,-,\times\}$ via Hadamard transforms and coordinatewise squarings/products (zero divisions modulo $N$). For a rational non-torsion point $P = (x_1, x_2, x_3, x_4) \in \mathcal{K}^{\mathrm{sq}}(\Q)$, the differential ladder computes $[K]P = (X_1, X_2, X_3, X_4) \in \PP^3(\Z/N\Z)$ in $O(\log K)$ ring multiplications; $[K]P = O \bmod \ell$ iff the $2\times 2$ cross-determinants $X_i b - X_2 a$ vanish, packaged into a single division-free indicator $Z_i \in \Z/N\Z$.
+For the unconditional asymptotic theorem, we use the $5$-parameter two-point squarefree quintic family
+\[
+C_z : y^2 = f_z(x) := a_5 x^5 + a_4 x^4 + a_3 x^3 + a_2 x^2 + a_1 x + 1,
+\qquad a_1 := y_2^2 - 1 - a_5 - a_4 - a_3 - a_2,
+\]
+indexed by $z = (a_5, a_4, a_3, a_2, y_2) \in \Z^5$ ($a_5 y_2 \neq 0$), which passes identically through the two rational points $P_1 = (0, 1)$ and $P_2 = (1, y_2)$ and carries the rational degree-$2$ Mumford divisor class $D_z := [P_1 + P_2 - 2\infty] \in J(C_z)(\Q)$ (non-zero modulo every good prime $\ell \ge 3$ since $x(P_1) = 0 \neq 1 = x(P_2)$). Over any odd prime $\ell$, the affine action $(x, y) \mapsto (cx + b, uy)$ sends every ordered pair of non-Weierstrass points $(Q_1, Q_2) \in C_f(\F_\ell)^2$ ($x(Q_1) \neq x(Q_2)$) to $((0, 1), (1, y_2))$ up to $u \mapsto -u$. Since every smooth genus-$2$ curve has $\binom{\#C_f(\F_\ell)}{2} = \frac{1}{2}\ell^2(1 + O(\ell^{-1/2}))$ such pairs, uniform $z \in \F_\ell^5$ induces the uniform distribution on all squarefree quintics $\F_\ell[x]$ up to a factor $1 + O(\ell^{-1/2})$ (enabling direct invocation of~\cite[Theorem~1.1]{LPP2002}), and by birationality of $\operatorname{Sym}^2(C) \dashrightarrow J(C)$ places conditional probability $\le (2 + O(\ell^{-1/2})) / \#J(C)(\F_\ell)$ on every nonzero class of $J(C)(\F_\ell)$. Following Zhang--Xuan~\cite{ZhangXuan2026}, Mumford/Cantor divisor doubling and addition (including branch-determining tests) encode $[K]D_z \bmod N$ and its projective vanishing indicator $Z_z \in \Z/N\Z$ via a division-free integer $\{+,-,\times\}$ circuit of size $O(\log K)$ (for fixed $z$). For our fast live modular benchmarks (Table~\ref{tab:single-output}), we instantiate $e_r$ on Gaudry's~\cite{Gaudry2007} division-free squared Kummer surfaces $\mathcal{K}^{\mathrm{sq}} \subset \PP^3$, where pseudo-doubling and differential addition use solely Hadamard transforms and coordinatewise squarings/products.
 
 \begin{proof}[Proof of Theorem~\ref{thm:tau-sep}(a)]
-Let $\rho_g(\ell; L)$ be the fraction of genus-$g$ Jacobians mod $\ell$ whose order $\#J(\F_\ell) \in I_\ell := [(\sqrt{\ell}-1)^{2g}, (\sqrt{\ell}+1)^{2g}]$ is $L$-smooth. Fix any $\delta > 0$ and $B > 1 + \delta$, and consider odd prime pairs $(p, q)$ with $p \le M$ and $q \in [M^{1+\delta}, M^B]$.
+Let $\rho_2(\ell; L)$ be the fraction of squarefree quintics over $\F_\ell$ whose Jacobian order $\#J(\F_\ell) \in I_\ell := [(\sqrt{\ell}-1)^4, (\sqrt{\ell}+1)^4]$ is $L$-smooth, and let $p_z(\ell; L) := \Prob_{z \in \F_\ell^5}[\ell \mid Z_z]$ be the corresponding hit rate of $[K]D_z = 0 \bmod \ell$. Fix any $\delta > 0$ and $B > 1 + \delta$, and consider odd prime pairs $(p, q)$ with $3 \le p \le M$ and $q \in [M^{1+\delta}, M^B]$.
 
-\emph{Unconditional lower bound on $\rho_2(p; L)$:} Setting $L = L_M[2/3, c_0]$ ($c_0$ sufficiently large) with $u_M := 2\ln M / \ln L \sim (2/c_0)(\ln M/\ln\ln M)^{1/3}$, Lenstra--Pila--Pomerance~\cite{LPP1993,LPP2002} and Zhang--Xuan~\cite{ZhangXuan2026} give unconditionally
+\emph{Case (i): Arbitrary fixed power separation $q \in [M^{1+\delta}, M^B]$ ($\delta > 0$).}
+Let $C(3/4) > 0$ be the constant in Younis's short-interval theorem~\cite[Theorem~1.1]{Younis2024} at $\theta = 3/4 > 17/30$, and set
 \[
-\rho_2(p; L) \;\ge\; \rho(u_p)^{1+o(1)} \;\ge\; \rho(u_M)^{1+o(1)} \;=\; \exp\!\bigl(-(1+o(1))\,u_M\ln u_M\bigr) \;=\; L_M\!\left[\tfrac{1}{3}, O(1)\right]^{-1}
+L \;:=\; \exp\!\Bigl(C_0\,(\ln M)^{2/3}(\ln\ln M)^{4/3}\Bigr),
+\qquad C_0 \;:=\; C(3/4)\,(3B)^{2/3},
 \]
-for every prime $p \le M$.
+with $u_M := (2\ln M)/\ln L \sim (2/C_0)(\ln M)^{1/3}(\ln\ln M)^{-4/3}$.
 
-\emph{Unconditional upper bound on $\rho_2(q; L)$:} For $q \in [M^{1+\delta}, M^B]$, set $X := q^2$ and $H := (\sqrt{q}+1)^4 - (\sqrt{q}-1)^4 \asymp X^{3/4}$. Because $\#J(\F_q) = q^2 + 1 - a_1(q+1) + a_2$ with $|a_2| \le 6q$, each fixed integer $n \in I_q$ admits at most $12$ values of $a_1$ (hence $\le 12$ Frobenius characteristic polynomials), and by the isogeny-class multiplicity upper bound of~\cite{LPP2002} (outside the $O(q^{-1})$ non-ordinary/split locus),
+\emph{Lower bound on $p_z(p; L)$ for every odd prime $3 \le p \le M$:}
+By orbit transfer, $p_z(p; L) \ge (1 - O(p^{-1/2}))\,\rho_2(p; L)$ for $p$ large (and at small fixed $p \ge 3$, direct check verifies $\ge 87\%$ squarefree fibers at $p \in \{3, 5, 7\}$).
+\begin{itemize}
+\item For $p \in (\sqrt{2L}, M]$: put $x_p := p^2 - \frac{1}{2}p^{3/2}$ and $h_p := p^{3/2}$. Since $x_p < p^2$, we have $x_p^{3/4} < h_p \le x_p$ (for all $p \ge 4$) and $\exp(C(3/4)(\ln x_p)^{2/3}(\ln\ln x_p)^{4/3}) \le L \le 2x_p$ (for $M$ sufficiently large). Younis~\cite[Theorem~1.1]{Younis2024} and Hildebrand's asymptotic $\Psi(x_p, L) \sim x_p\rho(u_p)$ yield $\Psi(x_p + h_p, L) - \Psi(x_p, L) \sim h_p\rho(u_p)$ ($u_p := \ln x_p / \ln L \le u_M$). Combining with Lenstra--Pila--Pomerance~\cite[Theorem~1.1]{LPP2002} on $[x_p, x_p + h_p]$ gives unconditionally
 \[
-\rho_2(q; L) \;\ll\; \frac{(\ln q)^{O(1)}}{q^{3/2}}\,\bigl(\Psi((\sqrt{q}+1)^4, L) - \Psi((\sqrt{q}-1)^4, L)\bigr) \;+\; O(q^{-1}).
+\rho_2(p; L) \;\gg\; \frac{\rho(u_p)}{(\ln p)^2(\ln\ln p)^2} \;\ge\; \frac{\rho(u_M)}{(\ln M)^2(\ln\ln M)^2}.
 \]
-To bound $\Psi(X+H, L) - \Psi(X, L)$ from above:
-\begin{enumerate}[\upshape (i)]
-\item For $\delta > 1/3$ (so $\delta' := \frac{3}{4}(1+\delta) - 1 > 0$) at exact $L = L_M[2/3, c_0]$, every $L$-smooth integer $n \in (X, X+H]$ factors by greedy prime-factor accumulation as $n = a\cdot b$ with $a \in (H/L, H]$ $L$-smooth and $b \in (X/a, (X+H)/a]$ an integer (at most $\lfloor H/a\rfloor + 1 \le 2H/a$ choices). Partial summation yields unconditionally
+\item For $p \in ((L/2)^{1/4}, \sqrt{2L}]$: $p > 8100$ (for large $M$) and every $n \in [x_p, x_p + h_p]$ satisfies $n \le 3L$, so $n$ fails to be $L$-smooth only if $n \in \{r, 2r\}$ for a prime $r > L$ (density $O(1/\ln L) = o(1)$), whence~\cite[Theorem~1.1]{LPP2002} gives $\rho_2(p; L) \gg ((\ln p)^2(\ln\ln p)^2)^{-1} \gg \rho(u_M)$.
+\item For tiny primes $3 \le p \le (L/2)^{1/4}$: $(\sqrt{p}+1)^4 \le L$, so every smooth fiber is $L$-smooth and $p_z(p; L) = \Omega(1)$.
+\end{itemize}
+Collectively,
 \[
-\Psi(X+H, L) - \Psi(X, L) \;\le\; 2H \sum_{\substack{H/L < a \le H \\ P^+(a) \le L}} \frac{1}{a} \;\le\; 2H(1 + \ln L)\,\rho\!\left(\tfrac{3}{4}u_q\right)^{1+o(1)},
+\rho_{\min}(M) \;:=\; \inf_{3 \le p \le M} p_z(p; L) \;\gg\; \frac{\rho(u_M)}{(\ln M)^2(\ln\ln M)^2} \;=\; \exp\!\bigl(-(1+o(1))\,u_M\ln u_M\bigr).
 \]
-where $u_q := 2\ln q / \ln L \ge (1+\delta)u_M$. Since $\frac{3}{4} u_q \ge (1 + \delta')u_M$, we obtain
+
+\emph{Upper bound on $p_z(q; L)$ for $q \in [M^{1+\delta}, M^B]$:}
+Set $X_0 := (\sqrt{q}-1)^4$ and $H := (\sqrt{q}+1)^4 - (\sqrt{q}-1)^4 = 8q^{3/2} + 8q^{1/2}$, so $X_0^{3/4} < H \le X_0$ for all $q \ge 101$. Whenever $P^+(\#J(C_z)(\F_q)) > L$, some prime $r > L$ divides $\#J(C_z)(\F_q)$, so the $K$-torsion subgroup has index $\ge r > L$; by birationality of $\operatorname{Sym}^2(C) \dashrightarrow J(C)$, the conditional probability that $[K]D_z = 0 \bmod q$ is at most $(2 + O(q^{-1/2}))/r \le 3/L$. On smooth $\#J(\F_q) = q^2 + 1 - a_1(q+1) + a_2$ ($|a_2| \le 6q$), each $n \in I_q$ admits at most $12$ values of $a_1$ (hence $\le 12$ Frobenius polynomials), and by the isogeny-class multiplicity upper bound of~\cite{LPP2002} outside the $O(q^{-1/2})$ non-ordinary/split genus-$2$ Jacobian locus,
+\begin{equation}\label{eq:rho2-upper}
+p_z(q; L) \;\ll\; \frac{(\ln q)^{O(1)}}{q^{3/2}}\,\bigl(\Psi(X_0 + H, L) - \Psi(X_0, L)\bigr) \;+\; O(q^{-1/2}) \;+\; \frac{3}{L}.
+\end{equation}
+Because $X_0 < q^2 \le M^{2B}$, we have $C(3/4)(\ln X_0)^{2/3}(\ln\ln X_0)^{4/3} \le \ln L \le 2X_0$ for all sufficiently large $M$, so Younis~\cite[Theorem~1.1]{Younis2024} yields $\Psi(X_0+H, L) - \Psi(X_0, L) \sim H\rho(u_q)$ with $u_q := (\ln X_0)/\ln L = (2\ln q)/\ln L + o(1) \ge (1+\delta)u_M$. Since $q^{-1/2}$ and $3/L$ are exponentially smaller than $\rho_{\min}(M)$,
 \[
-\frac{\rho_2(q; L)}{\rho_2(p; L)} \;\le\; \exp\!\bigl(-\Omega(\delta'\,u_M\ln u_M)\bigr) \;=\; L_M\!\left[\tfrac{1}{3},\, -\Omega(\delta')\right] \;\to\; 0,
+\frac{p_z(q; L)}{\rho_{\min}(M)} \;\le\; \exp\!\bigl(-\Omega(\delta\,u_M\ln u_M)\bigr) \;\to\; 0,
 \]
 exponentially overwhelming all bounded-modulus congruence biases.
-\item For \emph{any} fixed $\delta > 0$ and $\eps > 0$, taking $L = \exp((\ln M)^{2/3+\eps})$ gives $\theta = 3/4 > 17/30$, so Younis's short-interval theorem~\cite[Theorem~1.1]{Younis2024} yields $\Psi(X+H, L) - \Psi(X, L) \sim (H/X)\Psi(X, L) = H\rho(u_q)(1+o(1))$, forcing $\rho_2(q; L)/\rho_2(p; L) \le \exp(-\Omega(\delta\,u_M\ln u_M)) \to 0$.
-\end{enumerate}
-In both cases, setting $\tau^* := \lfloor \frac{1}{2} T \rho_{\min}(M) \rfloor$ (with $\rho_{\min}(M) := \inf_{p \le M} \rho_2(p; L)$) and choosing $T = \Theta(B \ln(M)\cdot \rho_{\min}(M)^{-1})$ drives $\Prob[k_p < \tau^*] + \Prob[k_q \ge \tau^*] \le M^{-(B+2)}$ via Chernoff's bound. Since there are at most $M^B$ primes $q \in [M^{1+\delta}, M^B]$ and $\le M$ primes $p \le M$, a union bound produces a fixed $T$-curve ensemble separating every pair $(p, q)$ simultaneously (with accidental divisor probability $1/q \le M^{-(1+\delta)}$ per $q$ by Lemma~\ref{lem:thresh-div}(iii)). Since $\log K = O(L)$, the Cantor--Kaltofen~\cite{CantorKaltofen1991} product tree has total integer-only SLP size
+
+Drawing $T = \Theta(B\ln(M)\cdot\rho_{\min}(M)^{-1})$ independent curves $z_i \in [0, 2^{\lceil 2B\log_2 M\rceil})^5$ (uniform modulo both $p$ and $q$ up to $O(M^{-B})$ TV error) and setting $\tau^* := \lfloor\frac{1}{2}T\rho_{\min}(M)\rfloor$, Chernoff's bound gives $\Prob[k_p < \tau^*] + \Prob[k_q \ge \tau^*] \le M^{-(B+2)}$. Union-bounding over $\le M$ primes $p \le M$ and $\le M^B$ primes $q \in [M^{1+\delta}, M^B]$ yields a fixed $T$-curve ensemble separating every pair $(p, q)$ simultaneously (with accidental divisor probability $1/q \le M^{-(1+\delta)}$ per $q$ by Lemma~\ref{lem:thresh-div}(iii)). Since $\log K = O(L)$ and each curve parameter has $O(B\log M)$ bits, the Cantor--Kaltofen~\cite{CantorKaltofen1991} product tree has total integer-only SLP size
 \[
-O\!\bigl(T \cdot \log K + T \log^2 T \log\log T\bigr) \;=\; L_M\!\left[\tfrac{2}{3},\, O_{\delta,B}(1)\right] \quad (\delta > \tfrac{1}{3})
+O\!\bigl(T\cdot(\log K + B\log M) + T\log^2 T\log\log T\bigr) \;=\; \exp\!\Bigl(O_{\delta,B}\bigl((\ln M)^{2/3}(\ln\ln M)^{4/3}\bigr)\Bigr),
 \]
-(and $\exp((\ln M)^{2/3+\eps})$ for every $\delta > 0$), establishing~\eqref{eq:tau-sep-bound}.
+which is $\ll \exp((\ln M)^{2/3+\eps})$ for every fixed $\eps > 0$ (WLOG $0 < \eps < 1/3$), establishing~\eqref{eq:tau-sep-bound}.
+
+\emph{Case (ii): Exact $L_M[2/3, O(1)]$ under super-polynomial separation $q \in [M^{5 c_*(\ln\ln M)^2},\allowbreak M^{B(\ln\ln M)^2}]$ ($B > 5c_*$).}
+Set $c_* := (1{,}980{,}000)^{1/3}$ and $L := \exp\bigl(c_*(2\ln M)^{2/3}(\ln\ln(M^2))^{1/3}\bigr) = L_M[2/3, O(1)]$. Lenstra--Pila--Pomerance~\cite[Theorem~1.3]{LPP1993} (whose density-loss exponent is $(\ln\ln X)^{8/3}$, strictly larger than Dickman's $(\ln\ln M)^{2/3}$) together with~\cite[Theorem~1.1]{LPP2002} gives unconditionally
+\[
+\rho_{\min}(M) \;\ge\; \exp\!\Bigl(-(1+o(1))\,2^{1/3}(\ln M)^{1/3}(\ln\ln M)^{8/3}\Bigr).
+\]
+For every $q \ge M^{5c_*(\ln\ln M)^2}$, each $L$-smooth integer $n \in (X_0, X_0+H]$ factors by greedy prime-factor accumulation as $n = a\cdot b$ with $a \in (H/L, H]$ $L$-smooth and $b \in (X_0/a, (X_0+H)/a]$ ($\le \lfloor H/a\rfloor + 1 \le 2H/a$ choices). Partial summation and de~Bruijn's upper bound give unconditionally
+\[
+\Psi(X_0+H, L) - \Psi(X_0, L) \;\le\; 2H\sum_{\substack{H/L < a \le H \\ P^+(a) \le L}} \frac{1}{a} \;\le\; 2H(1 + \ln L)\,\rho\!\left(\tfrac{3}{4}u_q\right)^{1+o(1)},
+\]
+where $u_q = (2\ln q)/\ln L \ge (5\cdot 2^{1/3} - o(1))(\ln M)^{1/3}(\ln\ln M)^{5/3}$, whence
+\[
+\tfrac{3}{4}u_q\ln\!\bigl(\tfrac{3}{4}u_q\bigr) \;\ge\; \bigl(\tfrac{5}{4} - o(1)\bigr)\,2^{1/3}(\ln M)^{1/3}(\ln\ln M)^{8/3}.
+\]
+Thus~\eqref{eq:rho2-upper} gives $p_z(q; L)/\rho_{\min}(M) \le \exp\bigl(-\Omega((\ln M)^{1/3}(\ln\ln M)^{8/3})\bigr) \to 0$. The same Chernoff and union bound over $q \le M^{B(\ln\ln M)^2}$ yields $T = \exp\bigl(O((\ln M)^{1/3}(\ln\ln M)^{8/3})\bigr) \ll L$ and total SLP size $O(T\log K + T\log^2 T\log\log T) = L_M[2/3, O(1)]$.
 
 \emph{Idealized Dickman-density model for small $\eta$:} If one replaces $\rho_g(\ell; L)$ by the idealized smooth model $\rho_{\mathrm{model}}(\ell; L) := \rho(\frac{g\ln\ell}{\ln L})$, its logarithmic elasticity is
 \begin{equation}\label{eq:dickman-elasticity}
@@ -352,7 +383,7 @@ with $T = \Theta(\ln(M)\,\rho_M^{-1}\,\kappa(M,L)^{-2}(\ln(1+\eta))^{-2})$ yield
 \end{proof}
 
 \begin{remark}[$\mathrm{GSp}_4(\F_3)$ Local Frobenius Bias Refutes Unconditional Fixed-Ratio Monotonicity]\label{rem:frobenius-bias}
-The restriction to power separation $q \ge M^{1+\delta}$ in~\eqref{eq:tau-sep-bound} is not merely technical: unconditional fixed-ratio monotonicity $\rho_g(q; L) < \rho_g(p; L)$ for $q \ge (1+\eta)p$ is \emph{false}. Because the Frobenius action on $J[r]$ lies in $\mathrm{GSp}_{2g}(\F_r)$ with symplectic multiplier $\mu \equiv \ell \pmod r$, local divisibility $\Prob[r \mid \#J(\F_\ell)]$ depends strictly on $\ell \bmod r$. Exhaustive enumeration over all $51{,}840$ matrices in $\mathrm{Sp}_4(\F_3)$ proves
+The restriction to power separation $q \ge M^{1+\delta}$ in~\eqref{eq:tau-sep-bound} is not merely technical: unconditional fixed-ratio monotonicity $\rho_g(q; L) < \rho_g(p; L)$ for $q \ge (1+\eta)p$ is \emph{false}. Because the Frobenius action on $J[r]$ lies in $\mathrm{GSp}_{2g}(\F_r)$ with symplectic multiplier $\mu \equiv \ell \pmod r$, local divisibility $\Prob[r \mid \#J(\F_\ell)]$ depends strictly on $\ell \bmod r$. Exhaustive enumeration over all $51{,}840$ matrices per multiplier coset of $\mathrm{GSp}_4(\F_3)$ proves
 \begin{align*}
 \Prob\bigl[3 \mid \#J(\F_\ell) \mid \ell \equiv 2 \pmod 3\bigr] &\;=\; \frac{7}{16} \;=\; 0.43750 \\
 & \;>\; \frac{231}{640} \;=\; 0.36094 \;=\; \Prob\bigl[3 \mid \#J(\F_\ell) \mid \ell \equiv 1 \pmod 3\bigr],
@@ -391,7 +422,7 @@ Genus-$2$ $q \ge 2.0M$ (NP) & $20$ & $200/200$ ($100.0\%$) & $191/200$ ($95.5\%$
 Global deterministic EC audit ($T=360, \tau^*=97$): $162/163$ ($99.39\%$) primes in $[13,1000]$ covered; $244/247$ ($98.79\%$) primes in $[2000,4000]$ suppressed; Mertens check over $244$ clean primes $q \in [2000, 4000]$: $0/244$ hits (theory $\sum 1/q = 0.086$). Nonzero $Z_i/p$: mean $= 0.4928$ ($0.5000$), var $= 0.0820$ ($0.0833$).\par}
 \end{table}
 
-\subsection{Multi-output 2-layer zero-pollution trees and \texorpdfstring{$(6n+2)$}{(6n+2)}-bit GUV advice compression}
+\subsection{Multi-output 2-layer zero-pollution trees and \texorpdfstring{$(14n+2)$}{(14n+2)}-bit GUV advice compression}
 
 When $O(\log T + \log K)$ adaptive $\gcd$ gates are permitted (the multi-output model), cofactor pollution can be eliminated completely even on balanced semiprimes $q \approx p$:
 
@@ -436,25 +467,27 @@ Genus-$2$ Single product ($T=6$ / $T=14$ seq.) & $157/200$ ($78.5\%$) & $43/200$
 \end{tabular}
 \end{table}
 
-\begin{proposition}[$(6n+2)$-Bit GUV Advice Compression]\label{prop:guv-advice}
-Fix $n \ge 64$ and $M \le 2^{n/2}$, and let $\cF \cong \{0,1\}^{2n}$ ($Q = 2^{2n}$) be an automorphism-free family of genus-$2$ curves whose reduction modulo every odd prime pair $(p, q)$ ($p \le M, p < q \le 2^n$) has pair-separating smooth-order density at least $\delta := L_M[1/3, c_1]^{-1}$ (via Lenstra--Pila--Pomerance~\cite{LPP2002} and Younis~\cite{Younis2024}). Then there exists a single $(6n+2)$-bit advice string $a_n \in \{0,1\}^{6n+2}$ (independent of $N$) from which a deterministic $\operatorname{poly}(n/\delta)$-time generator outputs $T = \operatorname{poly}(n/\delta) = L_M[1/3, O(1)]$ curves whose $2$-layer tree factors every $n$-bit composite $N$ having a prime factor $p \le M$ in time $\exp((\ln M)^{2/3+\eps})$ (or $L_M[2/3, O(1)]$ via LPP).
+\begin{proposition}[$(14n+2)$-Bit GUV Advice Compression]\label{prop:guv-advice}
+For all sufficiently large $n$ and $M \le 2^{n/2}$, let $\cF \cong \{0,1\}^{6n}$ index the $5$-parameter two-point squarefree quintic family $(a_5, a_4, a_3, a_2, y_2)$ (partitioning $6n$ bits into $5$ integer coordinates of $\ge \lfloor 6n/5\rfloor$ bits each). Then there exists a single $(14n+2)$-bit advice string $a_n \in \{0,1\}^{14n+2}$ (independent of $N$) from which a deterministic $\operatorname{poly}(n/\delta)$-time generator outputs $T = \operatorname{poly}(n/\delta)$ curves whose $2$-layer tree factors every odd $n$-bit composite $N < 2^n$ having a prime factor $p \le M$ in time $L_M[2/3, O(1)]$ via LPP~\cite{LPP1993,LPP2002} (where $\delta = \exp(-O((\ln M)^{1/3}(\ln\ln M)^{8/3}))$ and $T = \exp(O((\ln M)^{1/3}(\ln\ln M)^{8/3})) \ll L$), or in time $\exp\bigl(O((\ln M)^{2/3}(\ln\ln M)^{4/3})\bigr) \ll \exp((\ln M)^{2/3+\eps})$ via Younis~\cite{Younis2024} (where $\delta \ge L_M[1/3, O(1)]^{-1}$ and $T = L_M[1/3, O(1)]$).
 \end{proposition}
 
 \begin{proof}
-Index the curve universe by $\{0,1\}^{r_{\mathrm{out}}}$ with $r_{\mathrm{out}} := 2n$. Because $pq < 2^n$, reducing $U_{2n}$ modulo $pq$ has total variation distance $\le 2^{-n}$ from uniform on $\Z/pq\Z$, so every prime $p \le M$ and every prime pair $(p, q)$ ($p < q \le 2^n$) has bad set $B \subset \{0,1\}^{2n}$ (non-smooth mod $p$, or failing to separate $p$ from $q$) of density $\le 1 - \delta/2$. Apply the explicit $(k_{\mathrm{ent}}, \eps_{\mathrm{ext}})$-extractor of Guruswami--Umans--Vadhan~\cite[Theorem~1.5]{GUV2009},
+Index the $5$-parameter curve universe by $\{0,1\}^{r_{\mathrm{out}}}$ with $r_{\mathrm{out}} := 6n$, allocating at least $\lfloor 6n/5\rfloor \ge n + \frac{n}{5} - 1$ bits to each coordinate. For every odd prime pair $(p, q)$ dividing an $n$-bit composite $N < 2^n$ (so $p \le M$, $p < q$, and $pq < 2^n$), reducing each uniform coordinate modulo $pq$ incurs total variation distance $\le pq / (4\cdot 2^{\lfloor 6n/5\rfloor}) < \frac{1}{4}2^{-(n/5 - 1)}$, so the $5$-tuple lies within TV distance $\le \frac{5}{4}2^{-(n/5 - 1)} = \exp(-\Omega(n)) \ll \delta/4$ of uniform on $(\Z/pq\Z)^5 \cong \F_p^5 \times \F_q^5$. By CRT independence between $\F_p^5$ and $\F_q^5$, together with orbit transfer and birationality of $\operatorname{Sym}^2(C) \dashrightarrow J(C)$, a uniform curve mod $pq$ is $L$-smooth mod $p$ and non-$L$-smooth (with $[K]D_z \neq 0$) mod $q$ with probability $\ge \delta(1 - o(1))$, so every prime $p \le M$ and every prime pair $(p, q)$ with $pq < 2^n$ has bad set $B \subset \{0,1\}^{6n}$ of density $\le 1 - \delta/2$.
+
+Apply the explicit $(k_{\mathrm{ent}}, \eps_{\mathrm{ext}})$-extractor of Guruswami--Umans--Vadhan~\cite[Theorem~1.5]{GUV2009},
 \[
 \mathrm{Ext} : \{0,1\}^{m_{\mathrm{src}}} \times \{0,1\}^{d_{\mathrm{seed}}} \longrightarrow \{0,1\}^{r_{\mathrm{out}}},
 \]
-with rate parameter $\alpha = 1/2$, min-entropy threshold $k_{\mathrm{ent}} := 4n$ (so $r_{\mathrm{out}} = 2n = (1-\alpha)k_{\mathrm{ent}}$), error $\eps_{\mathrm{ext}} := \delta/4$, \emph{source} (advice) length $m_{\mathrm{src}} := k_{\mathrm{ent}} + 2n + 2 = 6n + 2$, and \emph{enumerated seed} length $d_{\mathrm{seed}} = \log_2 m_{\mathrm{src}} + O(\log(k_{\mathrm{ent}}/\eps_{\mathrm{ext}})) = O(\log(n/\delta))$, producing $T := 2^{d_{\mathrm{seed}}} = \operatorname{poly}(n/\delta)$ curve indices $\{\mathrm{Ext}(a, s) : s \in \{0,1\}^{d_{\mathrm{seed}}}\}$ from any fixed advice string $a \in \{0,1\}^{6n+2}$.
+with rate parameter $\alpha = 1/2$, min-entropy threshold $k_{\mathrm{ent}} := 12n$ (so $r_{\mathrm{out}} = 6n = (1-\alpha)k_{\mathrm{ent}}$), error $\eps_{\mathrm{ext}} := \delta/4$, \emph{source} (advice) length $m_{\mathrm{src}} := k_{\mathrm{ent}} + 2n + 2 = 14n + 2$, and \emph{enumerated seed} length $d_{\mathrm{seed}} = \log_2 m_{\mathrm{src}} + O(\log(k_{\mathrm{ent}}/\eps_{\mathrm{ext}})) = O(\log(n/\delta))$, producing $T := 2^{d_{\mathrm{seed}}} = \operatorname{poly}(n/\delta)$ curves $\{\mathrm{Ext}(a, s) : s \in \{0,1\}^{d_{\mathrm{seed}}}\}$ from any fixed advice string $a \in \{0,1\}^{14n+2}$.
 
-For any bad set $B \subset \{0,1\}^{2n}$ of density $\le 1 - \delta/2$, let $\mathrm{Bad}(B) := \{a \in \{0,1\}^{6n+2} : \forall s,\; \mathrm{Ext}(a, s) \in B\}$. If $|\mathrm{Bad}(B)| \ge 2^{k_{\mathrm{ent}}}$, then $X \sim \mathrm{Unif}(\mathrm{Bad}(B))$ has min-entropy $\ge k_{\mathrm{ent}}$, so $\Prob[\mathrm{Ext}(X, U_{d_{\mathrm{seed}}}) \in B] \le |B|/2^{2n} + \eps_{\mathrm{ext}} \le 1 - \delta/4 < 1$, a contradiction. Thus $|\mathrm{Bad}(B)| / 2^{m_{\mathrm{src}}} < 2^{k_{\mathrm{ent}} - m_{\mathrm{src}}} = 2^{-(2n+2)}$. Union-bounding over all $\le 2^n$ primes $p \le M$ and all $\binom{2^n}{2} < 2^{2n-1}$ prime pairs $(p, q)$ ($p < q \le 2^n$, total $< 2^{2n}$ bad sets) leaves a bad-advice fraction $< 2^{2n}\cdot 2^{-(2n+2)} = 1/4 < 1$, establishing the existence of a single $(6n+2)$-bit advice string $a_n \in \{0,1\}^{6n+2}$ hitting every prime and separating every pair simultaneously. Without GUV, a degree-$k$ polynomial $P(i) = \sum_{j=0}^{k-1} c_j i^j \bmod Q$ ($k = 2n$) gives a $k$-wise independent ensemble with failure $\le (k/2)\cdot 2^{-k} < 2^{-2n}$ at $\mu = 4k$, using $O(n^2)$ advice bits (verified live: $k=4$ over $\F_{250007}$ gives $20/20$ random $72$-bit seeds achieving $93/93$ prime coverage on $M=500, L=17, T=25$, vs.\ $450$-bit raw lists). Table~\ref{tab:advice-models} summarizes the complete $2026$ hierarchy.
+For any bad set $B \subset \{0,1\}^{6n}$ of density $\le 1 - \delta/2$, let $\mathrm{Bad}(B) := \{a \in \{0,1\}^{14n+2} : \forall s,\; \mathrm{Ext}(a, s) \in B\}$. If $|\mathrm{Bad}(B)| \ge 2^{k_{\mathrm{ent}}}$, then $X \sim \mathrm{Unif}(\mathrm{Bad}(B))$ has min-entropy $\ge k_{\mathrm{ent}}$, so $\Prob[\mathrm{Ext}(X, U_{d_{\mathrm{seed}}}) \in B] \le |B|/2^{6n} + \eps_{\mathrm{ext}} \le 1 - \delta/4 < 1$, a contradiction. Thus $|\mathrm{Bad}(B)| / 2^{m_{\mathrm{src}}} < 2^{k_{\mathrm{ent}} - m_{\mathrm{src}}} = 2^{-(2n+2)}$. Because there are $\le 2^{n/2}$ primes $p \le M$ and $\le 2^n$ distinct semiprime products $pq < 2^n$ (total $< 2^{n+1} < 2^{2n}$ bad sets), union-bounding leaves a bad-advice fraction $< 2^{n+1}\cdot 2^{-(2n+2)} = 2^{-(n+1)} < 1/4$, establishing the existence of a single $(14n+2)$-bit advice string $a_n \in \{0,1\}^{14n+2}$ hitting every prime $p \le M$ and separating every pair $(p, q)$ with $pq < 2^n$ simultaneously. In the LPP regime ($L = L_M[2/3, O(1)]$), although $\delta = \exp(-O((\ln M)^{1/3}(\ln\ln M)^{8/3}))$, we still have $T = \operatorname{poly}(n/\delta) = \exp(O((\ln M)^{1/3}(\ln\ln M)^{8/3})) \ll L$, giving total factoring time $T\cdot\tilde{O}(L) = L_M[2/3, O(1)]$. Without GUV, a degree-$k$ polynomial $P(i) = \sum_{j=0}^{k-1} c_j i^j \bmod Q$ ($k = 2n$) gives a $k$-wise independent ensemble with failure $\le (k/2)\cdot 2^{-k} < 2^{-2n}$ at $\mu = 4k$, using $O(n^2)$ advice bits (verified live: $k=4$ over $\F_{250007}$ gives $20/20$ random $72$-bit seeds achieving $93/93$ prime coverage on $M=500, L=17, T=25$, vs.\ $450$-bit raw lists). Table~\ref{tab:advice-models} summarizes the complete $2026$ hierarchy.
 \end{proof}
 
 \begin{table}[htbp]
 \centering
 \caption{Master complexity and advice-length ledger across $2026$ deterministic and non-uniform factoring models.}\label{tab:advice-models}
 \scriptsize
-\setlength{\tabcolsep}{2.2pt}
+\setlength{\tabcolsep}{1.7pt}
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{} l l l c l @{}}
 \toprule
@@ -462,10 +495,10 @@ Model / Construction & Time / Circuit Size & Advice / Space & Sensitivity & Stat
 \midrule
 Paper~\#4~\cite{NeonScheit2026Paper4} (GRH-free) & $L_N[2/3, (4000/3)^{1/3}]$ & $0$b ($L_N[1/3]$ sp.) & $N$ (worst-case) & Uniform Det. \\
 Zhang--Xuan~\cite{ZhangXuan2026} (single prod.) & $L_M[2/3]$ & $L_M[2/3]$ raw & $p$ (polluted!) & Single SLP \\
-ZX + LPP + PairTree + GUV & $L_M[2/3]$ & $6n{+}2 = O(\ln N)$b & $p$ ($100\%$ safe) & Non-Unif SLP \\
-Younis~\cite{Younis2024} + LPP + PairTree + GUV & $\exp((\ln M)^{2/3+\eps})$ & $6n{+}2$ bits & $p$ ($100\%$ safe) & Non-Unif SLP \\
-Younis + LPP ($y = M^\eps$) & $O(M^\eps) = O(N^{\eps/2})$ & $\operatorname{poly}(\ln N)$ / $6n{+}2$b & $p$ ($100\%$ safe) & Non-Unif SLP \\
-Zhang~\cite{Zhang2026} ($\Re > 1{-}\delta$) + GUV & $L_M[1/2, O_\delta(1)]$ & $6n{+}2 = O(\ln N)$b & $p$ ($100\%$ safe) & Cond.\ Non-Unif \\
+ZX + LPP + PairTree + GUV & $L_M[2/3]$ & $14n{+}2 = O(\ln N)$b & $p$ ($100\%$ safe) & Non-Unif SLP \\
+Younis~\cite{Younis2024} + LPP + PairTree + GUV & $\exp(O(\ln^{2/3}\!M(\ln\ln M)^{4/3}))$ & $14n{+}2$ bits & $p$ ($100\%$ safe) & Non-Unif SLP \\
+Younis + LPP ($y = M^\eps$) & $O(M^\eps) = O(N^{\eps/2})$ & $\operatorname{poly}(\ln N)$ / $14n{+}2$b & $p$ ($100\%$ safe) & Non-Unif SLP \\
+Zhang~\cite{Zhang2026} ($\Re > 1{-}\delta$) + GUV & $L_M[1/2, O_\delta(1)]$ & $14n{+}2 = O(\ln N)$b & $p$ ($100\%$ safe) & Cond.\ Non-Unif \\
 Adleman + Paper~\#3~\cite{NeonScheit2026Paper3} & $L_N[1/3, 2.3743]$ ($1.91395$) & $L_N[1/3, 2.3743]$b & $N$ (not $p$-sens.) & Non-Unif BPP \\
 \bottomrule
 \end{tabular}
@@ -687,7 +720,7 @@ P_2(\widetilde{V}) &= h^0(\PP(1,1,2,3), \cO(4)) = 11, & \chi(\cO_{\widetilde{V}}
 \emph{Step 3 (Exact $4$-fold cover genus tower $3 \to 23 \to 63$ on generic smooth slices).}
 On the concrete multi-Pythagorean $H_{13}$ ($M = 1{,}185{,}665$, first $13$ reps), exhaustive jet-gradient evaluation over $\F_{149}$ verifies $0$ singular points among all $22{,}079$ affine points. Every smooth constant-$s_7$ slice $C_{s_7} \subset \widetilde{V}_{H_{13}}$ is linearly equivalent to $C_\infty$ (class $\pi^*\cO(1) - \frac{1}{2}E$, $C_{s_7}^2 = 1$, $C_{s_7}\cdot K_{\widetilde{V}} = 3 \implies g(C_{s_7}) = 3$).
 
-Expanding exact rational Puiseux series along the unramified branch $P_\infty^{(1)}$ ($u = s_6^{-1}$, $s_5 = \frac{3}{4}u^{-1} + \dots$) for general monic $H_{13}(h) = h^{13} + h_{12} h^{12} + h_{11} h^{11} + h_{10} h^{10} + \dots$ shows that the leading coefficients of $A, B, C, \Delta = B^2 - 4AC$ are all governed by a single cubic non-degeneracy polynomial in $(s_7, h_{12}, h_{11}, h_{10})$:
+Expanding exact rational Puiseux series along the unramified branch $P_\infty^{(1)}$ ($u = s_6^{-1}$, $s_5 = \frac{3}{4}s_7 u^{-1} + \dots$) for general monic $H_{13}(h) = h^{13} + h_{12} h^{12} + h_{11} h^{11} + h_{10} h^{10} + \dots$ shows that the leading coefficients of $A, B, C, \Delta = B^2 - 4AC$ are all governed by a single cubic non-degeneracy polynomial in $(s_7, h_{12}, h_{11}, h_{10})$:
 \begin{equation}\label{eq:A-minus-1}
 A_{-1}(s_7; H_{13}) \;:=\; -\frac{91}{640}s_7^3 + \frac{21}{80} h_{12} s_7^2 - \left(\frac{3}{20} h_{12}^2 + \frac{1}{40} h_{11}\right)s_7 + \frac{1}{10}(h_{12} h_{11} - h_{10}),
 \end{equation}
@@ -1030,7 +1063,7 @@ Reciprocity $K_H$: Wright~II~\cite{Wright2026II} ($m=p$ subdyadic) & $D^{3.000}$
 Factored $d = d_1 d_2$ CRT: Wright~I (opt.\ $\gamma=1$) & $D^{2.875}$ & $D^{2.00}$ & $> 1$ (fails) & Fails \\
 Poisson $O(q)$: Bettin--Chandee~\cite{BettinChandee2018} Thm.~1 ($\vartheta=1$) & $D^{3.969}$ & $D^{3.75}$ & $17/18$ ($0.944$) & $0.3662$ \\
 Idealized BC/Wright~I--II ceiling on $K_H$ (save $X^{1/20}$) & $D^{1.900}$ & $D^{2.00}$ & $9/10$ ($0.900$) & $0.3590$ \\
-Idealized BC/Wright~I--II ceiling on Poisson $O(q)$ & $D^{3.562}$ & $D^{3.75}$ & $18/29$ ($0.621$) & $0.3095$ \\
+Idealized BC/Wright~I--II ceiling on Poisson $O(q)$ & $D^{3.563}$ & $D^{3.75}$ & $18/29$ ($0.621$) & $0.3095$ \\
 \textbf{Universal $3$-Tensor $\ell^2$-Decoupling Floor ($D^{4/3}$)} & $\mathbf{D^{1.333}}$ & $D^{2.00}$ & $\mathbf{1/3\ (0.333)}$ & $\mathbf{0.2500}$ \\
 Harvey--Hittmeir $O(N^{1/5})$ breach target & $D^{1.125}$ & $D^{2.00}$ & $< 1/8$ ($0.125$) & $0.2000$ \\
 \bottomrule
@@ -1051,14 +1084,14 @@ Method on Dual Sum $S_{\mathrm{dual}}(H_1, H_1)$ (Target $< p^{1.000}$) & Bound 
 \end{table}
 
 %% ============================================================================
-\section{Proof of Theorem~\ref{thm:conservation}(c): Classical Poly-Time Barriers (Doors F1, F2, F4, F5) and Live \texorpdfstring{$\tilde{O}(N^{1/4})$}{O~(N\^{}\{1/4\})} Hurwitz Batch Right-GCD}\label{sec:poly-barriers}
+\section{Proof of Theorem~\ref{thm:conservation}(c): Four Classical Poly-Time Barriers and Live \texorpdfstring{$\tilde{O}(N^{1/4})$}{O~(N\^{}\{1/4\})} Hurwitz Batch Right-GCD}\label{sec:poly-barriers}
 %% ============================================================================
 
-\subsection{Door F1: \texorpdfstring{$k$}{k}-level TNFS Farkas lock, Witt Height--Carry Uncertainty, and No-Frobenius Dual-Defect Theorem}
+\subsection{Algebraic lifting barriers: \texorpdfstring{$k$}{k}-level TNFS Farkas lock, Witt Height--Carry Uncertainty, and No-Frobenius Dual-Defect Theorem}
 
 Three exact algebraic theorems (Section~\ref{sec:ledger}) seal every component of porting Barbulescu--Gaudry--Joux--Thom\'e (BGJT)~\cite{BGJT2014} recursive descent to $\Z$:
 
-\begin{proposition}[Door F1 Conservation Laws]\label{prop:door-f1}
+\begin{proposition}[TNFS, Witt Lifting, and No-Frobenius Conservation Laws]\label{prop:door-f1}
 \leavevmode
 \begin{enumerate}[\upshape (i)]
 \item \emph{$k$-level TNFS and special-$q$ descent Farkas lock ($\alpha^* = 1/3$):} In any $k$-level tower $K_k/\dots/K_1/\Q$ (even with an oracle supplying a root $r \bmod N$ of $h(y)$), Galois norm transitivity $N_{K_2/\Q} = N_{K_1/\Q} \circ N_{K_2/K_1}$ and $|N(f(m))| \ge N$ define a rational LP whose exact \texttt{Fraction}-Simplex Farkas duals certify $\alpha^* = 1/3$ (LP-1 dual $(\frac{1}{3},\frac{1}{3},\frac{1}{3},0,\frac{1}{3},\frac{2}{3})$; LP-2 special-$q$ dual $(\frac{1}{3},\frac{1}{9},\frac{1}{9},\frac{1}{9},\frac{2}{9},\frac{2}{9},\frac{2}{9},\frac{2}{9},\frac{4}{9})$; LP-3 base-$q$ dual $(\frac{1}{3})^5$). Special-$q$ descent obeys $\beta_j = \frac{1+\beta_{j-1}}{2} - \alpha$, giving ascent $\beta_2 - \beta_1 = \frac{1-3\alpha}{4} > 0$ for $\alpha < 1/3$ (at $\alpha=1/4$: $3/8 \to 7/16 \to 15/32 \to 1/2$). Dropping Galois norm multiplicativity (LP-4) collapses $\alpha^*$ to $1/6$ or $0$, isolating norm multiplicativity as the exact blocker.
@@ -1067,7 +1100,7 @@ Three exact algebraic theorems (Section~\ref{sec:ledger}) seal every component o
 \begin{equation}\label{eq:no-frobenius}
 \bigl(\phi(m) - m\bigr)\phi(x) \;=\; \sum_{j=1}^{m-1} \Delta_+(jx, x) - \Delta_\times(m, x),
 \end{equation}
-forcing the dual-defect lower bound
+so defining $D_+(Y) := \max_{1 \le u, v \le Y} |\Delta_+(u, v)|$ and $D_\times(X) := \max_{1 \le u, v \le X} |\Delta_\times(u, v)|$ (for any $X \ge m$) forces the dual-defect lower bound
 \begin{equation}\label{eq:dual-defect}
 (m - 1)\,D_+\bigl((m-1)X\bigr) + D_\times(X) \;\ge\; |\phi(m) - m| \cdot \max_{1 \le x \le X} |\phi(x)|
 \end{equation}
@@ -1081,7 +1114,7 @@ For (i), on a $2$-level tower of degrees $(d_1, d_2)$, even a root-$r$ oracle gi
 
 \begin{table}[htbp]
 \centering
-\caption{Exact verification of the No-Frobenius Dual-Defect Theorem~\eqref{eq:dual-defect} across $8$ candidate integer maps $\phi:\Z \to \Z$ on $[1, 30]$ ($m \ge 2$ first integer with $\phi(m) \neq m$).}\label{tab:f1-dual-defect}
+\caption{Exact verification of the No-Frobenius Dual-Defect Theorem~\eqref{eq:dual-defect} across $8$ candidate integer maps $\phi:\Z \to \Z$ on $X = 30$ ($m \ge 2$ first integer with $\phi(m) \neq m$; $D_+(Y) = \max_{1 \le u,v \le Y}|\Delta_+(u,v)|$; restricting to telescoping pairs $\{(jx,x)\}\cup[1,X]^2$ leaves rows $1$--$7$ unchanged and gives $120$ on row $8$).}\label{tab:f1-dual-defect}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.11}
@@ -1096,37 +1129,47 @@ Digit-spread ($B=10, q=2$) & $10$ & $300$ & $9{,}090$ & $36{,}720$ & $27{,}000$ 
 Chebyshev $T_2(x)$ & $2$ & $1{,}799$ & $3{,}601$ & $1{,}616{,}402$ & $8{,}995$ & $-1{,}510$ \\
 Chebyshev $T_3(x)$ & $2$ & $107{,}910$ & $648{,}000$ & $8{,}728{,}570{,}800$ & $2{,}589{,}840$ & $-60{,}000$ \\
 $\operatorname{round}(x^{3/2})$ & $2$ & $164$ & $137$ & $113$ & $164$ & $-125$ \\
-$x\lfloor\log_2 x\rfloor$ & $4$ & $120$ & $120$ & $6{,}300$ & $480$ & $-75$ \\
+$x\lfloor\log_2 x\rfloor$ & $4$ & $120$ & $216$ & $6{,}300$ & $480$ & $-75$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Door F2: Classical Regev hidden-lattice dual query lower bound}
+\subsection{Classical Regev hidden-lattice dual query lower bound}
 
 In Regev's quantum factoring~\cite{Regev2025} (made elementary in Paper~\#6~\cite{NeonScheit2026Paper6}), a QFT samples vectors $w \in [0, 1)^d$ within Euclidean distance $\eps$ of the dual lattice $\cL^* = \{w \in \R^d : \langle w, z \rangle \in \Z\;\forall z \in \cL\}$ of $\cL = \{z \in \Z^d : \prod_{i=1}^d a_i^{z_i} \equiv 1 \pmod N\}$ ($\det\cL = D = |G| \le \varphi(N)$).
 
 \begin{proposition}[Hidden-Lattice Dual Query Lower Bound and Covering-Radius Transition]\label{prop:door-f2}
 \leavevmode
 \begin{enumerate}[\upshape (i)]
-\item \emph{Non-asymptotic black-box / GGM primitive dual sampling bound:} Let $\cL^*_{\mathrm{prim}} := \{w \in \cL^* : \ord_{\R^d/\Z^d}(w) = D\}$ be the set of primitive (full-order) dual lattice vectors (equal to $\cL^*\setminus\Z^d$ when $D$ is prime). Any $T$-query classical generic-group algorithm querying $z \mapsto \prod_{i=1}^d a_i^{z_i} \bmod N$ and outputting $w \in \R^d/\Z^d$ with $\operatorname{dist}_{\mathbb{T}^d, 2}(w, \cL^*_{\mathrm{prim}}) < \eps$ succeeds with probability at most
-\begin{equation}\label{eq:regev-dual-lb}
-\Prob[\text{success}] \;\le\; \frac{T(T-1)}{2D} \;+\; \frac{\varphi(D)}{D^d \prod_{p \mid D}(1 - p^{-d})}\,\Vol\!\left(B_2^d\!\left(\eps D + \frac{\sqrt{d}}{2}\right)\right),
-\end{equation}
-where the prefactor satisfies $\frac{\varphi(D)}{D^d \prod_{p \mid D}(1 - p^{-d})} \le \frac{D - 1}{D^d - 1}$ for every $D \ge 2, d \ge 2$ (equality iff $D$ is prime). (For composite even $D$, restricting to $\cL^*_{\mathrm{prim}}$ is necessary: at $D = 20, d = 4$, the $0$-query imprimitive vector $w = (1/2, 0, 0, 0)$ lies in $\cL^*\setminus\Z^d$ at distance $0$ with exact probability $1/(2^d - 1) = 1/15 > 100\times$ the primitive bound $5.86\times 10^{-4}$, leaking only a mod-$2$ parity bit rather than a full-order dual basis.)
-\item \emph{Covering-radius phase transition:} Because $\det(\cL^*) = D^{-1}$, $\mu(\cL^*) \asymp \sqrt{d/(2\pi e)}\,D^{-1/d}$. Thus unscaled $\eps = (4\sqrt{d})^{-1}$ is \emph{super-covering} when $D^{1/d} \gg d$: a $0$-query random $w$ lies within $\eps$ of $\cL^*$ with probability $1$, yet $\langle w, v\rangle \bmod 1 \approx 0.25$ and LLL achieves $0\%$ factoring. At the true Regev-decodable threshold $\eps_{\mathrm{dec}} \le (4\sqrt{d}\,D^{1/d})^{-1}$ (where LLL jumps to $100\%$, Table~\ref{tab:door-f2-lll}), the volume term decays as $(\sqrt{2\pi e}/(4d))^d$, forcing $T = \Omega(\sqrt{D}) = \Omega(N^{1/2})$.
+\item \emph{Non-asymptotic black-box / GGM primitive dual sampling bounds:} Let $\cL^*_{\mathrm{prim}} := \{w \in \cL^* : \ord_{\R^d/\Z^d}(w) = D\}$ be the set of primitive (full-order) dual lattice vectors (equal to $\cL^*\setminus\Z^d$ when $D$ is prime), and let $p_{\max}(D)$ be the largest prime divisor of $D$. Consider any $T$-query classical generic-group algorithm querying $z \mapsto \prod_{i=1}^d a_i^{z_i} \bmod N$ and outputting $w \in \R^d/\Z^d$ with $\operatorname{dist}_{\mathbb{T}^d, 2}(w, \cL^*_{\mathrm{prim}}) < \eps$.
+  \begin{itemize}
+  \item \emph{Prime $D$ or primitive-difference (blind-order) queries:} Whenever $D$ is prime, or for composite $D$ whenever every query difference $z^{(i)} - z^{(j)}$ satisfies $\gcd(z^{(i)} - z^{(j)}, D) = 1$,
+  \begin{equation}\label{eq:regev-dual-lb}
+  \Prob[\text{success}] \;\le\; \frac{T(T-1)}{2D} \;+\; \frac{\varphi(D)}{D^d \prod_{p \mid D}(1 - p^{-d})}\,\Vol\!\left(B_2^d\!\left(\eps D + \frac{\sqrt{d}}{2}\right)\right),
+  \end{equation}
+  where the prefactor satisfies $\frac{\varphi(D)}{D^d \prod_{p \mid D}(1 - p^{-d})} \le \frac{D - 1}{D^d - 1}$ for every $D \ge 2, d \ge 2$ (equality iff $D$ is prime). (For composite even $D$, restricting to $\cL^*_{\mathrm{prim}}$ is necessary: at $D = 20, d = 4$, the $0$-query imprimitive vector $w = (1/2, 0, 0, 0)$ lies in $\cL^*\setminus\Z^d$ at distance $0$ with exact probability $1/(2^d - 1) = 1/15 > 100\times$ the primitive bound $5.86\times 10^{-4}$, leaking only a mod-$2$ parity bit.)
+  \item \emph{Known-order composite $D$ (Shoup's full GGM):} When $D$ is a known composite integer and arbitrary subgroup queries are allowed, Pohlig--Hellman recovers $\cL^*_{\mathrm{prim}}$ ($\eps = 0$) in $O(\sqrt{p_{\max}(D)})$ queries (e.g.\ $O(D^{1/4})$ on balanced $D = p_1 p_2$, strictly beating $\frac{T(T-1)}{2D}$). Writing $D' := D / p_{\max}(D)$ and $\Lambda_0(a_0) := \{z \in \Z^d : z \in \Z\cdot a_0 \pmod{D'}\}$ for $a_0 := a \bmod D'$, Shoup's prime-quotient reduction yields for every $\lambda > 0$:
+  \begin{equation}\label{eq:regev-shoup-comp}
+  \Prob[\text{success}] \;\le\; \frac{T(T-1)}{2 p_{\max}(D)} \;+\; \frac{p_{\max}(D)}{p_{\max}(D)^d - 1}\!\left(1 + \frac{2\eps D}{\lambda}\right)^{\!d} \;+\; \Prob_{a_0}\!\bigl[\lambda_1(\Lambda_0(a_0)) < \lambda\bigr]
+  \end{equation}
+  (collapsing at $\eps < \frac{1}{2D}$ to $\frac{T(T-1)}{2 p_{\max}(D)} + \frac{p_{\max}(D)}{p_{\max}(D)^d - 1}$).
+  \end{itemize}
+\item \emph{Covering-radius phase transition:} Because $\det(\cL^*) = D^{-1}$, $\mu(\cL^*) \asymp \sqrt{d/(2\pi e)}\,D^{-1/d}$. Thus unscaled $\eps = (4\sqrt{d})^{-1}$ is \emph{super-covering} when $D^{1/d} \gg d$: a $0$-query random $w$ lies within $\eps$ of $\cL^*$ with probability $1$, yet $\langle w, v\rangle \bmod 1 \approx 0.25$ and LLL achieves $0\%$ factoring. At the true Regev-decodable threshold $\eps_{\mathrm{dec}} \le (4\sqrt{d}\,D^{1/d})^{-1}$ (and LLL threshold $(8d\,D^{2/d})^{-1}$, where LLL jumps to $100\%$, Table~\ref{tab:door-f2-lll}), the volume terms decay exponentially in $d$, forcing $T = \Omega(\sqrt{p_{\max}(D)})$ in the known-order GGM and $T = \Omega(\sqrt{D}) = \Omega(N^{1/2})$ for prime $D$ or blind-order queries.
 \item \emph{Algorithmic and non-black-box seals:} Multiplicative HGJ/BCJ splitting ($L^4 \ge DK \implies \min(L^2, LD/K) \ge D^{1/2}$) and real-log $2^\ell$-tree Wagner ($|u - vN| \ge N^{1/2} L^{2^{\ell-1}-\ell-1} \implies L \ge N^{1/2}$) remain locked at $\Omega(N^{1/2})$. Full-group DFT audits confirm flat additive/bit spectra ($k_{\mathrm{eff}}/D \approx 0.44$--$0.54$), while the $p_d$-smooth indicator boosts peak SNR to $M|S|/D$, requiring $M \ge D/|S|$ (Dixon/QS waiting time). Outside the black-box model, $\Delta_1^{k_1}\Delta_2^{k_2} f(0) \equiv (a_1-1)^{k_1}(a_2-1)^{k_2} \not\equiv 0 \pmod N$ blocks Coppersmith~\cite{Coppersmith1997}, and Paillier lifts mod $N^2$ exit $1 + N\Z$ at distance~$1$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Condition on zero collisions among the $T$ queries (failure $\le \binom{T}{2}/D$). Then the hidden index-$D$ cyclic-quotient lattice $\cL$ is uniform over primitive generators $a \in (\Z/D\Z)^d_{\mathrm{prim}}$ (size $D^d \prod_{p\mid D}(1 - p^{-d})$; verified exhaustively for $(D, d) \in \{(17,3), (31,3), (11,4)\}$). A primitive dual point $v/D \in \cL^*_{\mathrm{prim}}$ meets $B_2^d(w, \eps)$ only via a primitive integer point $v \in B_2^d(Dw, \eps D) \cap \Z^d$ (count $\le \Vol(B_2^d(\eps D + \sqrt{d}/2))$ via unit-cube packing), each lying in $(\Z/D\Z)^\times\cdot a$ for exactly $\varphi(D)$ primitive generators $a$, yielding~\eqref{eq:regev-dual-lb}; since $x \mapsto (x^d - x^{d-1})/(x^d - 1)$ is increasing on $x \ge 2$, $\prod_{p\mid D}\frac{p^d - p^{d-1}}{p^d - 1} \le \frac{D^d - D^{d-1}}{D^d - 1}$. Parts (ii)--(iii) follow from Stirling's ball volume and induction on $\Delta_i$.
+For (i), let the hidden index-$D$ cyclic-quotient lattice $\cL$ be uniform over primitive generators $a \in (\Z/D\Z)^d_{\mathrm{prim}}$ of cardinality $D^d \prod_{p\mid D}(1 - p^{-d})$ (verified exhaustively for $(D, d) \in \{(17,3), (31,3), (11,4)\}$). For any primitive query difference $u = z^{(i)} - z^{(j)}$ with $\gcd(u, D) = 1$, CRT yields exact collision probability $\frac{1}{D}\prod_{q\mid D}(1 - q^{-(d-1)})/(1 - q^{-d}) < 1/D$. Conditioning on zero collisions across $\binom{T}{2}$ pairs (failure $< \frac{T(T-1)}{2D}$), $w$ is independent of $a$ in the zero-collision hybrid. A primitive dual point $v/D \in \cL^*_{\mathrm{prim}}$ meets $B_2^d(w, \eps)$ only via a primitive integer point $v \in B_2^d(Dw, \eps D) \cap \Z^d$ (count $\le \Vol(B_2^d(\eps D + \sqrt{d}/2))$ via unit-cube packing), each lying in $(\Z/D\Z)^\times\cdot a$ for exactly $\varphi(D)$ primitive generators $a$, yielding~\eqref{eq:regev-dual-lb}; since $x \mapsto (x^d - x^{d-1})/(x^d - 1)$ is increasing on $x \ge 2$ and $< 1$, $\prod_{p\mid D}\frac{p^d - p^{d-1}}{p^d - 1} \le \frac{D^d - D^{d-1}}{D^d - 1}$.
+
+For known-order composite $D$ with $p := p_{\max}(D)$ ($p^e \parallel D$, $D' := D/p$), reveal $a_0 := a \bmod D'$ to the adversary. Every query difference $u$ with $p \mid u$ has $\langle a, u\rangle \bmod D$ determined by $a_0$ alone, while every $u$ with $p \nmid u$ collides modulo $D$ with probability at most $1/p$ (exact $\frac{p^{d-1}-1}{p^d-1} < \frac{1}{p}$ for $e=1$ and $\frac{1}{p}$ for $e \ge 2$), giving collision failure $\le \frac{T(T-1)}{2p}$. In the zero-collision hybrid, each $v \in B_2^d(Dw, \eps D) \cap \Lambda_0(a_0)$ primitive mod $D'$ matches at most $p - 1$ (if $e=1$) or $p$ (if $e \ge 2$) uniform lifts of $a_0$ (probability $\le \frac{p}{p^d-1}$). Whenever $\lambda_1(\Lambda_0(a_0)) \ge \lambda$, disjoint radius-$\lambda/2$ balls around points of $B_2^d(Dw, \eps D) \cap \Lambda_0(a_0)$ pack inside $B_2^d(Dw, \eps D + \lambda/2)$, bounding their count by $(1 + 2\eps D/\lambda)^d$ and proving~\eqref{eq:regev-shoup-comp} (note $\lambda = \frac{1}{4}\sqrt{d/(2\pi e)}\,(D')^{(d-1)/d}/(\ln D')^{1/d}$ cancels $p^{d-1}$ cleanly and makes both tail terms $\ll 2^{-30}$ at Regev's LLL radius). Parts (ii)--(iii) follow from Stirling's ball volume and induction on $\Delta_i$.
 \end{proof}
 
 \begin{table}[htbp]
 \centering
-\caption{Top: Live LLL post-processing phase transition on $20$b ($D = 154{,}729$) and $24$b ($D = 2{,}335{,}905$) semiprimes ($d = 4$, $m = 8$ samples). Bottom: RSA-$2048$ ($\log_2 D = 2046$) dual packing and classical query lower bound.}\label{tab:door-f2-lll}
+\caption{Top: Live LLL post-processing phase transition on $20$b ($D = 154{,}729$) and $24$b ($D = 2{,}335{,}905$) semiprimes ($d = 4$, $m = 8$ samples). Bottom: RSA-$2048$ ($\log_2 D = 2046$, safe-prime $p_{\max}(D) \approx 2^{1023}$) dual packing and classical GGM query lower bounds (known-order vs.\ blind-order).}\label{tab:door-f2-lll}
 \scriptsize
-\setlength{\tabcolsep}{3.2pt}
+\setlength{\tabcolsep}{3.0pt}
 \renewcommand{\arraystretch}{1.11}
 \begin{tabular}{@{} c l c c c c c @{}}
 \toprule
@@ -1146,19 +1189,19 @@ $24$b & Regev LLL $(8d\,D^{2/d})^{-1}$ & $2.04\times 10^{-5}$ & $0.0008$ & $2.19
 \medskip\\
 \begin{tabular}{@{} l c c c c c c @{}}
 \toprule
-RSA-$2048$ Architecture & $d$ & $\log_2 \mu(\cL^*)$ & $\log_2 \eps_{\mathrm{unsc}}$ & $\log_2 \eps_{\mathrm{dec}}$ & $\log_{10} \Prob_0(\eps_{\mathrm{dec}})$ & Classical GGM/BB Min $T$ \\
+RSA-$2048$ Architecture & $d$ & $\log_2 \mu(\cL^*)$ & $\log_2 \eps_{\mathrm{unsc}}$ & $\log_2 \eps_{\mathrm{dec}}$ & $\log_{10} \Prob_0(\eps_{\mathrm{dec}})$ & Known / Blind GGM Min $T$ \\
 \midrule
-Regev~\cite{Regev2025} & $45$ & $-44.77$ & $-4.75$ & $-50.21$ & $-74.8$ & $2^{1023}$ \\
-Paper~\#6~\cite{NeonScheit2026Paper6} & $14$ & $-146.29$ & $-3.90$ & $-150.05$ & $-16.7$ & $2^{1023}$ \\
+Regev~\cite{Regev2025} & $45$ & $-44.77$ & $-4.75$ & $-50.21$ & $-74.8$ & $2^{512}$ / $2^{1023}$ \\
+Paper~\#6~\cite{NeonScheit2026Paper6} & $14$ & $-146.29$ & $-3.90$ & $-150.05$ & $-16.7$ & $2^{512}$ / $2^{1023}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Door F4: Blahut--Cyclotomic, Weil bandwidth, and Spectral-Factoring walls}
+\subsection{Analytic and modular barriers: Blahut--Cyclotomic, Weil bandwidth, and Spectral-Factoring walls}
 
 Five sharp conservation theorems (Section~\ref{sec:ledger}) seal $L(s, \chi_N)$ and $S_k(\Gamma_0(N))$ completely:
 
-\begin{proposition}[Door F4 Analytic and Modular Conservation Laws]\label{prop:door-f4}
+\begin{proposition}[Blahut, Weil Bandwidth, and Modular Spectral Conservation Laws]\label{prop:door-f4}
 Let $N = pq$ be an odd squarefree semiprime ($p, q \ge 5$).
 \begin{enumerate}[\upshape (i)]
 \item \emph{Blahut--Cyclotomic Linear Complexity:} $\chi_N(n) = \leg{n}{N}$ is primitive of exact conductor $N$ (and agrees identically with $\chi_P(n)$ for all $n \le c\ln N$ for primes $P \equiv N \pmod{8\prod_{\ell \le y} \ell}$). Its DFT obeys $|\widehat{\chi}_N(k)| = \sqrt{N}\,\mathbf{1}_{\gcd(k, N) = 1}$, so by Blahut's theorem~\cite{Blahut1983} its minimal annihilator is $\Phi_N(X)$ of exact degree and Hankel rank $\varphi(N) = (p-1)(q-1)$ (blocking Pad\'e/Borel below $M = \Omega(N)$).
@@ -1183,9 +1226,9 @@ has magnitude $\sqrt{N}$ when $\gcd(k, N) = 1$ and vanishes otherwise; Blahut's 
 For (iii), $\nu_\infty = 4$ and $(\nu_2, \nu_3) \in \{0, 4\}^2$ in $g(X_0(N)) = 1 + \frac{\psi(N)}{12} - \frac{\nu_2}{4} - \frac{\nu_3}{3} - \frac{\nu_\infty}{2}$ give $\psi(N) = 12 g(X_0(N)) + 12 + 3\nu_2 + 4\nu_3$ and $p + q = \psi(N) - N - 1$ in $\le 4$ choices (at $k = 4$, $\nu_3$ disappears; at $k = 6$, $3\nu_2 - 4\nu_3 \in \{0, 12, -16, -4\}$ are distinct mod $5$, giving $1$ unique sqrt). Mod-$24$ casework on $(p, q)$ proves $\frac{\psi(N)}{12} - \frac{\nu_2}{4} - \frac{\nu_3}{3} \equiv 0 \pmod 2$ identically ($g(X_0(N))$ always odd), while for $N \equiv 1 \pmod 8$ the congruence splits mod $4$ by $\leg{-1}{p} = \leg{-1}{q}$, exposing $\mathrm{QRP}(-1, N)$ in $(g(X_0(N)) - 1)/2 \bmod 2$. For (iv), pairwise independence of $I_{ij} = \mathbf{1}[x_i = x_j]$ gives $\mathrm{Var}(C) = \binom{K}{2}\psi^{-1}(1 - \psi^{-1})$, so $\mathrm{Var}(\widehat{\psi}) \ge 2\psi^3/K^2$, forcing $K \ge N/\sqrt{2}$ for error $< p+q \approx 2\sqrt{N}$. Item (v) follows from $\prod_v (a, b)_v = 1$ and $h(-\ell N) = \frac{\sqrt{\ell N}}{\pi} L(1, \chi_{-\ell N})$.
 \end{proof}
 
-\subsection{Door F5: Hurwitz CRT Rank-Symmetry Dichotomy and live \texorpdfstring{$\tilde{O}(N^{1/4})$}{O~(N\^{}\{1/4\})} batch right-GCD}
+\subsection{Quaternion barriers: Hurwitz CRT Rank-Symmetry Dichotomy and live \texorpdfstring{$\tilde{O}(N^{1/4})$}{O~(N\^{}\{1/4\})} batch right-GCD}
 
-Let $\cH = \Z + \Z i + \Z j + \Z k + \Z\frac{1+i+j+k}{2}$ be the maximal Hurwitz quaternion order of norm $\Nrd(x_0 + x_1 i + x_2 j + x_3 k) = x_0^2 + x_1^2 + x_2^2 + x_3^2$. Given an odd semiprime $N = pq$, Rabin--Shallit randomized $4$-square lifting~\cite{RabinShallit1986} generates primitive $\alpha \in \cH$ with $\Nrd(\alpha) = N$ in expected polynomial time.
+Let $\cH = \Z + \Z i + \Z j + \Z k + \Z\frac{1+i+j+k}{2}$ denote the maximal Hurwitz quaternion order of norm $\Nrd(x_0 + x_1 i + \allowbreak x_2 j + x_3 k) = x_0^2 + x_1^2 + x_2^2 + x_3^2$. Given an odd semiprime $N = pq$, Rabin--Shallit randomized $4$-square lifting~\cite{RabinShallit1986} generates primitive $\alpha \in \cH$ with $\Nrd(\alpha) = N$ in expected polynomial time.
 
 \begin{proposition}[CRT Rank-Symmetry Dichotomy and Sub-Quadratic $\tilde{O}(N^{1/4})$ Hurwitz Batch Right-GCD]\label{prop:door-f5}
 Let $N = pq$ be an odd semiprime.
@@ -1198,7 +1241,7 @@ Let $N = pq$ be an odd semiprime.
 \Phi(k) = \begin{pmatrix}-b & a\\ a & b\end{pmatrix} \pmod{N},
 \end{equation}
 satisfying $\det\Phi(u) \equiv \Nrd(u) \pmod N$ and $\Tr\Phi(u) \equiv \Trd(u) \pmod N$. Every primitive norm-$N$ lift $\alpha$ maps to a matrix $\Phi(\alpha) \in M_2(\Z/N\Z)$ of exact rank~$1$ mod $p$ and rank~$1$ mod $q$, uniquely determined up to left multiplication by its row-space point $r(\alpha) \in \PP^1(\Z/N\Z)$ (and right multiplication by its column-space point $c(\alpha) \in \PP^1(\Z/N\Z)$).
-\item \emph{CRT Rank-Symmetry Dichotomy:} Two lifts $\alpha_1, \alpha_2$ share a right prime Hurwitz divisor $\pi_p$ of norm $p$ ($\Nrd(\gcrd(\alpha_1, \alpha_2)) = p$) iff $r(\alpha_1) \equiv r(\alpha_2) \pmod p$ (probability $1/(p+1)$ on uniform lifts; shared left divisor iff $c(\alpha_1) \equiv c(\alpha_2) \pmod p$; Euclidean dot product $p \mid \langle\alpha_1, \alpha_2\rangle$ iff left or right collision, probability $\frac{2}{p+1} - \frac{1}{(p+1)^2}$, verified on $9{,}730/9{,}730$ pairs!). Every $\gamma \in \cH\alpha$ with smooth cofactor $M'$ satisfies $\gcrd(\alpha, \gamma) = \alpha$ ($0\%$ splits), while $\gamma \notin \cH\alpha$ reverts to $1/(p+1)$. Inside the definite Eichler order $E(\alpha) = \Z + \cH\alpha$ (Borel stabilizer of $r(\alpha)$, disc.\ $8N$), LLL reduction yields $\beta \in E(\alpha)$ with $D(\beta) = 4\Nrd(\beta) - \Trd(\beta)^2 \le 2^{5/3} N^{2/3}$ and $s^2 \equiv -D(\beta) \pmod N$, giving a live congruence-of-squares sieve in $L_N[1/2, \sqrt{4/3}]$ (slower than 1D QS's $L_N[1/2, 1]$).
+\item \emph{CRT Rank-Symmetry Dichotomy:} Two lifts $\alpha_1, \alpha_2$ share a right prime Hurwitz divisor $\pi_p$ of norm $p$ ($\Nrd(\gcrd(\alpha_1, \alpha_2)) = p$) iff $r(\alpha_1) \equiv r(\alpha_2) \pmod p$ (probability $1/(p+1)$ on uniform lifts; shared left divisor iff $c(\alpha_1) \equiv c(\alpha_2) \pmod p$; Euclidean dot product $p \mid \langle\alpha_1, \alpha_2\rangle$ iff left or right collision, probability $\frac{2}{p+1} - \frac{1}{(p+1)^2}$, verified on $9{,}730/9{,}730$ pairs!). Every $\gamma \in \cH\alpha$ with smooth cofactor $M'$ satisfies $\gcrd(\alpha, \gamma) = \alpha$ ($0\%$ splits), while $\gamma \notin \cH\alpha$ reverts to $1/(p+1)$. Inside the definite Eichler order $E(\alpha) = \Z + \cH\alpha$ (Borel stabilizer of $r(\alpha)$, reduced disc.\ $2N$, doubled-coordinate covolume $8N$), LLL reduction yields $\beta \in E(\alpha)$ with $D(\beta) = 4\Nrd(\beta) - \Trd(\beta)^2 \le 2^{5/3} N^{2/3}$ and $s^2 \equiv -D(\beta) \pmod N$, giving a live congruence-of-squares sieve in $L_N[1/2, \sqrt{4/3}]$ (slower than 1D QS's $L_N[1/2, 1]$).
 \item \emph{Sub-quadratic $\tilde{O}(N^{1/4})$ blind Hurwitz batch right-GCD algorithm:} Naive non-commutative batching fails because $\cH\alpha_1 \cap \cH\alpha_2 = N\cH$ collapses at $k = 2$ and $\alpha_1\cdots\alpha_k \equiv 0 \pmod p$ checks only $k-1$ adjacent pairs. Using $\Phi$, Algorithm~\ref{alg:hurwitz-batch} samples $k = \lfloor 1.9\,N^{1/4}\rfloor$ Rabin--Shallit lifts, extracts $r_j \in \Z/N\Z$, builds $F(X) = \prod_{j=1}^k (X - r_j) \bmod N$, and evaluates all $F'(r_j) \bmod N$ via Cantor--Kaltofen~\cite{CantorKaltofen1991} remainder-tree multipoint evaluation in $O(k \log^2 k \log\log k) = \tilde{O}(N^{1/4})$ operations, splitting $N$ and exhibiting the exact colliding pair $\Nrd(\gcrd(\alpha_i, \alpha_j)) = p$ with probability $> 0.83$ per batch.
 \end{enumerate}
 \end{proposition}
@@ -1262,10 +1305,10 @@ Width-$w$ ABPs / Dets (Sec.~\ref{sec:conservation}) & $\mathrm{GL}_w$ cap $w^2+2
 Compositions / Deg-$d$ (Sec.~\ref{sec:stratification}) & Faltings--Niven $d \le 6$; $\rk(J_k R_{M,d}^T) = \min(k^2, dM)$ & $C_{\mathrm{trans}} = 6$ ($c=2$) & Non-comp.\ $\Sing(\operatorname{Im}(\Phi_k))$ \\
 Curve hitting (Sec.~\ref{sec:conservation}) & Stepanov PF cancel; Foreign-Mod $T > p^{g-1/2}$; 2D LK involution & $T \ge p^{1/2}$ ($c=2$) & Minimal conjecture $H_{\alpha,\eps}$ \\
 Trilinear $\Kl$ (Sec.~\ref{sec:conservation}) & BC/Wright $(AMN)^{1/20}$; Universal $3$-Tensor $\ell^2 \ge (AMN)^{2/3}$ & $\beta_* \ge 1/3 > 1/8$ & Non-$\ell^2$ $4$-way cancellation \\
-Door~F1 (BGJT / Witt / TNFS) & Farkas dual $\alpha^* = 1/3$; Witt $\deg S_k = q^k$; Dual-Defect~\eqref{eq:no-frobenius} & $L_N[1/3]$ & None over $\Z$ \\
-Door~F2 (Classical Regev $\cL^*$) & Primitive dual bound~\eqref{eq:regev-dual-lb}; $\mu(\cL^*)$ transition; HGJ/Wagner & $\Omega(N^{1/2})$ & Quantum QFT (Paper~\#6) \\
-Door~F4 ($L(s,\chi_N)$ / Modular) & Blahut $\varphi(N)$; Weil $\Delta_t \ge N^{1/2}/\ln N$; $\PP^1$ CR $K \ge N/\sqrt{2}$ & $\Omega(N^{1/2})$ / $L_N[1/2]$ & None (equiv.\ to factoring) \\
-Door~F5 (Hurwitz / KLPT) & $\Phi:\cH/N\cH \xrightarrow{\sim} M_2(\Z/N\Z)$; Eichler $D \le 2^{5/3}N^{2/3}$ & $\tilde{O}(N^{1/4})$ / $L_N[1/2,\sqrt{4/3}]$ & Batch right-GCD $\tilde{O}(N^{1/4})$ \\
+BGJT / Witt / $k$-TNFS (Sec.~\ref{sec:poly-barriers}) & Farkas dual $\alpha^* = 1/3$; Witt $\deg S_k = q^k$; Dual-Defect~\eqref{eq:no-frobenius} & $L_N[1/3]$ & None over $\Z$ \\
+Classical Regev $\cL^*$ (Sec.~\ref{sec:poly-barriers}) & Primitive dual~\eqref{eq:regev-dual-lb} / Shoup~\eqref{eq:regev-shoup-comp}; $\mu(\cL^*)$ transition; HGJ/Wagner & $\Omega(\sqrt{p_{\max}})$ / $\Omega(N^{1/2})$ & Quantum QFT (Paper~\#6) \\
+$L(s,\chi_N)$ / Modular $S_k$ (Sec.~\ref{sec:poly-barriers}) & Blahut $\varphi(N)$; Weil $\Delta_t \ge N^{1/2}/\ln N$; $\PP^1$ CR $K \ge N/\sqrt{2}$ & $\Omega(N^{1/2})$ / $L_N[1/2]$ & None (equiv.\ to factoring) \\
+Hurwitz $\cH$ / Eichler (Sec.~\ref{sec:poly-barriers}) & $\Phi:\cH/N\cH \xrightarrow{\sim} M_2(\Z/N\Z)$; Eichler $D \le 2^{5/3}N^{2/3}$ & $\tilde{O}(N^{1/4})$ / $L_N[1/2,\sqrt{4/3}]$ & Batch right-GCD $\tilde{O}(N^{1/4})$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1288,7 +1331,7 @@ Every quantitative constant, polynomial identity, Jacobian rank, dyadic interval
 Verification Script (\texttt{scratch/}) & Theorems & Exact Scope Verified (100\% Pass) \\
 \midrule
 \path{tau-track4-integer-only-sharp-cutoff.py} & \ref{thm:tau-sep}, \ref{thm:conservation} & Single-output $e_r$ ($200/200$ genus-$2$, $250$/band EC), Fermat--Chernoff, $k$-fold wall, Shamir/Kronecker hyperbola \\
-\path{attack-door3b-zhangxuan-cofactorsafe-derand.py} & \ref{thm:tau-sep} & $2$-layer tree ($500/500$ EC, $200/200$ genus-$2$ Cantor), Weil disjointness, $g$-cancellation, $(6n+2)$-bit GUV, flat-Fourier \\
+\path{attack-door3b-zhangxuan-cofactorsafe-derand.py} & \ref{thm:tau-sep} & $2$-layer tree ($500/500$ EC, $200/200$ genus-$2$ Cantor), Weil disjointness, $g$-cancellation, $(14n+2)$-bit GUV, flat-Fourier \\
 \path{tau-track1-unlikely-intersections-slp.py} & \ref{thm:finite-k}, \ref{thm:stratification} & $P_{16}^{\mathrm{asym}}$, $P_{32}^{\mathrm{PTE}}$, $P_{40}$, $P_{48}$, $P_{72}$, $P_{108}$, CF $s=1\dots 22$ (incl.\ $s=21\to 15$), bounded-deg $d=2,3$ Jacobian ranks \& safe-prime trials \\
 \path{phase2a-sing-phi6-and-tau-stratification.py} & \ref{thm:finite-k}, \ref{thm:stratification} & Zero-float $P_{60}^{\R}, P_{90}^{\R}$ ($2^{-120}$), $\Q[\sqrt{t^*}]$ $P_{80}, P_{120}$, $P_{32}^{h_4}$, $P_{64}^{\Q}$, $\Sing(\operatorname{Im}\Phi_k)$ atlas, $11$-witness $E(p)$, Fano transition \\
 \path{hunt-k6-pureq-52.py} & \ref{thm:finite-k} & Pure-$\Q$ $k=6\to 52$ general-type surface ($p_g=4, K^2=6$), Puiseux tower $3\to 23\to 63$ ($A_{-1}\neq 0$), $3{,}366{,}363$ partitions, $20{,}172$ fibers, $g_8$ ($g=25/5$)/$Q_4$ \\
@@ -1297,7 +1340,7 @@ Verification Script (\texttt{scratch/}) & Theorems & Exact Scope Verified (100\%
 \path{tau-track2-derand-door3b-constant-density.py} & \ref{thm:conservation} & Stepanov Picard--Fuchs cancellation, Sato--Tate blindness ($g=1,2$), $8$-family curve-hitting tournament \\
 \path{phase2c-kloosterman-wright-and-foreign-mod.py} & \ref{thm:conservation} & Wright I--II $(AMN)^{1/20}$, Universal $3$-Tensor $\ell^2$ $\beta_*\ge 1/3$, Foreign-Mod dispersion, 2D LK involution \\
 \path{moonshot-poly-f1-synthetic-bgjt.py} & \ref{thm:conservation} & $k$-level TNFS Farkas $\alpha^*=1/3$, Witt ghost collapse \& Height--Carry Uncertainty, No-Frobenius Dual-Defect \\
-\path{moonshot-poly-f2-regev-classical-lattice.py} & \ref{thm:conservation} & Regev dual-query bound~\eqref{eq:regev-dual-lb}, live $\mu(\cL^*)$ LLL phase transition, HGJ/Wagner $N^{1/2}$, Coppersmith/Paillier \\
+\path{moonshot-poly-f2-regev-classical-lattice.py} & \ref{thm:conservation} & Regev dual-query bounds~\eqref{eq:regev-dual-lb}--\eqref{eq:regev-shoup-comp}, live $\mu(\cL^*)$ LLL phase transition, HGJ/Wagner $N^{1/2}$, Coppersmith/Paillier \\
 \path{moonshot-poly-f4-atkin-lehner-lfunction.py} & \ref{thm:conservation} & Blahut $\Phi_N$, Weil bandwidth, Spectral-Factoring $\dim S_k$, $\PP^1$ Cram\'er--Rao, Hilbert reciprocity, R\'edei $4$-rank \\
 \path{moonshot-poly-f5-quaternion-hurwitz-klpt.py} & \ref{thm:conservation} & $\Phi:\cH/N\cH\xrightarrow{\sim} M_2(\Z/N\Z)$, $1/(p+1)$ law, Eichler sieve ($20$b--$36$b), live $\tilde{O}(N^{1/4})$ Hurwitz batch right-GCD ($20$b--$40$b) \\
 \bottomrule
@@ -1439,7 +1482,7 @@ Preprint and Lean~4 formalization, December 2026.
 
 \bibitem{NeonScheit2026Paper5}
 Gemini~4~Neon and S.~Scheit,
-\emph{Prime-root number systems: the $26$-element pure-radical theorem, Open-Viro monoid rigidity, and spectral dynamics of the $+1$-shift},
+\emph{Prime-root number systems: the $26$-element pure-radical theorem, Open-Viro rigidity, closure of the $\phi$-boundary, and spectral $+1$-dynamics},
 Preprint and Lean~4 formalization, December 2026.
 
 \bibitem{NeonScheit2026Paper6}
