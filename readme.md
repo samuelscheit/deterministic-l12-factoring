@@ -18,15 +18,15 @@ Subexponential runtimes use $`L_N[\alpha, c] := \exp(c\,(\ln N)^{\alpha}(\ln\ln 
 
 ## Summary of Results
 
-| Problem | Before | Here | Improvement |
-| :--- | :--- | :--- | :--- |
-| [**Worst-case Las Vegas factoring**](paper/unconditional_effective_l13_factoring_v2.pdf) | GRH: $`L_N[1/3, 1.943]`$<br>No GRH: $`L_N[1/3, 105]`$ | GRH: $`L_N[1/3, 1.914]`$<br>No GRH: $`L_N[1/3, 2.375]`$ | **Constant drop**<br>First rigorous bound below classical heuristic GNFS at $`1.923`$; 44x smaller without GRH |
-| [**Worst-case deterministic factoring**](paper/unconditional_deterministic_l23_factoring_and_l12_qnr.pdf) | GRH: $`\exp(3(\ln N)^{3/4})`$ <br>No GRH: $`\exp(3(\ln N)^{3/4})`$ | GRH: $`L_N[2/3, O(1)]`$<br>No GRH: $`\exp(181.6(\ln N)^{2/3}\ln\ln N)`$ | **Subexponential exponent drop**<br>Lowers $`\alpha`$ from $`3/4`$ to $`2/3`$ for all composite integers |
-| [**Almost-all deterministic factoring**](paper/almost_all_deterministic_l12_factoring_v2.pdf) | Semiprimes: $`L_N[3/4, o(1)]`$<br>Almost-all: $`L_N[3/4, o(1)]`$ | Semiprimes: $`L_N[1/2, 6]`$<br>[Companion](paper/unconditional_effective_l13_factoring.pdf): $`L_N[1/3 + o(1)]`$ | **Subexponential exponent drop**<br>Lowers $`\alpha`$ from $`3/4`$ to $`1/2`$ and $`1/3`$ for almost all balanced semiprimes |
-| [**Almost-all deterministic class-group structure**](paper/almost_all_deterministic_class_group_structure.pdf) | GRH: $`O(D^{1/5+\varepsilon})`$ <br>No GRH: $`O(D^{1/4+\varepsilon})`$ | GRH: $`L_D[1/2, 6.5]`$<br>No GRH: $`L_D[1/2, 6.5]`$ | **Exponential to subexponential**<br>First deterministic $`L_D[1/2]`$ exact $`\{2, 3, 5\}`$-Sylow structure, plus obstructions for $`q \ge 7`$ |
-| [**Unconditional Regev quantum factoring and DLP**](paper/unconditional_elementary_regev_quantum_factoring.pdf) | Gates: $`O(n^{3/2}\log^3 n)`$<br>Qubits: $`O(n\log^2 n)`$<br>Calls: $`O(\sqrt{n})`$<br>Basis: $`e^{42(d+r)}`$ | Gates: $`O(n^{3/2}\log^{5/2} n)`$<br>Qubits: $`O(n\log n)`$<br>Calls: $`O(\sqrt{n/\log n})`$<br>Basis: $`e^{2.72 d}`$ | **Log-factor + 15x basis drop**<br>Removes all $`L`$-functions and improves gates, qubits, and calls together |
-| [**GRH-free deterministic quadratic nonresidues**](paper/unconditional_deterministic_l23_factoring_and_l12_qnr.pdf) | GRH: $`O((\ln p)^3)`$<br>No GRH: $`L_p[1/2, 13]`$ | GRH: unchanged<br>No GRH: $`L_p[1/2, 0.707]`$ | **18x constant drop without GRH**<br>Eliminates biquadratic unit and class-group computations |
-| [**Prime-root number systems and +1-shift rigidity**](paper/primeroot_number_systems_and_26_radicals.pdf) | Pure radicals: open<br>Viro rigidity: open<br>$`+1`$-shift: open | Exact 26 pure radicals<br>Unique $`\mathbb{N}_{>0}`$ Open-Viro monoid<br>Balmer–Rydberg spectrum | **New exact classification**<br>Complete count of pure radicals closed under $`+1`$ and rigidity without unique factorization |
+| Problem | Before | Here |
+| :--- | :--- | :--- |
+| [**Worst-case Las Vegas factoring**](paper/unconditional_effective_l13_factoring_v2.pdf) | GRH: $`L_N[1/3, 1.943]`$<br>No GRH: $`L_N[1/3, 105]`$ | GRH: $`L_N[1/3, 1.914]`$<br>No GRH: $`L_N[1/3, 2.375]`$ |
+| [**Worst-case deterministic factoring**](paper/unconditional_deterministic_l23_factoring_and_l12_qnr.pdf) | GRH: $`\exp(3(\ln N)^{3/4})`$ <br>No GRH: $`\exp(3(\ln N)^{3/4})`$ | GRH: $`L_N[2/3, O(1)]`$<br>No GRH: $`\exp(181.6(\ln N)^{2/3}\ln\ln N)`$ |
+| [**Almost-all deterministic factoring**](paper/almost_all_deterministic_l12_factoring_v2.pdf) | Semiprimes: $`L_N[3/4, o(1)]`$<br>Almost-all: $`L_N[3/4, o(1)]`$ | Semiprimes: $`L_N[1/2, 6]`$<br>[Companion](paper/unconditional_effective_l13_factoring.pdf): $`L_N[1/3 + o(1)]`$ |
+| [**Almost-all deterministic class-group {2,3,5}-Sylow structure**](paper/almost_all_deterministic_class_group_structure.pdf) | GRH: $`O(D^{1/5+\varepsilon})`$ <br>No GRH: $`O(D^{1/4+\varepsilon})`$ | GRH: $`L_D[1/2, 6.5]`$<br>No GRH: $`L_D[1/2, 6.5]`$ |
+| [**Unconditional Regev quantum factoring and DLP**](paper/unconditional_elementary_regev_quantum_factoring.pdf) | Gates: $`O(n^{3/2}\log^3 n)`$<br>Qubits: $`O(n\log^2 n)`$<br>Calls: $`O(\sqrt{n})`$<br>Basis: $`e^{42(d+r)}`$ | Gates: $`O(n^{3/2}\log^{5/2} n)`$<br>Qubits: $`O(n\log n)`$<br>Calls: $`O(\sqrt{n/\log n})`$<br>Basis: $`e^{2.72 d}`$ |
+| [**GRH-free deterministic quadratic nonresidues**](paper/unconditional_deterministic_l23_factoring_and_l12_qnr.pdf) | GRH: $`O((\ln p)^3)`$<br>No GRH: $`L_p[1/2, 13]`$ | GRH: unchanged<br>No GRH: $`L_p[1/2, 0.707]`$ |
+| [**Prime-root number systems and +1-shift rigidity**](paper/primeroot_number_systems_and_26_radicals.pdf) | Pure radicals: open<br>Viro rigidity: open<br>$`+1`$-shift: open | Pure radicals: exact 26<br>Viro rigidity: unique $`\mathbb{N}_{>0}`$<br>$`+1`$-shift: Balmer–Rydberg spectrum |
 
 ---
 
