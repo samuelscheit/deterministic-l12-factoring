@@ -18,9 +18,11 @@
             4-line zero-discreteness theorem: if `A, B ∈ ℕ[X] \ {0}` satisfy
             `A(r) * B(r) = r^N` and `r^k < A(r) < r^{k+1}`, then `r ∉ P_N`.
         * `primitive_trinomial_deg4_to_7_impossible`:
-            Explicit 1-line `A(r) * B(r) = r^N` certificates for ALL 9
-            primitive trinomials `x^d = x^k + 1` of degrees `4 ≤ d ≤ 7`
-            (ZERO discreteness assumed!).
+            Explicit 1-line `A(r) * B(r) = r^N` certificates for ALL 13
+            unit-rank `≥ 2` primitive trinomials `x^d = x^k + 1` of degrees
+            `4 ≤ d ≤ 7` (ZERO discreteness assumed; the remaining `(5, 4)`
+            case factors via `X^3 - X - 1` with unit-rank-1 root `ρ`,
+            eliminated by `x0_ne_rho`).
         * `trinomial_perron_property`:
             For EVERY `d ≥ 2`, `1 ≤ k < d` with `gcd(d, k) = 1`, the unique
             real root `r > 1` of `x^d = x^k + 1` strictly dominates every
@@ -1195,11 +1197,101 @@ private theorem trinomial_bracket {d k : ℕ} (hk : 1 ≤ k) (hdk : k < d)
     have := trinomial_strictMono hk hdk hhi1 hge
     linarith
 
+/-- Pure structural-recursion `List ℤ` polynomial evaluator for fast kernel-checked
+    Perron–Dirichlet polynomial identity certificates (zero `native_decide`). -/
+private def polyEvalList (r : ℝ) : List ℤ → ℝ
+  | [] => 0
+  | c :: cs => (c : ℝ) + r * polyEvalList r cs
+
+private def polyAddList : List ℤ → List ℤ → List ℤ
+  | [], q => q
+  | p, [] => p
+  | a :: as, b :: bs => (a + b) :: polyAddList as bs
+
+private def polyScaleList (a : ℤ) : List ℤ → List ℤ
+  | [] => []
+  | b :: bs => (a * b) :: polyScaleList a bs
+
+private def polyMulList : List ℤ → List ℤ → List ℤ
+  | [], _ => []
+  | a :: as, q => polyAddList (polyScaleList a q) (0 :: polyMulList as q)
+
+private def polyTrimList : List ℤ → List ℤ
+  | [] => []
+  | a :: as =>
+    match polyTrimList as with
+    | [] => if a = 0 then [] else [a]
+    | bs => a :: bs
+
+private def polyMonoList : ℕ → List ℤ
+  | 0 => [1]
+  | n + 1 => 0 :: polyMonoList n
+
+private theorem polyEvalList_add (r : ℝ) : ∀ p q : List ℤ,
+    polyEvalList r (polyAddList p q) = polyEvalList r p + polyEvalList r q
+  | [], q => by simp [polyAddList, polyEvalList]
+  | _ :: _, [] => by simp [polyAddList, polyEvalList]
+  | a :: as, b :: bs => by
+      simp only [polyAddList, polyEvalList, Int.cast_add, polyEvalList_add r as bs]
+      ring
+
+private theorem polyEvalList_scale (r : ℝ) (a : ℤ) : ∀ q : List ℤ,
+    polyEvalList r (polyScaleList a q) = (a : ℝ) * polyEvalList r q
+  | [] => by simp [polyScaleList, polyEvalList]
+  | b :: bs => by
+      simp only [polyScaleList, polyEvalList, Int.cast_mul, polyEvalList_scale r a bs]
+      ring
+
+private theorem polyEvalList_mul (r : ℝ) : ∀ p q : List ℤ,
+    polyEvalList r (polyMulList p q) = polyEvalList r p * polyEvalList r q
+  | [], _ => by simp [polyMulList, polyEvalList]
+  | a :: as, q => by
+      simp only [polyMulList, polyEvalList_add, polyEvalList_scale, polyEvalList,
+        Int.cast_zero, zero_add, polyEvalList_mul r as q]
+      ring
+
+private theorem polyEvalList_trim (r : ℝ) : ∀ p : List ℤ,
+    polyEvalList r (polyTrimList p) = polyEvalList r p
+  | [] => rfl
+  | a :: as => by
+      have ih := polyEvalList_trim r as
+      simp only [polyTrimList]
+      cases h : polyTrimList as with
+      | nil =>
+        rw [h] at ih
+        have has0 : polyEvalList r as = 0 := by simpa [polyEvalList] using ih.symm
+        by_cases ha : a = 0
+        · simp [ha, polyEvalList, has0]
+        · simp [ha, polyEvalList, has0]
+      | cons b bs =>
+        rw [h] at ih
+        change (a : ℝ) + r * polyEvalList r (b :: bs) = (a : ℝ) + r * polyEvalList r as
+        rw [ih]
+
+private theorem polyEvalList_mono (r : ℝ) : ∀ n : ℕ,
+    polyEvalList r (polyMonoList n) = r ^ n
+  | 0 => by simp [polyMonoList, polyEvalList]
+  | n + 1 => by
+      simp only [polyMonoList, polyEvalList, Int.cast_zero, zero_add, polyEvalList_mono r n]
+      ring
+
+private theorem polyEvalList_eq_pow_of_cert {r : ℝ} (A B Q G : List ℤ) (N : ℕ)
+    (hcert : polyTrimList (polyMulList A B) =
+      polyTrimList (polyAddList (polyMulList Q G) (polyMonoList N)))
+    (hG : polyEvalList r G = 0) :
+    polyEvalList r A * polyEvalList r B = r ^ N := by
+  have h1 := congr_arg (polyEvalList r) hcert
+  rw [polyEvalList_trim, polyEvalList_trim, polyEvalList_mul, polyEvalList_add,
+    polyEvalList_mul, polyEvalList_mono, hG, mul_zero, zero_add] at h1
+  exact h1
+
 /-- **Theorem H4 (`primitive_trinomial_deg4_to_7_impossible`):**
-    ZERO-discreteness elimination of ALL 9 primitive trinomial units
-    `x^d = x^k + 1` (`gcd(d, k) = 1`) of degrees `4 ≤ d ≤ 7`:
+    ZERO-discreteness elimination of ALL 13 unit-rank `≥ 2` primitive trinomial units
+    `x^d = x^k + 1` (`gcd(d, k) = 1`, `(d, k) ≠ (5, 4)`) of degrees `4 ≤ d ≤ 7`:
     in ANY free `+1`-closed multiplicative submonoid `N ⊆ ℝ_{≥ 1}`, the unique
-    real root `r > 1` of any of these 9 trinomials CANNOT be an atom of `N`. -/
+    real root `r > 1` of any of these 13 trinomials CANNOT be an atom of `N`.
+    (The sole remaining `(5, 4)` case factors as `(X^2 - X + 1)(X^3 - X - 1)` with
+    unit-rank-1 root `ρ`, eliminated by `x0_ne_rho`.) -/
 theorem primitive_trinomial_deg4_to_7_impossible (N : Set ℝ)
     (h1 : (1 : ℝ) ∈ N) (hge1 : ∀ x ∈ N, 1 ≤ x)
     (hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N)
@@ -1213,8 +1305,12 @@ theorem primitive_trinomial_deg4_to_7_impossible (N : Set ℝ)
     (∀ r : ℝ, 1 < r → r ^ 6 = r + 1 → ¬ IsAtomIn N r) ∧
     (∀ r : ℝ, 1 < r → r ^ 6 = r ^ 5 + 1 → ¬ IsAtomIn N r) ∧
     (∀ r : ℝ, 1 < r → r ^ 7 = r + 1 → ¬ IsAtomIn N r) ∧
+    (∀ r : ℝ, 1 < r → r ^ 7 = r ^ 2 + 1 → ¬ IsAtomIn N r) ∧
+    (∀ r : ℝ, 1 < r → r ^ 7 = r ^ 3 + 1 → ¬ IsAtomIn N r) ∧
+    (∀ r : ℝ, 1 < r → r ^ 7 = r ^ 4 + 1 → ¬ IsAtomIn N r) ∧
+    (∀ r : ℝ, 1 < r → r ^ 7 = r ^ 5 + 1 → ¬ IsAtomIn N r) ∧
     (∀ r : ℝ, 1 < r → r ^ 7 = r ^ 6 + 1 → ¬ IsAtomIn N r) := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- 1. x^4 = x + 1: A = 1 + x^2, B = 1 + x^2 + 4*x^3, N = 16, k = 4
     intro r hr1 hreq hatom
     have ⟨hL, hU⟩ := trinomial_bracket (d := 4) (k := 1) (by omega) (by omega) hr1
@@ -1379,7 +1475,140 @@ theorem primitive_trinomial_deg4_to_7_impossible (N : Set ℝ)
       have h3' : r ^ 4 < ((11128 : ℝ) / 10000) ^ 4 := pow_lt_pow_left₀ hU (by linarith) (by omega)
       have h4' : r ^ 5 < ((11128 : ℝ) / 10000) ^ 5 := pow_lt_pow_left₀ hU (by linarith) (by omega)
       norm_num at h1' h2' h3' h4' ⊢; linarith
-  · -- 9. x^7 = x^6 + 1: A = 1 + x^2, B = 1 + x + x^4, N = 11, k = 4
+  · -- 9. x^7 = x^2 + 1: A = 1 + x, B = 337 + 962x + 259x^2 + 1811x^3 + 11x^4 + 1210x^5 + 521x^6, N = 83, k = 6
+    -- Note X^7 - X^2 - 1 = (X^2 - X + 1)(X^5 + X^4 - X^2 - X - 1), and r^2 - r + 1 > 0 for r > 1.
+    intro r hr1 hreq hatom
+    have ⟨hL, hU⟩ := trinomial_bracket (d := 7) (k := 2) (by omega) (by omega) hr1 hreq
+      (lo := 11237 / 10000) (hi := 11238 / 10000) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    let A : Polynomial ℕ := Polynomial.C 1 + Polynomial.X
+    let B : Polynomial ℕ := Polynomial.C 337 + Polynomial.C 962 * Polynomial.X +
+      Polynomial.C 259 * Polynomial.X ^ 2 + Polynomial.C 1811 * Polynomial.X ^ 3 +
+      Polynomial.C 11 * Polynomial.X ^ 4 + Polynomial.C 1210 * Polynomial.X ^ 5 +
+      Polynomial.C 521 * Polynomial.X ^ 6
+    have hA : A ≠ 0 := by intro h; have := congr_arg (fun p => p.coeff 0) h; simp [A] at this
+    have hB : B ≠ 0 := by intro h; have := congr_arg (fun p => p.coeff 0) h; simp [B] at this
+    refine perron_dirichlet_unit_cert_impossible N h1 hge1 hmul hplus1 e hr1 hatom hA hB 83 6 ?_ ?_ ?_
+    · have hfac : (r ^ 2 - r + 1) * (r ^ 5 + r ^ 4 - r ^ 2 - r - 1) = 0 := by
+        linear_combination hreq
+      have hpos : 0 < r ^ 2 - r + 1 := by nlinarith
+      have hg : r ^ 5 + r ^ 4 - r ^ 2 - r - 1 = 0 := (mul_eq_zero.mp hfac).resolve_left hpos.ne'
+      have hG : polyEvalList r [-1, -1, -1, 0, 1, 1] = 0 := by
+        simp only [polyEvalList]; push_cast; linarith
+      have hcert := polyEvalList_eq_pow_of_cert (r := r)
+        [1, 1] [337, 962, 259, 1811, 11, 1210, 521]
+        [-337, -962, 78, -1186, -1051, -283, -1281, -65, -891, -378, -295, -673, 12, -608,
+         -77, -283, -301, -12, -372, 24, -236, -101, -47, -200, 35, -172, -11, -64, -90, 17,
+         -110, 18, -62, -29, -2, -61, 19, -49, -1, -13, -28, 11, -33, 8, -16, -9, 3, -19, 8,
+         -14, 0, -2, -9, 5, -10, 3, -4, -3, 2, -6, 3, -4, 0, 0, -3, 2, -3, 1, -1, -1, 1, -2,
+         1, -1, 0, 0, -1, 1, -1]
+        [-1, -1, -1, 0, 1, 1] 83 (by decide) hG
+      have hA_eq : Polynomial.eval₂ (Nat.castRingHom ℝ) r A = polyEvalList r [1, 1] := by
+        simp [A, polyEvalList]
+      have hB_eq : Polynomial.eval₂ (Nat.castRingHom ℝ) r B =
+          polyEvalList r [337, 962, 259, 1811, 11, 1210, 521] := by
+        simp [B, polyEvalList]; ring
+      rw [hA_eq, hB_eq]; exact hcert
+    · simp [A]
+      have h1' : r ^ 6 < ((11238 : ℝ) / 10000) ^ 6 := pow_lt_pow_left₀ hU (by linarith) (by omega)
+      norm_num at h1' ⊢; linarith
+    · simp [A]
+      have h1' : ((11237 : ℝ) / 10000) ^ 7 < r ^ 7 := pow_lt_pow_left₀ hL (by norm_num) (by omega)
+      norm_num at h1' ⊢; linarith
+  · -- 10. x^7 = x^3 + 1: A = 1 + x, B = 1 + 4x + 2x^2 + 6x^4 + 4x^5, N = 31, k = 5
+    intro r hr1 hreq hatom
+    have ⟨hL, hU⟩ := trinomial_bracket (d := 7) (k := 3) (by omega) (by omega) hr1 hreq
+      (lo := 11381 / 10000) (hi := 11382 / 10000) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    let A : Polynomial ℕ := Polynomial.C 1 + Polynomial.X
+    let B : Polynomial ℕ := Polynomial.C 1 + Polynomial.C 4 * Polynomial.X +
+      Polynomial.C 2 * Polynomial.X ^ 2 + Polynomial.C 6 * Polynomial.X ^ 4 +
+      Polynomial.C 4 * Polynomial.X ^ 5
+    have hA : A ≠ 0 := by intro h; have := congr_arg (fun p => p.coeff 0) h; simp [A] at this
+    have hB : B ≠ 0 := by intro h; have := congr_arg (fun p => p.coeff 0) h; simp [B] at this
+    refine perron_dirichlet_unit_cert_impossible N h1 hge1 hmul hplus1 e hr1 hatom hA hB 31 5 ?_ ?_ ?_
+    · have hG : polyEvalList r [-1, 0, 0, -1, 0, 0, 0, 1] = 0 := by
+        simp only [polyEvalList]; push_cast; linarith
+      have hcert := polyEvalList_eq_pow_of_cert (r := r)
+        [1, 1] [1, 4, 2, 0, 6, 4]
+        [-1, -5, -6, -1, -1, -4, -3, 0, -1, -3, -1, 0, -1, -2, 0, 0, -1, -1, 0, 0, -1, 0, 0, 0, -1]
+        [-1, 0, 0, -1, 0, 0, 0, 1] 31 (by decide) hG
+      have hA_eq : Polynomial.eval₂ (Nat.castRingHom ℝ) r A = polyEvalList r [1, 1] := by
+        simp [A, polyEvalList]
+      have hB_eq : Polynomial.eval₂ (Nat.castRingHom ℝ) r B =
+          polyEvalList r [1, 4, 2, 0, 6, 4] := by
+        simp [B, polyEvalList]; ring
+      rw [hA_eq, hB_eq]; exact hcert
+    · simp [A]
+      have h1' : r ^ 5 < ((11382 : ℝ) / 10000) ^ 5 := pow_lt_pow_left₀ hU (by linarith) (by omega)
+      norm_num at h1' ⊢; linarith
+    · simp [A]
+      have h1' : ((11381 : ℝ) / 10000) ^ 6 < r ^ 6 := pow_lt_pow_left₀ hL (by norm_num) (by omega)
+      norm_num at h1' ⊢; linarith
+  · -- 11. x^7 = x^4 + 1: A = 1 + x + x^2, B = 8 + 48x + 148x^2 + 28x^3 + 5x^4 + 145x^5 + 193x^6, N = 56, k = 8
+    intro r hr1 hreq hatom
+    have ⟨hL, hU⟩ := trinomial_bracket (d := 7) (k := 4) (by omega) (by omega) hr1 hreq
+      (lo := 11585 / 10000) (hi := 11586 / 10000) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    let A : Polynomial ℕ := Polynomial.C 1 + Polynomial.X + Polynomial.X ^ 2
+    let B : Polynomial ℕ := Polynomial.C 8 + Polynomial.C 48 * Polynomial.X +
+      Polynomial.C 148 * Polynomial.X ^ 2 + Polynomial.C 28 * Polynomial.X ^ 3 +
+      Polynomial.C 5 * Polynomial.X ^ 4 + Polynomial.C 145 * Polynomial.X ^ 5 +
+      Polynomial.C 193 * Polynomial.X ^ 6
+    have hA : A ≠ 0 := by intro h; have := congr_arg (fun p => p.coeff 0) h; simp [A] at this
+    have hB : B ≠ 0 := by intro h; have := congr_arg (fun p => p.coeff 0) h; simp [B] at this
+    refine perron_dirichlet_unit_cert_impossible N h1 hge1 hmul hplus1 e hr1 hatom hA hB 56 8 ?_ ?_ ?_
+    · have hG : polyEvalList r [-1, 0, 0, 0, -1, 0, 0, 1] = 0 := by
+        simp only [polyEvalList]; push_cast; linarith
+      have hcert := polyEvalList_eq_pow_of_cert (r := r)
+        [1, 1, 1] [8, 48, 148, 28, 5, 145, 193]
+        [-8, -56, -204, -224, -173, -122, -139, -122, -76, -82, -85, -51, -46, -57, -37, -25,
+         -36, -28, -14, -21, -21, -9, -11, -15, -7, -5, -10, -6, -2, -6, -5, -1, -3, -4, -1,
+         -1, -3, -1, 0, -2, -1, 0, -1, -1, 0, 0, -1, 0, 0, -1]
+        [-1, 0, 0, 0, -1, 0, 0, 1] 56 (by decide) hG
+      have hA_eq : Polynomial.eval₂ (Nat.castRingHom ℝ) r A = polyEvalList r [1, 1, 1] := by
+        simp [A, polyEvalList]; ring
+      have hB_eq : Polynomial.eval₂ (Nat.castRingHom ℝ) r B =
+          polyEvalList r [8, 48, 148, 28, 5, 145, 193] := by
+        simp [B, polyEvalList]; ring
+      rw [hA_eq, hB_eq]; exact hcert
+    · simp [A]
+      have h1' : r ^ 8 < ((11586 : ℝ) / 10000) ^ 8 := pow_lt_pow_left₀ hU (by linarith) (by omega)
+      have h2' : ((11585 : ℝ) / 10000) ^ 2 < r ^ 2 := pow_lt_pow_left₀ hL (by norm_num) (by omega)
+      norm_num at h1' h2' ⊢; linarith
+    · simp [A]
+      have h1' : ((11585 : ℝ) / 10000) ^ 9 < r ^ 9 := pow_lt_pow_left₀ hL (by norm_num) (by omega)
+      have h2' : r ^ 2 < ((11586 : ℝ) / 10000) ^ 2 := pow_lt_pow_left₀ hU (by linarith) (by omega)
+      norm_num at h1' h2' ⊢; linarith
+  · -- 12. x^7 = x^5 + 1: A = 1 + x, B = 4 + 9x + 7x^2 + 2x^3 + 9x^4 + 2x^5 + 18x^6, N = 31, k = 4
+    intro r hr1 hreq hatom
+    have ⟨hL, hU⟩ := trinomial_bracket (d := 7) (k := 5) (by omega) (by omega) hr1 hreq
+      (lo := 11907 / 10000) (hi := 11908 / 10000) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    let A : Polynomial ℕ := Polynomial.C 1 + Polynomial.X
+    let B : Polynomial ℕ := Polynomial.C 4 + Polynomial.C 9 * Polynomial.X +
+      Polynomial.C 7 * Polynomial.X ^ 2 + Polynomial.C 2 * Polynomial.X ^ 3 +
+      Polynomial.C 9 * Polynomial.X ^ 4 + Polynomial.C 2 * Polynomial.X ^ 5 +
+      Polynomial.C 18 * Polynomial.X ^ 6
+    have hA : A ≠ 0 := by intro h; have := congr_arg (fun p => p.coeff 0) h; simp [A] at this
+    have hB : B ≠ 0 := by intro h; have := congr_arg (fun p => p.coeff 0) h; simp [B] at this
+    refine perron_dirichlet_unit_cert_impossible N h1 hge1 hmul hplus1 e hr1 hatom hA hB 31 4 ?_ ?_ ?_
+    · have hG : polyEvalList r [-1, 0, 0, 0, 0, -1, 0, 1] = 0 := by
+        simp only [polyEvalList]; push_cast; linarith
+      have hcert := polyEvalList_eq_pow_of_cert (r := r)
+        [1, 1] [4, 9, 7, 2, 9, 2, 18]
+        [-4, -13, -16, -9, -11, -7, -7, -6, -4, -5, -2, -4, -1, -3, -1, -2, -1, -1, -1, 0,
+         -1, 0, -1, 0, -1]
+        [-1, 0, 0, 0, 0, -1, 0, 1] 31 (by decide) hG
+      have hA_eq : Polynomial.eval₂ (Nat.castRingHom ℝ) r A = polyEvalList r [1, 1] := by
+        simp [A, polyEvalList]
+      have hB_eq : Polynomial.eval₂ (Nat.castRingHom ℝ) r B =
+          polyEvalList r [4, 9, 7, 2, 9, 2, 18] := by
+        simp [B, polyEvalList]; ring
+      rw [hA_eq, hB_eq]; exact hcert
+    · simp [A]
+      have h1' : r ^ 4 < ((11908 : ℝ) / 10000) ^ 4 := pow_lt_pow_left₀ hU (by linarith) (by omega)
+      norm_num at h1' ⊢; linarith
+    · simp [A]
+      have h1' : ((11907 : ℝ) / 10000) ^ 5 < r ^ 5 := pow_lt_pow_left₀ hL (by norm_num) (by omega)
+      norm_num at h1' ⊢; linarith
+  · -- 13. x^7 = x^6 + 1: A = 1 + x^2, B = 1 + x + x^4, N = 11, k = 4
     intro r hr1 hreq hatom
     have ⟨hL, hU⟩ := trinomial_bracket (d := 7) (k := 6) (by omega) (by omega) hr1 hreq
       (lo := 12554 / 10000) (hi := 12555 / 10000) (by norm_num) (by norm_num) (by norm_num) (by norm_num)

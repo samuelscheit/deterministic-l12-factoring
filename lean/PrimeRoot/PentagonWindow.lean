@@ -690,10 +690,12 @@ theorem a2_pentagon_impossible (N : Set ℝ)
 /-- **Theorem F6 (`lyness_cycle_impossible`):**
     Complete elimination of ALL Lyness cycles `C_m` (`m ≥ 1`):
     no free `+1`-closed submonoid `N ⊆ ℝ_{≥ 1}` with `N ∩ (1, x_0) = ∅` (`x_0 > √2`)
-    can contain `m ≥ 1` pairwise distinct atoms `x : ZMod m → ℝ` satisfying
+    can contain `m ≥ 1` pairwise distinct elements `x : ZMod m → ℝ` in `N` satisfying
     `1 + x k = x (k - 1) * x (k + 1)` for all `k : ZMod m`.
     (Universal 5-periodicity of the Lyness recurrence forces `m ∈ {1, 5}`;
-     `m = 1` forces `x 0 = φ`, contradicting Theorem B, while `m = 5` contradicts `a2_pentagon_impossible`.) -/
+     `m = 1` forces `x 0 = φ`, contradicting Theorem B, while for `m = 5` every
+     `x k` satisfies `√2 < x k < 2 < x_0²`, automatically forcing `IsAtomIn N (x k)`
+     and contradicting `a2_pentagon_impossible`.) -/
 theorem lyness_cycle_impossible (N : Set ℝ)
     (h1 : (1 : ℝ) ∈ N) (hge1 : ∀ x ∈ N, 1 ≤ x)
     (hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N)
@@ -701,13 +703,13 @@ theorem lyness_cycle_impossible (N : Set ℝ)
     {I : Type*} (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
     {x₀ : ℝ} (hx₀_gt : Real.sqrt 2 < x₀) (hgap : ∀ w ∈ N, 1 < w → x₀ ≤ w)
     {m : ℕ} (hm : 1 ≤ m)
-    (x : ZMod m → ℝ) (hx_atom : ∀ k, IsAtomIn N (x k))
+    (x : ZMod m → ℝ) (hx_mem : ∀ k, x k ∈ N)
     (hx_inj : Function.Injective x)
     (hcyc : ∀ k : ZMod m, 1 + x k = x (k - 1) * x (k + 1)) :
     False := by
   have : NeZero m := ⟨by omega⟩
   have hx_pos : ∀ k : ZMod m, 0 < x k := fun k =>
-    lt_of_lt_of_le zero_lt_one (hge1 _ (hx_atom k).1)
+    lt_of_lt_of_le zero_lt_one (hge1 _ (hx_mem k))
   -- Universal 5-periodicity of the Lyness recurrence: `x (k + 5) = x k` for all `k : ZMod m`!
   have hper5 : ∀ k : ZMod m, x (k + 5) = x k := by
     intro k
@@ -769,8 +771,60 @@ theorem lyness_cycle_impossible (N : Set ℝ)
         have h2gt : (1414 : ℝ) / 1000 < Real.sqrt 2 := by nlinarith
         unfold goldenPhi; linarith
       exact lt_of_lt_of_le (lt_trans h3p hx₀_gt) (hgap w hw hw1)
-    exact phi_not_mem_of_gap N h1 hge1 hmul hplus1 e hgap3 (hphi_eq ▸ (hx_atom 0).1)
-  · exact a2_pentagon_impossible N h1 hge1 hmul hplus1 e hx₀_gt hgap x hx_atom hx_inj hcyc
+    exact phi_not_mem_of_gap N h1 hge1 hmul hplus1 e hgap3 (hphi_eq ▸ hx_mem 0)
+  · -- `m = 5`: deduce `1 < x k`, `x k < 2 < x₀^2`, and hence `IsAtomIn N (x k)` automatically!
+    have hs2_sq : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+    have hs2_nn : 0 ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
+    have hx₀_sq : 2 < x₀ ^ 2 := by nlinarith
+    have hx_gt1 : ∀ k : ZMod 5, 1 < x k := by
+      intro k
+      refine lt_of_le_of_ne (hge1 _ (hx_mem k)) ?_
+      intro h1k
+      have hne_l : k - 1 ≠ k := by
+        intro heq; have : (1 : ZMod 5) = 0 := by linear_combination -heq
+        exact absurd this (by decide)
+      have hne_r : k + 1 ≠ k := by
+        intro heq; have : (1 : ZMod 5) = 0 := by linear_combination heq
+        exact absurd this (by decide)
+      have hl1 : 1 < x (k - 1) := lt_of_le_of_ne (hge1 _ (hx_mem (k - 1)))
+        (fun h => hne_l (hx_inj (h.symm.trans h1k)))
+      have hr1 : 1 < x (k + 1) := lt_of_le_of_ne (hge1 _ (hx_mem (k + 1)))
+        (fun h => hne_r (hx_inj (h.symm.trans h1k)))
+      have hlg : x₀ ≤ x (k - 1) := hgap _ (hx_mem (k - 1)) hl1
+      have hrg : x₀ ≤ x (k + 1) := hgap _ (hx_mem (k + 1)) hr1
+      have hck := hcyc k
+      nlinarith
+    have hx_gt_s2 : ∀ k : ZMod 5, Real.sqrt 2 < x k :=
+      fun k => lt_of_lt_of_le hx₀_gt (hgap _ (hx_mem k) (hx_gt1 k))
+    have hx_lt2 : ∀ k : ZMod 5, x k < 2 := by
+      intro k
+      have hp1 : 1 + x (k + 1) = x k * x (k + 2) := by
+        have := hcyc (k + 1); ring_nf at this ⊢; exact this
+      have hm1 : 1 + x (k - 1) = x (k - 2) * x k := by
+        have := hcyc (k - 1); ring_nf at this ⊢; exact this
+      have hxp1 : Real.sqrt 2 * x k - 1 < x (k + 1) := by nlinarith [hx_gt_s2 (k + 2), hx_gt_s2 k]
+      have hxm1 : Real.sqrt 2 * x k - 1 < x (k - 1) := by nlinarith [hx_gt_s2 (k - 2), hx_gt_s2 k]
+      have hsub_pos : 0 < Real.sqrt 2 * x k - 1 := by nlinarith [hx_gt_s2 k]
+      have hsq_lt : (Real.sqrt 2 * x k - 1) ^ 2 < 1 + x k := by
+        have hmul_lt : (Real.sqrt 2 * x k - 1) * (Real.sqrt 2 * x k - 1) <
+            x (k - 1) * x (k + 1) := mul_lt_mul'' hxm1 hxp1 hsub_pos.le hsub_pos.le
+        linarith [hcyc k, show (Real.sqrt 2 * x k - 1) ^ 2 =
+          (Real.sqrt 2 * x k - 1) * (Real.sqrt 2 * x k - 1) by ring]
+      have hs2_lt : Real.sqrt 2 < (3 : ℝ) / 2 := by nlinarith
+      have h2x : 2 * x k ^ 2 - 2 * Real.sqrt 2 * x k + 1 < 1 + x k := by
+        have hexp : (Real.sqrt 2 * x k - 1) ^ 2 = 2 * x k ^ 2 - 2 * Real.sqrt 2 * x k + 1 := by
+          nlinarith [hs2_sq]
+        linarith
+      nlinarith [hx_gt_s2 k]
+    have hx_atom : ∀ k : ZMod 5, IsAtomIn N (x k) := by
+      intro k
+      refine ⟨hx_mem k, (hx_gt1 k).ne', fun u hu v hv huv => ?_⟩
+      by_contra hno; push Not at hno
+      have hu_ge : x₀ ≤ u := hgap u hu (lt_of_le_of_ne (hge1 u hu) (Ne.symm hno.1))
+      have hv_ge : x₀ ≤ v := hgap v hv (lt_of_le_of_ne (hge1 v hv) (Ne.symm hno.2))
+      have := hx_lt2 k
+      nlinarith
+    exact a2_pentagon_impossible N h1 hge1 hmul hplus1 e hx₀_gt hgap x hx_atom hx_inj hcyc
 
 /-! ### 3. Theorem G: Ratio Law, MVT Log-Slope Bounds, Farkas Soundness & Symbolic / `|F|=6` Kills -/
 
@@ -879,7 +933,25 @@ theorem farkas_dual_certificate_sound {m n : ℕ}
     refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => by ring
   linarith
 
--- Private algebraic kills for the 7 distinct symbolic |F| = 5 families (covering all 11 cases via mirror symmetry!)
+-- Private algebraic kills for the symbolic |F| = 4 pair and the 7 distinct symbolic |F| = 5 families
+-- (covering all 2 |F| = 4 and 11 |F| = 5 cases via mirror symmetry!)
+
+private theorem f4_case2_kill {t : Fin 4 → ℝ} (ht1 : ∀ k, 1 < t k)
+    (htne : ∀ k, t k ≠ goldenPhi)
+    (h0 : 1 + t 0 = t 0 * t 2) (h1 : 1 + t 1 = t 0 * t 3)
+    (h2 : 1 + t 2 = t 1 * t 2) (h3 : 1 + t 3 = t 2 * t 2) : False := by
+  have hx2 : t 2 ≠ 0 := by linarith [ht1 2]
+  have hx2m : t 2 - 1 ≠ 0 := by linarith [ht1 2]
+  have e0 : t 0 = 1 / (t 2 - 1) := by rw [eq_div_iff hx2m]; linarith
+  have e1 : t 1 = (1 + t 2) / t 2 := by rw [eq_div_iff hx2]; linarith
+  have e3 : t 3 = t 2 ^ 2 - 1 := by linarith
+  rw [e0, e1, e3] at h1
+  field_simp [hx2, hx2m] at h1
+  have hpoly : (t 2 ^ 2 - t 2 - 1) * (t 2 - 1) = 0 := by linarith
+  have hphi : t 2 ^ 2 - t 2 - 1 = 0 := (mul_eq_zero.mp hpoly).resolve_right hx2m
+  have hf := phi_poly_factor (t 2)
+  have hpos : 0 < t 2 + (goldenPhi - 1) := by linarith [ht1 2, one_lt_goldenPhi]
+  exact htne 2 (by nlinarith)
 
 private theorem f5_case1_kill {t : Fin 5 → ℝ} (ht1 : ∀ k, 1 < t k)
     (htne : ∀ k, t k ≠ goldenPhi)
@@ -1046,17 +1118,23 @@ private theorem f5_case9_kill {t : Fin 5 → ℝ} (ht_inj : Function.Injective t
   exact absurd (ht_inj ht12) (by decide)
 
 /-- **Theorem G4 (`all_F4_F5_symbolic_survivors_impossible`):**
-    Complete zero-float elimination of ALL 11 symbolic `|F| = 5` Farkas survivors
-    (Cases 1–11, via index-reversal symmetry + exact shifted polynomial certificates +
-     Case 8 multiplicative collision `t 0 * t 4 = t 1 * t 3` + Case 9 `t 1 = t 2`),
-    PLUS the lone `2 ∈ F, 3 ∈ P_N` boundary survivor `((0,1),(0,2),(0,3),(0,4),None)`
-    on `(ψ, 3/2]`, whose exact polynomial `(2 t₀ + 1)(t₀³ - t₀² - 1) = 0` forces `t₀ = ψ`. -/
+    Complete zero-float elimination of ALL `2 + 11 = 13` symbolic `|F| ∈ {4, 5}`
+    Farkas survivors on `(ψ, φ)` (both `|F| = 4` mirror survivors, plus all 11
+    `|F| = 5` Cases 1–11 via index-reversal symmetry + exact shifted polynomial
+    certificates + Case 8 multiplicative collision `t 0 * t 4 = t 1 * t 3` +
+    Case 9 `t 1 = t 2`), PLUS the lone `2 ∈ F, 3 ∈ P_N` boundary survivor
+    `((0,1),(0,2),(0,3),(0,4),None)` on `(ψ, 3/2]`, whose exact polynomial
+    `(2 t₀ + 1)(t₀³ - t₀² - 1) = 0` forces `t₀ = ψ`. -/
 theorem all_F4_F5_symbolic_survivors_impossible (N : Set ℝ)
     (h1 : (1 : ℝ) ∈ N) (hmul : ∀ x ∈ N, ∀ y ∈ N, x * y ∈ N)
     {I : Type*} (e : realSubmonoid N h1 hmul ≃* Multiplicative (I →₀ ℕ))
     {ψ : ℝ} (hψ1 : 1 < ψ) (hψeq : ψ ^ 3 = ψ ^ 2 + 1)
+    {t4 : Fin 4 → ℝ} (ht4_lo : ∀ k, ψ < t4 k) (ht4_ne_phi : ∀ k, t4 k ≠ goldenPhi)
     {t : Fin 5 → ℝ} (ht_lo : ∀ k, ψ < t k) (ht_ne_phi : ∀ k, t k ≠ goldenPhi)
     (ht_atom : ∀ k, IsAtomIn N (t k)) (ht_inj : Function.Injective t) :
+    -- All 2 symbolic |F| = 4 cases are impossible:
+    ¬ (1 + t4 0 = t4 0 * t4 2 ∧ 1 + t4 1 = t4 0 * t4 3 ∧ 1 + t4 2 = t4 1 * t4 2 ∧ 1 + t4 3 = t4 2 * t4 2) ∧
+    ¬ (1 + t4 0 = t4 1 * t4 1 ∧ 1 + t4 1 = t4 1 * t4 2 ∧ 1 + t4 2 = t4 0 * t4 3 ∧ 1 + t4 3 = t4 1 * t4 3) ∧
     -- All 11 symbolic |F| = 5 cases are impossible:
     ¬ (1 + t 0 = t 0 * t 1 ∧ 1 + t 1 = t 0 * t 2 ∧ 1 + t 2 = t 0 * t 3 ∧ 1 + t 3 = t 0 * t 4 ∧ 1 + t 4 = t 1 * t 2) ∧
     ¬ (1 + t 0 = t 0 * t 2 ∧ 1 + t 1 = t 0 * t 3 ∧ 1 + t 2 = t 1 * t 3 ∧ 1 + t 3 = t 0 * t 4 ∧ 1 + t 4 = t 1 * t 4) ∧
@@ -1072,6 +1150,10 @@ theorem all_F4_F5_symbolic_survivors_impossible (N : Set ℝ)
     -- Lone `2 ∈ F, 3 ∈ P_N` boundary survivor on `(ψ, 3/2]` (`t 4 = 2`) forces `t 0 = ψ`:
     ¬ (t 4 = 2 ∧ 1 + t 0 = t 0 * t 1 ∧ 1 + t 1 = t 0 * t 2 ∧ 1 + t 2 = t 0 * t 3 ∧ 1 + t 3 = t 0 * t 4) := by
   have hbr := supergoldenPsi_bracket hψ1 hψeq
+  have ht4_1 : ∀ k, 1 < t4 k := fun k => lt_trans hψ1 (ht4_lo k)
+  let s4 : Fin 4 → ℝ := fun k => t4 k.rev
+  have hs4_1 : ∀ k, 1 < s4 k := fun k => ht4_1 k.rev
+  have hs4_ne : ∀ k, s4 k ≠ goldenPhi := fun k => ht4_ne_phi k.rev
   have ht73 : ∀ k, (73 : ℝ) / 50 < t k := fun k => lt_trans hbr.2.2.2.1 (ht_lo k)
   have ht1 : ∀ k, 1 < t k := fun k => by linarith [ht73 k]
   have ht_pos : ∀ k, 0 < t k := fun k => by linarith [ht1 k]
@@ -1080,7 +1162,11 @@ theorem all_F4_F5_symbolic_survivors_impossible (N : Set ℝ)
   have hs73 : ∀ k, (73 : ℝ) / 50 < s k := fun k => ht73 k.rev
   have hs1 : ∀ k, 1 < s k := fun k => ht1 k.rev
   have hsne : ∀ k, s k ≠ goldenPhi := fun k => ht_ne_phi k.rev
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rintro ⟨h0, h1', h2, h3⟩; exact f4_case2_kill ht4_1 ht4_ne_phi h0 h1' h2 h3
+  · rintro ⟨h0, h1', h2, h3⟩
+    exact f4_case2_kill hs4_1 hs4_ne (by dsimp [s4]; linarith) (by dsimp [s4]; linarith)
+      (by dsimp [s4]; linarith) (by dsimp [s4]; linarith)
   · rintro ⟨h0, h1', h2, h3, h4⟩; exact f5_case1_kill ht1 ht_ne_phi h0 h1' h2 h3 h4
   · rintro ⟨h0, h1', h2, h3, h4⟩; exact f5_case2_kill ht73 ht_ne_phi h0 h1' h2 h3 h4
   · rintro ⟨h0, h1', h2, h3, h4⟩; exact f5_case3_kill ht1 ht_ne_phi h0 h1' h2 h3 h4

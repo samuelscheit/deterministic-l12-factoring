@@ -28,8 +28,10 @@ namespace PrimeRoot
 
 /-! ### 1. Master Bundle (`paper5_master_bundle`) -/
 
-/-- **Headline Theorem 23 (`paper5_master_bundle`):**
-    Unified Paper #5 master theorem bundling all four unconditional pillars:
+/-- **Master Bundle (`paper5_master_bundle`):**
+    Unified Paper #5 master theorem bundling all ten unconditional pillars
+    (re-exported across the 11-module `PrimeRoot.*` library, with all 89
+    headline theorems `#print axioms`-audited below):
       1. **Lattice Geometry (`PrimeRoot.Lattice`)**: orthogonal `+1`-jumps,
          tropical-orthogonal factorization, and translation-invariant radical metric;
       2. **Beurling–Viro Rigidity (`PrimeRoot.BeurlingViro`)**: open-Viro associativity
@@ -43,7 +45,29 @@ namespace PrimeRoot
          weighted shift & `‖K₂‖_{HS}² = π²/6`, exact `B`-smooth nilpotency &
          singular values, Størmer spectral radius & `B = 5` level crossing,
          infinite Cauchy bipartition entanglement, and unconditional LTE
-         curvature `κ_+(2^{3^{m-1}}) > 1`. -/
+         curvature `κ_+(2^{3^{m-1}}) > 1`;
+      5. **Phi-Window Closure (`PrimeRoot.PhiWindowClosure`)**: bivariate
+         Poincaré–Meissner universal common atom, `x_0 ≠ φ`, universal rational
+         exclusion, `ℤ[1/p]` and `⟨4/3, 3/2⟩` impossibility, pure-radical rigidity,
+         `|F| ≥ 5` on `(3/2, φ)`, `A_2` pentagon identities, and arc exclusion;
+      6. **Pentagon / Lyness Elimination & `|F| ≥ 6` (`PrimeRoot.PentagonWindow`)**:
+         mutual-divisibility involution, cycle parity obstruction, elimination of
+         the `A_2` pentagon and all Lyness cycles `C_m`, MVT slope bounds, Farkas
+         soundness, all `2 + 11 + 1` symbolic/boundary kills, and `|F| = 6` curve kill;
+      7. **Primitive Trinomials & `x_0 = √2` Isolation (`PrimeRoot.UnitsAndSqrt2`)**:
+         supergolden `ψ`, plastic `ρ`, Perron–Dirichlet unit-certificate theorem,
+         all 13 unit-rank `≥ 2` degree `4 ≤ d ≤ 7` trinomials, strict Perron
+         dominance, cyclotomic classification, and `x_0 = √2` Subcases B1–B3a + B3b norm cone;
+      8. **Frobenius `p_min`-Barrier & 18 Cones (`PrimeRoot.UnimodularCones`)**:
+         Frobenius coin representation, denominator divisibility, `ab < p_min`
+         barrier, and unconditional elimination of 18 unimodular 2-prime cones;
+      9. **Complete `x_0 = √2`, All `ℤ[1/q₁, 1/q₂]`, & Zero 2-Cycles (`PrimeRoot.Sqrt2AndTwoPrimeClosure`)**:
+         4-line zero-gap coprimality lemma, `x_0 ≠ √2`, rational exclusion on `x_0 ≥ √2`,
+         Base-`B` Horner–Frobenius, complete `ℤ[1/q₁, 1/q₂]` impossibility for all
+         distinct primes `q₁ ≠ q₂`, Universal Zero 2-Cycle Law, and Möbius soundness;
+     10. **Non-Primitive Radical Trinomials & `√φ, √ψ` (`PrimeRoot.RadicalTrinomials`)**:
+         Smyth Mahler-measure reduction, non-reciprocity and `3 < ρ^4` threshold,
+         zero-gap `φ ∈ N → √5 ∈ N`, and complete graded-ring kills of `x_0 ≠ √φ, √ψ`. -/
 theorem paper5_master_bundle :
     -- Pillar 1: Lattice
     (∀ n : ℕ, 1 ≤ n →
