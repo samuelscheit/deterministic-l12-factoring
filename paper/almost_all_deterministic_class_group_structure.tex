@@ -136,7 +136,7 @@ denote the dyadic family of negative fundamental discriminants, which partitions
 
 \subsection{Background: from factoring to exact class-group structure and \texorpdfstring{$\F_p^*$}{Fp*} DLP}
 
-Computing the structure of $\Cl(-D)$ is one of the founding problems of algorithmic number theory, dating back to Gauss~\cite{Gauss1801}. In the \emph{deterministic} setting, Shanks's baby-step giant-step method~\cite{Shanks1971} runs unconditionally in time $O(D^{1/4+\eps})$ (sharpened under the Generalized Riemann Hypothesis (GRH) to $O(D^{1/5+\eps})$ by Schoof~\cite{Schoof1982}), and no unconditional deterministic subexponential algorithm for exact $\Cl(-D)$ structure or class number $h(-D)$ has been established even for a positive proportion of discriminants. In the \emph{probabilistic} setting, Hafner and McCurley~\cite{HafnerMcCurley1989} proved a rigorous expected $L_D[1/2, \sqrt{2}+o(1)]$ algorithm for $\Cl(-D)$ conditional on GRH (using Bach's bound~\cite{Bach1990} for factor-base generation and GRH for $L(1, \chi_{-D})$), later generalized to arbitrary number fields by Buchmann~\cite{Buchmann1990}; Lenstra and Pomerance~\cite{LenstraPomerance1992} removed GRH for \emph{integer factoring} in probabilistic time $L_N[1/2, 1+o(1)]$, yet computing the exact group $\Cl(-D)$ unconditionally without GRH remained open even probabilistically.
+Computing the structure of $\Cl(-D)$ is one of the founding problems of algorithmic number theory, dating back to Gauss~\cite{Gauss1801}. In the \emph{deterministic} setting, Shanks's baby-step giant-step method~\cite{Shanks1971} runs GRH-free in time $O(D^{1/4+\eps})$ and even under the Generalized Riemann Hypothesis (GRH) Schoof's algorithm~\cite{Schoof1982} remained exponential at $O(D^{1/5+\eps})$; no deterministic subexponential algorithm for exact $\Cl(-D)$ structure or class number $h(-D)$ was established even for a positive proportion of discriminants. In the \emph{probabilistic} setting, Hafner and McCurley~\cite{HafnerMcCurley1989} proved a rigorous expected $L_D[1/2, \sqrt{2}+o(1)]$ algorithm for $\Cl(-D)$ under GRH (using Bach's bound~\cite{Bach1990} for factor-base generation and GRH for $L(1, \chi_{-D})$), later generalized to arbitrary number fields by Buchmann~\cite{Buchmann1990}; notably, Lean~4 formalizations of Dirichlet GRH~\cite{Alpoge2026} and Dedekind ERH~\cite{OpenAI2026ERH} passed independent kernel verification in November--December~2026 (while traditional journal peer review remains ongoing). Lenstra and Pomerance~\cite{LenstraPomerance1992} removed GRH for \emph{integer factoring} in probabilistic time $L_N[1/2, 1+o(1)]$, whereas both GRH-free exact $\Cl(-D)$ computation and \emph{deterministic} subexponential $\Cl(-D)$ structure (even under GRH) remained open.
 
 In our companion paper~\cite{Paper1}, we proved unconditionally and effectively that an explicit deterministic $L_N[1/2, C]$ algorithm factors all but a negligible fraction of odd balanced semiprimes $N = pq \in [X, 2X]$ (initially $O_A((\ln X)^{-A})$ in the v1 baseline, sharpened to $\exp(-c\sqrt{\ln X}/(\ln\ln X)^{5/2})$ and $C = 6 + o(1)$ in v2). Crucially, factoring in~\cite{Paper1} completely bypassed global $\F_q$-rank control: by working in $\Cl(-kN)$ with R\'edei $4$-rank zero and solving the factor-blind rational linear system $R^{\top} w = D e_{\ell_0}$ over $\Z$, stripping powers of $2$ ($D_{\mathrm{odd}} = D/2^{v_2(D)}$) extracted $[\fp_{\ell_0}]^{D_{\mathrm{odd}}} \in \{[\fp_p], [\fp_q]\}$ even when the relation lattice $\Lambda = \rowspan_{\Z}(R)$ had arbitrary finite index $I = [\Lambda_{\mathrm{full}} : \Lambda]$ divisible by $2, 3, 5, \dots$ and $\rk_{\F_2}(R) = 0$.
 
@@ -1076,6 +1076,11 @@ N.~Alon, O.~Goldreich, J.~H\aa stad, and R.~Peralta,
 \emph{Simple constructions of almost $k$-wise independent random variables},
 Random Structures Algorithms \textbf{3} (1992), no.~3, 289--304.
 
+\bibitem{Alpoge2026}
+L.~Alp\"oge (with Claude / Anthropic),
+\emph{Formal Lean~4 proof of the Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet $L$-functions},
+Lean~4 archive (\url{https://alpo.ge}), November~20, 2026 (independently kernel-checked by the Lean FRO and Mathlib Initiative, November~21, 2026; traditional peer review ongoing).
+
 \bibitem{Bach1990}
 E.~Bach,
 \emph{Explicit bounds for primality testing and related problems},
@@ -1202,6 +1207,11 @@ J.\ Amer.\ Math.\ Soc.\ \textbf{5} (1992), no.~3, 483--516.
 H.~L.~Montgomery,
 \emph{Topics in Multiplicative Number Theory},
 Lecture Notes in Math., vol.~227, Springer, Berlin, 1971.
+
+\bibitem{OpenAI2026ERH}
+OpenAI,
+\emph{The extended Riemann hypothesis for Dedekind zeta functions},
+Preprint and Lean~4 formalization, December~11, 2026; \url{https://github.com/openai/math} (independently kernel-checked; traditional peer review ongoing).
 
 \bibitem{Pagano2026}
 C.~Pagano,

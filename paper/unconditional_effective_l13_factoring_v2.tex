@@ -121,7 +121,7 @@ We advance the rigorous, zero-smoothness-heuristic, zero-$\F_2$-parity-wall, $10
 \begin{enumerate}[label=(\roman*),leftmargin=2.0em,itemsep=1pt,topsep=2pt]
 \item \emph{Unconditional effective ALL-$N$ factoring strictly below $2.40$ (Theorem~\ref{thm:allN-237}):} Every composite $N \ge 4$ (arbitrary $\omega(N)$ and $p^e \parallel N$) is factored in $100\%$ unconditional, effective Las Vegas time $L_N[1/3, C^* + o(1)]$ with elementary \emph{zero-FMM} constant $C^*_{\mathrm{ALL}\text{-}N,\,0\text{-}\mathrm{FMM}} = 2.39292224\ldots$ (root of $192 x^3 - 144 x^2 + 32 x - 1 = 0$, $43.9\times$ below Cogentic's $105$ and $1.62\times$ below v1's $3.8854$) and $C^*_{\mathrm{ALL}\text{-}N,\,\mathrm{FMM}} = 2.37468504\ldots$ (rounded $2.37468505$) via limb-split multi-modular CRT rectangular FMM ($\omega(1,5,1) \le 6.157233$), within $0.00504$ of the characteristic-$0$ B1 output floor $2.36964623\ldots$. This combines an asymmetric $1\mathrm{A}+V\mathrm{A}$ star-graph $K_{1,V}$ W1-B architecture, random-$f$ non-skewed $2$-ideal decoupling ($\beta^* = 1$), $2k$-point field-peeled Tropp Matrix Chernoff ($\bar{R} \gg M^{1+o(1)}$), pure-integer fixed-point $O(\nnz)$ $V$-projective Schur Chebyshev IR + recursive M\"oller Half-GCD ($\gamma_{\mathrm{LA}} = 2.0$), Neumaier--Stehl\'e linear-in-$B$ reduction, and a self-contained effective Lenstra--Pila--Pomerance I+II pre-sieve assembly at $P_{\mathrm{LPP}}^{\mathrm{fix}} = \exp(\sqrt{\ln N})$ forcing $\delta_\omega \equiv 0$.
 \item \emph{Cracking Obstruction~II unconditionally for fixed $N$ at $1.9482$ (Theorem~\ref{thm:fixedN-1948}):} A $5$-part patched $2k$-point $B_0$-smooth Bombieri--Vinogradov theorem eliminates the smooth-modulus arithmetic-progression wall for a single fixed $N$ (all $10$ inequalities verified for $\log_2 N \ge 10^{72}$), attaining unconditional $C^*_{1\mathrm{L}+1\mathrm{A}} = \bigl(\frac{39 + 55\sqrt{33}}{48}\bigr)^{1/3} = 1.94823960\ldots$ (locked at $r_0 = 2.0$ by an explicit $2$-point adversary $D_{\mathrm{adv}}$) across exact fixed-class coverage $1 - \bigl(\frac{10}{16} + 2\cdot 4^{-(t-1)}\bigr)2^{-k} + 2\cdot 4^{-(t-1)}4^{-k}$ ($37.50\%$ mod $8 \to 82.03\%$ mod $120 \to 99.9389\%$ at $(7,10)$), odd-prime $r$-adic stripping on $z_0 = 2$ ($71.64\% \to 98.18\%$), and Heath--Brown power-saving exception density $O_\eps(X^{-(1/2 - 1/(2A) - \eps)})$ on balanced semiprimes ($O_A(L_X[1/3, -c_{B_0}(1 - 1.3/A)])$ on all composites).
-\item \emph{Strictly beating classical heuristic GNFS ($1.9230$) for $100\%$ of ALL-$N$ under ERH (Theorem~\ref{thm:erh-1914}):} The Shifted Thin-Cell Patch $(u_t, v_t) \in [2 U_0, (2 + M_0^{-1}) U_0] \times [U_0, (1 + M_0^{-1}) U_0]$ closes $R_0 \ge M_0^{3/2}(\ln N)^3$ under ERH on the full symmetric box $|a| \le b \in [A/2, A]$ with zero smoothness or $\F_2$ heuristics, achieving $(64/9)^{1/3} = 1.92299942\ldots$ ($1\mathrm{L}+K\mathrm{A}$), $1.91756782\ldots$ ($1\mathrm{L}+V\mathrm{A}$, zero FMM), $1.91532704\ldots$ (square limb-FMM), and $1.91424933\ldots$ (rectangular limb-FMM, $k = 5$).
+\item \emph{Strictly beating classical heuristic GNFS ($1.9230$) for $100\%$ of ALL-$N$ via Dirichlet ERH/GRH (Theorem~\ref{thm:erh-1914}):} Invoking only the Riemann Hypothesis for Dirichlet $L$-functions (recently formalized in Lean~4 by Alp\"oge~\cite{Alpoge2026}, with Dedekind zeta extensions by OpenAI~\cite{OpenAI2026ERH}; traditional peer review ongoing)---while maintaining zero smoothness heuristics and zero $\F_2$ parity heuristics---the Shifted Thin-Cell Patch $(u_t, v_t) \in [2 U_0, (2 + M_0^{-1}) U_0] \times [U_0, (1 + M_0^{-1}) U_0]$ closes $R_0 \ge M_0^{3/2}(\ln N)^3$ on the full symmetric box $|a| \le b \in [A/2, A]$, achieving $(64/9)^{1/3} = 1.92299942\ldots$ ($1\mathrm{L}+K\mathrm{A}$), $1.91756782\ldots$ ($1\mathrm{L}+V\mathrm{A}$, zero FMM), $1.91532704\ldots$ (square limb-FMM), and $1.91424933\ldots$ (rectangular limb-FMM, $k = 5$), improving both Sulmone's GRH-based $1.9431417$~\cite{Sulmone2026} and classical heuristic GNFS ($1.9230$). Meanwhile, Theorems~\ref{thm:allN-237} and~\ref{thm:fixedN-1948} are completely GRH-free.
 \item \emph{Conservation walls, KKT sharpness, and Lean~4 core (Theorem~\ref{thm:walls-kkt-lean}):} We prove the Mahler--Minkowski $N^{1/4}/(2m)$ wall blocking $\Q(\sqrt{N})$ $R/2$-halving from $L_N[1/3]$, exhibit a $20$-digit Generalized Chebotarev--Burgess Super-Adversary, certify global $8$-variable KKT optimality of $K_{1,V}$ (floors $2.36964623\ldots$ and $2.31338291\ldots$), and build upon our machine-checked $3{,}341$-line Lean~4.37.1 library \texttt{lean/WorstCaseL13/} and live pure-integer fixed-point factorizations.
 \end{enumerate}
 \end{abstract}
@@ -142,7 +142,7 @@ denote the standard subexponential complexity scale. Determining the sharpest ri
 
 \subsection{From v1 (3.8854) to the present frontier (2.3747 ALL-\texorpdfstring{$N$}{N}, 1.9482 fixed-\texorpdfstring{$N$}{N}, 1.9142 ERH)}
 
-In the unconditional Las Vegas model, rigorous subexponential factorization progressed from Dixon's $L_N[1/2, 3\sqrt{2}]$~\cite{Dixon1981} and Pomerance's $L_N[1/2, 2\sqrt{2}]$~\cite{Pomerance1982} to Lenstra and Pomerance's landmark $L_N[1/2, 1 + o(1)]$~\cite{LenstraPomerance1992}, while the General Number Field Sieve (GNFS) of Buhler, Lenstra, and Pomerance~\cite{BuhlerLenstraPomerance1993} and Coppersmith's multiple-polynomial variant (MNFS)~\cite{Coppersmith1993} attained heuristic exponents $(64/9)^{1/3} = 1.92299942\ldots$ and $((92 + 26\sqrt{13})/27)^{1/3} = 1.90188361\ldots$ under both unproved smoothness heuristics for binary forms and unproved $\F_2$ linear-algebra splitting assumptions. In November~2026, Cogentic~\cite{Cogentic2026RandL13} crossed $\alpha = 1/2$ unconditionally for all $N$ at $L_N[1/3, 105]$ (and reached deterministic $L_N[3/4, o(1)]$ in~\cite{Cogentic2026DetL34}). In Paper~\#3~v1~\cite{NeonScheit2026Paper3v1} (building on our companion almost-all deterministic $L_N[1/2]$ and class-group papers~\cite{NeonScheit2026Paper1,NeonScheit2026Paper2}), we introduced the Chebyshev-pinned two-field Ray Class Group architecture (Mechanism~B1) and reduced the unconditional effective ALL-$N$ Las Vegas constant $27.02\times$ below Cogentic, from $105$ to
+In the unconditional Las Vegas model, rigorous subexponential factorization progressed from Dixon's $L_N[1/2, 3\sqrt{2}]$~\cite{Dixon1981} and Pomerance's $L_N[1/2, 2\sqrt{2}]$~\cite{Pomerance1982} to Lenstra and Pomerance's landmark $L_N[1/2, 1 + o(1)]$~\cite{LenstraPomerance1992}, while the General Number Field Sieve (GNFS) of Buhler, Lenstra, and Pomerance~\cite{BuhlerLenstraPomerance1993} and Coppersmith's multiple-polynomial variant (MNFS)~\cite{Coppersmith1993} attained heuristic exponents $(64/9)^{1/3} = 1.92299942\ldots$ and $((92 + 26\sqrt{13})/27)^{1/3} = 1.90188361\ldots$ under both unproved smoothness heuristics for binary forms and unproved $\F_2$ linear-algebra splitting assumptions. In November~2026, Cogentic~\cite{Cogentic2026RandL13} crossed $\alpha = 1/2$ without GRH for all $N$ at $L_N[1/3, 105]$ (and reached deterministic $L_N[3/4, o(1)]$ in~\cite{Cogentic2026DetL34}), while Sulmone~\cite{Sulmone2026} obtained $L_N[1/3, 1.9431417]$ assuming RH, Dirichlet GRH, corrected KeyBreak estimates, and an unrefereed Dedekind zero-free strip. Notably, in November--December~2026, Lean~4 formalizations of RH and Dirichlet GRH~\cite{Alpoge2026} and of Dedekind ERH~\cite{OpenAI2026ERH} passed independent kernel verification (while traditional journal peer review remains ongoing); classical GNFS ($1.9230$) nevertheless remains heuristic even under GRH/ERH because smoothness of binary forms and $\F_2$ parity splitting are not implied by GRH. In Paper~\#3~v1~\cite{NeonScheit2026Paper3v1} (building on our companion almost-all deterministic $L_N[1/2]$ and class-group papers~\cite{NeonScheit2026Paper1,NeonScheit2026Paper2}), we introduced the Chebyshev-pinned two-field Ray Class Group architecture (Mechanism~B1) and reduced the GRH-free effective ALL-$N$ Las Vegas constant $27.02\times$ below Cogentic, from $105$ to
 \[
 C^*_{\mathrm{v1},\,\mathrm{ALL}\text{-}N} \;=\; \left(\frac{8\sqrt{2} + 2\sqrt{34}}{3}\right)^{\!2/3} \;=\; 3.88535369\ldots
 \]
@@ -200,7 +200,7 @@ C^*_{1\mathrm{L}+1\mathrm{A}} \;:=\; \left(\frac{39 + 55\sqrt{33}}{48}\right)^{\
 \end{theorem}
 
 \begin{theorem}[100\% ALL-$N$ Strictly Beating Classical Heuristic GNFS ($1.9230$) Under ERH]\label{thm:erh-1914}
-Assume the Extended Riemann Hypothesis (ERH) for Dirichlet $L$-functions (and \emph{zero} smoothness heuristics, \emph{zero} $\F_2$ parity heuristics). Combining individual-$q$ contour shifting of $\zeta(s, B_1; \chi)$ to $\sigma_0 = \frac{7}{12}$ with Bach's explicit witness bound $\ell \le 2(\ln N)^2$~\cite{Bach1990} and the \emph{Shifted Thin-Cell Patch} $(u_t, v_t) \in [2 U_0, (2 + M_0^{-1}) U_0] \times [U_0, (1 + M_0^{-1}) U_0]$ ($U_0 := \lfloor N^{1/(d+1)} \rfloor = L_N[2/3]$) closes $R_0 \ge M_0^{3/2}(\ln N)^3$ on the full symmetric box $|a| \le b \in [A/2, A]$ for $100\%$ of all composite integers $N \ge 4$ with $\delta_\omega \equiv 0$, yielding Las Vegas exact bit complexity $L_N[1/3, C^* + o(1)]$ with:
+Assume the Extended/Generalized Riemann Hypothesis for Dirichlet $L$-functions (formally verified in Lean~4 by Alp\"oge~\cite{Alpoge2026} and extended to Dedekind zeta functions by OpenAI~\cite{OpenAI2026ERH}, with traditional peer review ongoing), and assume \emph{zero} smoothness heuristics and \emph{zero} $\F_2$ parity heuristics. Combining individual-$q$ contour shifting of $\zeta(s, B_1; \chi)$ to $\sigma_0 = \frac{7}{12}$ with Bach's explicit witness bound $\ell \le 2(\ln N)^2$~\cite{Bach1990} and the \emph{Shifted Thin-Cell Patch} $(u_t, v_t) \in [2 U_0, (2 + M_0^{-1}) U_0] \times [U_0, (1 + M_0^{-1}) U_0]$ ($U_0 := \lfloor N^{1/(d+1)} \rfloor = L_N[2/3]$) closes $R_0 \ge M_0^{3/2}(\ln N)^3$ on the full symmetric box $|a| \le b \in [A/2, A]$ for $100\%$ of all composite integers $N \ge 4$ with $\delta_\omega \equiv 0$, yielding Las Vegas exact bit complexity $L_N[1/3, C^* + o(1)]$ with:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
 \item \emph{$K$-Block $1\mathrm{L}+K\mathrm{A}$ (matching classical heuristic GNFS identically):}
 $C^* = (64/9)^{1/3} = 1.92299942\ldots$;
@@ -252,6 +252,7 @@ Thm.~\ref{thm:walls-kkt-lean}(iii): Ideal Zero-$V$-LA / $\F_2$ Floor ($\mu=0$) &
 \midrule
 \textbf{Thm.~\ref{thm:fixedN-1948}: $1\mathrm{L}+1\mathrm{A}$ Patched BV ($r_0=2.0$)} & \textbf{Uncond.\ (0-FMM)} & \textbf{$1.9482396$} & \textbf{$+0.02524$} & \textbf{$99.94\%$ / HB a.a.} \\
 \midrule
+Sulmone (Nov~2026)~\cite{Sulmone2026} (KeyBreak + strip) & GRH + strip & $1.9431417$ & $+0.02014$ & $100\%$ ALL-$N$ \\
 Thm.~\ref{thm:erh-1914}(a): $K$-Block $1\mathrm{L}+K\mathrm{A}$ (Thin-Cell) & ERH (0-FMM) & $1.9229994$ & $0.00000$ & $100\%$ ALL-$N$ \\
 \textbf{Thm.~\ref{thm:erh-1914}(b): $1\mathrm{L}+V\mathrm{A}$ Elem $L^{\top}(AU)$ (0-FMM!)} & \textbf{ERH (0-FMM)} & \textbf{$1.9175678$} & \textbf{$-0.00543$} & \textbf{$100\%$ ALL-$N$} \\
 Thm.~\ref{thm:erh-1914}(c): $1\mathrm{L}+V\mathrm{A}$ Square Limb-FMM & ERH (FMM) & $1.9153270$ & $-0.00767$ & $100\%$ ALL-$N$ \\
@@ -1057,6 +1058,11 @@ J.~Alman, R.~Duan, V.~Vassilevska~Williams, Y.~Xu, Z.~Xu, and R.~Zhou,
 in \emph{Proceedings of the 2025 Annual ACM--SIAM Symposium on Discrete Algorithms (SODA 2025)},
 SIAM, Philadelphia, PA, 2025, pp.~2005--2039.
 
+\bibitem{Alpoge2026}
+L.~Alp\"oge (with Claude / Anthropic),
+\emph{Formal Lean~4 proof of the Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet $L$-functions},
+Lean~4 archive (\url{https://alpo.ge}), November~20, 2026 (independently kernel-checked by the Lean FRO and Mathlib Initiative, November~21, 2026; traditional peer review ongoing).
+
 \bibitem{Bach1990}
 E.~Bach,
 \emph{Explicit bounds for primality testing and related problems},
@@ -1231,6 +1237,11 @@ J.-L.~Nicolas and G.~Robin,
 \emph{Majorations explicites pour le nombre de diviseurs de $N$},
 Canad.\ Math.\ Bull.\ \textbf{26} (1983), no.~4, 485--492.
 
+\bibitem{OpenAI2026ERH}
+OpenAI,
+\emph{The extended Riemann hypothesis for Dedekind zeta functions},
+Preprint and Lean~4 formalization, December~11, 2026; \url{https://github.com/openai/math} (independently kernel-checked; traditional peer review ongoing).
+
 \bibitem{Page1935}
 A.~Page,
 \emph{On the number of primes in an arithmetic progression},
@@ -1267,6 +1278,11 @@ J.\ Complexity \textbf{21} (2005), no.~4, 609--650.
 V.~Strassen,
 \emph{Einige Resultate \"uber Berechnungskomplexit\"at},
 Jahresber.\ Deutsch.\ Math.-Verein.\ \textbf{78} (1977), no.~1, 1--8.
+
+\bibitem{Sulmone2026}
+D.~Sulmone,
+\emph{Factoring every integer $N \ge 2$ in expected randomized bit time $L_N[1/3, 1.9431417]$ assuming RH, GRH for Dirichlet $L$-functions and the corrected KeyBreak estimates},
+Preprint, November~2026; \url{https://hexagonmath.org/2611.01427v1}.
 
 \bibitem{ThornerZaman2024}
 J.~Thorner and A.~Zaman,

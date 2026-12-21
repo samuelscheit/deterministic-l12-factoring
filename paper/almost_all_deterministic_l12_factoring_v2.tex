@@ -159,7 +159,7 @@ Specifically, letting $c_2 > 0$ be the effective absolute constant in Harper's e
 \end{theorem}
 
 \begin{remark}[Unconditionality, effectiveness, and relation to v1]\label{rem:v1-v2-note}
-Theorem~\ref{thm:main} invokes no unproven hypotheses (no GRH, ERH, or Elliott--Halberstam conjecture) and no Siegel's theorem; every analytic constant is effectively computable. Notice also that in contrast to v1 (where the algorithm depended on no target $A$, yet the analysis yielded only $O_A((\ln X)^{-A})$), the single parameter-free deterministic algorithms $\mathcal{A}$ and $\mathcal{A}_{\mathrm{LPS}}$ of v2 achieve~\eqref{eq:main-excep} uniformly for all $X \ge X_0$ with one absolute effective constant $c > 0$. Table~\ref{tab:v1-v2-summary} summarizes all structural upgrades from v1 to v2.
+Theorem~\ref{thm:main} is completely GRH-free and invokes no unproven hypotheses (no Elliott--Halberstam conjecture, no smoothness heuristics, no Siegel's theorem, and no dependence on the November--December~2026 Lean-verified formalizations of Dirichlet GRH~\cite{Alpoge2026} and Dedekind ERH~\cite{OpenAI2026ERH}, which remain under traditional peer review); every analytic constant is effectively computable. Notice also that even under GRH, deterministic factoring remained exponential ($O(N^{1/5+\eps})$ via Schoof~\cite{Schoof1982}) prior to late-2026 subexponential bounds, and that in contrast to v1 (where the algorithm depended on no target $A$, yet the analysis yielded only $O_A((\ln X)^{-A})$), the single parameter-free deterministic algorithms $\mathcal{A}$ and $\mathcal{A}_{\mathrm{LPS}}$ of v2 achieve~\eqref{eq:main-excep} uniformly for all $X \ge X_0$ with one absolute effective constant $c > 0$. Table~\ref{tab:v1-v2-summary} summarizes all structural upgrades from v1 to v2.
 \end{remark}
 
 \begin{table}[htbp]
@@ -1741,6 +1741,11 @@ N.~Alon, O.~Goldreich, J.~H\aa stad, and R.~Peralta,
 \emph{Simple constructions of almost $k$-wise independent random variables},
 Random Structures Algorithms \textbf{3} (1992), no.~3, 289--304.
 
+\bibitem{Alpoge2026}
+L.~Alp\"oge (with Claude / Anthropic),
+\emph{Formal Lean~4 proof of the Riemann Hypothesis and the Generalized Riemann Hypothesis for Dirichlet $L$-functions},
+Lean~4 archive (\url{https://alpo.ge}), November~20, 2026 (independently kernel-checked by the Lean FRO and Mathlib Initiative, November~21, 2026; traditional peer review ongoing).
+
 \bibitem{Bareiss1968}
 E.~H.~Bareiss,
 \emph{Sylvester's identity and multistep integer-preserving Gaussian elimination},
@@ -1881,6 +1886,11 @@ Combinatorica \textbf{8} (1988), no.~3, 261--277.
 G.~A.~Margulis,
 \emph{Explicit constructions of concentrators},
 Problemy Pereda\v{c}i Informacii \textbf{9} (1973), no.~4, 71--80 (Russian); English transl.\ in Problems Inform.\ Transmission \textbf{9} (1973), 325--332.
+
+\bibitem{OpenAI2026ERH}
+OpenAI,
+\emph{The extended Riemann hypothesis for Dedekind zeta functions},
+Preprint and Lean~4 formalization, December~11, 2026; \url{https://github.com/openai/math} (independently kernel-checked; traditional peer review ongoing).
 
 \bibitem{Pollard1974}
 J.~M.~Pollard,
