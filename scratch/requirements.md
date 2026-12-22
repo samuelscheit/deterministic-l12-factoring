@@ -1,0 +1,22 @@
+### Necessary Conditions for a Sub-\(L_N[1/3]\) Classical Factoring Algorithm
+
+Any breakthrough must slip through all six constraints simultaneously:
+
+1. **Not smoothness-, height-, or Frobenius-surrogate-based:**
+   Cannot rely on collecting \(B\)-smooth norms or balancing multiplicative height against Dickman's \(\rho(u)\) — even with free \(O(M)\) linear algebra, subexponential non-uniform advice (\(\alpha_S < 1\)), or multi-target batching (\(K < N^{1/2-o(1)}\)). Nor can it fake function-field small-characteristic Frobenius (\(\theta < 1\)) over \(\mathbb{Z}\) via cyclotomic/Chebyshev, carry-free digit-shift, \(\ell\)-adic Witt, or \(\mathbb{F}\_p[t] \to \mathbb{Z}\) lifts.
+2. **Not CRT-functorial (necessary, but no longer sufficient):**
+   Cannot compute any invariant of the abstract ring \(\mathbb{Z}/N\mathbb{Z}\) alone; it must couple multiplicative structure to the global integer extension \(0 \to N\mathbb{Z} \to \mathbb{Z} \to \mathbb{Z}/N\mathbb{Z} \to 0\) (ordering `<`, carries, bit geometry, or cross-place Archimedean \(\times\) \(r\)-adic constraints) to break \(p \leftrightarrow q\) symmetry. _(Wave N showed constructing such an exact observable is easy; evaluating it fast is the actual wall.)_
+3. **Not locally solvable, low-rank, shallow, or short-correlation iterative:**
+   Cannot reduce to low-degree algebraic ideals/SoS, convex relaxations, local gradient descent, bounded treewidth, formulas/branching programs of size \(o(W^2/\log^2 W)\), `AC^0[p]`, or depth-2 `THR ∘ {MAJ, SYM, MOD_m, XOR}` circuits. Nor can it rely on discrete-continuous alternating flows or phase-retrieval dynamics over carry lattices, which collapse via **Davis–Kahan spectral-gap closing** (\(\sigma_2/\sigma_1 \to 0\) below a single integer move) or **\(O(1)\)-bit carry correlation length** (\(\xi = 1/\ln 2 \implies\) memoryless chaotic strange attractors and bulk parity washout).
+4. **Must beat the Adelic / Equidistribution Uncertainty Wall (no sub-\(\sqrt{N}\) truncation):**
+   Cannot evaluate its global observable by truncating a Fourier, Farey, Ramanujan, Dirichlet, or continued-fraction expansion below bandwidth \(\Omega(\sqrt{N})\). Any observable indistinguishable between \(N = pq\) and an **adversarial prime \(P\_{\mathrm{adv}} = N + cM\)** (matching \(N \bmod M\)), or governed by 2D Poisson equidistribution (killing signal and variance alike for \(\ell < \sqrt{K}\)), Duke equidistribution / Cauchy-tail spikes, or Parseval/Heisenberg bulk variance, stays locked at \(\Omega(N^{1/3})\)–\(\Omega(N^{1/2})\).
+5. **Must break the Coherent Global-Compression Catch-22:**
+   Writing down an exact \(O(\operatorname{polylog} N)\)-specified linear operator, cohomology matrix, or trace whose exact output factors \(N\) is insufficient. Any classical evaluation/compression of it must **simultaneously** avoid:
+    - **Volume-law entanglement** (\(\chi = \Theta(N^{1/2})\)–\(\Theta(N)\) across bit cuts in 1D MPS, 2D expander MPOs, or staged CRT manifolds \(\phi(M_j)\)),
+    - **First-order "golf-course" gap closure** (\(\Delta\_{\min} = 2^{-\Omega(n)}\) whenever an adiabatic path bypasses CRT entanglement to jump straight from bulk to needle),
+    - **Expander Krylov spreading** (requiring \(\Omega(N)\) support or \(\Omega(N^{1/3})\)–\(\Omega(N^{1/2})\) Krylov steps on congruence Schreier / Mayer transfer operators), and
+    - **Forster \(\gamma_2\)-norm / Marchenko–Pastur bulk masking** (diluting a deterministic planted gap to \(\cos\theta = O(1/\ln N)\) inside a Wigner bulk).
+
+6. **Must realize one of the two remaining open classical escape hatches (inside a deep, non-monotone DAG / `TC^0_3+` / `P`):**
+    - **Escape Hatch A (Analytic / Self-Similar Global Trace Compression):** A genuinely non-Monte-Carlo, non-truncated classical evaluation of a global cancellation integral or operator trace (a discrete _Lefschetz-thimble / self-similar renormalization_ shortcut that collapses \(\Omega(\sqrt{N})\) oscillating Farey/Salié/Krylov modes into \(o(L_N[1/3])\) steps), **OR**
+    - **Escape Hatch B (Non-CRT Global Integer Rigidity):** A new structural rigidity of integer multiplication over \(\mathbb{Z}\) — analogous to Frobenius in \(\mathbb{F}\_q[t]\) or AKS for primality, but breaking \(p \leftrightarrow q\) symmetry — that lives inside a deep DAG (`B_2` size \(> 3.1 W\), depth \(\ge 3\) threshold/modular network) and exploits non-natural global structure invisible to smooth heights, random-matrix bulk statistics, and expander mixing.

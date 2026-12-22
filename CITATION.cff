@@ -7,7 +7,7 @@ authors:
     given-names: Samuel
     website: "https://samuelscheit.com"
   - name: "Gemini 4 Neon"
-repository-code: "https://github.com/samuelscheit/deterministic-l12-factoring"
+repository-code: "https://github.com/samuelscheit/math"
 url: "https://samuelscheit.com/blog/2026/deterministic-l12-factoring"
 license: MIT
 version: "2.0.0"
