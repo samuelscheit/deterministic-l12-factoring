@@ -106,7 +106,7 @@ def build_svg() -> str:
         )
 
     xl_105 = logc_x(105.0)
-    xl_2375 = logc_x(2.375)
+    xl_2374 = logc_x(2.374)
     xl_13 = logc_x(13.0)
     xl_0707 = logc_x(0.707)
 
@@ -126,7 +126,7 @@ def build_svg() -> str:
 
     x_gnfs = linc_x(1.923)
     x_1943 = linc_x(1.943)
-    x_1914 = linc_x(1.914)
+    x_1914 = linc_x(1.91395)
 
     lin_ticks_svg = []
     for c_tick in [1.95, 1.94, 1.93, 1.92, 1.91]:
@@ -213,30 +213,30 @@ def build_svg() -> str:
   <line x1="{a_x0:.1f}" y1="{y_a_rows[1]:.1f}" x2="{a_x1:.1f}" y2="{y_a_rows[1]:.1f}" stroke="#F2F2F2" stroke-width="1"/>
   <line x1="{a_x0:.1f}" y1="{y_a_rows[2]:.1f}" x2="{a_x1:.1f}" y2="{y_a_rows[2]:.1f}" stroke="#F2F2F2" stroke-width="1"/>
 
-  <!-- Track 1: Class-group {2,3,5}-Sylow (deterministic, almost all, GRH prior best) -->
+  <!-- Track 1: Class-group {2,3,5}-Sylow (deterministic, almost all, no GRH) -->
   <g>
     <text x="{M_L:.0f}" y="{y_a_rows[0] - 2:.1f}" class="row-lbl">Class-group {{2,3,5}}-Sylow</text>
-    <text x="{M_L:.0f}" y="{y_a_rows[0] + 15:.1f}" class="row-sub">deterministic · almost all · GRH</text>
+    <text x="{M_L:.0f}" y="{y_a_rows[0] + 15:.1f}" class="row-sub">deterministic · almost all · no GRH</text>
 
     <line x1="{xa_1 + 6.5:.1f}" y1="{y_a_rows[0]:.1f}" x2="{xa_12 - 11.5:.1f}" y2="{y_a_rows[0]:.1f}" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
     <circle cx="{xa_1:.1f}" cy="{y_a_rows[0]:.1f}" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
     <circle cx="{xa_12:.1f}" cy="{y_a_rows[0]:.1f}" r="5" fill="#111111"/>
 
-    <text x="{xa_1 + 12:.1f}" y="{y_a_rows[0] - 11:.1f}" class="val-before"><tspan class="mi">O</tspan>(<tspan class="mi">D</tspan><tspan dy="-4.5" class="sup">1/5+<tspan class="mi">ε</tspan></tspan><tspan dy="4.5">)</tspan></text>
+    <text x="{xa_1 + 12:.1f}" y="{y_a_rows[0] - 11:.1f}" class="val-before"><tspan class="mi">O</tspan>(<tspan class="mi">D</tspan><tspan dy="-4.5" class="sup">1/4+<tspan class="mi">ε</tspan></tspan><tspan dy="4.5">)</tspan></text>
     <text x="{xa_12 + 13:.1f}" y="{y_a_rows[0] + 5:.1f}" class="val-here"><tspan class="mi">L</tspan><tspan dy="3" class="sub mi">D</tspan><tspan dy="-3">[1/2, 6.5]</tspan></text>
   </g>
 
-  <!-- Track 2: Deterministic factoring (worst case, all N, GRH) -->
+  <!-- Track 2: Deterministic factoring (worst case, all N, no GRH) -->
   <g>
     <text x="{M_L:.0f}" y="{y_a_rows[1] - 2:.1f}" class="row-lbl">Deterministic factoring</text>
-    <text x="{M_L:.0f}" y="{y_a_rows[1] + 15:.1f}" class="row-sub">worst case · all <tspan class="math-inline mi">N</tspan> · GRH</text>
+    <text x="{M_L:.0f}" y="{y_a_rows[1] + 15:.1f}" class="row-sub">worst case · all <tspan class="math-inline mi">N</tspan> · no GRH</text>
 
     <line x1="{xa_34 + 6.5:.1f}" y1="{y_a_rows[1]:.1f}" x2="{xa_23 - 11.5:.1f}" y2="{y_a_rows[1]:.1f}" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
     <circle cx="{xa_34:.1f}" cy="{y_a_rows[1]:.1f}" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
     <circle cx="{xa_23:.1f}" cy="{y_a_rows[1]:.1f}" r="5" fill="#111111"/>
 
     <text x="{xa_34 - 13:.1f}" y="{y_a_rows[1] + 5:.1f}" text-anchor="end" class="val-before">exp(3(ln <tspan class="mi">N</tspan>)<tspan dy="-4.5" class="sup">3/4</tspan><tspan dy="4.5">)</tspan></text>
-    <text x="{xa_23 + 13:.1f}" y="{y_a_rows[1] + 5:.1f}" class="val-here"><tspan class="mi">L</tspan><tspan dy="3" class="sub mi">N</tspan><tspan dy="-3">[2/3, </tspan><tspan class="mi">O</tspan>(1)]</text>
+    <text x="{xa_23 + 13:.1f}" y="{y_a_rows[1] + 5:.1f}" class="val-here"><tspan class="mi">L</tspan><tspan dy="3" class="sub mi">N</tspan><tspan dy="-3">[2/3, 11.01]</tspan></text>
   </g>
 
   <!-- Track 3: Almost-all factoring (deterministic, no GRH) -->
@@ -283,13 +283,13 @@ def build_svg() -> str:
     <text x="{M_L:.0f}" y="{y_c_rows[0] - 1:.1f}" class="row-lbl">Las Vegas factoring</text>
     <text x="{M_L:.0f}" y="{y_c_rows[0] + 15:.1f}" class="row-sub">all <tspan class="math-inline mi">N</tspan> · no GRH · <tspan class="math-inline"><tspan class="mi">L</tspan><tspan dy="2.5" class="sub mi">N</tspan><tspan dy="-2.5">[1/3, </tspan><tspan class="mi">c</tspan>]</tspan></text>
 
-    <line x1="{xl_105 + 6.5:.1f}" y1="{y_c_rows[0]:.1f}" x2="{xl_2375 - 11.5:.1f}" y2="{y_c_rows[0]:.1f}" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
+    <line x1="{xl_105 + 6.5:.1f}" y1="{y_c_rows[0]:.1f}" x2="{xl_2374 - 11.5:.1f}" y2="{y_c_rows[0]:.1f}" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
     <circle cx="{xl_105:.1f}" cy="{y_c_rows[0]:.1f}" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
-    <circle cx="{xl_2375:.1f}" cy="{y_c_rows[0]:.1f}" r="5" fill="#111111"/>
+    <circle cx="{xl_2374:.1f}" cy="{y_c_rows[0]:.1f}" r="5" fill="#111111"/>
 
     <rect x="{xl_105 - 36:.1f}" y="{y_c_rows[0] - 9:.1f}" width="28" height="18" fill="#FFFFFF"/>
     <text x="{xl_105 - 11:.1f}" y="{y_c_rows[0] + 5:.1f}" text-anchor="end" class="val-before">105</text>
-    <text x="{xl_2375 + 12:.1f}" y="{y_c_rows[0] + 5:.1f}" class="val-here">2.375</text>
+    <text x="{xl_2374 + 12:.1f}" y="{y_c_rows[0] + 5:.1f}" class="val-here">2.374</text>
   </g>
 
   <!-- Log-c Row 2: Quadratic nonresidues (deterministic, no GRH, L_p[1/2, c]) -->
@@ -311,7 +311,7 @@ def build_svg() -> str:
   <line x1="818" y1="334" x2="818" y2="482" stroke="#D8D8D8" stroke-width="1"/>
 
   <!-- ==================== SECTION 2B: ZOOMED DETAIL c in [1.95, 1.91] ==================== -->
-  <text x="{lin_x0:.1f}" y="346" class="sec-head">ZOOMED DETAIL · GRH</text>
+  <text x="{lin_x0:.1f}" y="346" class="sec-head">ZOOMED DETAIL · QRH</text>
   <text x="{lin_x1:.1f}" y="346" text-anchor="end" class="sec-sub">linear <tspan class="math-inline"><tspan class="mi">c</tspan> ∈ [1.95, 1.91] · <tspan class="mi">L</tspan><tspan dy="2.5" class="sub mi">N</tspan><tspan dy="-2.5">[1/3, </tspan><tspan class="mi">c</tspan>]</tspan></text>
 
   <!-- Subtle archival shading strictly past 1.923 GNFS -->
@@ -320,15 +320,15 @@ def build_svg() -> str:
   {''.join(lin_ticks_svg)}
 
   <!-- White/tinted knockout pads behind zoomed panel labels -->
-  <rect x="{lin_x0 + 4:.1f}" y="{y_c_top + 4:.1f}" width="114" height="17" fill="#FFFFFF"/>
-  <text x="{lin_x0 + 6:.1f}" y="{y_c_top + 16:.1f}" class="panel-tag">Las Vegas factoring</text>
+  <rect x="{lin_x0 + 4:.1f}" y="{y_c_top + 4:.1f}" width="152" height="17" fill="#FFFFFF"/>
+  <text x="{lin_x0 + 6:.1f}" y="{y_c_top + 16:.1f}" class="panel-tag">Las Vegas · zero-free strip</text>
 
   <!-- Heuristic GNFS 1.923 vertical dashed barrier (sole dashed line in the graphic) -->
   <line x1="{x_gnfs:.1f}" y1="{y_c_top:.1f}" x2="{x_gnfs:.1f}" y2="{y_c_axis:.1f}" stroke="#111111" stroke-width="1.6" stroke-dasharray="4.5 3.5"/>
   <rect x="{x_gnfs - 82:.1f}" y="{y_c_top + 3:.1f}" width="76" height="18" fill="#FFFFFF"/>
   <text x="{x_gnfs - 8:.1f}" y="{y_c_top + 16:.1f}" text-anchor="end" class="gnfs-lbl">1.923 GNFS</text>
 
-  <!-- Linear drop 1.943 -> 1.914 crossing 1.923 -->
+  <!-- Linear drop 1.943 -> 1.91395 crossing 1.923 -->
   <line x1="{lin_x0:.1f}" y1="414" x2="{lin_x1:.1f}" y2="414" stroke="#EFEFEF" stroke-width="1"/>
   <line x1="{x_1943 + 6.5:.1f}" y1="414" x2="{x_1914 - 11.5:.1f}" y2="414" stroke="#111111" stroke-width="2.2" marker-end="url(#arrow)"/>
   <circle cx="{x_1943:.1f}" cy="414" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
@@ -337,8 +337,8 @@ def build_svg() -> str:
   <rect x="{x_1943 - 22:.1f}" y="387" width="44" height="17" fill="#FFFFFF"/>
   <text x="{x_1943:.1f}" y="400" text-anchor="middle" class="val-before">1.943</text>
 
-  <rect x="{x_1914 - 24:.1f}" y="387" width="48" height="17" fill="#F3F3F3"/>
-  <text x="{x_1914:.1f}" y="400" text-anchor="middle" class="val-here">1.914</text>
+  <rect x="{x_1914 - 31:.1f}" y="387" width="62" height="17" fill="#F3F3F3"/>
+  <text x="{x_1914:.1f}" y="400" text-anchor="middle" class="val-here">1.91395</text>
 
   <rect x="{(x_gnfs + lin_x1) / 2 - 38:.1f}" y="425" width="76" height="17" fill="#F3F3F3"/>
   <text x="{(x_gnfs + lin_x1) / 2:.1f}" y="438" text-anchor="middle" class="gnfs-sub">below GNFS</text>
